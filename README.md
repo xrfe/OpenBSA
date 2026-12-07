@@ -1,18 +1,25 @@
 # OpenBSA
 
-**Open Battery Simulation Agent** is a local-workstation application for configuring, running, and inspecting battery simulations. It combines a Dash web interface, PyBaMM-based simulation workers, interactive Plotly results, and an optional AI assistant that can inspect configurations and (when explicitly enabled) submit bounded simulation jobs.
+**Open Battery Simulation Agent** is an open-source desktop-workstation tool for simulating lithium-ion cells in a web browser. Configure a cell and cycling protocol, run a PyBaMM-based simulation, then inspect the voltage, current, capacity, temperature, or ageing results in interactive plots. The optional AI assistant can interpret results and submit bounded simulation jobs with your permission.
+
 <img width="2050" height="1488" alt="image" src="https://github.com/user-attachments/assets/6a0008ce-371e-4e4e-a4bd-8683e8f957ae" />
 
 > **Project status:** OpenBSA is under active development. A successful numerical solve does not establish accuracy for a particular physical cell. Review [scientific scope and limitations](docs/SCIENTIFIC_SCOPE.md) before using results for engineering decisions.
 <img width="2050" height="1488" alt="image" src="https://github.com/user-attachments/assets/a73fd392-3f1f-4fcb-83a7-b60c841fa7e5" />
 
+![OpenBSA interface with the cell and protocol controls on the left and the results dashboard and optional AI panel on the right](exhibit-composite-demo.png)
+
+*Example results dashboard after a composite-cell demo run.*
+
+The measured Windows engineering qualification covers the opt-in **LG M50 DFN v2** profile at **25 °C** for **5 A discharge** and **1.5 A CCCV charging**. The factory example and other research workflows have their own verification scope. [Windows qualification and measured evidence](docs/LG_M50_WINDOWS_PRODUCTION_RELEASE.md) · [Scientific scope and limitations](docs/SCIENTIFIC_SCOPE.md)
+
 ## Contents
 
-- [Features](#features)
-- [Requirements](#requirements)
 - [Install and run](#install-and-run)
-- [AI providers and local models](#ai-providers-and-local-models)
+- [Run your first simulation](#run-your-first-simulation)
 - [Using the application](#using-the-application)
+- [Features](#features)
+- [AI providers and local models](#ai-providers-and-local-models)
 - [Architecture](#architecture)
 - [Data, privacy, and security](#data-privacy-and-security)
 - [Configuration](#configuration)
@@ -21,16 +28,76 @@
 - [Troubleshooting](#troubleshooting)
 - [License](#license)
 
+## Install and run
+
+Use **64-bit Python 3.12** for the steps below. The package metadata permits Python 3.10–3.12. The documented engineering release was verified on Windows 11 x64 with Python 3.12. For a source install, clone the repository or use **Code → Download ZIP** on GitHub and extract it. Run the commands from the folder containing `pyproject.toml`. Package installation needs access to a Python package index or a populated wheel cache. Manual simulation needs no AI service or API key.
+
+### Windows PowerShell
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -c constraints-tested.txt .
+.\.venv\Scripts\python.exe -m pip check
+$env:PYBAMM_DISABLE_TELEMETRY = 'true'
+.\.venv\Scripts\openbsa.exe --server --host 127.0.0.1 --port 8050
+```
+
+### macOS or Linux
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -c constraints-tested.txt .
+.venv/bin/python -m pip check
+export PYBAMM_DISABLE_TELEMETRY=true
+.venv/bin/openbsa --server --host 127.0.0.1 --port 8050
+```
+
+Open [http://127.0.0.1:8050](http://127.0.0.1:8050) in a browser. Stop the server with `Ctrl+C`. The installed command supports `--version`. The environment setting in both examples opts out of PyBaMM telemetry. If you have the Windows engineering bundle, follow its checksum verification and locked dependency instructions. [Windows bundle installation](docs/LG_M50_WINDOWS_PRODUCTION_RELEASE.md#install-the-windows-verified-wheel)
+
+### Optional pack dependencies
+
+Stop the app and rerun the install command with `".[pack]"` in place of the final `.`. On Windows PowerShell, use the following commands.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -c constraints-tested.txt ".[pack]"
+.\.venv\Scripts\python.exe -m pip check
+```
+
+Restart OpenBSA to use the pack controls. Keep the server bound to localhost for single-user use. [Pack setup and limitations](docs/PACK_IMPLEMENTATION.md)
+
+## Run your first simulation
+
+1. Start with a fresh workspace. In **Cell Geometry**, keep **Cylindrical** (21 × 70 mm) and leave **Pack Simulation** off. In **Battery Model**, keep **DFN** (Doyle–Fuller–Newman). In **Physical Parameters**, keep the default graphite anode and NMC cathode.
+2. In **Cycling Protocols**, keep the **CCCV** charging example and one cycle. The default charges at **2.5 A** to **4.2 V**, then holds the voltage while the current tapers toward **0.05 A**. Each charging step has a **2 h** simulated time limit.
+3. Select **Run Simulation** and wait for the job to finish. Double-click the running button if you need to cancel your job. If the job completes with a warning, read the termination details in **Log Info**. For this example, the CV step can hit its time limit before reaching the 50 mA cutoff.
+4. Open **Results → Cell Performance**, select **Voltage**, **Current**, and **Capacity**, then click **Plot**. Use **Export** to download the selected data. Result current is positive during discharge. The **Capacity** curve shows the absolute value of PyBaMM’s signed capacity state in ampere-hours, so it can rise on charge and fall on discharge.
+5. Use **History Solutions** to reselect saved runs. Refreshing the page starts a fresh workspace, with saved solutions and provider settings still available in the same browser session.
+
+## Using the application
+
+| To run | Setup in the app |
+| --- | --- |
+| Charge and discharge cycling | Under **Cycling Protocols → CCCV**, select Charging and Discharging and optionally Rest. Set the currents, voltage limits, current cutoff, and **Number of Cycles**. Review phase termination in the results to see whether each requested cutoff was reached. |
+| Pulse, GITT, or a custom load | Choose the protocol in **Cycling Protocols**. Custom CSV supports CC, CV and Rest steps or a piecewise-constant current profile. The CSV uses hours, amperes, and volts, with positive input current for charging. [CSV formats and examples](docs/SCIENTIFIC_SCOPE.md#protocol-units-and-bounds) |
+| A different material recipe or coin half-cell | Select the model and geometry required by the recipe, then choose materials or use **Physical Parameters → Import Materials**. The supplied demos specify their expected geometry and model. [Demo presets](examples/demo_presets/README.md) · [Coin half-cells](docs/COIN_HALF_CELL.md) |
+| Ageing over multiple cycles | Start with a compatible preset such as [Gr/Si–NMC ageing](examples/demo_presets/composite_nmc_ageing.json). Follow its geometry and model requirements and set **Number of Cycles** after importing it. Enable the mechanisms supported by that recipe and select degradation outputs under **Results**. [Ageing mechanisms and assumptions](docs/MODULAR_DEGRADATION.md) |
+| Nyquist or Bode impedance | Run a supported fresh full-cell DFN configuration. In **Results → EIS settings**, enter one or more SOC values as percentages (for example, `20, 50, 80`) and frequency limits in Hz. The defaults are 50% SOC and 0.01 Hz–10 kHz. Select **EIS Nyquist** or **EIS Bode**, then **Export** to save SOC, frequency, and real and signed imaginary impedance for every plotted sweep. [EIS scope](docs/SCIENTIFIC_SCOPE.md#differential-dfn-and-impedance) |
+| A small cell pack | Install the pack extra, turn on **Pack Simulation**, and use a supported SPM or SPMe Graphite/NMC configuration of up to eight cells. The CCCV current and cutoff fields use pack amperes, and the voltage target is per series group. Passive balancing, cell-to-cell heat transfer, and interconnect heating are opt-in. [Pack setup and limits](docs/PACK_IMPLEMENTATION.md) |
+| The characterized LG M50 example | Select **Cylindrical**, **21 × 70 mm**, **DFN**, and **CCCV**, then use **Import Materials** to open the [Stanford K3 example](examples/cell_profiles/lg_m50_dfn_v2_stanford_k3.json). Follow the qualification record for the precise charge and discharge conditions and per-cell characterization inputs. [Qualified conditions](docs/LG_M50_WINDOWS_PRODUCTION_RELEASE.md) |
+
+With the initial SOC unspecified, a charge-first protocol starts from 0% and a discharge-first protocol starts from 100%. Record the effective initial SOC and material recipe when comparing runs. [Chemistry and initial state](docs/SCIENTIFIC_SCOPE.md#chemistry-and-initial-state)
+
 ## Features
 
 ### Battery setup and simulation
 
 - Select cylindrical, prismatic, pouch, or coin geometry and configure cell dimensions and parameters.
 - Choose supported electrochemical models: DFN, SPMe, SPM, or ECM. The default model is DFN.
+- Full-cell DFN uses differential surface form for double-layer physics. Use **EIS Nyquist** or **EIS Bode** in **Results** to inspect the modeled impedance of a fresh full cell. [EIS scope](docs/SCIENTIFIC_SCOPE.md#differential-dfn-and-impedance)
 - Select supported anode/cathode material combinations and configure supported degradation features.
 - Configure CCCV charging, pulse, GITT, or custom protocols. Custom step and drive-cycle CSV formats are documented in [scientific scope](docs/SCIENTIFIC_SCOPE.md).
 - Run simulations in isolated worker processes with job status, cancellation, timeout handling, and session ownership.
-- Use interactive plots, measured result summaries, analysis tools, and export features.
+- Use interactive plots, measured result summaries, model comparison, and export features. The Parameter Sensitivity and Model Validation dialogs report availability and do not publish example results.
 - Configure supported battery pack simulations when the optional pack dependencies are installed.
 
 Supported combinations depend on the model, chemistry, geometry, and protocol. Unsupported combinations are intended to fail validation instead of silently substituting a different physical model. See [scientific scope](docs/SCIENTIFIC_SCOPE.md), [coin half-cell behavior](docs/COIN_HALF_CELL.md), and [degradation assumptions](docs/MODULAR_DEGRADATION.md).
@@ -46,104 +113,40 @@ Supported combinations depend on the model, chemistry, geometry, and protocol. U
 
 AI simulation execution is subject to explicit tool mode, run count, provider-round, time, and cycle limits. The AI uses the same validation, job queue, worker, and result pipeline as UI-submitted runs. It cannot execute arbitrary Python or shell commands. Details and provider-specific caveats are in [AI providers and skills](docs/AI_PROVIDERS_AND_SKILLS.md).
 
-## Requirements
-
-- Windows, macOS, or Linux workstation.
-- Python > **3.12**.
-- pip and a virtual environment.
-- Internet access for Python package installation. PyBaMM's optional solver backends may have platform-specific requirements; see [PyBaMM installation](https://docs.pybamm.org/en/stable/source/user_guide/installation/index.html) if installation reports solver errors.
-- A modern browser. The web application binds to `127.0.0.1:8050` by default.
-- Optional: a separately installed/running Ollama or llama.cpp server, or API credentials for a cloud provider.
-
-The core application does not require an AI model. The AI settings dialog is configured separately after the app starts.
-
-## Install and run
-
-### Windows PowerShell
-
-From the project directory:
-
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -e ".[dev]" -c constraints-tested.txt
-python cli.py --server --host 127.0.0.1 --port 8050
-```
-
-If PowerShell blocks virtual-environment activation, use the environment's Python directly instead:
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -e ".[dev]" -c constraints-tested.txt
-.\.venv\Scripts\python.exe cli.py --server --host 127.0.0.1 --port 8050
-```
-
-Open **http://127.0.0.1:8050** in your browser. Stop the server with `Ctrl+C` in its terminal.
-
-### macOS or Linux
-
-```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -e ".[dev]" -c constraints-tested.txt
-python cli.py --server --host 127.0.0.1 --port 8050
-```
-
-### CLI options
-
-The `openbsa` command is installed by the editable package. With the virtual environment active, these commands are equivalent:
-
-```bash
-openbsa --server --host 127.0.0.1 --port 8050
-openbsa --version
-```
-
-`python app.py` is also available for direct development startup. For routine local use, bind to `127.0.0.1`; binding to `0.0.0.0` exposes the app to other machines on the network and is not an authenticated multi-user deployment.
-
-### Optional pack dependencies
-
-The optional pack simulation dependencies are not installed by the basic development extra. Install them only if you intend to use pack simulations:
-
-```bash
-python -m pip install -e ".[pack]" -c constraints-tested.txt
-```
-
 ## AI providers and local models
 
-The AI provider is optional and does not affect manual simulation. Open **AI Battery Expert → settings (gear icon)**, choose a provider, configure its endpoint/model or API key, test the connection, select a model, and apply the settings. There is no automatic provider fallback.
+Open **AI Battery Expert → Settings** (gear icon) and choose a provider. Enter its endpoint or API key, click **Test connection / list models**, choose a model, and click **Apply settings**. You can also enter the exact model ID.
 
 ### Ollama (local)
 
-1. Install Ollama from [ollama.com/download](https://ollama.com/download) and start its local service. The usual API endpoint is `http://127.0.0.1:11434`.
+1. Install Ollama and start it. If it is installed as a CLI and the service is stopped, run `ollama serve` in a separate terminal. The default endpoint is `http://127.0.0.1:11434`. [Ollama installers](https://ollama.com/download)
 2. Download a model. For example:
 
    ```bash
    ollama pull qwen3:1.7b
    ```
 
-   Other installed chat models can be used; available model names depend on your Ollama installation and hardware.
-3. Start OpenBSA and open the AI settings dialog. Select **Ollama**, test/list models, select the model, then apply.
-
-OpenBSA's current default Ollama model is `qwen3:1.7b`. If you use a different model, choose its exact installed tag in the settings. The app does not install or start Ollama for you. To use Ollama from a containerized deployment, the Ollama URL must point to a server reachable from the app container; `127.0.0.1` inside a container refers to that container itself.
+3. In OpenBSA’s AI settings, select **Ollama** and enter that endpoint. List the models, choose `qwen3:1.7b` or another installed model’s exact tag, and apply. [Example model details](https://ollama.com/library/qwen3:1.7b)
 
 ### llama.cpp (local GGUF model)
 
-llama.cpp runs a GGUF model behind an OpenAI-compatible HTTP server. Install/build [llama.cpp](https://github.com/ggml-org/llama.cpp), obtain a compatible GGUF model from its publisher, then start the server. A typical command is:
+Install a llama.cpp build with `llama-server` and download a compatible instruct/chat GGUF from its publisher. Check the model’s license and tool-calling support. Replace the sample model path before running the command. [llama.cpp installation and server options](https://github.com/ggml-org/llama.cpp/tree/master/tools/server)
 
 ```bash
-llama-server --model /path/to/model.gguf --host 127.0.0.1 --port 8080 --jinja
+llama-server --model "/path/to/model.gguf" --host 127.0.0.1 --port 8080 --ctx-size 8192 --jinja
 ```
 
-On Windows, quote paths containing spaces, for example:
+On Windows PowerShell, run the executable from its directory.
 
 ```powershell
-llama-server.exe --model "D:\Models\model.gguf" --host 127.0.0.1 --port 8080 --jinja
+.\llama-server.exe --model "D:\Models\model.gguf" --host 127.0.0.1 --port 8080 --ctx-size 8192 --jinja
 ```
 
-In AI settings choose **llama.cpp**, set the base URL to `http://127.0.0.1:8080/v1`, discover/select the model ID advertised by the server, and apply. If the server requires an API key, enter it in the provider's key field. Tool calling requires a model and chat template supported by the server; `--jinja` is commonly needed. A server can answer chat while still lacking reliable tool-call support.
+In AI settings choose **llama.cpp**, enter `http://127.0.0.1:8080/v1`, and select the model ID advertised by the server. If the server requires a key, enter it in its provider key field. For simulation tools, use a model and chat template that support structured tool calls.
 
-The exact `llama-server` options and compatible model templates vary by llama.cpp build and model. Consult the [llama.cpp server documentation](https://github.com/ggml-org/llama.cpp/tree/master/tools/server) and model license before downloading/using a model. OpenBSA does not download GGUF files or launch llama.cpp.
+### Run a simulation from chat
+
+In AI settings, open **Skills & tools → Tool permissions**, select **Allow bounded simulation runs**, and click **Apply settings**. Ask “Run the current CCCV configuration and summarize the verified result.” Follow the action trace and the main **Run Simulation** button, then plot the result the same way as a manual run. Use **Inspect and validate** permissions when you only want configuration review or result analysis. [AI permissions and limits](docs/AI_PROVIDERS_AND_SKILLS.md)
 
 ### Cloud providers
 
@@ -166,17 +169,6 @@ Cloud providers receive messages and enabled skill instructions. If context shar
 | OpenAI | OpenAI API | Official endpoint configured by the app |
 | Claude | Anthropic API | Official endpoint configured by the app |
 | Gemini | Google API | Official endpoint configured by the app |
-
-## Using the application
-
-1. Configure cell geometry and dimensions.
-2. Select a model, materials, parameter values, and any supported degradation options.
-3. Choose a protocol and configure its steps/limits.
-4. Select **Run Simulation**. The button indicates queued/running and terminal states; double-click the running button to cancel the session-owned job.
-5. Inspect results in the dashboard and plots. Export available data/figures from the results tools.
-6. Optionally use the AI assistant. Choose its permissions deliberately; inspect/validate mode does not authorize runs.
-
-The UI starts a fresh workspace after a browser refresh. Saved solution history and provider settings are retained according to the browser session; active workspace results and chat turns are not restored as a new workspace state. See [local operations](docs/LOCAL_OPERATIONS.md) for storage, jobs, retention, and backup guidance.
 
 ## Architecture
 
@@ -209,51 +201,53 @@ For module contracts, dependency direction, extension guidance, and sources of t
 
 ## Data, privacy, and security
 
-- The default server listens on localhost. The current supported deployment is a single trusted user on a local workstation, not an authenticated shared service.
+- The default server listens on localhost for a single trusted user on a local workstation.
 - Simulation jobs, session data, history, and logs are written under the working directory, primarily `cache/` and `logs/`. Keep a stable `SECRET_KEY` if signed browser sessions must persist across restarts; secure the cache directory accordingly.
 - Local provider requests go to the configured local model server. Cloud providers receive data as described above and in [AI providers and skills](docs/AI_PROVIDERS_AND_SKILLS.md).
 - Provider secrets entered in the UI are held in server memory for that browser session and are not stored in browser storage or simulation configurations. Restarting the app clears UI-entered keys. Environment-provided keys remain available to the process.
 - AI skills are bounded instruction files, not executable plugins. They cannot run shell/Python code or grant tool permissions.
-- Do not expose the server to an untrusted network. Authentication and multi-user shared-server secret management are not implemented.
+- When sharing a reproducible example or contributing to the repository, use a sanitized preset and keep API keys, `cache/`, and `logs/` private.
 
 ## Configuration
 
-The app uses defaults suitable for localhost development. Configuration is read from environment variables by the app/configuration and job modules. Provider profiles can be configured in the AI settings dialog. Common environment settings include:
+Pass `--host` and `--port` to the `openbsa` command for listener settings. Set the following environment variables in the shell before starting OpenBSA. Configure AI endpoints and models in the AI settings dialog.
 
 | Variable | Purpose |
 | --- | --- |
-| `HOST`, `PORT` | Listener defaults; CLI `--host`/`--port` are explicit alternatives |
-| `SECRET_KEY` | Stable signed-session secret; set a private, random value for persistent sessions |
+| `SECRET_KEY` | Optional private signing key. The app generates a key in the local data directory if this is unset. |
 | `OPENBSA_MAX_JOBS` | Concurrent simulation worker limit (default 2) |
 | `OPENBSA_MAX_QUEUED_JOBS` | Maximum queued jobs (default 10) |
 | `OPENBSA_JOB_TIMEOUT` | Job timeout in seconds (default 300) |
-| `OPENBSA_JOB_RETENTION_DAYS` | Optional terminal job retention; unset/zero disables expiry |
-| `OLLAMA_HOST`, `OLLAMA_PORT`, `OLLAMA_MODEL`, `OLLAMA_TIMEOUT` | Ollama endpoint/model defaults |
+| `OPENBSA_JOB_RETENTION_DAYS` | Optional terminal job retention. Unset or zero disables expiry. |
 | `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY` | Optional cloud provider credentials |
 | `LLAMA_CPP_API_KEY`, `OLLAMA_API_KEY` | Optional local server credentials |
 
-Set environment variables in the shell or service environment before starting OpenBSA; the app does not automatically load a `.env` file. `.env.example` is a reference template and contains some legacy development settings. `OLLAMA_MODEL` is read by the production configuration; the development configuration currently defaults to `qwen3:1.7b`, and provider profiles can be selected directly in AI settings. For the full job/session/storage behavior, see [local operations](docs/LOCAL_OPERATIONS.md).
+[Local operations, backup, and recovery](docs/LOCAL_OPERATIONS.md)
 
 ## Development and tests
 
-Install the development extra as shown above. Run focused or full tests from the repository root:
+Use the Python executable from your virtual environment. From the project directory, install the editable development package and run the suite.
 
 ```bash
+python -m pip install -c constraints-tested.txt -e ".[dev,pack]"
+python -m pip check
 python -m pytest --tb=short -p no:cacheprovider
-python -m pytest tests/test_architecture.py tests/test_original_ui_contract.py tests/test_ai_job_lifecycle.py
 ```
 
-Some solver and integration checks run real PyBaMM simulations and can take longer than UI/unit tests. Test configuration and active regression coverage are in `tests/` and [local operations](docs/LOCAL_OPERATIONS.md). The tested dependency constraints are in `constraints-tested.txt`.
+Solver and integration checks run real PyBaMM simulations and take longer than unit tests. For a focused UI and AI check, run `python -m pytest tests/test_original_ui_contract.py tests/test_ai_job_lifecycle.py`. Report issues with the app version, operating system, Python version, geometry, model, material recipe, protocol, and relevant log excerpt. Keep API keys and private data out of shared screenshots and logs. [CI workflow](.github/workflows/tests.yml)
 
 When adding a feature, declare its metadata in the owning module, implement it behind the appropriate domain/engine interface, and update only the relevant projections and explicit AI permissions. New physics or chemistry also needs independent scientific verification; registration alone is not validation. See [modules/README.md](modules/README.md#extending-a-feature).
 
 ## Documentation
 
-- [Getting started](docs/getting_started.md)
+- [Examples and demo presets](examples/demo_presets/README.md)
 - [Module architecture and extension guide](modules/README.md)
 - [AI providers, permissions, and skills](docs/AI_PROVIDERS_AND_SKILLS.md)
 - [Local operations, jobs, storage, and recovery](docs/LOCAL_OPERATIONS.md)
 - [Scientific scope and verification status](docs/SCIENTIFIC_SCOPE.md)
+- [Workstation release qualification](docs/WORKSTATION_RELEASE_SCOPE.md)
+- [LG M50 DFN v2 Stanford validation and runtime](docs/LG_M50_DFN_V2_PROFILE.md)
+- [LG M50 DFN v1 Chen validation](docs/LG_M50_DFN_PROFILE.md)
 - [Coin half-cell model and limitations](docs/COIN_HALF_CELL.md)
 - [Degradation assumptions](docs/MODULAR_DEGRADATION.md)
 - [PyBaMM parameter map](docs/P2D_PARAMETER_MAP.md)
@@ -263,16 +257,16 @@ When adding a feature, declare its metadata in the owning module, implement it b
 
 ## Troubleshooting
 
-**The web page does not open:** Confirm the server process is still running and visit the exact host/port printed at startup. If port 8050 is occupied, pass another port with `--port`.
+**The web page does not open.** Confirm the server is running and use the host and port printed at startup. If 8050 is in use, pass a different `--port`. For a running server, open `/health/ready` on the same host and port to check readiness.
 
-**Python or PyBaMM installation fails:** Confirm Python is between 3.10 and 3.12, that the virtual environment is active, and install with the tested constraints file. For a PyBaMM solver/backend error, consult the linked PyBaMM installation guide and the error output.
+**Python or PyBaMM installation fails.** Check the virtual environment’s Python version with `--version`, then retry with 64-bit Python 3.12 and the tested constraints file. For solver or backend errors, use the error output alongside the platform instructions. [PyBaMM installation guide](https://docs.pybamm.org/en/stable/source/user_guide/installation/index.html)
 
-**AI cannot connect:** Start the selected local provider first; verify its URL and model in AI settings; then use **Test connection / list models**. Local AI model servers are independent processes and are not launched by OpenBSA.
+**AI cannot connect.** Start the selected local provider, verify its URL and model in AI settings, then use **Test connection / list models**. Run the local model server in a separate process.
 
-**AI responds but cannot run a simulation:** Open its settings and choose the appropriate tool mode. Chat-only and inspect/validate modes do not permit submission. Check the action trace, validation result, and job status; a provider/model may also support text chat without compatible tool calling.
+**AI responds but cannot run a simulation.** Verify **Allow bounded simulation runs** is applied, then check the action trace for a validation or tool error and check the job status. Simulation submission requires a model and server that support tool calling.
 
-**A result or history entry is missing:** Check the in-app job status and logs. A solver result and a saved history artifact are separate operations; a history-write warning can occur after a solve. Do not remove or edit a live SQLite database. See [local operations](docs/LOCAL_OPERATIONS.md).
+**A result or history entry is missing.** Check the in-app job status and logs. Saving a solution to history is a separate operation and can report a warning after a solve. [Local storage and recovery](docs/LOCAL_OPERATIONS.md)
 
 ## License
 
-OpenBSA is licensed under the [MIT](LICENSE). Third-party code and scientific workflow attributions are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+OpenBSA is licensed under the [BSD 3-Clause License](LICENSE). Third-party code and scientific workflow attributions are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
