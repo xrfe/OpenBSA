@@ -1,0 +1,52 @@
+# Include documentation
+include README.md
+include LICENSE
+include THIRD_PARTY_NOTICES.md
+include CHANGELOG.md
+include requirements.txt
+include constraints-tested.txt
+include pyproject.toml
+
+# Include assets
+recursive-include assets *
+recursive-include docs *.md
+recursive-include examples/ai_skills *.md
+recursive-include examples/demo_presets *.md *.json
+recursive-include examples/cell_profiles *.json
+recursive-include docs/benchmarks/lg-m50-dfn-v1 *.json *.png
+recursive-include docs/benchmarks/lg-m50-dfn-v2 *.json *.png
+include scripts/export_demo_presets.py
+include scripts/smoke_installed_wheel.py scripts/verify_workstation_wheel.py
+include scripts/verify_workstation_browser.py
+include scripts/verify_windows_profile_rollback.py scripts/verify_windows_profile_browser.py
+include scripts/qualify_lg_m50_windows_wheel.py scripts/qualify_lg_m50_charge_windows_wheel.py
+include scripts/benchmark_dfn_accuracy.py scripts/benchmark_dfn_performance.py
+include scripts/benchmark_lg_m50.py scripts/benchmark_lg_m50_v2.py
+include scripts/calibrate_lg_m50.py scripts/calibrate_lg_m50_v2.py
+recursive-include modules/ai_chat/workflows *.md
+recursive-exclude docs/legacy-tests *.py
+
+# Include parameter files
+recursive-include modules/simulations/parameters/cathode *.txt
+recursive-include modules/simulations/parameters/anode *.py
+recursive-include modules/simulations/parameters/cathode *.py
+recursive-include modules/simulations/parameters/separator *.py
+recursive-include modules/simulations/parameters/ccollectors *.py
+
+# Include configuration files
+include config.py
+include constants.py
+
+# Include style files  
+include styles.py
+
+# Exclude cache and logs
+recursive-exclude cache *
+recursive-exclude logs *
+recursive-exclude tests *
+recursive-exclude .git *
+recursive-exclude __pycache__ *
+global-exclude *.pyc
+global-exclude *.pyo
+global-exclude *~
+global-exclude .DS_Store

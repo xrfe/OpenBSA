@@ -1,0 +1,151 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openbsa"
+version = "0.2.0"
+description = "Open Battery Simulation Agent - Advanced battery modeling and simulation platform"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+license = {text = "BSD-3-Clause"}
+authors = [
+    {name = "OpenBSA Development Team", email = "contact@openbsa.org"},
+]
+maintainers = [
+    {name = "OpenBSA Development Team", email = "contact@openbsa.org"},
+]
+keywords = ["battery", "simulation", "electrochemical", "modeling", "PyBaMM", "lithium-ion"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Education",
+    "License :: OSI Approved :: BSD License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "dash>=3.2,<4",
+    "dash-bootstrap-components>=2,<3",
+    "dash-split-pane>=1,<2",
+    "plotly>=6,<7",
+    "pandas>=2.2,<3",
+    "numpy>=2,<3",
+    "scipy>=1.15,<2",
+    "pybamm==26.10.1.1",
+    "requests>=2.32,<3",
+    "python-dotenv>=1,<2",
+    "waitress>=3,<4",
+]
+
+[project.optional-dependencies]
+pack = ["liionpack==0.4.0", "casadi==3.8.1"]
+dev = [
+    "setuptools>=61",
+    "wheel",
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=22.0.0",
+    "flake8>=5.0.0",
+    "mypy>=1.0.0",
+    "sphinx>=5.0.0",
+    "sphinx-rtd-theme>=1.0.0",
+]
+docs = [
+    "sphinx>=5.0.0",
+    "sphinx-rtd-theme>=1.0.0",
+    "myst-parser>=0.18.0",
+]
+all = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=22.0.0",
+    "flake8>=5.0.0",
+    "mypy>=1.0.0",
+    "sphinx>=5.0.0",
+    "sphinx-rtd-theme>=1.0.0",
+    "myst-parser>=0.18.0",
+]
+
+[project.urls]
+"Homepage" = "https://github.com/openbsa/openbsa"
+"Documentation" = "https://openbsa.readthedocs.io"
+"Repository" = "https://github.com/openbsa/openbsa.git"
+"Bug Tracker" = "https://github.com/openbsa/openbsa/issues"
+"Changelog" = "https://github.com/openbsa/openbsa/blob/main/CHANGELOG.md"
+
+[project.scripts]
+openbsa = "cli:main"
+openbsa-server = "server:main"
+
+[tool.setuptools]
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+py-modules = ["app", "cli", "server", "config", "constants", "styles"]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["openbsa*", "modules*"]
+
+[tool.setuptools.package-data]
+openbsa = ["assets/*"]
+modules = ["simulations/parameters/cathode/*.txt", "ai_chat/workflows/*.md"]
+
+[tool.black]
+line-length = 88
+target-version = ["py310", "py311", "py312"]
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+  | cache
+  | logs
+)/
+'''
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-ra -q --strict-markers"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+python_classes = ["Test*"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+warn_unreachable = true
+strict_equality = true
+
+[[tool.mypy.overrides]]
+module = [
+    "dash.*",
+    "plotly.*",
+    "pybamm.*",
+    "scipy.*",
+    "pandas.*",
+]
+ignore_missing_imports = true

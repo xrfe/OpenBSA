@@ -1,0 +1,620 @@
+{
+  "config": {
+    "model_type": "DFN",
+    "norminal_capacity": null,
+    "protocol_type": "cccv",
+    "parameters": {
+      "geometry_type": "cyl",
+      "enable_pack": false,
+      "an_D_eff": 2e-14,
+      "an_i_ref": 4.0,
+      "an_rho_active": 2260,
+      "ca_D_eff": 1e-15,
+      "ca_i_ref": 2.0,
+      "ca_rho_active": 4800,
+      "an_thk": 90,
+      "an_part": 10,
+      "an_si_part": 1.52,
+      "an_si_frac": 2,
+      "an_amvf": 60,
+      "an_por": 35,
+      "an_bvf": 5,
+      "an_sigma": 100,
+      "an_tau": 1.5,
+      "an_qs": 350,
+      "anode_material": "Graphite",
+      "ca_thk": 70,
+      "ca_part": 8,
+      "ca_amvf": 60,
+      "ca_por": 35,
+      "ca_bvf": 5,
+      "ca_sigma": 120,
+      "ca_tau": 1.5,
+      "ca_qs": 180,
+      "cathode_material": "NMC",
+      "sep_thk": 20,
+      "sep_por": 45,
+      "sep_rho": 1000,
+      "sep_tau": 1.5,
+      "elyt_conc": 1.2,
+      "elyt_cond": 1.1,
+      "elyt_diff": 2e-10,
+      "elyt_visc": 1.3,
+      "elyt_solvent": 30,
+      "kappa_eff_cc": 6.0,
+      "cu_thk": 10,
+      "al_thk": 15,
+      "ecm_ocv": 3.7,
+      "ecm_r0": 0.1,
+      "ecm_r1": 0.05,
+      "ecm_c1": 1000,
+      "ecm_r2": 0.02,
+      "ecm_c2": 5000,
+      "ambient_temperature": 25.0,
+      "cell_d": 21.0,
+      "cell_h": 70.0
+    },
+    "protocol_params": {
+      "i_max": 2.5,
+      "v_max": 4.2,
+      "v_min": 2.5,
+      "t_max": 2.0,
+      "current_cutoff": 0.05,
+      "discharge_current": 2.5,
+      "rest_time": "0.5, 0.5",
+      "phases": [
+        "charging"
+      ]
+    },
+    "degradation_modes": [],
+    "num_cycles": 1,
+    "schema_version": 1,
+    "mesh_points": {}
+  },
+  "budgets": {
+    "submit_to_terminal_s": 10,
+    "peak_worker_rss_mib": 1024,
+    "cancel_to_reaped_s": 2
+  },
+  "groups": {
+    "unmodified_worker": {
+      "samples": [
+        {
+          "dash_setup_and_layout_s": 0.09589540000888519,
+          "submit_callback_s": 1.2698700000182725,
+          "submit_to_terminal_s": 6.211652700003469,
+          "from_dispatch_to_terminal_record_s": 4.961470603942871,
+          "peak_worker_rss_mib": 342.390625,
+          "worker_descendants_seen": 2,
+          "result_poll_s": 0.33239309999044053,
+          "plot_callback_s": 0.33466550000594,
+          "worker_result_bytes": 9661880,
+          "dash_poll_bytes": 834,
+          "dash_plot_bytes": 67011,
+          "result_points": 821,
+          "warnings": [
+            "CV step 2 reached its duration limit before the current cutoff; full charge is not established."
+          ],
+          "effective_capacity_ah": 2.246191524964101,
+          "largest_worker_result_fields_bytes": {
+            "Electrolyte potential [V]": 1067487,
+            "Electrolyte current density [A.m-2]": 1002249,
+            "Electrolyte concentration [mol.m-3]": 972359,
+            "Exchange current density [A.m-2]": 726472,
+            "Negative electrode reaction overpotential [V]": 385758,
+            "Negative electrode potential [V]": 384680,
+            "Positive electrode reaction overpotential [V]": 363838,
+            "Negative electrode interfacial current density [A.m-2]": 350498
+          },
+          "history_solution_bytes": 50546587
+        },
+        {
+          "dash_setup_and_layout_s": 0.12341900001047179,
+          "submit_callback_s": 0.1581749999895692,
+          "submit_to_terminal_s": 5.13543490000302,
+          "from_dispatch_to_terminal_record_s": 5.009661912918091,
+          "peak_worker_rss_mib": 336.34375,
+          "worker_descendants_seen": 2,
+          "result_poll_s": 0.33705589998862706,
+          "plot_callback_s": 0.17645709999487735,
+          "worker_result_bytes": 9661881,
+          "dash_poll_bytes": 834,
+          "dash_plot_bytes": 67011,
+          "result_points": 821,
+          "warnings": [
+            "CV step 2 reached its duration limit before the current cutoff; full charge is not established."
+          ],
+          "effective_capacity_ah": 2.246191524964101
+        },
+        {
+          "dash_setup_and_layout_s": 0.05645340000046417,
+          "submit_callback_s": 0.1578635000041686,
+          "submit_to_terminal_s": 5.149657900008606,
+          "from_dispatch_to_terminal_record_s": 5.023372411727905,
+          "peak_worker_rss_mib": 341.8125,
+          "worker_descendants_seen": 2,
+          "result_poll_s": 0.3349696999939624,
+          "plot_callback_s": 0.18098959999042563,
+          "worker_result_bytes": 9661881,
+          "dash_poll_bytes": 834,
+          "dash_plot_bytes": 67011,
+          "result_points": 821,
+          "warnings": [
+            "CV step 2 reached its duration limit before the current cutoff; full charge is not established."
+          ],
+          "effective_capacity_ah": 2.246191524964101
+        },
+        {
+          "dash_setup_and_layout_s": 0.05685220001032576,
+          "submit_callback_s": 0.16061579997767694,
+          "submit_to_terminal_s": 5.166057900001761,
+          "from_dispatch_to_terminal_record_s": 5.027216672897339,
+          "peak_worker_rss_mib": 340.8125,
+          "worker_descendants_seen": 2,
+          "result_poll_s": 0.36868430001777597,
+          "plot_callback_s": 0.17763679998461157,
+          "worker_result_bytes": 9661881,
+          "dash_poll_bytes": 834,
+          "dash_plot_bytes": 67011,
+          "result_points": 821,
+          "warnings": [
+            "CV step 2 reached its duration limit before the current cutoff; full charge is not established."
+          ],
+          "effective_capacity_ah": 2.246191524964101
+        },
+        {
+          "dash_setup_and_layout_s": 0.13077899999916553,
+          "submit_callback_s": 0.18221540001104586,
+          "submit_to_terminal_s": 5.130507399997441,
+          "from_dispatch_to_terminal_record_s": 4.993113040924072,
+          "peak_worker_rss_mib": 342.359375,
+          "worker_descendants_seen": 2,
+          "result_poll_s": 0.36665939999511465,
+          "plot_callback_s": 0.17953600001055747,
+          "worker_result_bytes": 9661881,
+          "dash_poll_bytes": 834,
+          "dash_plot_bytes": 67011,
+          "result_points": 821,
+          "warnings": [
+            "CV step 2 reached its duration limit before the current cutoff; full charge is not established."
+          ],
+          "effective_capacity_ah": 2.246191524964101
+        },
+        {
+          "dash_setup_and_layout_s": 0.05638789999647997,
+          "submit_callback_s": 0.16998760000569746,
+          "submit_to_terminal_s": 5.16602280002553,
+          "from_dispatch_to_terminal_record_s": 5.007363557815552,
+          "peak_worker_rss_mib": 338.34765625,
+          "worker_descendants_seen": 2,
+          "result_poll_s": 0.3433841000078246,
+          "plot_callback_s": 0.17738539999118075,
+          "worker_result_bytes": 9661881,
+          "dash_poll_bytes": 834,
+          "dash_plot_bytes": 67011,
+          "result_points": 821,
+          "warnings": [
+            "CV step 2 reached its duration limit before the current cutoff; full charge is not established."
+          ],
+          "effective_capacity_ah": 2.246191524964101
+        }
+      ],
+      "summary": {
+        "dash_setup_and_layout_s": {
+          "p50": 0.07637380000960547,
+          "p95": 0.13077899999916553,
+          "min": 0.05638789999647997,
+          "max": 0.13077899999916553
+        },
+        "submit_callback_s": {
+          "p50": 0.1653016999916872,
+          "p95": 1.2698700000182725,
+          "min": 0.1578635000041686,
+          "max": 1.2698700000182725
+        },
+        "submit_to_terminal_s": {
+          "p50": 5.157840350017068,
+          "p95": 6.211652700003469,
+          "min": 5.130507399997441,
+          "max": 6.211652700003469
+        },
+        "from_dispatch_to_terminal_record_s": {
+          "p50": 5.008512735366821,
+          "p95": 5.027216672897339,
+          "min": 4.961470603942871,
+          "max": 5.027216672897339
+        },
+        "peak_worker_rss_mib": {
+          "p50": 341.3125,
+          "p95": 342.390625,
+          "min": 336.34375,
+          "max": 342.390625
+        },
+        "worker_descendants_seen": {
+          "p50": 2.0,
+          "p95": 2,
+          "min": 2,
+          "max": 2
+        },
+        "result_poll_s": {
+          "p50": 0.34021999999822583,
+          "p95": 0.36868430001777597,
+          "min": 0.33239309999044053,
+          "max": 0.36868430001777597
+        },
+        "plot_callback_s": {
+          "p50": 0.17858639999758452,
+          "p95": 0.33466550000594,
+          "min": 0.17645709999487735,
+          "max": 0.33466550000594
+        },
+        "worker_result_bytes": {
+          "p50": 9661881.0,
+          "p95": 9661881,
+          "min": 9661880,
+          "max": 9661881
+        },
+        "dash_poll_bytes": {
+          "p50": 834.0,
+          "p95": 834,
+          "min": 834,
+          "max": 834
+        },
+        "dash_plot_bytes": {
+          "p50": 67011.0,
+          "p95": 67011,
+          "min": 67011,
+          "max": 67011
+        },
+        "result_points": {
+          "p50": 821.0,
+          "p95": 821,
+          "min": 821,
+          "max": 821
+        },
+        "effective_capacity_ah": {
+          "p50": 2.246191524964101,
+          "p95": 2.246191524964101,
+          "min": 2.246191524964101,
+          "max": 2.246191524964101
+        },
+        "history_solution_bytes": {
+          "p50": 50546587,
+          "p95": 50546587,
+          "min": 50546587,
+          "max": 50546587
+        }
+      }
+    },
+    "instrumented_worker": {
+      "samples": [
+        {
+          "dash_setup_and_layout_s": 0.05760200001532212,
+          "submit_callback_s": 0.16460910000023432,
+          "submit_to_terminal_s": 5.116053499979898,
+          "from_dispatch_to_terminal_record_s": 4.991503000259399,
+          "peak_worker_rss_mib": 344.6171875,
+          "worker_descendants_seen": 2,
+          "result_poll_s": 0.3603397000115365,
+          "plot_callback_s": 0.18159369999193586,
+          "worker_result_bytes": 9661881,
+          "dash_poll_bytes": 834,
+          "dash_plot_bytes": 67011,
+          "result_points": 821,
+          "warnings": [
+            "CV step 2 reached its duration limit before the current cutoff; full charge is not established."
+          ],
+          "effective_capacity_ah": 2.246191524964101,
+          "worker_imports_s": 2.1962398999894504,
+          "solve_including_build_s": 0.9400052999844775,
+          "preparation_s": 0.2965836999937892,
+          "build_within_solve_s": 0.22270949999801815,
+          "extraction_s": 0.6473304000101052,
+          "history_save_s": 0.2533161999890581,
+          "worker_result_encoding_s": 0.17847970000002533
+        },
+        {
+          "dash_setup_and_layout_s": 0.056648199999472126,
+          "submit_callback_s": 0.24055020001833327,
+          "submit_to_terminal_s": 5.230926200019894,
+          "from_dispatch_to_terminal_record_s": 5.01526141166687,
+          "peak_worker_rss_mib": 344.1640625,
+          "worker_descendants_seen": 2,
+          "result_poll_s": 0.36044200000469573,
+          "plot_callback_s": 0.18100900002173148,
+          "worker_result_bytes": 9661881,
+          "dash_poll_bytes": 834,
+          "dash_plot_bytes": 67011,
+          "result_points": 821,
+          "warnings": [
+            "CV step 2 reached its duration limit before the current cutoff; full charge is not established."
+          ],
+          "effective_capacity_ah": 2.246191524964101,
+          "worker_imports_s": 2.2108416999981273,
+          "solve_including_build_s": 0.9470043000183068,
+          "preparation_s": 0.29863239999394864,
+          "build_within_solve_s": 0.2241848999983631,
+          "extraction_s": 0.651746000017738,
+          "history_save_s": 0.2682447000115644,
+          "worker_result_encoding_s": 0.1811679000093136
+        },
+        {
+          "dash_setup_and_layout_s": 0.05781490000663325,
+          "submit_callback_s": 0.15883410000242293,
+          "submit_to_terminal_s": 5.096760499989614,
+          "from_dispatch_to_terminal_record_s": 4.969975233078003,
+          "peak_worker_rss_mib": 344.17578125,
+          "worker_descendants_seen": 2,
+          "result_poll_s": 0.3360955000098329,
+          "plot_callback_s": 0.18090379997738637,
+          "worker_result_bytes": 9661880,
+          "dash_poll_bytes": 834,
+          "dash_plot_bytes": 67011,
+          "result_points": 821,
+          "warnings": [
+            "CV step 2 reached its duration limit before the current cutoff; full charge is not established."
+          ],
+          "effective_capacity_ah": 2.246191524964101,
+          "worker_imports_s": 2.1739543000003323,
+          "solve_including_build_s": 0.9425868000253104,
+          "preparation_s": 0.29956730001140386,
+          "build_within_solve_s": 0.22039610001957044,
+          "extraction_s": 0.6565963000175543,
+          "history_save_s": 0.2569548999890685,
+          "worker_result_encoding_s": 0.18167809999431483
+        },
+        {
+          "dash_setup_and_layout_s": 0.05586410002433695,
+          "submit_callback_s": 0.1664627999998629,
+          "submit_to_terminal_s": 5.1515108999738,
+          "from_dispatch_to_terminal_record_s": 5.017627716064453,
+          "peak_worker_rss_mib": 340.796875,
+          "worker_descendants_seen": 2,
+          "result_poll_s": 0.3331853999989107,
+          "plot_callback_s": 0.17928420001408085,
+          "worker_result_bytes": 9661881,
+          "dash_poll_bytes": 834,
+          "dash_plot_bytes": 67011,
+          "result_points": 821,
+          "warnings": [
+            "CV step 2 reached its duration limit before the current cutoff; full charge is not established."
+          ],
+          "effective_capacity_ah": 2.246191524964101,
+          "worker_imports_s": 2.199952700000722,
+          "solve_including_build_s": 0.9428676000388805,
+          "preparation_s": 0.3096859999932349,
+          "build_within_solve_s": 0.2248126000049524,
+          "extraction_s": 0.6539947999990545,
+          "history_save_s": 0.2577600000076927,
+          "worker_result_encoding_s": 0.18604990001767874
+        },
+        {
+          "dash_setup_and_layout_s": 0.05598699999973178,
+          "submit_callback_s": 0.23936969999340363,
+          "submit_to_terminal_s": 5.183697399974335,
+          "from_dispatch_to_terminal_record_s": 4.987645387649536,
+          "peak_worker_rss_mib": 342.39453125,
+          "worker_descendants_seen": 2,
+          "result_poll_s": 0.36169339998741634,
+          "plot_callback_s": 0.1800713000120595,
+          "worker_result_bytes": 9661881,
+          "dash_poll_bytes": 834,
+          "dash_plot_bytes": 67011,
+          "result_points": 821,
+          "warnings": [
+            "CV step 2 reached its duration limit before the current cutoff; full charge is not established."
+          ],
+          "effective_capacity_ah": 2.246191524964101,
+          "worker_imports_s": 2.1903871999820694,
+          "solve_including_build_s": 0.9522473000106402,
+          "preparation_s": 0.3038474000059068,
+          "build_within_solve_s": 0.23051850000047125,
+          "extraction_s": 0.6542941999796312,
+          "history_save_s": 0.2523704999766778,
+          "worker_result_encoding_s": 0.18057670001871884
+        },
+        {
+          "dash_setup_and_layout_s": 0.05726060000597499,
+          "submit_callback_s": 0.16154319999623112,
+          "submit_to_terminal_s": 5.168967600009637,
+          "from_dispatch_to_terminal_record_s": 4.998206853866577,
+          "peak_worker_rss_mib": 341.79296875,
+          "worker_descendants_seen": 2,
+          "result_poll_s": 0.33959450002294034,
+          "plot_callback_s": 0.18171379997511394,
+          "worker_result_bytes": 9661881,
+          "dash_poll_bytes": 834,
+          "dash_plot_bytes": 67011,
+          "result_points": 821,
+          "warnings": [
+            "CV step 2 reached its duration limit before the current cutoff; full charge is not established."
+          ],
+          "effective_capacity_ah": 2.246191524964101,
+          "worker_imports_s": 2.1879394999996293,
+          "solve_including_build_s": 0.9375127999810502,
+          "preparation_s": 0.2941185000236146,
+          "build_within_solve_s": 0.22453410000889562,
+          "extraction_s": 0.6600896999880206,
+          "history_save_s": 0.26408679998712614,
+          "worker_result_encoding_s": 0.1800158999976702
+        }
+      ],
+      "summary": {
+        "dash_setup_and_layout_s": {
+          "p50": 0.05695440000272356,
+          "p95": 0.05781490000663325,
+          "min": 0.05586410002433695,
+          "max": 0.05781490000663325
+        },
+        "submit_callback_s": {
+          "p50": 0.16553595000004862,
+          "p95": 0.24055020001833327,
+          "min": 0.15883410000242293,
+          "max": 0.24055020001833327
+        },
+        "submit_to_terminal_s": {
+          "p50": 5.160239249991719,
+          "p95": 5.230926200019894,
+          "min": 5.096760499989614,
+          "max": 5.230926200019894
+        },
+        "from_dispatch_to_terminal_record_s": {
+          "p50": 4.994854927062988,
+          "p95": 5.017627716064453,
+          "min": 4.969975233078003,
+          "max": 5.017627716064453
+        },
+        "peak_worker_rss_mib": {
+          "p50": 343.279296875,
+          "p95": 344.6171875,
+          "min": 340.796875,
+          "max": 344.6171875
+        },
+        "worker_descendants_seen": {
+          "p50": 2.0,
+          "p95": 2,
+          "min": 2,
+          "max": 2
+        },
+        "result_poll_s": {
+          "p50": 0.3499671000172384,
+          "p95": 0.36169339998741634,
+          "min": 0.3331853999989107,
+          "max": 0.36169339998741634
+        },
+        "plot_callback_s": {
+          "p50": 0.18095639999955893,
+          "p95": 0.18171379997511394,
+          "min": 0.17928420001408085,
+          "max": 0.18171379997511394
+        },
+        "worker_result_bytes": {
+          "p50": 9661881.0,
+          "p95": 9661881,
+          "min": 9661880,
+          "max": 9661881
+        },
+        "dash_poll_bytes": {
+          "p50": 834.0,
+          "p95": 834,
+          "min": 834,
+          "max": 834
+        },
+        "dash_plot_bytes": {
+          "p50": 67011.0,
+          "p95": 67011,
+          "min": 67011,
+          "max": 67011
+        },
+        "result_points": {
+          "p50": 821.0,
+          "p95": 821,
+          "min": 821,
+          "max": 821
+        },
+        "effective_capacity_ah": {
+          "p50": 2.246191524964101,
+          "p95": 2.246191524964101,
+          "min": 2.246191524964101,
+          "max": 2.246191524964101
+        },
+        "worker_imports_s": {
+          "p50": 2.19331354998576,
+          "p95": 2.2108416999981273,
+          "min": 2.1739543000003323,
+          "max": 2.2108416999981273
+        },
+        "solve_including_build_s": {
+          "p50": 0.9427272000320954,
+          "p95": 0.9522473000106402,
+          "min": 0.9375127999810502,
+          "max": 0.9522473000106402
+        },
+        "preparation_s": {
+          "p50": 0.29909985000267625,
+          "p95": 0.3096859999932349,
+          "min": 0.2941185000236146,
+          "max": 0.3096859999932349
+        },
+        "build_within_solve_s": {
+          "p50": 0.22435950000362936,
+          "p95": 0.23051850000047125,
+          "min": 0.22039610001957044,
+          "max": 0.23051850000047125
+        },
+        "extraction_s": {
+          "p50": 0.6541444999893429,
+          "p95": 0.6600896999880206,
+          "min": 0.6473304000101052,
+          "max": 0.6600896999880206
+        },
+        "history_save_s": {
+          "p50": 0.2573574499983806,
+          "p95": 0.2682447000115644,
+          "min": 0.2523704999766778,
+          "max": 0.2682447000115644
+        },
+        "worker_result_encoding_s": {
+          "p50": 0.18087230001401622,
+          "p95": 0.18604990001767874,
+          "min": 0.17847970000002533,
+          "max": 0.18604990001767874
+        }
+      }
+    },
+    "cancellation": {
+      "samples": [
+        {
+          "cancel_to_status_s": 0.12959370002499782,
+          "cancel_to_reaped_s": 0.15005320002092049,
+          "worker_descendants_seen": 2
+        },
+        {
+          "cancel_to_status_s": 0.1396342999942135,
+          "cancel_to_reaped_s": 0.15029510000022128,
+          "worker_descendants_seen": 2
+        },
+        {
+          "cancel_to_status_s": 0.18441050002002157,
+          "cancel_to_reaped_s": 0.18476950001786463,
+          "worker_descendants_seen": 2
+        }
+      ],
+      "summary": {
+        "cancel_to_status_s": {
+          "p50": 0.1396342999942135,
+          "p95": 0.18441050002002157,
+          "min": 0.12959370002499782,
+          "max": 0.18441050002002157
+        },
+        "cancel_to_reaped_s": {
+          "p50": 0.15029510000022128,
+          "p95": 0.18476950001786463,
+          "min": 0.15005320002092049,
+          "max": 0.18476950001786463
+        },
+        "worker_descendants_seen": {
+          "p50": 2,
+          "p95": 2,
+          "min": 2,
+          "max": 2
+        }
+      }
+    }
+  },
+  "budget_pass": {
+    "submit_to_terminal_s": true,
+    "peak_worker_rss_mib": true,
+    "cancel_to_reaped_s": true
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "cpu": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+    "logical_cpus": 24,
+    "physical_ram_bytes": 102994345984,
+    "app_version": "0.2.0.dev0",
+    "pybamm": "26.10.1.1",
+    "dash": "3.2.0"
+  }
+}

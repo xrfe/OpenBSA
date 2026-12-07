@@ -1,0 +1,28 @@
+{
+  "_scope": "pack",
+  "_pack_steps": [
+    {
+      "type": "CC",
+      "start_seconds": 0.0,
+      "end_seconds": 3097.5,
+      "end_current_a": -2.5
+    },
+    {
+      "type": "CV",
+      "start_seconds": 3097.5,
+      "end_seconds": 10297.5,
+      "end_current_a": -0.3806582999750398
+    }
+  ],
+  "_termination": "Protocol completed",
+  "_pack_nominal_capacity_ah": 4.492368710560648,
+  "wall_seconds": 150.53112363815308,
+  "final_voltage_v": 8.400000000003379,
+  "final_current_a": -0.3806582999750398,
+  "charged_ah": 3.81070021003266,
+  "max_cell_temperature_c": 25.02280296443456,
+  "max_cell_voltage_v": 4.1991437372160805,
+  "final_cell_spread_v": 0.00028614889494082973,
+  "samples": 1038,
+  "interconnect_loss_final_w": 0.000760895346537331
+}

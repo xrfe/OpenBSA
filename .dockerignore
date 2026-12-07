@@ -1,0 +1,26 @@
+# Include only the files used to build and run the workstation image.
+**
+!Dockerfile
+!pyproject.toml
+!setup.py
+!MANIFEST.in
+!constraints-tested.txt
+!requirements.txt
+!README.md
+!LICENSE
+!THIRD_PARTY_NOTICES.md
+!CHANGELOG.md
+!app.py
+!cli.py
+!server.py
+!config.py
+!constants.py
+!styles.py
+!assets/
+!assets/**
+!modules/
+!modules/**
+!openbsa/
+!openbsa/**
+**/__pycache__/
+**/*.pyc

@@ -1,0 +1,4 @@
+step_type,duration,current
+CC,0.01,-1
+Rest,0.005,0
+CC,0.01,-2
