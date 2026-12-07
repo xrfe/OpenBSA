@@ -7,7 +7,7 @@
 > **Project status:** OpenBSA is under active development. A successful numerical solve does not establish accuracy for a particular physical cell. Review [scientific scope and limitations](docs/SCIENTIFIC_SCOPE.md) before using results for engineering decisions.
 <img width="2050" height="1488" alt="image" src="https://github.com/user-attachments/assets/a73fd392-3f1f-4fcb-83a7-b60c841fa7e5" />
 
-![OpenBSA interface with the cell and protocol controls on the left and the results dashboard and optional AI panel on the right](exhibit-composite-demo.png)
+![OpenBSA interface with the cell and protocol controls on the left and the results dashboard and optional AI panel on the right](screenshots/exhibit-composite-demo.png)
 
 *Example results dashboard after a composite-cell demo run.*
 
