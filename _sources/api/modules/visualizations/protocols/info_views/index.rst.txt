@@ -1,0 +1,52 @@
+modules.visualizations.protocols.info_views
+===========================================
+
+.. py:module:: modules.visualizations.protocols.info_views
+
+.. autoapi-nested-parse::
+
+   Protocol info view components for OpenBSA App
+   Contains HTML-based info views for protocol sections
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.visualizations.protocols.info_views.create_protocols_info_html
+   modules.visualizations.protocols.info_views.create_protocols_dashboard_html
+   modules.visualizations.protocols.info_views.create_protocol_builder_modal
+   modules.visualizations.protocols.info_views.create_safety_checker_modal
+   modules.visualizations.protocols.info_views.create_export_settings_modal
+
+
+Module Contents
+---------------
+
+.. py:function:: create_protocols_info_html(experience_level='newcomer', protocol_type='cccv', protocol_settings=None, protocol_status=None)
+
+   Create protocols info screen using HTML components - adaptive based on experience
+
+
+.. py:function:: create_protocols_dashboard_html(protocol_type='cccv', protocol_settings=None, protocol_status=None)
+
+   Create professional protocols dashboard for battery engineers
+
+
+.. py:function:: create_protocol_builder_modal()
+
+   Create Protocol Builder modal for PyBaMM experiment strings
+
+
+.. py:function:: create_safety_checker_modal()
+
+   Create Safety Checker modal for protocol validation
+
+
+.. py:function:: create_export_settings_modal()
+
+   Create Export Settings modal for protocol JSON export
+
+

@@ -1,0 +1,28 @@
+modules.callbacks.dashboards_callbacks
+======================================
+
+.. py:module:: modules.callbacks.dashboards_callbacks
+
+.. autoapi-nested-parse::
+
+   Dashboard and info view callbacks for OpenBSA App
+   Handles HTML-based info views and welcome screen functionality
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.callbacks.dashboards_callbacks.register_callbacks
+
+
+Module Contents
+---------------
+
+.. py:function:: register_callbacks(app)
+
+   Register all dashboard and info view callbacks
+
+

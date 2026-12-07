@@ -1,0 +1,95 @@
+modules.simulations.pybamm_models
+=================================
+
+.. py:module:: modules.simulations.pybamm_models
+
+.. autoapi-nested-parse::
+
+   OpenBSA PyBaMM Model Manager
+   Handles PyBaMM model creation, parameter management, and configuration
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.simulations.pybamm_models.PyBaMMModelManager
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.simulations.pybamm_models.get_model_capabilities
+
+
+Module Contents
+---------------
+
+.. py:class:: PyBaMMModelManager
+
+   Manages PyBaMM model creation and configuration
+
+
+   .. py:attribute:: available_models
+
+
+   .. py:attribute:: parameters_manager
+
+
+   .. py:method:: create_model(model_type: str, **kwargs) -> pybamm.BaseModel
+
+      Create a PyBaMM model instance
+
+
+
+   .. py:method:: _create_dfn_model(**kwargs)
+
+      Create DFN (Doyle-Fuller-Newman) model
+
+
+
+   .. py:method:: _create_spme_model(**kwargs)
+
+      Create SPMe (Single Particle Model with Electrolyte) model
+
+
+
+   .. py:method:: _create_spm_model(**kwargs)
+
+      Create SPM (Single Particle Model) model
+
+
+
+   .. py:method:: _create_ecm_model(**kwargs)
+
+      Create ECM (Equivalent Circuit Model) model
+
+
+
+   .. py:method:: _get_model_options(**kwargs) -> Dict[str, Any]
+
+      Get model options based on user configuration
+
+
+
+   .. py:method:: get_model_parameters(model_type: str, materials: Dict[str, str], degradation_modes=None) -> pybamm.ParameterValues
+
+      Get default parameters for a model with specified materials
+
+
+
+   .. py:method:: update_parameters(params: pybamm.ParameterValues, user_params: Dict[str, Any]) -> pybamm.ParameterValues
+
+      Update parameter values with user input
+
+
+
+.. py:function:: get_model_capabilities(model_type: str) -> Dict[str, bool]
+
+   Compatibility adapter over the model-owned capability declarations.
+
+

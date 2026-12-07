@@ -1,0 +1,45 @@
+modules.parameters.parameter_io
+===============================
+
+.. py:module:: modules.parameters.parameter_io
+
+.. autoapi-nested-parse::
+
+   One field registry for parameter save/load/reset; avoid positional drift.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.parameters.parameter_io.FIELDS
+   modules.parameters.parameter_io.DEMO_PROTOCOL_FIELDS
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.parameters.parameter_io.default_value
+   modules.parameters.parameter_io.decode_parameters
+   modules.parameters.parameter_io.register_parameter_io_callbacks
+
+
+Module Contents
+---------------
+
+.. py:data:: FIELDS
+
+.. py:data:: DEMO_PROTOCOL_FIELDS
+   :value: ('cccv_phases', 'cccv_charge_current', 'cccv_max_voltage', 'cccv_min_voltage',...
+
+
+.. py:function:: default_value(key)
+
+.. py:function:: decode_parameters(contents)
+
+.. py:function:: register_parameter_io_callbacks(app)
+

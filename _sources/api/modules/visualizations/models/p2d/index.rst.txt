@@ -1,0 +1,64 @@
+modules.visualizations.models.p2d
+=================================
+
+.. py:module:: modules.visualizations.models.p2d
+
+.. autoapi-nested-parse::
+
+   OpenBSA P2D (DFN) model schematic visualization
+   Pseudo-2D electrochemical model sandwich structure with high-resolution 2D rendering
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.visualizations.models.p2d.create_circle_2d
+   modules.visualizations.models.p2d.create_particles_2d_traces
+   modules.visualizations.models.p2d.create_pores_2d_traces
+   modules.visualizations.models.p2d.check_overlap
+   modules.visualizations.models.p2d.generate_p2d_particle_row
+   modules.visualizations.models.p2d.plot_p2d_schematic
+
+
+Module Contents
+---------------
+
+.. py:function:: create_circle_2d(center_x, center_y, radius, n_sides=40)
+
+   Create high-resolution 2D circle for particles
+
+
+.. py:function:: create_particles_2d_traces(particle_data, electrode_type='anode')
+
+   Create optimized 2D traces for all particles in an electrode
+
+
+.. py:function:: create_pores_2d_traces(electrode_bounds, electrode_particles, n_pores=6, electrode_type='anode')
+
+   Create 2D pore traces for electrodes
+
+
+.. py:function:: check_overlap(new_particle, existing_particles, min_spacing=0.01)
+
+   Check if a new particle overlaps with existing particles
+
+
+.. py:function:: generate_p2d_particle_row(electrode_bounds, n_particles, r_range)
+
+   Generate P2D particles arranged in a horizontal row (1D chain along x-direction)
+
+
+.. py:function:: plot_p2d_schematic(anode_params=None, cathode_params=None, separator_params=None, electrolyte_params=None, active_section=None)
+
+   Create P2D (DFN) sandwich structure visualization with high-resolution 2D rendering
+
+   :param anode_params: ElectrodeParams for anode
+   :param cathode_params: ElectrodeParams for cathode
+   :param separator_params: SeparatorParams for separator
+   :param electrolyte_params: ElectrolyteParams for electrolyte
+   :param active_section: str - which section to highlight ('anode', 'cathode', 'separator', 'electrolyte')
+
+

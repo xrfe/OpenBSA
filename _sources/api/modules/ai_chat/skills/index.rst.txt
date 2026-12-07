@@ -1,0 +1,135 @@
+modules.ai_chat.skills
+======================
+
+.. py:module:: modules.ai_chat.skills
+
+.. autoapi-nested-parse::
+
+   User-authored Markdown workflows, scoped to one browser session.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.ai_chat.skills.BUILTIN_SKILLS
+   modules.ai_chat.skills.BUILTIN_DIRECTORY
+   modules.ai_chat.skills.SCIENTIFIC_GUIDANCE
+   modules.ai_chat.skills.EXAMPLE
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.ai_chat.skills.validate_name
+   modules.ai_chat.skills.list_skills
+   modules.ai_chat.skills.skill_label
+   modules.ai_chat.skills.read_skill
+   modules.ai_chat.skills.save_skill
+   modules.ai_chat.skills.enabled_instructions
+
+
+Module Contents
+---------------
+
+.. py:data:: BUILTIN_SKILLS
+
+.. py:data:: BUILTIN_DIRECTORY
+
+.. py:data:: SCIENTIFIC_GUIDANCE
+   :value: Multiline-String
+
+   .. raw:: html
+
+      <details><summary>Show Value</summary>
+
+   .. code-block:: python
+
+      """Scientific verification workflow:
+      Before interpreting a run, establish chemistry, parameter source, cell/pack
+      scope, initial SOC, temperature, protocol and current-sign convention from the
+      captured configuration and returned provenance. Parameter sets from publications
+      are reference parameterizations, not measurements of the user's particular cell.
+      Use the installed solver's actual capabilities; a newer PyBaMM version does not
+      automatically enable unimplemented OpenBSA tools or validate material parameters.
+      Convert C-rate to amperes with the applicable cell or pack Ah capacity. Changing
+      a nominal-capacity field alone does not resize electrode area or lithium inventory.
+      OpenBSA protocol current is positive charge, while result current is positive
+      discharge; preserve that distinction. Time in results is minutes, protocol
+      durations are hours, and displayed temperature is Celsius. Perform explicit
+      conversions before comparing data in seconds or Kelvin.
+      Distinguish solver sensitivity, spatial-mesh sensitivity, and (for coupled packs)
+      coupling-timestep sensitivity. Hold physics and protocol fixed and change one
+      numerical control at a time. Only submit supported candidate fields and stay
+      within the run/time budget. The current AI tools expose mesh_points, not solver
+      tolerance or pack-timestep overrides; report checks that cannot be executed.
+      One mesh doubling is a sensitivity check, not proof of convergence. Compare
+      corresponding phases using local elapsed time and also compare cutoff/event
+      times; never interpolate across a current discontinuity to claim convergence.
+      Check requested versus executed phases and termination reasons. A voltage event,
+      time limit, current cutoff, skipped phase or safety stop have different meanings.
+      Never label a duration-limited CV run as fully charged without the current cutoff.
+      Keep protocol and initialized parameter provenance together; an input snapshot
+      is not necessarily the fully initialized PyBaMM parameter set. Do not claim a
+      complete parameter export or reproducibility artifact unless the app returned it.
+      For measured comparisons, check current waveform, sign, units, time origin, SOC,
+      capacity and temperature before interpreting voltage residuals. Use overlapping
+      measured coverage only, disclose partial overlap and avoid extrapolation or
+      unrequested fitted time shifts. Discuss residuals by charge/rest/discharge phase,
+      voltage RMSE/MAE/bias and current mismatch only when actually computed. Describe
+      sample weighting: many rest samples can dominate a sample-weighted score.
+      A small voltage residual under a mismatched input current is not model validation.
+      Numerical convergence does not establish experimental accuracy or uniquely
+      identify kinetic/degradation parameters. Synthetic curves are regression evidence.
+      """
+
+   .. raw:: html
+
+      </details>
+
+
+
+.. py:data:: EXAMPLE
+   :value: Multiline-String
+
+   .. raw:: html
+
+      <details><summary>Show Value</summary>
+
+   .. code-block:: python
+
+      """# Compare particle radii
+      
+      Inspect the current configuration and report the model's scientific limitations.
+      Propose two supported particle radii, keeping materials and all other inputs fixed.
+      Validate each candidate before submitting it. Run only when bounded simulation
+      tools are enabled, and respect the configured run/time limits.
+      Use exact job IDs and measured summaries. Check phase coverage and termination
+      before comparing voltage, charge/discharge throughput and energy. A time-limited
+      CV stage is not evidence of full charge. Preserve current sign and units.
+      Describe this as physical-parameter sensitivity, not a mesh-convergence study.
+      Report failed runs and unavailable metrics. Do not claim calibration.
+      """
+
+   .. raw:: html
+
+      </details>
+
+
+
+.. py:function:: validate_name(name)
+
+.. py:function:: list_skills(session)
+
+.. py:function:: skill_label(session, name)
+
+.. py:function:: read_skill(session, name)
+
+.. py:function:: save_skill(session, name, content)
+
+.. py:function:: enabled_instructions(session, names)
+

@@ -1,0 +1,24 @@
+modules.simulations.preflight
+=============================
+
+.. py:module:: modules.simulations.preflight
+
+.. autoapi-nested-parse::
+
+   PyBaMM adapter for physical preflight, shared by application clients.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.simulations.preflight.validate_physical_configuration
+
+
+Module Contents
+---------------
+
+.. py:function:: validate_physical_configuration(config)
+

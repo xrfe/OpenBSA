@@ -1,0 +1,33 @@
+modules.simulations.degradation
+===============================
+
+.. py:module:: modules.simulations.degradation
+
+.. autoapi-nested-parse::
+
+   Degradation policy, physical controls and model options, separate from transport.
+
+   Constitutive equations are PyBaMM submodels. OKane2022 supplies the graphite/NMC
+   example mechanics data; it is not a calibration for an arbitrary commercial cell.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.simulations.degradation.model_options
+   modules.simulations.degradation.configure
+
+
+Module Contents
+---------------
+
+.. py:function:: model_options(modes, composite=False, anode='Graphite', cathode='NMC')
+
+.. py:function:: configure(params, user, modes, composite=False)
+
+   Strict controls with SI units; inactive saved controls never change a model.
+
+

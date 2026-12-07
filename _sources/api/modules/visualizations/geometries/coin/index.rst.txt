@@ -1,0 +1,46 @@
+modules.visualizations.geometries.coin
+======================================
+
+.. py:module:: modules.visualizations.geometries.coin
+
+.. autoapi-nested-parse::
+
+   OpenBSA Coin cell geometry visualization
+   3D coin battery cell plotting with efficient mesh-based rendering
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.visualizations.geometries.coin.create_coin_layer_mesh
+   modules.visualizations.geometries.coin.create_coin_tab_mesh
+   modules.visualizations.geometries.coin.get_coin_skin
+   modules.visualizations.geometries.coin.plot_coin_cell
+
+
+Module Contents
+---------------
+
+.. py:function:: create_coin_layer_mesh(radius, z_bottom, z_top, n_sides=32)
+
+   Create efficient mesh for coin cell layer (top, bottom, and side surfaces)
+
+
+.. py:function:: create_coin_tab_mesh(width, length, z_bottom, z_top, x_offset=0, y_offset=0, subdivisions=4)
+
+   Create high-resolution rectangular tab mesh with subdivisions
+
+
+.. py:function:: get_coin_skin(diameter, height)
+
+   Get realistic coin battery skin colors based on size
+
+
+.. py:function:: plot_coin_cell(diameter=15.8, height=2.5)
+
+   Create 3D coin half-cell visualization using efficient mesh rendering
+
+

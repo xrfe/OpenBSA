@@ -1,0 +1,58 @@
+modules.visualizations.protocols.current_profiles
+=================================================
+
+.. py:module:: modules.visualizations.protocols.current_profiles
+
+.. autoapi-nested-parse::
+
+   Protocol visualization functions for OpenBSA App
+   Creates current profile plots for different cycling protocols
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.visualizations.protocols.current_profiles.parse_rest_times
+   modules.visualizations.protocols.current_profiles.create_cccv_current_profile
+   modules.visualizations.protocols.current_profiles.create_pulse_current_profile
+   modules.visualizations.protocols.current_profiles.scheduled_current_points
+   modules.visualizations.protocols.current_profiles.create_gitt_current_profile
+   modules.visualizations.protocols.current_profiles.create_custom_current_profile
+
+
+Module Contents
+---------------
+
+.. py:function:: parse_rest_times(rest_time_input)
+
+   Parse rest time input - can be single value or comma-separated values
+
+
+.. py:function:: create_cccv_current_profile(duration=5.0, charge_current=1.0, discharge_current=-1.0, rest_time=0.5, cv_time=0.5, current_cutoff=0.05, selected_phases=None, discharge_first=False)
+
+   Create CCCV (Constant Current-Constant Voltage) current profile showing only selected phases
+
+
+.. py:function:: create_pulse_current_profile(*, pulse_current, discharge_current, rest_time, frequency, duty_cycle, selected_phases, num_cycles=1)
+
+   Preview the first cycle from the same schedule used by the solver.
+
+
+.. py:function:: scheduled_current_points(steps)
+
+   Use paired timestamps to preserve exact current jumps in the preview.
+
+
+.. py:function:: create_gitt_current_profile(*, pulse_current, pulse_time, relax_time, discharge_current, selected_phases)
+
+   Preview one scheduled GITT cycle with its configured directions and rests.
+
+
+.. py:function:: create_custom_current_profile(custom_data=None)
+
+   Create custom current profile from uploaded data
+
+

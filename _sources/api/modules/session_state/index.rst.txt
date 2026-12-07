@@ -1,0 +1,30 @@
+modules.session_state
+=====================
+
+.. py:module:: modules.session_state
+
+.. autoapi-nested-parse::
+
+   Server-generated session identity and shared signing key for local workers.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.session_state.configure_sessions
+   modules.session_state.session_id
+   modules.session_state.session_cache
+
+
+Module Contents
+---------------
+
+.. py:function:: configure_sessions(server)
+
+.. py:function:: session_id()
+
+.. py:function:: session_cache()
+

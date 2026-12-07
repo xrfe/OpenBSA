@@ -1,0 +1,58 @@
+modules.protocols.manager
+=========================
+
+.. py:module:: modules.protocols.manager
+
+.. autoapi-nested-parse::
+
+   Protocol domain API; no Dash dependencies.
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.protocols.manager.ProtocolManager
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.protocols.manager._implementations
+   modules.protocols.manager.validate_protocol_parameters
+   modules.protocols.manager.get_protocol_description
+
+
+Module Contents
+---------------
+
+.. py:function:: _implementations()
+
+.. py:class:: ProtocolManager
+
+   Manages protocol creation and parsing
+
+
+   .. py:attribute:: generators
+
+
+   .. py:method:: generate_protocol(protocol_type: str, **params) -> modules.protocols.contracts.CyclingProtocol
+
+      Generate a cycling protocol based on type and parameters
+
+
+
+.. py:function:: validate_protocol_parameters(protocol_type: str, **params) -> List[str]
+
+   Validate protocol parameters and return list of errors
+
+
+.. py:function:: get_protocol_description(protocol_type: str, **params) -> str
+
+   Get human-readable description of protocol
+
+

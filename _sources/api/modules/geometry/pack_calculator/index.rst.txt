@@ -1,0 +1,205 @@
+modules.geometry.pack_calculator
+================================
+
+.. py:module:: modules.geometry.pack_calculator
+
+.. autoapi-nested-parse::
+
+   Pack Calculator Module for OpenBSA App
+   Calculates pack-level properties and performance characteristics
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.geometry.pack_calculator.CoolingMethod
+   modules.geometry.pack_calculator.PackConfiguration
+   modules.geometry.pack_calculator.CellGeometry
+   modules.geometry.pack_calculator.PackResults
+   modules.geometry.pack_calculator.PackCalculator
+
+
+Module Contents
+---------------
+
+.. py:class:: CoolingMethod(*args, **kwds)
+
+   Bases: :py:obj:`enum.Enum`
+
+
+   Cooling method types
+
+
+   .. py:attribute:: NATURAL
+      :value: 'natural'
+
+
+
+   .. py:attribute:: AIR
+      :value: 'air'
+
+
+
+   .. py:attribute:: LIQUID
+      :value: 'liquid'
+
+
+
+.. py:class:: PackConfiguration
+
+   Pack configuration parameters
+
+
+   .. py:attribute:: series
+      :type:  int
+
+
+   .. py:attribute:: parallel
+      :type:  int
+
+
+   .. py:attribute:: cell_capacity
+      :type:  float
+
+
+   .. py:attribute:: cell_voltage
+      :type:  float
+
+
+   .. py:attribute:: interconnect_resistance
+      :type:  float
+
+
+   .. py:attribute:: cooling_method
+      :type:  CoolingMethod
+
+
+.. py:class:: CellGeometry
+
+   Cell geometry data
+
+
+   .. py:attribute:: geometry_type
+      :type:  str
+
+
+   .. py:attribute:: dimensions
+      :type:  Dict[str, float]
+
+
+   .. py:attribute:: volume
+      :type:  float
+
+
+   .. py:attribute:: surface_area
+      :type:  float
+
+
+   .. py:attribute:: weight
+      :type:  float
+
+
+.. py:class:: PackResults
+
+   Pack calculation results
+
+
+   .. py:attribute:: electrical_properties
+      :type:  Dict[str, float]
+
+
+   .. py:attribute:: thermal_properties
+      :type:  Dict[str, float]
+
+
+   .. py:attribute:: mechanical_properties
+      :type:  Dict[str, float]
+
+
+   .. py:attribute:: performance_metrics
+      :type:  Dict[str, float]
+
+
+   .. py:attribute:: recommendations
+      :type:  List[str]
+
+
+   .. py:attribute:: efficiency_analysis
+      :type:  Dict[str, float]
+
+
+.. py:class:: PackCalculator
+
+   Advanced pack-level calculations for battery systems
+
+
+   .. py:attribute:: THERMAL_PROPERTIES
+
+
+   .. py:attribute:: PACKING_EFFICIENCY
+
+
+   .. py:method:: calculate_pack_properties(pack_config: PackConfiguration, cell_geometry: CellGeometry) -> PackResults
+      :classmethod:
+
+
+      Calculate comprehensive pack properties
+
+      :param pack_config: Pack configuration parameters
+      :param cell_geometry: Individual cell geometry data
+
+      :returns: PackResults with complete pack analysis
+
+
+
+   .. py:method:: _calculate_electrical_properties(pack_config: PackConfiguration) -> Dict[str, float]
+      :classmethod:
+
+
+      Calculate pack electrical properties
+
+
+
+   .. py:method:: _calculate_thermal_properties(pack_config: PackConfiguration, cell_geometry: CellGeometry) -> Dict[str, float]
+      :classmethod:
+
+
+      Calculate pack thermal properties
+
+
+
+   .. py:method:: _calculate_mechanical_properties(pack_config: PackConfiguration, cell_geometry: CellGeometry) -> Dict[str, float]
+      :classmethod:
+
+
+      Calculate pack mechanical properties
+
+
+
+   .. py:method:: _calculate_performance_metrics(pack_config: PackConfiguration, cell_geometry: CellGeometry, thermal_props: Dict) -> Dict[str, float]
+      :classmethod:
+
+
+      Calculate pack performance metrics
+
+
+
+   .. py:method:: _calculate_efficiency_analysis(pack_config: PackConfiguration, electrical: Dict, thermal: Dict) -> Dict[str, float]
+      :classmethod:
+
+
+      Calculate efficiency analysis
+
+
+
+   .. py:method:: _generate_pack_recommendations(pack_config: PackConfiguration, cell_geometry: CellGeometry, thermal: Dict, performance: Dict) -> List[str]
+      :classmethod:
+
+
+      Generate pack design recommendations
+
+
+

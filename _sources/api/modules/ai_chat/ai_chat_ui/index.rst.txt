@@ -1,0 +1,356 @@
+modules.ai_chat.ai_chat_ui
+==========================
+
+.. py:module:: modules.ai_chat.ai_chat_ui
+
+.. autoapi-nested-parse::
+
+   AI Chat module for OpenBSA App
+   Chat UI layout and API wrapper for Ollama streaming
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.ai_chat.ai_chat_ui.OllamaClient
+   modules.ai_chat.ai_chat_ui.ChatManager
+   modules.ai_chat.ai_chat_ui.BatteryKnowledgeBase
+   modules.ai_chat.ai_chat_ui.MockOllamaClient
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.ai_chat.ai_chat_ui.create_chat_section
+   modules.ai_chat.ai_chat_ui.format_chat_message
+   modules.ai_chat.ai_chat_ui.format_streaming_message
+   modules.ai_chat.ai_chat_ui.get_battery_expert_suggestions
+   modules.ai_chat.ai_chat_ui.create_ollama_client
+
+
+Module Contents
+---------------
+
+.. py:function:: create_chat_section()
+
+   Create the main chat section with proper layout
+
+
+.. py:class:: OllamaClient(config=None, session_id=None)
+
+   Client for communicating with Ollama API
+
+
+   .. py:attribute:: config
+
+
+   .. py:attribute:: base_url
+      :value: 'mock://localhost'
+
+
+
+   .. py:attribute:: buffer_file
+
+
+   .. py:attribute:: flag_file
+
+
+   .. py:attribute:: streaming_cancelled
+      :value: False
+
+
+
+   .. py:method:: stream_chat(messages: List[Dict[str, str]], model: str = None) -> None
+
+      Stream chat completion from Ollama
+
+
+
+   .. py:method:: cancel_stream()
+
+      Cancel the current streaming request
+
+
+
+   .. py:method:: is_streaming() -> bool
+
+      Check if currently streaming
+
+
+
+   .. py:method:: get_buffer_content() -> str
+
+      Get current buffer content
+
+
+
+   .. py:method:: _clear_buffer()
+
+      Clear the buffer file
+
+
+
+   .. py:method:: _append_to_buffer(content: str)
+
+      Append content to buffer file
+
+
+
+   .. py:method:: _set_streaming_flag()
+
+      Set flag to indicate streaming is active
+
+
+
+   .. py:method:: _clear_streaming_flag()
+
+      Clear streaming flag
+
+
+
+   .. py:method:: test_connection() -> bool
+
+      Test connection to Ollama server
+
+
+
+   .. py:method:: get_available_models() -> List[str]
+
+      Get list of available models
+
+
+
+.. py:class:: ChatManager(config=None, session_id=None)
+
+   Manages chat state and conversation history
+
+
+   .. py:attribute:: config
+
+
+   .. py:attribute:: ollama_client
+
+
+   .. py:attribute:: conversation_history
+      :type:  List[Dict[str, str]]
+      :value: []
+
+
+
+   .. py:attribute:: system_prompt
+      :value: Multiline-String
+
+      .. raw:: html
+
+         <details><summary>Show Value</summary>
+
+      .. code-block:: python
+
+         """You are a knowledgeable battery expert specializing in lithium-ion battery design,
+                 electrochemistry, and PyBaMM (Python Battery Mathematical Modeling) simulations.
+         
+                 Your expertise includes:
+                 - Battery cell design and optimization
+                 - Electrochemical modeling (DFN, SPMe, SPM models)
+                 - Material selection (anodes, cathodes, electrolytes, separators)
+                 - Battery testing protocols (CCCV, pulse, GITT)
+                 - Degradation mechanisms (SEI growth, lithium plating, active material loss, particle cracking)
+                 - Thermal management and safety
+                 - Pack design and configuration
+                 - PyBaMM software and simulation best practices
+         
+                 Guidelines:
+                 - Provide accurate, technical information
+                 - Use appropriate scientific terminology
+                 - Give practical recommendations when possible
+                 - Explain complex concepts clearly
+                 - Reference relevant equations or principles when helpful
+                 - Keep responses focused and concise
+                 - If uncertain, acknowledge limitations and suggest resources
+         
+                 The user is working with a PyBaMM Dash application for battery design and simulation.
+                 Help them understand parameters, interpret results, and optimize their battery designs."""
+
+      .. raw:: html
+
+         </details>
+
+
+
+
+   .. py:method:: _create_system_prompt() -> str
+
+      Create system prompt for battery expert
+
+
+
+   .. py:method:: add_user_message(message: str)
+
+      Add user message to conversation history
+
+
+
+   .. py:method:: add_assistant_message(message: str)
+
+      Add assistant message to conversation history
+
+
+
+   .. py:method:: start_streaming_response(user_message: str)
+
+      Start streaming response from AI
+
+
+
+   .. py:method:: get_streaming_content() -> str
+
+      Get current streaming content
+
+
+
+   .. py:method:: is_streaming() -> bool
+
+      Check if currently streaming
+
+
+
+   .. py:method:: cancel_streaming()
+
+      Cancel current streaming
+
+
+
+   .. py:method:: finalize_streaming_response() -> str
+
+      Finalize streaming response and add to history
+
+
+
+   .. py:method:: _clean_response(text: str) -> str
+
+      Clean AI response text
+
+
+
+   .. py:method:: get_conversation_history() -> List[Dict[str, str]]
+
+      Get conversation history
+
+
+
+   .. py:method:: clear_conversation()
+
+      Clear conversation history
+
+
+
+   .. py:method:: export_conversation() -> str
+
+      Export conversation as JSON string
+
+
+
+   .. py:method:: import_conversation(json_str: str)
+
+      Import conversation from JSON string
+
+
+
+.. py:class:: BatteryKnowledgeBase
+
+   Knowledge base for battery-related information
+
+
+   .. py:method:: get_material_info(material: str) -> Dict[str, Any]
+      :staticmethod:
+
+
+      Get information about a battery material
+
+
+
+   .. py:method:: get_model_comparison() -> Dict[str, Dict[str, Any]]
+      :staticmethod:
+
+
+      Get comparison of different battery models
+
+
+
+   .. py:method:: get_protocol_guidance(protocol_type: str) -> Dict[str, Any]
+      :staticmethod:
+
+
+      Get guidance for different test protocols
+
+
+
+   .. py:method:: get_degradation_info(mode: str) -> Dict[str, Any]
+      :staticmethod:
+
+
+      Get information about degradation mechanisms
+
+
+
+.. py:function:: format_chat_message(role: str, content: str, timestamp: Optional[str] = None) -> dash.html.Div
+
+   Format a chat message for display
+
+
+.. py:function:: format_streaming_message(content: str) -> dash.html.Div
+
+   Format streaming message with typing indicator
+
+
+.. py:function:: get_battery_expert_suggestions() -> List[str]
+
+   Get suggested questions for the battery expert
+
+
+.. py:class:: MockOllamaClient(config=None, session_id=None)
+
+   Bases: :py:obj:`OllamaClient`
+
+
+   Mock client for testing without Ollama
+
+
+   .. py:attribute:: mock_responses
+      :value: ["Hello! I'm your battery expert assistant. I can help you with battery design, electrochemical...
+
+
+
+   .. py:attribute:: response_index
+      :value: 0
+
+
+
+   .. py:method:: stream_chat(messages: List[Dict[str, str]], model: str = None)
+
+      Mock streaming chat
+
+
+
+   .. py:method:: test_connection() -> bool
+
+      Mock connection test
+
+
+
+   .. py:method:: get_available_models() -> List[str]
+
+      Mock available models
+
+
+
+.. py:function:: create_ollama_client(config=None, session_id=None) -> OllamaClient
+
+   Create Ollama client, falling back to mock if service unavailable
+
+

@@ -1,0 +1,160 @@
+modules.job_manager
+===================
+
+.. py:module:: modules.job_manager
+
+.. autoapi-nested-parse::
+
+   Durable, bounded simulation jobs supervised outside Dash requests.
+
+   SQLite coordinates admission across web processes. Each admitted job has a
+   dedicated subprocess, allowing termination without orphaning solver threads.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.job_manager.TERMINAL_STATES
+   modules.job_manager._manager
+   modules.job_manager._manager_lock
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.job_manager.JobManager
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.job_manager.get_job_manager
+
+
+Module Contents
+---------------
+
+.. py:data:: TERMINAL_STATES
+
+.. py:class:: JobManager(database='cache/jobs.sqlite3', max_concurrent=2, timeout=300, max_queued=10, command_factory=None, retention_days=0)
+
+   .. py:attribute:: database
+      :value: ''
+
+
+
+   .. py:attribute:: max_concurrent
+      :value: 2
+
+
+
+   .. py:attribute:: timeout
+      :value: 300
+
+
+
+   .. py:attribute:: max_queued
+      :value: 10
+
+
+
+   .. py:attribute:: retention_days
+      :value: 0
+
+
+
+   .. py:attribute:: _last_prune
+      :value: 0
+
+
+
+   .. py:attribute:: command_factory
+      :value: None
+
+
+
+   .. py:attribute:: _processes
+
+
+   .. py:attribute:: _lock
+
+
+   .. py:attribute:: _dispatch_lock
+
+
+   .. py:attribute:: _stop
+
+
+   .. py:attribute:: _thread
+
+
+   .. py:method:: _connect()
+
+
+   .. py:property:: is_monitoring
+
+
+   .. py:method:: check_store()
+
+
+   .. py:method:: _expire_supervisors(db, now)
+      :staticmethod:
+
+
+
+   .. py:method:: submit(config, session, inputs_path=None)
+
+
+   .. py:method:: _dispatch()
+
+
+   .. py:method:: _dispatch_next()
+
+
+   .. py:method:: get(job_id, session)
+
+
+   .. py:method:: recent(session, limit=5, active_only=False)
+
+      Authoritative session job identities, without loading large result arrays.
+
+
+
+   .. py:method:: cancel(job_id, session)
+
+
+   .. py:method:: prune_expired()
+
+      Opt-in expiry of terminal job records only; history is independent.
+
+
+
+   .. py:method:: _finish(job_id, status, error, code, stage='execution')
+
+
+   .. py:method:: _terminate(process)
+      :staticmethod:
+
+
+
+   .. py:method:: _monitor()
+
+
+   .. py:method:: close()
+
+
+.. py:data:: _manager
+   :value: None
+
+
+.. py:data:: _manager_lock
+
+.. py:function:: get_job_manager()
+

@@ -1,0 +1,59 @@
+modules.callbacks.plots_callbacks
+=================================
+
+.. py:module:: modules.callbacks.plots_callbacks
+
+.. autoapi-nested-parse::
+
+   Plots callbacks for OpenBSA App
+   Handles all plotting, visualization, and results analysis functionality
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.callbacks.plots_callbacks.COIN_VIEW_FIELDS
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.callbacks.plots_callbacks.create_empty_info_view
+   modules.callbacks.plots_callbacks._generate_info_view
+   modules.callbacks.plots_callbacks.create_parameter_objects_if_needed
+   modules.callbacks.plots_callbacks.register_callbacks
+
+
+Module Contents
+---------------
+
+.. py:data:: COIN_VIEW_FIELDS
+   :value: ('coin_electrode_d', 'coin_li_d', 'coin_sep_d', 'coin_stack_h', 'an_thk', 'ca_thk', 'sep_thk',...
+
+
+.. py:function:: create_empty_info_view(title)
+
+   Create professional loading view for info views with branding
+
+
+.. py:function:: _generate_info_view(view_name, accordion_key, progress_data, experienced_subtitle, newcomer_subtitle)
+
+   Generates an adaptive info view based on user experience.
+
+
+
+.. py:function:: create_parameter_objects_if_needed(view_type, an_thk, an_part, an_por, an_amvf, an_bvf, ca_thk, ca_part, ca_por, ca_amvf, ca_bvf, sep_thk, sep_por, elyt_conc, elyt_cond, cu_thk, al_thk, anode_material, cathode_material, ecm_ocv, ecm_r0, ecm_r1, ecm_c1, ecm_r2, ecm_c2)
+
+   Create parameter objects only when needed for specific views
+
+
+.. py:function:: register_callbacks(app)
+
+   Register all plotting and visualization callbacks
+
+

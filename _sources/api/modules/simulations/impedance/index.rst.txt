@@ -1,0 +1,74 @@
+modules.simulations.impedance
+=============================
+
+.. py:module:: modules.simulations.impedance
+
+.. autoapi-nested-parse::
+
+   Small-signal impedance at a rested operating point using native PyBaMM.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.simulations.impedance.DEFAULT_SOC
+   modules.simulations.impedance.FREQUENCY_MIN_HZ
+   modules.simulations.impedance.FREQUENCY_MAX_HZ
+   modules.simulations.impedance.FREQUENCY_COUNT
+   modules.simulations.impedance.MAX_SOC_POINTS
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.simulations.impedance.soc_values
+   modules.simulations.impedance.validate_soc
+   modules.simulations.impedance.frequency_grid
+   modules.simulations.impedance.check_scope
+   modules.simulations.impedance.solve
+
+
+Module Contents
+---------------
+
+.. py:data:: DEFAULT_SOC
+   :value: 0.5
+
+
+.. py:data:: FREQUENCY_MIN_HZ
+   :value: 0.01
+
+
+.. py:data:: FREQUENCY_MAX_HZ
+   :value: 10000
+
+
+.. py:data:: FREQUENCY_COUNT
+   :value: 61
+
+
+.. py:data:: MAX_SOC_POINTS
+   :value: 5
+
+
+.. py:function:: soc_values(text)
+
+   Parse one or more comma-separated percentages in display order.
+
+
+.. py:function:: validate_soc(soc)
+
+.. py:function:: frequency_grid(min_hz, max_hz)
+
+.. py:function:: check_scope(config)
+
+.. py:function:: solve(config, soc=DEFAULT_SOC, *, min_hz=FREQUENCY_MIN_HZ, max_hz=FREQUENCY_MAX_HZ)
+
+   Rebuild the recorded setup at zero DC current and the specified SOC.
+
+

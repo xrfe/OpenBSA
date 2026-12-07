@@ -1,0 +1,36 @@
+modules.simulations.half_cell
+=============================
+
+.. py:module:: modules.simulations.half_cell
+
+.. autoapi-nested-parse::
+
+   Explicit UI-to-working-electrode mapping for lithium-metal counter electrodes.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.simulations.half_cell.convert
+   modules.simulations.half_cell.initialize
+
+
+Module Contents
+---------------
+
+.. py:function:: convert(params, anode, cathode, user, audit)
+
+   Process UI electrodes first, then place working material on PyBaMM positive.
+
+   The metal reservoir has a fixed 0 V equilibrium potential. Main Butler–Volmer
+   plating/stripping supplies the counter reaction; no porous particles are created.
+
+
+.. py:function:: initialize(params, soc, composite=False, branch='average')
+
+   Voltage endpoints versus Li, charge-based SOC, no full-cell lithium limit.
+
+

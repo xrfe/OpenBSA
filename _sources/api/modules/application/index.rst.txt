@@ -1,0 +1,20 @@
+modules.application
+===================
+
+.. py:module:: modules.application
+
+.. autoapi-nested-parse::
+
+   Application use cases depend on core contracts and injected adapters only.
+
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /api/modules/application/simulation/index
+
+

@@ -1,0 +1,47 @@
+modules
+=======
+
+.. py:module:: modules
+
+.. autoapi-nested-parse::
+
+   OpenBSA boundaries. Contract imports never start UI or solver imports.
+
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /api/modules/ai_chat/index
+   /api/modules/application/index
+   /api/modules/cache_manager/index
+   /api/modules/callbacks/index
+   /api/modules/catalog/index
+   /api/modules/composition/index
+   /api/modules/core/index
+   /api/modules/demo_presets/index
+   /api/modules/geometry/index
+   /api/modules/job_events/index
+   /api/modules/job_manager/index
+   /api/modules/job_worker/index
+   /api/modules/log/index
+   /api/modules/models/index
+   /api/modules/parameters/index
+   /api/modules/persistence_schema/index
+   /api/modules/protocols/index
+   /api/modules/result_contract/index
+   /api/modules/result_transport/index
+   /api/modules/results/index
+   /api/modules/scientific_scope/index
+   /api/modules/session_state/index
+   /api/modules/sim_manager/index
+   /api/modules/simulation_button/index
+   /api/modules/simulations/index
+   /api/modules/validation/index
+   /api/modules/visualizations/index
+   /api/modules/workstation_health/index
+
+

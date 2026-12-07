@@ -1,0 +1,851 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>modules.parameters.contracts &mdash; OpenBSA 2.5 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=38d273f4"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="modules.parameters.features" href="../features/index.html" />
+    <link rel="prev" title="modules.parameters.cell_profiles" href="../cell_profiles/index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html">
+            
+              <img src="../../../../_static/OpenLi.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../getting_started.html">Getting Started with OpenBSA</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../getting_started.html#installation">Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../getting_started.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../getting_started.html#development-setup">Development Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../getting_started.html#ollama-ai-setup-optional">Ollama AI Setup (Optional)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../getting_started.html#first-simulation">First Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../getting_started.html#directory-structure">Directory Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../getting_started.html#configuration">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../getting_started.html#next-steps">Next Steps</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../architecture.html">Architecture Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../architecture.html#core-architecture">Core Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../architecture.html#modular-design">Modular Design</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../architecture.html#ui-modules">UI Modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../architecture.html#backend-modules">Backend Modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../architecture.html#callback-system">Callback System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../architecture.html#data-flow">Data Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../architecture.html#caching-strategy">Caching Strategy</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../architecture.html#input-caching">Input Caching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../architecture.html#result-caching">Result Caching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../architecture.html#extensibility">Extensibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../architecture.html#performance-considerations">Performance Considerations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../architecture.html#security">Security</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../tutorials/index.html">OpenBSA tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorials/index.html#set-up-and-run-a-cell">Set up and run a cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorials/index.html#set-up-another-simulation">Set up another simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorials/index.html#use-ai-or-troubleshoot-a-run">Use AI or troubleshoot a run</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../development.html">Development Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../development.html#development-environment-setup">Development Environment Setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#initial-setup">Initial Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#development-dependencies">Development Dependencies</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../development.html#code-style-and-standards">Code Style and Standards</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#python-style-guide">Python Style Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#docstring-standards">Docstring Standards</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../development.html#testing">Testing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#test-structure">Test Structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#running-tests">Running Tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#writing-tests">Writing Tests</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../development.html#architecture-guidelines">Architecture Guidelines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#module-organization">Module Organization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#callback-organization">Callback Organization</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../development.html#adding-new-features">Adding New Features</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#new-geometry-type">1. New Geometry Type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#new-material">2. New Material</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#new-protocol">3. New Protocol</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../development.html#performance-optimization">Performance Optimization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#caching-strategies">Caching Strategies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#memory-management">Memory Management</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../development.html#documentation-generation">Documentation Generation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#sphinx-setup">Sphinx Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#documentation-workflow">Documentation Workflow</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../development.html#debugging">Debugging</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#logging">Logging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#cache-debugging">Cache Debugging</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../development.html#release-process">Release Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#version-management">Version Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#pre-release-checklist">Pre-release Checklist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#release-commands">Release Commands</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../development.html#contributing-guidelines">Contributing Guidelines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#pull-request-template">Pull Request Template</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Simulation guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../SCIENTIFIC_SCOPE.html">Scientific scope and verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../SCIENTIFIC_SCOPE.html#differential-dfn-and-impedance">Differential DFN and impedance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../SCIENTIFIC_SCOPE.html#chemistry-and-initial-state">Chemistry and initial state</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../SCIENTIFIC_SCOPE.html#protocol-units-and-bounds">Protocol units and bounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../SCIENTIFIC_SCOPE.html#independent-circuit-reference">Independent circuit reference</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../P2D_PARAMETER_MAP.html">Physical P2D / DFN parameter audit</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../P2D_PARAMETER_MAP.html#wiring-contract">Wiring contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../P2D_PARAMETER_MAP.html#degradation-controls">Degradation controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../P2D_PARAMETER_MAP.html#numerical-verification">Numerical verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../COIN_HALF_CELL.html">Coin half-cell contract</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../COIN_HALF_CELL.html#physical-dimensions-and-mapping">Physical dimensions and mapping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../COIN_HALF_CELL.html#scientific-limits">Scientific limits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../COIN_HALF_CELL.html#verification">Verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../MODULAR_DEGRADATION.html">Modular composite and degradation implementation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../MODULAR_DEGRADATION.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../MODULAR_DEGRADATION.html#material-and-degradation-matrix">Material and degradation matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../MODULAR_DEGRADATION.html#degradation-controls">Degradation controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../MODULAR_DEGRADATION.html#research-assumptions-and-limits">Research assumptions and limits</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../MODULAR_DEGRADATION.html#equation-coupling">Equation coupling</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../MODULAR_DEGRADATION.html#validation-gate-before-release">Validation gate before release</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../PACK_IMPLEMENTATION.html">Coupled pack demo implementation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PACK_IMPLEMENTATION.html#run-the-demo-through-the-existing-ui">Run the demo through the existing UI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PACK_IMPLEMENTATION.html#opt-in-passive-balancing">Opt-in passive balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PACK_IMPLEMENTATION.html#opt-in-cell-to-cell-heat-transfer">Opt-in cell-to-cell heat transfer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PACK_IMPLEMENTATION.html#opt-in-interconnect-heating">Opt-in interconnect heating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PACK_IMPLEMENTATION.html#numerical-formulation">Numerical formulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PACK_IMPLEMENTATION.html#electrical-and-thermal-input-meaning">Electrical and thermal input meaning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PACK_IMPLEMENTATION.html#dependency-boundary">Dependency boundary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PACK_IMPLEMENTATION.html#verification-recorded-2026-10-20">Verification recorded 2026-10-20</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../AI_PROVIDERS_AND_SKILLS.html">AI providers and Markdown simulation skills</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../AI_PROVIDERS_AND_SKILLS.html#connection">Connection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../AI_PROVIDERS_AND_SKILLS.html#skills-tools">Skills &amp; tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../AI_PROVIDERS_AND_SKILLS.html#verification-and-remaining-gates">Verification and remaining gates</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../AI_PROVIDERS_AND_SKILLS.html#p2d-requests-and-simulation-permission">P2D requests and simulation permission</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../SCIENTIFIC_SKILL_ADOPTION.html">Scientific skill methods adopted without architectural changes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../SCIENTIFIC_SKILL_ADOPTION.html#adapted-methods">Adapted methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../SCIENTIFIC_SKILL_ADOPTION.html#environment-compatibility">Environment compatibility</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Workstation and release verification</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../LOCAL_OPERATIONS.html">Local workstation installation and operation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LOCAL_OPERATIONS.html#health-and-job-diagnostics">Health and job diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LOCAL_OPERATIONS.html#backup-restore-and-rollback">Backup, restore and rollback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LOCAL_OPERATIONS.html#local-container">Local container</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LOCAL_OPERATIONS.html#jobs-and-recovery">Jobs and recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LOCAL_OPERATIONS.html#orphan-solution-recovery">Orphan solution recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LOCAL_OPERATIONS.html#verification-and-limitations">Verification and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../WORKSTATION_RELEASE_SCOPE.html">Workstation release qualification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../WORKSTATION_RELEASE_SCOPE.html#stage-0-and-1-verification">Stage 0 and 1 verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../WORKSTATION_RELEASE_SCOPE.html#stage-2-recipe-and-parameter-parity">Stage 2 recipe and parameter parity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../WORKSTATION_RELEASE_SCOPE.html#stage-3-numerical-and-measured-evidence">Stage 3 numerical and measured evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../WORKSTATION_RELEASE_SCOPE.html#stage-4-workstation-verification">Stage 4 workstation verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html">OpenBSA PyBaMM workflow audit and production release plan</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#release-decision">Release decision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#how-selections-reach-pybamm">How selections reach PyBaMM</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#what-a-material-selection-means">What a material selection means</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#modularity-assessment">Modularity assessment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#findings">Findings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#task-plan">Task plan</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#fix-distribution-and-agree-on-the-first-supported-scope">0. Fix distribution and agree on the first supported scope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#repair-experimental-evidence-and-analysis-ui">1. Repair experimental evidence and analysis UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#make-recipe-selection-request-preparation-and-overrides-consistent">2. Make recipe selection, request preparation, and overrides consistent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#qualify-numerics-and-measured-accuracy">3. Qualify numerics and measured accuracy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#qualify-workstation-operations-and-ai">4. Qualify workstation operations and AI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#gate-shared-deployment-separately">5. Gate shared deployment separately</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#release-order-and-sign-off">Release order and sign-off</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#verification-performed-for-this-audit">Verification performed for this audit</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../STAGE_4_WORKSTATION_VERIFICATION.html">Stage 4 workstation verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../STAGE_4_WORKSTATION_VERIFICATION.html#clean-install">Clean install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../STAGE_4_WORKSTATION_VERIFICATION.html#job-recovery">Job recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../STAGE_4_WORKSTATION_VERIFICATION.html#ai-triggered-dfn-runs">AI-triggered DFN runs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../STAGE_4_WORKSTATION_VERIFICATION.html#reproduce">Reproduce</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../EXHIBIT_READINESS.html">Exhibit simulation recipes and release checks</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../EXHIBIT_READINESS.html#loading-a-visitor-demonstration">Loading a visitor demonstration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../EXHIBIT_READINESS.html#defects-corrected">Defects corrected</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../EXHIBIT_READINESS.html#verification-coverage">Verification coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../EXHIBIT_READINESS.html#exhibit-operating-limits">Exhibit operating limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../UI_PERFORMANCE.html">UI compatibility and performance</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../UI_PERFORMANCE.html#data-and-update-boundaries">Data and update boundaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../UI_PERFORMANCE.html#recorded-local-benchmark">Recorded local benchmark</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../UI_PERFORMANCE.html#browser-profile">Browser profile</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../UI_PERFORMANCE.html#practical-limits">Practical limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../DEFAULT_CCCV_PERFORMANCE.html">Default CCCV latency and warning investigation — 2026-10-21</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../DEFAULT_CCCV_PERFORMANCE.html#latency">Latency</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../DEFAULT_CCCV_PERFORMANCE.html#why-the-run-completes-with-a-warning">Why the run completes with a warning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../DEFAULT_CCCV_PERFORMANCE.html#recommended-implementation-order">Recommended implementation order</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../DFN_STAGE_3_BENCHMARK.html">Stage 3 DFN benchmark</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../DFN_STAGE_3_BENCHMARK.html#numerical-accuracy">Numerical accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../DFN_STAGE_3_BENCHMARK.html#comparison-with-measured-lg-m50-data">Comparison with measured LG M50 data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../DFN_STAGE_3_BENCHMARK.html#performance">Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../DFN_STAGE_3_BENCHMARK.html#compatibility">Compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../DFN_STAGE_3_BENCHMARK.html#release-decision">Release decision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../DFN_STAGE_3_BENCHMARK.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../LG_M50_DFN_PROFILE.html">LG M50 DFN v1</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_DFN_PROFILE.html#open-the-profile">Open the profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_DFN_PROFILE.html#calibration-and-numerical-accuracy">Calibration and numerical accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_DFN_PROFILE.html#measured-check-on-held-out-chen-cells">Measured check on held-out Chen cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_DFN_PROFILE.html#independent-stanford-check">Independent Stanford check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_DFN_PROFILE.html#runtime-and-compatibility">Runtime and compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_DFN_PROFILE.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../LG_M50_DFN_V2_PROFILE.html">LG M50 DFN v2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_DFN_V2_PROFILE.html#open-a-characterized-cell">Open a characterized cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_DFN_V2_PROFILE.html#stanford-measurements">Stanford measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_DFN_V2_PROFILE.html#numerical-settings-and-result-handling">Numerical settings and result handling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_DFN_V2_PROFILE.html#runtime-and-memory">Runtime and memory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_DFN_V2_PROFILE.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../LG_M50_WINDOWS_RELEASE.html">OpenBSA 0.2.0rc1 Windows engineering qualification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_RELEASE.html#windows-artifact">Windows artifact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_RELEASE.html#measured-acceptance">Measured acceptance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_RELEASE.html#workstation-acceptance">Workstation acceptance</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html">LG M50 v2 CCCV charge assessment at 25 °C</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#wheel-and-measurements">Wheel and measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#results">Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#reproduce-the-assessment">Reproduce the assessment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#rc2-requalification-at-25-c">0.2.0rc2 requalification at 25 C</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../LG_M50_WINDOWS_RELEASE_RC3.html">OpenBSA 0.2.0rc3 Windows workstation verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_RELEASE_RC3.html#artifact-and-accuracy">Artifact and accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_RELEASE_RC3.html#performance">Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_RELEASE_RC3.html#browser-and-recovery">Browser and recovery</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html">OpenBSA 0.2.0 Windows production release</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#install-the-windows-verified-wheel">Install the Windows-verified wheel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#upgrade-and-rollback">Upgrade and rollback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#release-verification">Release verification</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#verified-on-the-final-wheel">Verified on the final wheel</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../README.html">OpenBSA Documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../README.html#documentation-overview">📚 Documentation Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../README.html#quick-generation">🚀 Quick Generation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#option-1-automated-script-recommended">Option 1: Automated Script (Recommended)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#option-2-manual-sphinx-build">Option 2: Manual Sphinx Build</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../README.html#current-coverage">📊 Current Coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../README.html#documentation-structure">📖 Documentation Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../README.html#available-formats">🌐 Available Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../README.html#documentation-types">🔧 Documentation Types</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#sphinx-autoapi-current">1. <strong>Sphinx + AutoAPI</strong> (Current)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#alternative-options">2. <strong>Alternative Options</strong></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../README.html#deployment-options">🚀 Deployment Options</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#github-pages-automated">GitHub Pages (Automated)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#local-development">Local Development</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#docker-deployment">Docker Deployment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../README.html#writing-documentation">📝 Writing Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#docstring-style-google-format">Docstring Style (Google Format)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#markdown-files">Markdown Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#tutorial-structure">Tutorial Structure</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../README.html#maintenance">🛠️ Maintenance</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#regular-updates">Regular Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#quality-checks">Quality Checks</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../README.html#contributing-to-documentation">🤝 Contributing to Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#documentation-guidelines">Documentation Guidelines</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../README.html#getting-help">📞 Getting Help</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../index.html">modules</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../../index.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../ai_chat/index.html">modules.ai_chat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../cache_manager/index.html">modules.cache_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../callbacks/index.html">modules.callbacks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../catalog/index.html">modules.catalog</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../composition/index.html">modules.composition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../core/index.html">modules.core</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../demo_presets/index.html">modules.demo_presets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../geometry/index.html">modules.geometry</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../job_events/index.html">modules.job_events</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../job_manager/index.html">modules.job_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../job_worker/index.html">modules.job_worker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../log/index.html">modules.log</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../models/index.html">modules.models</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html">modules.parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../persistence_schema/index.html">modules.persistence_schema</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../protocols/index.html">modules.protocols</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../result_contract/index.html">modules.result_contract</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../result_transport/index.html">modules.result_transport</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../results/index.html">modules.results</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../scientific_scope/index.html">modules.scientific_scope</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../session_state/index.html">modules.session_state</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../sim_manager/index.html">modules.sim_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../simulation_button/index.html">modules.simulation_button</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../validation/index.html">modules.validation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../visualizations/index.html">modules.visualizations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../workstation_health/index.html">modules.workstation_health</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">OpenBSA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">API Reference</a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">modules</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">modules.parameters</a></li>
+      <li class="breadcrumb-item active">modules.parameters.contracts</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/api/modules/parameters/contracts/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-modules.parameters.contracts">
+<span id="modules-parameters-contracts"></span><h1>modules.parameters.contracts<a class="headerlink" href="#module-modules.parameters.contracts" title="Link to this heading"></a></h1>
+<p>Domain contracts/behavior, separate from presentation adapters.</p>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h2>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modules.parameters.contracts.ElectrodeParams" title="modules.parameters.contracts.ElectrodeParams"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ElectrodeParams</span></code></a></p></td>
+<td><p>Electrode parameter data class</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#modules.parameters.contracts.SeparatorParams" title="modules.parameters.contracts.SeparatorParams"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SeparatorParams</span></code></a></p></td>
+<td><p>Separator parameter data class</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modules.parameters.contracts.ElectrolyteParams" title="modules.parameters.contracts.ElectrolyteParams"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ElectrolyteParams</span></code></a></p></td>
+<td><p>Electrolyte parameter data class</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#modules.parameters.contracts.CurrentCollectorParams" title="modules.parameters.contracts.CurrentCollectorParams"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CurrentCollectorParams</span></code></a></p></td>
+<td><p>Current collector parameter data class</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modules.parameters.contracts.ECMParams" title="modules.parameters.contracts.ECMParams"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ECMParams</span></code></a></p></td>
+<td><p>ECM parameter data class</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#modules.parameters.contracts.OperatingParams" title="modules.parameters.contracts.OperatingParams"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OperatingParams</span></code></a></p></td>
+<td><p>Operating condition parameter data class</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modules.parameters.contracts.PackParams" title="modules.parameters.contracts.PackParams"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PackParams</span></code></a></p></td>
+<td><p>Battery pack parameter data class</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#modules.parameters.contracts.DegradationParams" title="modules.parameters.contracts.DegradationParams"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DegradationParams</span></code></a></p></td>
+<td><p>Degradation parameter data class</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modules.parameters.contracts.BatteryParameters" title="modules.parameters.contracts.BatteryParameters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">BatteryParameters</span></code></a></p></td>
+<td><p>Complete battery parameter set</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="modules.parameters.contracts.ElectrodeParams">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">modules.parameters.contracts.</span></span><span class="sig-name descname"><span class="pre">ElectrodeParams</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#ElectrodeParams"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.ElectrodeParams" title="Link to this definition"></a></dt>
+<dd><p>Electrode parameter data class</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.ElectrodeParams.thickness">
+<span class="sig-name descname"><span class="pre">thickness</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">90</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#ElectrodeParams.thickness"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.ElectrodeParams.thickness" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.ElectrodeParams.particle_radius">
+<span class="sig-name descname"><span class="pre">particle_radius</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">10</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#ElectrodeParams.particle_radius"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.ElectrodeParams.particle_radius" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.ElectrodeParams.active_material_vf">
+<span class="sig-name descname"><span class="pre">active_material_vf</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">60</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#ElectrodeParams.active_material_vf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.ElectrodeParams.active_material_vf" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.ElectrodeParams.porosity">
+<span class="sig-name descname"><span class="pre">porosity</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">35</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#ElectrodeParams.porosity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.ElectrodeParams.porosity" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.ElectrodeParams.binder_vf">
+<span class="sig-name descname"><span class="pre">binder_vf</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#ElectrodeParams.binder_vf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.ElectrodeParams.binder_vf" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.ElectrodeParams.conductivity">
+<span class="sig-name descname"><span class="pre">conductivity</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">100</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#ElectrodeParams.conductivity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.ElectrodeParams.conductivity" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.ElectrodeParams.tortuosity">
+<span class="sig-name descname"><span class="pre">tortuosity</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1.5</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#ElectrodeParams.tortuosity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.ElectrodeParams.tortuosity" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.ElectrodeParams.specific_capacity">
+<span class="sig-name descname"><span class="pre">specific_capacity</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">350</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#ElectrodeParams.specific_capacity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.ElectrodeParams.specific_capacity" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.ElectrodeParams.material">
+<span class="sig-name descname"><span class="pre">material</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Graphite'</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#ElectrodeParams.material"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.ElectrodeParams.material" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.ElectrodeParams.silicon_fraction">
+<span class="sig-name descname"><span class="pre">silicon_fraction</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#ElectrodeParams.silicon_fraction"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.ElectrodeParams.silicon_fraction" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.ElectrodeParams.silicon_particle_radius">
+<span class="sig-name descname"><span class="pre">silicon_particle_radius</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#ElectrodeParams.silicon_particle_radius"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.ElectrodeParams.silicon_particle_radius" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.ElectrodeParams.solid_diffusivity">
+<span class="sig-name descname"><span class="pre">solid_diffusivity</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#ElectrodeParams.solid_diffusivity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.ElectrodeParams.solid_diffusivity" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.ElectrodeParams.reference_exchange_current">
+<span class="sig-name descname"><span class="pre">reference_exchange_current</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#ElectrodeParams.reference_exchange_current"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.ElectrodeParams.reference_exchange_current" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.ElectrodeParams.active_material_density">
+<span class="sig-name descname"><span class="pre">active_material_density</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#ElectrodeParams.active_material_density"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.ElectrodeParams.active_material_density" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="modules.parameters.contracts.SeparatorParams">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">modules.parameters.contracts.</span></span><span class="sig-name descname"><span class="pre">SeparatorParams</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#SeparatorParams"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.SeparatorParams" title="Link to this definition"></a></dt>
+<dd><p>Separator parameter data class</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.SeparatorParams.thickness">
+<span class="sig-name descname"><span class="pre">thickness</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">20</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#SeparatorParams.thickness"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.SeparatorParams.thickness" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.SeparatorParams.porosity">
+<span class="sig-name descname"><span class="pre">porosity</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">45</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#SeparatorParams.porosity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.SeparatorParams.porosity" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.SeparatorParams.density">
+<span class="sig-name descname"><span class="pre">density</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1000</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#SeparatorParams.density"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.SeparatorParams.density" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.SeparatorParams.tortuosity">
+<span class="sig-name descname"><span class="pre">tortuosity</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1.5</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#SeparatorParams.tortuosity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.SeparatorParams.tortuosity" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="modules.parameters.contracts.ElectrolyteParams">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">modules.parameters.contracts.</span></span><span class="sig-name descname"><span class="pre">ElectrolyteParams</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#ElectrolyteParams"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.ElectrolyteParams" title="Link to this definition"></a></dt>
+<dd><p>Electrolyte parameter data class</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.ElectrolyteParams.concentration">
+<span class="sig-name descname"><span class="pre">concentration</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1.2</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#ElectrolyteParams.concentration"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.ElectrolyteParams.concentration" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.ElectrolyteParams.conductivity">
+<span class="sig-name descname"><span class="pre">conductivity</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1.1</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#ElectrolyteParams.conductivity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.ElectrolyteParams.conductivity" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.ElectrolyteParams.diffusivity">
+<span class="sig-name descname"><span class="pre">diffusivity</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2e-10</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#ElectrolyteParams.diffusivity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.ElectrolyteParams.diffusivity" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.ElectrolyteParams.viscosity">
+<span class="sig-name descname"><span class="pre">viscosity</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1.3</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#ElectrolyteParams.viscosity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.ElectrolyteParams.viscosity" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.ElectrolyteParams.solvent_ratio">
+<span class="sig-name descname"><span class="pre">solvent_ratio</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">30</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#ElectrolyteParams.solvent_ratio"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.ElectrolyteParams.solvent_ratio" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="modules.parameters.contracts.CurrentCollectorParams">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">modules.parameters.contracts.</span></span><span class="sig-name descname"><span class="pre">CurrentCollectorParams</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#CurrentCollectorParams"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.CurrentCollectorParams" title="Link to this definition"></a></dt>
+<dd><p>Current collector parameter data class</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.CurrentCollectorParams.copper_thickness">
+<span class="sig-name descname"><span class="pre">copper_thickness</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">10</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#CurrentCollectorParams.copper_thickness"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.CurrentCollectorParams.copper_thickness" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.CurrentCollectorParams.aluminum_thickness">
+<span class="sig-name descname"><span class="pre">aluminum_thickness</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">15</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#CurrentCollectorParams.aluminum_thickness"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.CurrentCollectorParams.aluminum_thickness" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.CurrentCollectorParams.heat_transfer_coefficient">
+<span class="sig-name descname"><span class="pre">heat_transfer_coefficient</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#CurrentCollectorParams.heat_transfer_coefficient"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.CurrentCollectorParams.heat_transfer_coefficient" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.CurrentCollectorParams.electrode_area_cm2">
+<span class="sig-name descname"><span class="pre">electrode_area_cm2</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#CurrentCollectorParams.electrode_area_cm2"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.CurrentCollectorParams.electrode_area_cm2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="modules.parameters.contracts.ECMParams">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">modules.parameters.contracts.</span></span><span class="sig-name descname"><span class="pre">ECMParams</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#ECMParams"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.ECMParams" title="Link to this definition"></a></dt>
+<dd><p>ECM parameter data class</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.ECMParams.ecm_open_circuit_voltage">
+<span class="sig-name descname"><span class="pre">ecm_open_circuit_voltage</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3.7</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#ECMParams.ecm_open_circuit_voltage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.ECMParams.ecm_open_circuit_voltage" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.ECMParams.ecm_internal_resistance_r0">
+<span class="sig-name descname"><span class="pre">ecm_internal_resistance_r0</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.1</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#ECMParams.ecm_internal_resistance_r0"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.ECMParams.ecm_internal_resistance_r0" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.ECMParams.ecm_polarization_resistance_r1">
+<span class="sig-name descname"><span class="pre">ecm_polarization_resistance_r1</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.05</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#ECMParams.ecm_polarization_resistance_r1"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.ECMParams.ecm_polarization_resistance_r1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.ECMParams.ecm_polarization_capacitance_c1">
+<span class="sig-name descname"><span class="pre">ecm_polarization_capacitance_c1</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1000</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#ECMParams.ecm_polarization_capacitance_c1"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.ECMParams.ecm_polarization_capacitance_c1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.ECMParams.ecm_polarization_resistance_r2">
+<span class="sig-name descname"><span class="pre">ecm_polarization_resistance_r2</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.02</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#ECMParams.ecm_polarization_resistance_r2"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.ECMParams.ecm_polarization_resistance_r2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.ECMParams.ecm_polarization_capacitance_c2">
+<span class="sig-name descname"><span class="pre">ecm_polarization_capacitance_c2</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5000</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#ECMParams.ecm_polarization_capacitance_c2"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.ECMParams.ecm_polarization_capacitance_c2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="modules.parameters.contracts.OperatingParams">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">modules.parameters.contracts.</span></span><span class="sig-name descname"><span class="pre">OperatingParams</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#OperatingParams"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.OperatingParams" title="Link to this definition"></a></dt>
+<dd><p>Operating condition parameter data class</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.OperatingParams.max_voltage">
+<span class="sig-name descname"><span class="pre">max_voltage</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4.2</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#OperatingParams.max_voltage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.OperatingParams.max_voltage" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.OperatingParams.min_voltage">
+<span class="sig-name descname"><span class="pre">min_voltage</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2.5</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#OperatingParams.min_voltage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.OperatingParams.min_voltage" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.OperatingParams.max_current">
+<span class="sig-name descname"><span class="pre">max_current</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2.5</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#OperatingParams.max_current"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.OperatingParams.max_current" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.OperatingParams.max_time">
+<span class="sig-name descname"><span class="pre">max_time</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2.0</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#OperatingParams.max_time"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.OperatingParams.max_time" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="modules.parameters.contracts.PackParams">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">modules.parameters.contracts.</span></span><span class="sig-name descname"><span class="pre">PackParams</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#PackParams"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.PackParams" title="Link to this definition"></a></dt>
+<dd><p>Battery pack parameter data class</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.PackParams.enabled">
+<span class="sig-name descname"><span class="pre">enabled</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#PackParams.enabled"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.PackParams.enabled" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.PackParams.num_series">
+<span class="sig-name descname"><span class="pre">num_series</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#PackParams.num_series"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.PackParams.num_series" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.PackParams.num_parallel">
+<span class="sig-name descname"><span class="pre">num_parallel</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#PackParams.num_parallel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.PackParams.num_parallel" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.PackParams.cooling_coefficient">
+<span class="sig-name descname"><span class="pre">cooling_coefficient</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5.0</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#PackParams.cooling_coefficient"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.PackParams.cooling_coefficient" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.PackParams.interconnect_resistance">
+<span class="sig-name descname"><span class="pre">interconnect_resistance</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1.5</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#PackParams.interconnect_resistance"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.PackParams.interconnect_resistance" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="modules.parameters.contracts.DegradationParams">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">modules.parameters.contracts.</span></span><span class="sig-name descname"><span class="pre">DegradationParams</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#DegradationParams"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.DegradationParams" title="Link to this definition"></a></dt>
+<dd><p>Degradation parameter data class</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.DegradationParams.sei_enabled">
+<span class="sig-name descname"><span class="pre">sei_enabled</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#DegradationParams.sei_enabled"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.DegradationParams.sei_enabled" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.DegradationParams.sei_rate">
+<span class="sig-name descname"><span class="pre">sei_rate</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2e-13</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#DegradationParams.sei_rate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.DegradationParams.sei_rate" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.DegradationParams.sei_diffusivity">
+<span class="sig-name descname"><span class="pre">sei_diffusivity</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1e-14</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#DegradationParams.sei_diffusivity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.DegradationParams.sei_diffusivity" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.DegradationParams.plating_enabled">
+<span class="sig-name descname"><span class="pre">plating_enabled</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#DegradationParams.plating_enabled"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.DegradationParams.plating_enabled" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.DegradationParams.plating_rate">
+<span class="sig-name descname"><span class="pre">plating_rate</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1e-14</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#DegradationParams.plating_rate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.DegradationParams.plating_rate" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.DegradationParams.dead_li_growth">
+<span class="sig-name descname"><span class="pre">dead_li_growth</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1e-08</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#DegradationParams.dead_li_growth"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.DegradationParams.dead_li_growth" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.DegradationParams.lam_enabled">
+<span class="sig-name descname"><span class="pre">lam_enabled</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#DegradationParams.lam_enabled"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.DegradationParams.lam_enabled" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.DegradationParams.lam_rate">
+<span class="sig-name descname"><span class="pre">lam_rate</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2e-05</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#DegradationParams.lam_rate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.DegradationParams.lam_rate" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="modules.parameters.contracts.BatteryParameters">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">modules.parameters.contracts.</span></span><span class="sig-name descname"><span class="pre">BatteryParameters</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#BatteryParameters"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.BatteryParameters" title="Link to this definition"></a></dt>
+<dd><p>Complete battery parameter set</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.BatteryParameters.anode">
+<span class="sig-name descname"><span class="pre">anode</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#modules.parameters.contracts.ElectrodeParams" title="modules.parameters.contracts.ElectrodeParams"><span class="pre">ElectrodeParams</span></a></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#BatteryParameters.anode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.BatteryParameters.anode" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.BatteryParameters.cathode">
+<span class="sig-name descname"><span class="pre">cathode</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#modules.parameters.contracts.ElectrodeParams" title="modules.parameters.contracts.ElectrodeParams"><span class="pre">ElectrodeParams</span></a></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#BatteryParameters.cathode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.BatteryParameters.cathode" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.BatteryParameters.separator">
+<span class="sig-name descname"><span class="pre">separator</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#modules.parameters.contracts.SeparatorParams" title="modules.parameters.contracts.SeparatorParams"><span class="pre">SeparatorParams</span></a></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#BatteryParameters.separator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.BatteryParameters.separator" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.BatteryParameters.electrolyte">
+<span class="sig-name descname"><span class="pre">electrolyte</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#modules.parameters.contracts.ElectrolyteParams" title="modules.parameters.contracts.ElectrolyteParams"><span class="pre">ElectrolyteParams</span></a></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#BatteryParameters.electrolyte"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.BatteryParameters.electrolyte" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.BatteryParameters.collectors">
+<span class="sig-name descname"><span class="pre">collectors</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#modules.parameters.contracts.CurrentCollectorParams" title="modules.parameters.contracts.CurrentCollectorParams"><span class="pre">CurrentCollectorParams</span></a></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#BatteryParameters.collectors"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.BatteryParameters.collectors" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.BatteryParameters.ecm">
+<span class="sig-name descname"><span class="pre">ecm</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#modules.parameters.contracts.ECMParams" title="modules.parameters.contracts.ECMParams"><span class="pre">ECMParams</span></a></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#BatteryParameters.ecm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.BatteryParameters.ecm" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.BatteryParameters.operating">
+<span class="sig-name descname"><span class="pre">operating</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#modules.parameters.contracts.OperatingParams" title="modules.parameters.contracts.OperatingParams"><span class="pre">OperatingParams</span></a></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#BatteryParameters.operating"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.BatteryParameters.operating" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.BatteryParameters.pack">
+<span class="sig-name descname"><span class="pre">pack</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#modules.parameters.contracts.PackParams" title="modules.parameters.contracts.PackParams"><span class="pre">PackParams</span></a></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#BatteryParameters.pack"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.BatteryParameters.pack" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.parameters.contracts.BatteryParameters.degradation">
+<span class="sig-name descname"><span class="pre">degradation</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#modules.parameters.contracts.DegradationParams" title="modules.parameters.contracts.DegradationParams"><span class="pre">DegradationParams</span></a></span><a class="reference internal" href="../../../../_modules/modules/parameters/contracts.html#BatteryParameters.degradation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.contracts.BatteryParameters.degradation" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../cell_profiles/index.html" class="btn btn-neutral float-left" title="modules.parameters.cell_profiles" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../features/index.html" class="btn btn-neutral float-right" title="modules.parameters.features" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, OpenBSA Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

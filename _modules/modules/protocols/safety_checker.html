@@ -1,0 +1,1100 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>modules.protocols.safety_checker &mdash; OpenBSA 2.5 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=38d273f4"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html">
+            
+              <img src="../../../_static/OpenLi.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started.html">Getting Started with OpenBSA</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started.html#installation">Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../getting_started.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../getting_started.html#development-setup">Development Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../getting_started.html#ollama-ai-setup-optional">Ollama AI Setup (Optional)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started.html#first-simulation">First Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started.html#directory-structure">Directory Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started.html#configuration">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started.html#next-steps">Next Steps</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../architecture.html">Architecture Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#core-architecture">Core Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#modular-design">Modular Design</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#ui-modules">UI Modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#backend-modules">Backend Modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#callback-system">Callback System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#data-flow">Data Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#caching-strategy">Caching Strategy</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#input-caching">Input Caching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#result-caching">Result Caching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#extensibility">Extensibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#performance-considerations">Performance Considerations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#security">Security</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tutorials/index.html">OpenBSA tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorials/index.html#set-up-and-run-a-cell">Set up and run a cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorials/index.html#set-up-another-simulation">Set up another simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorials/index.html#use-ai-or-troubleshoot-a-run">Use AI or troubleshoot a run</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../development.html">Development Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#development-environment-setup">Development Environment Setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#initial-setup">Initial Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#development-dependencies">Development Dependencies</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#code-style-and-standards">Code Style and Standards</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#python-style-guide">Python Style Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#docstring-standards">Docstring Standards</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#testing">Testing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#test-structure">Test Structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#running-tests">Running Tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#writing-tests">Writing Tests</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#architecture-guidelines">Architecture Guidelines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#module-organization">Module Organization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#callback-organization">Callback Organization</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#adding-new-features">Adding New Features</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#new-geometry-type">1. New Geometry Type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#new-material">2. New Material</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#new-protocol">3. New Protocol</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#performance-optimization">Performance Optimization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#caching-strategies">Caching Strategies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#memory-management">Memory Management</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#documentation-generation">Documentation Generation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#sphinx-setup">Sphinx Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#documentation-workflow">Documentation Workflow</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#debugging">Debugging</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#logging">Logging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#cache-debugging">Cache Debugging</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#release-process">Release Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#version-management">Version Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#pre-release-checklist">Pre-release Checklist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#release-commands">Release Commands</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#contributing-guidelines">Contributing Guidelines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#pull-request-template">Pull Request Template</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Simulation guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../SCIENTIFIC_SCOPE.html">Scientific scope and verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SCOPE.html#differential-dfn-and-impedance">Differential DFN and impedance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SCOPE.html#chemistry-and-initial-state">Chemistry and initial state</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SCOPE.html#protocol-units-and-bounds">Protocol units and bounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SCOPE.html#independent-circuit-reference">Independent circuit reference</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../P2D_PARAMETER_MAP.html">Physical P2D / DFN parameter audit</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../P2D_PARAMETER_MAP.html#wiring-contract">Wiring contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../P2D_PARAMETER_MAP.html#degradation-controls">Degradation controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../P2D_PARAMETER_MAP.html#numerical-verification">Numerical verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../COIN_HALF_CELL.html">Coin half-cell contract</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../COIN_HALF_CELL.html#physical-dimensions-and-mapping">Physical dimensions and mapping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../COIN_HALF_CELL.html#scientific-limits">Scientific limits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../COIN_HALF_CELL.html#verification">Verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html">Modular composite and degradation implementation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#material-and-degradation-matrix">Material and degradation matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#degradation-controls">Degradation controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#research-assumptions-and-limits">Research assumptions and limits</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#equation-coupling">Equation coupling</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#validation-gate-before-release">Validation gate before release</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html">Coupled pack demo implementation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#run-the-demo-through-the-existing-ui">Run the demo through the existing UI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#opt-in-passive-balancing">Opt-in passive balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#opt-in-cell-to-cell-heat-transfer">Opt-in cell-to-cell heat transfer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#opt-in-interconnect-heating">Opt-in interconnect heating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#numerical-formulation">Numerical formulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#electrical-and-thermal-input-meaning">Electrical and thermal input meaning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#dependency-boundary">Dependency boundary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#verification-recorded-2026-10-20">Verification recorded 2026-10-20</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../AI_PROVIDERS_AND_SKILLS.html">AI providers and Markdown simulation skills</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../AI_PROVIDERS_AND_SKILLS.html#connection">Connection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AI_PROVIDERS_AND_SKILLS.html#skills-tools">Skills &amp; tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AI_PROVIDERS_AND_SKILLS.html#verification-and-remaining-gates">Verification and remaining gates</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../AI_PROVIDERS_AND_SKILLS.html#p2d-requests-and-simulation-permission">P2D requests and simulation permission</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../SCIENTIFIC_SKILL_ADOPTION.html">Scientific skill methods adopted without architectural changes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SKILL_ADOPTION.html#adapted-methods">Adapted methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SKILL_ADOPTION.html#environment-compatibility">Environment compatibility</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Workstation and release verification</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html">Local workstation installation and operation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#health-and-job-diagnostics">Health and job diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#backup-restore-and-rollback">Backup, restore and rollback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#local-container">Local container</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#jobs-and-recovery">Jobs and recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#orphan-solution-recovery">Orphan solution recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#verification-and-limitations">Verification and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../WORKSTATION_RELEASE_SCOPE.html">Workstation release qualification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../WORKSTATION_RELEASE_SCOPE.html#stage-0-and-1-verification">Stage 0 and 1 verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../WORKSTATION_RELEASE_SCOPE.html#stage-2-recipe-and-parameter-parity">Stage 2 recipe and parameter parity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../WORKSTATION_RELEASE_SCOPE.html#stage-3-numerical-and-measured-evidence">Stage 3 numerical and measured evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../WORKSTATION_RELEASE_SCOPE.html#stage-4-workstation-verification">Stage 4 workstation verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html">OpenBSA PyBaMM workflow audit and production release plan</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#release-decision">Release decision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#how-selections-reach-pybamm">How selections reach PyBaMM</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#what-a-material-selection-means">What a material selection means</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#modularity-assessment">Modularity assessment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#findings">Findings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#task-plan">Task plan</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#fix-distribution-and-agree-on-the-first-supported-scope">0. Fix distribution and agree on the first supported scope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#repair-experimental-evidence-and-analysis-ui">1. Repair experimental evidence and analysis UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#make-recipe-selection-request-preparation-and-overrides-consistent">2. Make recipe selection, request preparation, and overrides consistent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#qualify-numerics-and-measured-accuracy">3. Qualify numerics and measured accuracy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#qualify-workstation-operations-and-ai">4. Qualify workstation operations and AI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#gate-shared-deployment-separately">5. Gate shared deployment separately</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#release-order-and-sign-off">Release order and sign-off</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#verification-performed-for-this-audit">Verification performed for this audit</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../STAGE_4_WORKSTATION_VERIFICATION.html">Stage 4 workstation verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../STAGE_4_WORKSTATION_VERIFICATION.html#clean-install">Clean install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../STAGE_4_WORKSTATION_VERIFICATION.html#job-recovery">Job recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../STAGE_4_WORKSTATION_VERIFICATION.html#ai-triggered-dfn-runs">AI-triggered DFN runs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../STAGE_4_WORKSTATION_VERIFICATION.html#reproduce">Reproduce</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../EXHIBIT_READINESS.html">Exhibit simulation recipes and release checks</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../EXHIBIT_READINESS.html#loading-a-visitor-demonstration">Loading a visitor demonstration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../EXHIBIT_READINESS.html#defects-corrected">Defects corrected</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../EXHIBIT_READINESS.html#verification-coverage">Verification coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../EXHIBIT_READINESS.html#exhibit-operating-limits">Exhibit operating limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../UI_PERFORMANCE.html">UI compatibility and performance</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../UI_PERFORMANCE.html#data-and-update-boundaries">Data and update boundaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../UI_PERFORMANCE.html#recorded-local-benchmark">Recorded local benchmark</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../UI_PERFORMANCE.html#browser-profile">Browser profile</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../UI_PERFORMANCE.html#practical-limits">Practical limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../DEFAULT_CCCV_PERFORMANCE.html">Default CCCV latency and warning investigation — 2026-10-21</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../DEFAULT_CCCV_PERFORMANCE.html#latency">Latency</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DEFAULT_CCCV_PERFORMANCE.html#why-the-run-completes-with-a-warning">Why the run completes with a warning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DEFAULT_CCCV_PERFORMANCE.html#recommended-implementation-order">Recommended implementation order</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html">Stage 3 DFN benchmark</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#numerical-accuracy">Numerical accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#comparison-with-measured-lg-m50-data">Comparison with measured LG M50 data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#performance">Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#compatibility">Compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#release-decision">Release decision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html">LG M50 DFN v1</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#open-the-profile">Open the profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#calibration-and-numerical-accuracy">Calibration and numerical accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#measured-check-on-held-out-chen-cells">Measured check on held-out Chen cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#independent-stanford-check">Independent Stanford check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#runtime-and-compatibility">Runtime and compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html">LG M50 DFN v2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html#open-a-characterized-cell">Open a characterized cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html#stanford-measurements">Stanford measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html#numerical-settings-and-result-handling">Numerical settings and result handling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html#runtime-and-memory">Runtime and memory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE.html">OpenBSA 0.2.0rc1 Windows engineering qualification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE.html#windows-artifact">Windows artifact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE.html#measured-acceptance">Measured acceptance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE.html#workstation-acceptance">Workstation acceptance</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html">LG M50 v2 CCCV charge assessment at 25 °C</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#wheel-and-measurements">Wheel and measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#results">Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#reproduce-the-assessment">Reproduce the assessment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#rc2-requalification-at-25-c">0.2.0rc2 requalification at 25 C</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE_RC3.html">OpenBSA 0.2.0rc3 Windows workstation verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE_RC3.html#artifact-and-accuracy">Artifact and accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE_RC3.html#performance">Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE_RC3.html#browser-and-recovery">Browser and recovery</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html">OpenBSA 0.2.0 Windows production release</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#install-the-windows-verified-wheel">Install the Windows-verified wheel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#upgrade-and-rollback">Upgrade and rollback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#release-verification">Release verification</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#verified-on-the-final-wheel">Verified on the final wheel</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../README.html">OpenBSA Documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#documentation-overview">📚 Documentation Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#quick-generation">🚀 Quick Generation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#option-1-automated-script-recommended">Option 1: Automated Script (Recommended)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#option-2-manual-sphinx-build">Option 2: Manual Sphinx Build</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#current-coverage">📊 Current Coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#documentation-structure">📖 Documentation Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#available-formats">🌐 Available Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#documentation-types">🔧 Documentation Types</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#sphinx-autoapi-current">1. <strong>Sphinx + AutoAPI</strong> (Current)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#alternative-options">2. <strong>Alternative Options</strong></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#deployment-options">🚀 Deployment Options</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#github-pages-automated">GitHub Pages (Automated)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#local-development">Local Development</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#docker-deployment">Docker Deployment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#writing-documentation">📝 Writing Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#docstring-style-google-format">Docstring Style (Google Format)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#markdown-files">Markdown Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#tutorial-structure">Tutorial Structure</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#maintenance">🛠️ Maintenance</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#regular-updates">Regular Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#quality-checks">Quality Checks</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#contributing-to-documentation">🤝 Contributing to Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#documentation-guidelines">Documentation Guidelines</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#getting-help">📞 Getting Help</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/index.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/modules/index.html">modules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/modules/index.html#submodules">Submodules</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ai_chat/index.html">modules.ai_chat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/cache_manager/index.html">modules.cache_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/callbacks/index.html">modules.callbacks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/catalog/index.html">modules.catalog</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/composition/index.html">modules.composition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/core/index.html">modules.core</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/demo_presets/index.html">modules.demo_presets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/geometry/index.html">modules.geometry</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/job_events/index.html">modules.job_events</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/job_manager/index.html">modules.job_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/job_worker/index.html">modules.job_worker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/log/index.html">modules.log</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/models/index.html">modules.models</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/parameters/index.html">modules.parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/persistence_schema/index.html">modules.persistence_schema</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/protocols/index.html">modules.protocols</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/result_contract/index.html">modules.result_contract</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/result_transport/index.html">modules.result_transport</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/results/index.html">modules.results</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/scientific_scope/index.html">modules.scientific_scope</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/session_state/index.html">modules.session_state</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/sim_manager/index.html">modules.sim_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulation_button/index.html">modules.simulation_button</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/validation/index.html">modules.validation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/visualizations/index.html">modules.visualizations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/workstation_health/index.html">modules.workstation_health</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">OpenBSA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">modules.protocols.safety_checker</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for modules.protocols.safety_checker</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/env python3</span>
+<span class="sd">"""</span>
+<span class="sd">Protocol Safety Checker for OpenBSA App</span>
+<span class="sd">Implements comprehensive safety validation algorithms for battery protocols</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Tuple</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+
+
+<div class="viewcode-block" id="SafetyLevel">
+<a class="viewcode-back" href="../../../api/modules/protocols/safety_checker/index.html#modules.protocols.safety_checker.SafetyLevel">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SafetyLevel</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Safety levels for protocol validation"""</span>
+<div class="viewcode-block" id="SafetyLevel.CRITICAL">
+<a class="viewcode-back" href="../../../api/modules/protocols/safety_checker/index.html#modules.protocols.safety_checker.SafetyLevel.CRITICAL">[docs]</a>
+    <span class="n">CRITICAL</span> <span class="o">=</span> <span class="s2">"critical"</span>    <span class="c1"># Unsafe - may cause damage or hazards</span></div>
+
+<div class="viewcode-block" id="SafetyLevel.WARNING">
+<a class="viewcode-back" href="../../../api/modules/protocols/safety_checker/index.html#modules.protocols.safety_checker.SafetyLevel.WARNING">[docs]</a>
+    <span class="n">WARNING</span> <span class="o">=</span> <span class="s2">"warning"</span>      <span class="c1"># Suboptimal - may reduce performance/life</span></div>
+
+<div class="viewcode-block" id="SafetyLevel.CAUTION">
+<a class="viewcode-back" href="../../../api/modules/protocols/safety_checker/index.html#modules.protocols.safety_checker.SafetyLevel.CAUTION">[docs]</a>
+    <span class="n">CAUTION</span> <span class="o">=</span> <span class="s2">"caution"</span>      <span class="c1"># Borderline - monitor closely</span></div>
+
+<div class="viewcode-block" id="SafetyLevel.GOOD">
+<a class="viewcode-back" href="../../../api/modules/protocols/safety_checker/index.html#modules.protocols.safety_checker.SafetyLevel.GOOD">[docs]</a>
+    <span class="n">GOOD</span> <span class="o">=</span> <span class="s2">"good"</span>           <span class="c1"># Within safe operating limits</span></div>
+
+<div class="viewcode-block" id="SafetyLevel.OPTIMAL">
+<a class="viewcode-back" href="../../../api/modules/protocols/safety_checker/index.html#modules.protocols.safety_checker.SafetyLevel.OPTIMAL">[docs]</a>
+    <span class="n">OPTIMAL</span> <span class="o">=</span> <span class="s2">"optimal"</span>     <span class="c1"># Best practice parameters</span></div>
+</div>
+
+
+
+<span class="nd">@dataclass</span>
+<div class="viewcode-block" id="SafetyCheck">
+<a class="viewcode-back" href="../../../api/modules/protocols/safety_checker/index.html#modules.protocols.safety_checker.SafetyCheck">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SafetyCheck</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Individual safety check result"""</span>
+<div class="viewcode-block" id="SafetyCheck.parameter">
+<a class="viewcode-back" href="../../../api/modules/protocols/safety_checker/index.html#modules.protocols.safety_checker.SafetyCheck.parameter">[docs]</a>
+    <span class="n">parameter</span><span class="p">:</span> <span class="nb">str</span></div>
+
+<div class="viewcode-block" id="SafetyCheck.level">
+<a class="viewcode-back" href="../../../api/modules/protocols/safety_checker/index.html#modules.protocols.safety_checker.SafetyCheck.level">[docs]</a>
+    <span class="n">level</span><span class="p">:</span> <span class="n">SafetyLevel</span></div>
+
+<div class="viewcode-block" id="SafetyCheck.message">
+<a class="viewcode-back" href="../../../api/modules/protocols/safety_checker/index.html#modules.protocols.safety_checker.SafetyCheck.message">[docs]</a>
+    <span class="n">message</span><span class="p">:</span> <span class="nb">str</span></div>
+
+<div class="viewcode-block" id="SafetyCheck.value">
+<a class="viewcode-back" href="../../../api/modules/protocols/safety_checker/index.html#modules.protocols.safety_checker.SafetyCheck.value">[docs]</a>
+    <span class="n">value</span><span class="p">:</span> <span class="n">Any</span></div>
+
+<div class="viewcode-block" id="SafetyCheck.limit">
+<a class="viewcode-back" href="../../../api/modules/protocols/safety_checker/index.html#modules.protocols.safety_checker.SafetyCheck.limit">[docs]</a>
+    <span class="n">limit</span><span class="p">:</span> <span class="n">Any</span></div>
+
+<div class="viewcode-block" id="SafetyCheck.recommendation">
+<a class="viewcode-back" href="../../../api/modules/protocols/safety_checker/index.html#modules.protocols.safety_checker.SafetyCheck.recommendation">[docs]</a>
+    <span class="n">recommendation</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="ProtocolSafetyChecker">
+<a class="viewcode-back" href="../../../api/modules/protocols/safety_checker/index.html#modules.protocols.safety_checker.ProtocolSafetyChecker">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ProtocolSafetyChecker</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Comprehensive protocol safety validation"""</span>
+    
+    <span class="c1"># Industry standard safety limits for Li-ion batteries</span>
+<div class="viewcode-block" id="ProtocolSafetyChecker.TEMPERATURE_LIMITS">
+<a class="viewcode-back" href="../../../api/modules/protocols/safety_checker/index.html#modules.protocols.safety_checker.ProtocolSafetyChecker.TEMPERATURE_LIMITS">[docs]</a>
+    <span class="n">TEMPERATURE_LIMITS</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s1">'min_critical'</span><span class="p">:</span> <span class="o">-</span><span class="mf">20.0</span><span class="p">,</span>    <span class="c1"># Below this: electrolyte may freeze</span>
+        <span class="s1">'min_warning'</span><span class="p">:</span> <span class="o">-</span><span class="mf">10.0</span><span class="p">,</span>     <span class="c1"># Cold temperature effects</span>
+        <span class="s1">'min_optimal'</span><span class="p">:</span> <span class="mf">15.0</span><span class="p">,</span>      <span class="c1"># Lower bound of optimal range</span>
+        <span class="s1">'max_optimal'</span><span class="p">:</span> <span class="mf">25.0</span><span class="p">,</span>      <span class="c1"># Upper bound of optimal range  </span>
+        <span class="s1">'max_warning'</span><span class="p">:</span> <span class="mf">45.0</span><span class="p">,</span>      <span class="c1"># Accelerated aging begins</span>
+        <span class="s1">'max_critical'</span><span class="p">:</span> <span class="mf">60.0</span>      <span class="c1"># Thermal runaway risk</span>
+    <span class="p">}</span></div>
+
+    
+<div class="viewcode-block" id="ProtocolSafetyChecker.VOLTAGE_LIMITS">
+<a class="viewcode-back" href="../../../api/modules/protocols/safety_checker/index.html#modules.protocols.safety_checker.ProtocolSafetyChecker.VOLTAGE_LIMITS">[docs]</a>
+    <span class="n">VOLTAGE_LIMITS</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s1">'discharge_critical'</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">,</span>    <span class="c1"># Copper dissolution risk</span>
+        <span class="s1">'discharge_warning'</span><span class="p">:</span> <span class="mf">2.5</span><span class="p">,</span>     <span class="c1"># Deep discharge effects</span>
+        <span class="s1">'discharge_optimal_min'</span><span class="p">:</span> <span class="mf">2.8</span><span class="p">,</span> <span class="c1"># Optimal lower bound</span>
+        <span class="s1">'charge_optimal_max'</span><span class="p">:</span> <span class="mf">4.1</span><span class="p">,</span>    <span class="c1"># Optimal upper bound  </span>
+        <span class="s1">'charge_warning'</span><span class="p">:</span> <span class="mf">4.2</span><span class="p">,</span>        <span class="c1"># Standard maximum</span>
+        <span class="s1">'charge_critical'</span><span class="p">:</span> <span class="mf">4.3</span>        <span class="c1"># Electrolyte decomposition</span>
+    <span class="p">}</span></div>
+
+    
+<div class="viewcode-block" id="ProtocolSafetyChecker.CURRENT_LIMITS">
+<a class="viewcode-back" href="../../../api/modules/protocols/safety_checker/index.html#modules.protocols.safety_checker.ProtocolSafetyChecker.CURRENT_LIMITS">[docs]</a>
+    <span class="n">CURRENT_LIMITS</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s1">'charge_optimal'</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>        <span class="c1"># 1C optimal charging</span>
+        <span class="s1">'charge_warning'</span><span class="p">:</span> <span class="mf">1.5</span><span class="p">,</span>        <span class="c1"># Fast charging territory</span>
+        <span class="s1">'charge_critical'</span><span class="p">:</span> <span class="mf">3.0</span><span class="p">,</span>       <span class="c1"># Lithium plating risk</span>
+        <span class="s1">'discharge_optimal'</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>     <span class="c1"># 1C optimal discharge</span>
+        <span class="s1">'discharge_warning'</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">,</span>     <span class="c1"># High rate discharge</span>
+        <span class="s1">'discharge_critical'</span><span class="p">:</span> <span class="mf">5.0</span>     <span class="c1"># Overheating risk</span>
+    <span class="p">}</span></div>
+
+    
+    <span class="nd">@classmethod</span>
+<div class="viewcode-block" id="ProtocolSafetyChecker.check_protocol_safety">
+<a class="viewcode-back" href="../../../api/modules/protocols/safety_checker/index.html#modules.protocols.safety_checker.ProtocolSafetyChecker.check_protocol_safety">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">check_protocol_safety</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">**</span><span class="n">parameters</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">SafetyCheck</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Perform comprehensive safety check on protocol parameters</span>
+<span class="sd">        </span>
+<span class="sd">        Args:</span>
+<span class="sd">            **parameters: Protocol parameters (temperature, voltage, current, etc.)</span>
+<span class="sd">            </span>
+<span class="sd">        Returns:</span>
+<span class="sd">            List of SafetyCheck results</span>
+<span class="sd">        """</span>
+        <span class="n">checks</span> <span class="o">=</span> <span class="p">[]</span>
+        
+        <span class="c1"># Extract parameters</span>
+        <span class="n">temperature</span> <span class="o">=</span> <span class="n">parameters</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'ambient_temperature'</span><span class="p">)</span>
+        <span class="n">charge_voltage</span> <span class="o">=</span> <span class="n">parameters</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'max_voltage'</span><span class="p">)</span> <span class="ow">or</span> <span class="n">parameters</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'charge_voltage'</span><span class="p">)</span>
+        <span class="n">discharge_voltage</span> <span class="o">=</span> <span class="n">parameters</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'min_voltage'</span><span class="p">)</span> <span class="ow">or</span> <span class="n">parameters</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'discharge_voltage'</span><span class="p">)</span>
+        <span class="n">charge_current</span> <span class="o">=</span> <span class="n">parameters</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'charge_current'</span><span class="p">)</span>
+        <span class="n">discharge_current</span> <span class="o">=</span> <span class="n">parameters</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'discharge_current'</span><span class="p">)</span>
+        <span class="n">num_cycles</span> <span class="o">=</span> <span class="n">parameters</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'num_cycles'</span><span class="p">)</span>
+        
+        <span class="c1"># Temperature safety checks</span>
+        <span class="k">if</span> <span class="n">temperature</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">checks</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">_check_temperature_safety</span><span class="p">(</span><span class="n">temperature</span><span class="p">))</span>
+        
+        <span class="c1"># Voltage safety checks</span>
+        <span class="k">if</span> <span class="n">charge_voltage</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">checks</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">_check_charge_voltage_safety</span><span class="p">(</span><span class="n">charge_voltage</span><span class="p">))</span>
+            
+        <span class="k">if</span> <span class="n">discharge_voltage</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">checks</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">_check_discharge_voltage_safety</span><span class="p">(</span><span class="n">discharge_voltage</span><span class="p">))</span>
+            
+        <span class="c1"># Voltage window check</span>
+        <span class="k">if</span> <span class="n">charge_voltage</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">discharge_voltage</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">checks</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">_check_voltage_window_safety</span><span class="p">(</span><span class="n">charge_voltage</span><span class="p">,</span> <span class="n">discharge_voltage</span><span class="p">))</span>
+        
+        <span class="c1"># Current safety checks</span>
+        <span class="k">if</span> <span class="n">charge_current</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">checks</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">_check_charge_current_safety</span><span class="p">(</span><span class="n">charge_current</span><span class="p">))</span>
+            
+        <span class="k">if</span> <span class="n">discharge_current</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">checks</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">_check_discharge_current_safety</span><span class="p">(</span><span class="n">discharge_current</span><span class="p">))</span>
+        
+        <span class="c1"># Cycling safety checks</span>
+        <span class="k">if</span> <span class="n">num_cycles</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">checks</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">_check_cycling_safety</span><span class="p">(</span><span class="n">num_cycles</span><span class="p">))</span>
+        
+        <span class="c1"># Cross-parameter safety checks</span>
+        <span class="n">checks</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">_check_combined_safety</span><span class="p">(</span><span class="n">temperature</span><span class="p">,</span> <span class="n">charge_voltage</span><span class="p">,</span> <span class="n">charge_current</span><span class="p">))</span>
+        
+        <span class="k">return</span> <span class="n">checks</span></div>
+
+    
+    <span class="nd">@classmethod</span>
+<div class="viewcode-block" id="ProtocolSafetyChecker._check_temperature_safety">
+<a class="viewcode-back" href="../../../api/modules/protocols/safety_checker/index.html#modules.protocols.safety_checker.ProtocolSafetyChecker._check_temperature_safety">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_temperature_safety</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">temperature</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">SafetyCheck</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Check temperature safety"""</span>
+        <span class="n">checks</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">limits</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">TEMPERATURE_LIMITS</span>
+        
+        <span class="k">if</span> <span class="n">temperature</span> <span class="o">&lt;</span> <span class="n">limits</span><span class="p">[</span><span class="s1">'min_critical'</span><span class="p">]:</span>
+            <span class="n">checks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SafetyCheck</span><span class="p">(</span>
+                <span class="n">parameter</span><span class="o">=</span><span class="s2">"Temperature"</span><span class="p">,</span>
+                <span class="n">level</span><span class="o">=</span><span class="n">SafetyLevel</span><span class="o">.</span><span class="n">CRITICAL</span><span class="p">,</span>
+                <span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Temperature </span><span class="si">{</span><span class="n">temperature</span><span class="si">}</span><span class="s2">°C is critically low"</span><span class="p">,</span>
+                <span class="n">value</span><span class="o">=</span><span class="n">temperature</span><span class="p">,</span>
+                <span class="n">limit</span><span class="o">=</span><span class="n">limits</span><span class="p">[</span><span class="s1">'min_critical'</span><span class="p">],</span>
+                <span class="n">recommendation</span><span class="o">=</span><span class="s2">"Risk of electrolyte freezing and permanent damage. Increase temperature above -10°C."</span>
+            <span class="p">))</span>
+        <span class="k">elif</span> <span class="n">temperature</span> <span class="o">&lt;</span> <span class="n">limits</span><span class="p">[</span><span class="s1">'min_warning'</span><span class="p">]:</span>
+            <span class="n">checks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SafetyCheck</span><span class="p">(</span>
+                <span class="n">parameter</span><span class="o">=</span><span class="s2">"Temperature"</span><span class="p">,</span>
+                <span class="n">level</span><span class="o">=</span><span class="n">SafetyLevel</span><span class="o">.</span><span class="n">WARNING</span><span class="p">,</span>
+                <span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Temperature </span><span class="si">{</span><span class="n">temperature</span><span class="si">}</span><span class="s2">°C is very low"</span><span class="p">,</span>
+                <span class="n">value</span><span class="o">=</span><span class="n">temperature</span><span class="p">,</span>
+                <span class="n">limit</span><span class="o">=</span><span class="n">limits</span><span class="p">[</span><span class="s1">'min_warning'</span><span class="p">],</span>
+                <span class="n">recommendation</span><span class="o">=</span><span class="s2">"Low temperature reduces ion mobility and capacity. Consider 15-25°C for optimal performance."</span>
+            <span class="p">))</span>
+        <span class="k">elif</span> <span class="n">temperature</span> <span class="o">&gt;</span> <span class="n">limits</span><span class="p">[</span><span class="s1">'max_critical'</span><span class="p">]:</span>
+            <span class="n">checks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SafetyCheck</span><span class="p">(</span>
+                <span class="n">parameter</span><span class="o">=</span><span class="s2">"Temperature"</span><span class="p">,</span>
+                <span class="n">level</span><span class="o">=</span><span class="n">SafetyLevel</span><span class="o">.</span><span class="n">CRITICAL</span><span class="p">,</span>
+                <span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Temperature </span><span class="si">{</span><span class="n">temperature</span><span class="si">}</span><span class="s2">°C is critically high"</span><span class="p">,</span>
+                <span class="n">value</span><span class="o">=</span><span class="n">temperature</span><span class="p">,</span>
+                <span class="n">limit</span><span class="o">=</span><span class="n">limits</span><span class="p">[</span><span class="s1">'max_critical'</span><span class="p">],</span>
+                <span class="n">recommendation</span><span class="o">=</span><span class="s2">"Risk of thermal runaway and fire hazard. Reduce temperature below 45°C immediately."</span>
+            <span class="p">))</span>
+        <span class="k">elif</span> <span class="n">temperature</span> <span class="o">&gt;</span> <span class="n">limits</span><span class="p">[</span><span class="s1">'max_warning'</span><span class="p">]:</span>
+            <span class="n">checks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SafetyCheck</span><span class="p">(</span>
+                <span class="n">parameter</span><span class="o">=</span><span class="s2">"Temperature"</span><span class="p">,</span>
+                <span class="n">level</span><span class="o">=</span><span class="n">SafetyLevel</span><span class="o">.</span><span class="n">WARNING</span><span class="p">,</span>
+                <span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Temperature </span><span class="si">{</span><span class="n">temperature</span><span class="si">}</span><span class="s2">°C accelerates aging"</span><span class="p">,</span>
+                <span class="n">value</span><span class="o">=</span><span class="n">temperature</span><span class="p">,</span>
+                <span class="n">limit</span><span class="o">=</span><span class="n">limits</span><span class="p">[</span><span class="s1">'max_warning'</span><span class="p">],</span>
+                <span class="n">recommendation</span><span class="o">=</span><span class="s2">"High temperature reduces cycle life. Consider 15-25°C for optimal longevity."</span>
+            <span class="p">))</span>
+        <span class="k">elif</span> <span class="n">limits</span><span class="p">[</span><span class="s1">'min_optimal'</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">temperature</span> <span class="o">&lt;=</span> <span class="n">limits</span><span class="p">[</span><span class="s1">'max_optimal'</span><span class="p">]:</span>
+            <span class="n">checks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SafetyCheck</span><span class="p">(</span>
+                <span class="n">parameter</span><span class="o">=</span><span class="s2">"Temperature"</span><span class="p">,</span>
+                <span class="n">level</span><span class="o">=</span><span class="n">SafetyLevel</span><span class="o">.</span><span class="n">OPTIMAL</span><span class="p">,</span>
+                <span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Temperature </span><span class="si">{</span><span class="n">temperature</span><span class="si">}</span><span class="s2">°C is optimal"</span><span class="p">,</span>
+                <span class="n">value</span><span class="o">=</span><span class="n">temperature</span><span class="p">,</span>
+                <span class="n">limit</span><span class="o">=</span><span class="s2">"15-25°C"</span><span class="p">,</span>
+                <span class="n">recommendation</span><span class="o">=</span><span class="s2">"Excellent temperature range for battery performance and longevity."</span>
+            <span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">checks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SafetyCheck</span><span class="p">(</span>
+                <span class="n">parameter</span><span class="o">=</span><span class="s2">"Temperature"</span><span class="p">,</span>
+                <span class="n">level</span><span class="o">=</span><span class="n">SafetyLevel</span><span class="o">.</span><span class="n">GOOD</span><span class="p">,</span>
+                <span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Temperature </span><span class="si">{</span><span class="n">temperature</span><span class="si">}</span><span class="s2">°C is acceptable"</span><span class="p">,</span>
+                <span class="n">value</span><span class="o">=</span><span class="n">temperature</span><span class="p">,</span>
+                <span class="n">limit</span><span class="o">=</span><span class="s2">"15-25°C"</span><span class="p">,</span>
+                <span class="n">recommendation</span><span class="o">=</span><span class="s2">"Consider 15-25°C for optimal performance."</span>
+            <span class="p">))</span>
+        
+        <span class="k">return</span> <span class="n">checks</span></div>
+
+    
+    <span class="nd">@classmethod</span>
+<div class="viewcode-block" id="ProtocolSafetyChecker._check_charge_voltage_safety">
+<a class="viewcode-back" href="../../../api/modules/protocols/safety_checker/index.html#modules.protocols.safety_checker.ProtocolSafetyChecker._check_charge_voltage_safety">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_charge_voltage_safety</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">voltage</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">SafetyCheck</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Check charge voltage safety"""</span>
+        <span class="n">checks</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">limits</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">VOLTAGE_LIMITS</span>
+        
+        <span class="k">if</span> <span class="n">voltage</span> <span class="o">&gt;</span> <span class="n">limits</span><span class="p">[</span><span class="s1">'charge_critical'</span><span class="p">]:</span>
+            <span class="n">checks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SafetyCheck</span><span class="p">(</span>
+                <span class="n">parameter</span><span class="o">=</span><span class="s2">"Charge Voltage"</span><span class="p">,</span>
+                <span class="n">level</span><span class="o">=</span><span class="n">SafetyLevel</span><span class="o">.</span><span class="n">CRITICAL</span><span class="p">,</span>
+                <span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Charge voltage </span><span class="si">{</span><span class="n">voltage</span><span class="si">}</span><span class="s2">V exceeds safe limit"</span><span class="p">,</span>
+                <span class="n">value</span><span class="o">=</span><span class="n">voltage</span><span class="p">,</span>
+                <span class="n">limit</span><span class="o">=</span><span class="n">limits</span><span class="p">[</span><span class="s1">'charge_critical'</span><span class="p">],</span>
+                <span class="n">recommendation</span><span class="o">=</span><span class="s2">"Risk of electrolyte decomposition and gas evolution. Reduce below 4.2V."</span>
+            <span class="p">))</span>
+        <span class="k">elif</span> <span class="n">voltage</span> <span class="o">&gt;</span> <span class="n">limits</span><span class="p">[</span><span class="s1">'charge_warning'</span><span class="p">]:</span>
+            <span class="n">checks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SafetyCheck</span><span class="p">(</span>
+                <span class="n">parameter</span><span class="o">=</span><span class="s2">"Charge Voltage"</span><span class="p">,</span>
+                <span class="n">level</span><span class="o">=</span><span class="n">SafetyLevel</span><span class="o">.</span><span class="n">WARNING</span><span class="p">,</span>
+                <span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Charge voltage </span><span class="si">{</span><span class="n">voltage</span><span class="si">}</span><span class="s2">V may reduce cycle life"</span><span class="p">,</span>
+                <span class="n">value</span><span class="o">=</span><span class="n">voltage</span><span class="p">,</span>
+                <span class="n">limit</span><span class="o">=</span><span class="n">limits</span><span class="p">[</span><span class="s1">'charge_warning'</span><span class="p">],</span>
+                <span class="n">recommendation</span><span class="o">=</span><span class="s2">"Consider 4.0-4.1V for better longevity while maintaining good capacity."</span>
+            <span class="p">))</span>
+        <span class="k">elif</span> <span class="n">voltage</span> <span class="o">&lt;=</span> <span class="n">limits</span><span class="p">[</span><span class="s1">'charge_optimal_max'</span><span class="p">]:</span>
+            <span class="n">checks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SafetyCheck</span><span class="p">(</span>
+                <span class="n">parameter</span><span class="o">=</span><span class="s2">"Charge Voltage"</span><span class="p">,</span>
+                <span class="n">level</span><span class="o">=</span><span class="n">SafetyLevel</span><span class="o">.</span><span class="n">OPTIMAL</span><span class="p">,</span>
+                <span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Charge voltage </span><span class="si">{</span><span class="n">voltage</span><span class="si">}</span><span class="s2">V is optimal"</span><span class="p">,</span>
+                <span class="n">value</span><span class="o">=</span><span class="n">voltage</span><span class="p">,</span>
+                <span class="n">limit</span><span class="o">=</span><span class="s2">"≤4.1V"</span><span class="p">,</span>
+                <span class="n">recommendation</span><span class="o">=</span><span class="s2">"Excellent voltage for balancing capacity and cycle life."</span>
+            <span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">checks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SafetyCheck</span><span class="p">(</span>
+                <span class="n">parameter</span><span class="o">=</span><span class="s2">"Charge Voltage"</span><span class="p">,</span>
+                <span class="n">level</span><span class="o">=</span><span class="n">SafetyLevel</span><span class="o">.</span><span class="n">GOOD</span><span class="p">,</span>
+                <span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Charge voltage </span><span class="si">{</span><span class="n">voltage</span><span class="si">}</span><span class="s2">V is acceptable"</span><span class="p">,</span>
+                <span class="n">value</span><span class="o">=</span><span class="n">voltage</span><span class="p">,</span>
+                <span class="n">limit</span><span class="o">=</span><span class="s2">"≤4.2V"</span><span class="p">,</span>
+                <span class="n">recommendation</span><span class="o">=</span><span class="s2">"Standard charging voltage. Consider 4.0-4.1V for extended life."</span>
+            <span class="p">))</span>
+        
+        <span class="k">return</span> <span class="n">checks</span></div>
+
+    
+    <span class="nd">@classmethod</span>
+<div class="viewcode-block" id="ProtocolSafetyChecker._check_discharge_voltage_safety">
+<a class="viewcode-back" href="../../../api/modules/protocols/safety_checker/index.html#modules.protocols.safety_checker.ProtocolSafetyChecker._check_discharge_voltage_safety">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_discharge_voltage_safety</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">voltage</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">SafetyCheck</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Check discharge voltage safety"""</span>
+        <span class="n">checks</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">limits</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">VOLTAGE_LIMITS</span>
+        
+        <span class="k">if</span> <span class="n">voltage</span> <span class="o">&lt;</span> <span class="n">limits</span><span class="p">[</span><span class="s1">'discharge_critical'</span><span class="p">]:</span>
+            <span class="n">checks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SafetyCheck</span><span class="p">(</span>
+                <span class="n">parameter</span><span class="o">=</span><span class="s2">"Discharge Voltage"</span><span class="p">,</span>
+                <span class="n">level</span><span class="o">=</span><span class="n">SafetyLevel</span><span class="o">.</span><span class="n">CRITICAL</span><span class="p">,</span>
+                <span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Discharge voltage </span><span class="si">{</span><span class="n">voltage</span><span class="si">}</span><span class="s2">V is critically low"</span><span class="p">,</span>
+                <span class="n">value</span><span class="o">=</span><span class="n">voltage</span><span class="p">,</span>
+                <span class="n">limit</span><span class="o">=</span><span class="n">limits</span><span class="p">[</span><span class="s1">'discharge_critical'</span><span class="p">],</span>
+                <span class="n">recommendation</span><span class="o">=</span><span class="s2">"Risk of copper dissolution from current collector. Increase above 2.5V."</span>
+            <span class="p">))</span>
+        <span class="k">elif</span> <span class="n">voltage</span> <span class="o">&lt;</span> <span class="n">limits</span><span class="p">[</span><span class="s1">'discharge_warning'</span><span class="p">]:</span>
+            <span class="n">checks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SafetyCheck</span><span class="p">(</span>
+                <span class="n">parameter</span><span class="o">=</span><span class="s2">"Discharge Voltage"</span><span class="p">,</span>
+                <span class="n">level</span><span class="o">=</span><span class="n">SafetyLevel</span><span class="o">.</span><span class="n">WARNING</span><span class="p">,</span>
+                <span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Discharge voltage </span><span class="si">{</span><span class="n">voltage</span><span class="si">}</span><span class="s2">V causes deep discharge"</span><span class="p">,</span>
+                <span class="n">value</span><span class="o">=</span><span class="n">voltage</span><span class="p">,</span>
+                <span class="n">limit</span><span class="o">=</span><span class="n">limits</span><span class="p">[</span><span class="s1">'discharge_warning'</span><span class="p">],</span>
+                <span class="n">recommendation</span><span class="o">=</span><span class="s2">"Deep discharge reduces capacity retention. Consider 2.8-3.0V cutoff."</span>
+            <span class="p">))</span>
+        <span class="k">elif</span> <span class="n">voltage</span> <span class="o">&gt;=</span> <span class="n">limits</span><span class="p">[</span><span class="s1">'discharge_optimal_min'</span><span class="p">]:</span>
+            <span class="n">checks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SafetyCheck</span><span class="p">(</span>
+                <span class="n">parameter</span><span class="o">=</span><span class="s2">"Discharge Voltage"</span><span class="p">,</span>
+                <span class="n">level</span><span class="o">=</span><span class="n">SafetyLevel</span><span class="o">.</span><span class="n">OPTIMAL</span><span class="p">,</span>
+                <span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Discharge voltage </span><span class="si">{</span><span class="n">voltage</span><span class="si">}</span><span class="s2">V is optimal"</span><span class="p">,</span>
+                <span class="n">value</span><span class="o">=</span><span class="n">voltage</span><span class="p">,</span>
+                <span class="n">limit</span><span class="o">=</span><span class="s2">"≥2.8V"</span><span class="p">,</span>
+                <span class="n">recommendation</span><span class="o">=</span><span class="s2">"Good cutoff voltage for capacity utilization and battery health."</span>
+            <span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">checks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SafetyCheck</span><span class="p">(</span>
+                <span class="n">parameter</span><span class="o">=</span><span class="s2">"Discharge Voltage"</span><span class="p">,</span>
+                <span class="n">level</span><span class="o">=</span><span class="n">SafetyLevel</span><span class="o">.</span><span class="n">GOOD</span><span class="p">,</span>
+                <span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Discharge voltage </span><span class="si">{</span><span class="n">voltage</span><span class="si">}</span><span class="s2">V is acceptable"</span><span class="p">,</span>
+                <span class="n">value</span><span class="o">=</span><span class="n">voltage</span><span class="p">,</span>
+                <span class="n">limit</span><span class="o">=</span><span class="s2">"≥2.5V"</span><span class="p">,</span>
+                <span class="n">recommendation</span><span class="o">=</span><span class="s2">"Consider 2.8-3.0V for better capacity retention."</span>
+            <span class="p">))</span>
+        
+        <span class="k">return</span> <span class="n">checks</span></div>
+
+    
+    <span class="nd">@classmethod</span>
+<div class="viewcode-block" id="ProtocolSafetyChecker._check_voltage_window_safety">
+<a class="viewcode-back" href="../../../api/modules/protocols/safety_checker/index.html#modules.protocols.safety_checker.ProtocolSafetyChecker._check_voltage_window_safety">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_voltage_window_safety</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">charge_v</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">discharge_v</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">SafetyCheck</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Check voltage window safety"""</span>
+        <span class="n">checks</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">window</span> <span class="o">=</span> <span class="n">charge_v</span> <span class="o">-</span> <span class="n">discharge_v</span>
+        
+        <span class="k">if</span> <span class="n">window</span> <span class="o">&lt;</span> <span class="mf">1.0</span><span class="p">:</span>
+            <span class="n">checks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SafetyCheck</span><span class="p">(</span>
+                <span class="n">parameter</span><span class="o">=</span><span class="s2">"Voltage Window"</span><span class="p">,</span>
+                <span class="n">level</span><span class="o">=</span><span class="n">SafetyLevel</span><span class="o">.</span><span class="n">WARNING</span><span class="p">,</span>
+                <span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Voltage window </span><span class="si">{</span><span class="n">window</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">V is narrow"</span><span class="p">,</span>
+                <span class="n">value</span><span class="o">=</span><span class="n">window</span><span class="p">,</span>
+                <span class="n">limit</span><span class="o">=</span><span class="s2">"≥1.2V"</span><span class="p">,</span>
+                <span class="n">recommendation</span><span class="o">=</span><span class="s2">"Narrow window limits capacity utilization. Consider wider range."</span>
+            <span class="p">))</span>
+        <span class="k">elif</span> <span class="n">window</span> <span class="o">&gt;</span> <span class="mf">2.0</span><span class="p">:</span>
+            <span class="n">checks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SafetyCheck</span><span class="p">(</span>
+                <span class="n">parameter</span><span class="o">=</span><span class="s2">"Voltage Window"</span><span class="p">,</span>
+                <span class="n">level</span><span class="o">=</span><span class="n">SafetyLevel</span><span class="o">.</span><span class="n">WARNING</span><span class="p">,</span>
+                <span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Voltage window </span><span class="si">{</span><span class="n">window</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">V is very wide"</span><span class="p">,</span>
+                <span class="n">value</span><span class="o">=</span><span class="n">window</span><span class="p">,</span>
+                <span class="n">limit</span><span class="o">=</span><span class="s2">"≤1.8V"</span><span class="p">,</span>
+                <span class="n">recommendation</span><span class="o">=</span><span class="s2">"Very wide window may stress battery. Consider narrower range."</span>
+            <span class="p">))</span>
+        <span class="k">elif</span> <span class="mf">1.4</span> <span class="o">&lt;=</span> <span class="n">window</span> <span class="o">&lt;=</span> <span class="mf">1.7</span><span class="p">:</span>
+            <span class="n">checks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SafetyCheck</span><span class="p">(</span>
+                <span class="n">parameter</span><span class="o">=</span><span class="s2">"Voltage Window"</span><span class="p">,</span>
+                <span class="n">level</span><span class="o">=</span><span class="n">SafetyLevel</span><span class="o">.</span><span class="n">OPTIMAL</span><span class="p">,</span>
+                <span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Voltage window </span><span class="si">{</span><span class="n">window</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">V is optimal"</span><span class="p">,</span>
+                <span class="n">value</span><span class="o">=</span><span class="n">window</span><span class="p">,</span>
+                <span class="n">limit</span><span class="o">=</span><span class="s2">"1.4-1.7V"</span><span class="p">,</span>
+                <span class="n">recommendation</span><span class="o">=</span><span class="s2">"Excellent balance of capacity utilization and battery health."</span>
+            <span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">checks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SafetyCheck</span><span class="p">(</span>
+                <span class="n">parameter</span><span class="o">=</span><span class="s2">"Voltage Window"</span><span class="p">,</span>
+                <span class="n">level</span><span class="o">=</span><span class="n">SafetyLevel</span><span class="o">.</span><span class="n">GOOD</span><span class="p">,</span>
+                <span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Voltage window </span><span class="si">{</span><span class="n">window</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">V is acceptable"</span><span class="p">,</span>
+                <span class="n">value</span><span class="o">=</span><span class="n">window</span><span class="p">,</span>
+                <span class="n">limit</span><span class="o">=</span><span class="s2">"1.2-1.8V"</span><span class="p">,</span>
+                <span class="n">recommendation</span><span class="o">=</span><span class="s2">"Good voltage range for testing."</span>
+            <span class="p">))</span>
+        
+        <span class="k">return</span> <span class="n">checks</span></div>
+
+    
+    <span class="nd">@classmethod</span>
+<div class="viewcode-block" id="ProtocolSafetyChecker._check_charge_current_safety">
+<a class="viewcode-back" href="../../../api/modules/protocols/safety_checker/index.html#modules.protocols.safety_checker.ProtocolSafetyChecker._check_charge_current_safety">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_charge_current_safety</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">current_str</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">SafetyCheck</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Check charge current safety"""</span>
+        <span class="n">checks</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">limits</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">CURRENT_LIMITS</span>
+        
+        <span class="k">try</span><span class="p">:</span>
+            <span class="c1"># Parse C-rate from string like "1C", "1.5C", or numeric value</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">current_str</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="s1">'C'</span> <span class="ow">in</span> <span class="n">current_str</span><span class="p">:</span>
+                <span class="n">c_rate</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">current_str</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'C'</span><span class="p">,</span> <span class="s1">''</span><span class="p">))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">c_rate</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">current_str</span><span class="p">)</span>  <span class="c1"># Assume numeric value is C-rate</span>
+            
+            <span class="k">if</span> <span class="n">c_rate</span> <span class="o">&gt;</span> <span class="n">limits</span><span class="p">[</span><span class="s1">'charge_critical'</span><span class="p">]:</span>
+                <span class="n">checks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SafetyCheck</span><span class="p">(</span>
+                    <span class="n">parameter</span><span class="o">=</span><span class="s2">"Charge Current"</span><span class="p">,</span>
+                    <span class="n">level</span><span class="o">=</span><span class="n">SafetyLevel</span><span class="o">.</span><span class="n">CRITICAL</span><span class="p">,</span>
+                    <span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Charge rate </span><span class="si">{</span><span class="n">c_rate</span><span class="si">}</span><span class="s2">C is critically high"</span><span class="p">,</span>
+                    <span class="n">value</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">c_rate</span><span class="si">}</span><span class="s2">C"</span><span class="p">,</span>
+                    <span class="n">limit</span><span class="o">=</span><span class="sa">f</span><span class="s2">"≤</span><span class="si">{</span><span class="n">limits</span><span class="p">[</span><span class="s1">'charge_critical'</span><span class="p">]</span><span class="si">}</span><span class="s2">C"</span><span class="p">,</span>
+                    <span class="n">recommendation</span><span class="o">=</span><span class="s2">"Risk of lithium plating and dendrite growth. Reduce to ≤1.5C."</span>
+                <span class="p">))</span>
+            <span class="k">elif</span> <span class="n">c_rate</span> <span class="o">&gt;</span> <span class="n">limits</span><span class="p">[</span><span class="s1">'charge_warning'</span><span class="p">]:</span>
+                <span class="n">checks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SafetyCheck</span><span class="p">(</span>
+                    <span class="n">parameter</span><span class="o">=</span><span class="s2">"Charge Current"</span><span class="p">,</span>
+                    <span class="n">level</span><span class="o">=</span><span class="n">SafetyLevel</span><span class="o">.</span><span class="n">WARNING</span><span class="p">,</span>
+                    <span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Charge rate </span><span class="si">{</span><span class="n">c_rate</span><span class="si">}</span><span class="s2">C is high"</span><span class="p">,</span>
+                    <span class="n">value</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">c_rate</span><span class="si">}</span><span class="s2">C"</span><span class="p">,</span>
+                    <span class="n">limit</span><span class="o">=</span><span class="sa">f</span><span class="s2">"≤</span><span class="si">{</span><span class="n">limits</span><span class="p">[</span><span class="s1">'charge_warning'</span><span class="p">]</span><span class="si">}</span><span class="s2">C"</span><span class="p">,</span>
+                    <span class="n">recommendation</span><span class="o">=</span><span class="s2">"Fast charging may reduce cycle life. Consider ≤1C for longevity."</span>
+                <span class="p">))</span>
+            <span class="k">elif</span> <span class="n">c_rate</span> <span class="o">&lt;=</span> <span class="n">limits</span><span class="p">[</span><span class="s1">'charge_optimal'</span><span class="p">]:</span>
+                <span class="n">checks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SafetyCheck</span><span class="p">(</span>
+                    <span class="n">parameter</span><span class="o">=</span><span class="s2">"Charge Current"</span><span class="p">,</span>
+                    <span class="n">level</span><span class="o">=</span><span class="n">SafetyLevel</span><span class="o">.</span><span class="n">OPTIMAL</span><span class="p">,</span>
+                    <span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Charge rate </span><span class="si">{</span><span class="n">c_rate</span><span class="si">}</span><span class="s2">C is optimal"</span><span class="p">,</span>
+                    <span class="n">value</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">c_rate</span><span class="si">}</span><span class="s2">C"</span><span class="p">,</span>
+                    <span class="n">limit</span><span class="o">=</span><span class="s2">"≤1C"</span><span class="p">,</span>
+                    <span class="n">recommendation</span><span class="o">=</span><span class="s2">"Excellent charging rate for battery health and longevity."</span>
+                <span class="p">))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">checks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SafetyCheck</span><span class="p">(</span>
+                    <span class="n">parameter</span><span class="o">=</span><span class="s2">"Charge Current"</span><span class="p">,</span>
+                    <span class="n">level</span><span class="o">=</span><span class="n">SafetyLevel</span><span class="o">.</span><span class="n">GOOD</span><span class="p">,</span>
+                    <span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Charge rate </span><span class="si">{</span><span class="n">c_rate</span><span class="si">}</span><span class="s2">C is acceptable"</span><span class="p">,</span>
+                    <span class="n">value</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">c_rate</span><span class="si">}</span><span class="s2">C"</span><span class="p">,</span>
+                    <span class="n">limit</span><span class="o">=</span><span class="s2">"≤1.5C"</span><span class="p">,</span>
+                    <span class="n">recommendation</span><span class="o">=</span><span class="s2">"Good charging rate. Consider ≤1C for maximum longevity."</span>
+                <span class="p">))</span>
+                
+        <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">):</span>
+            <span class="n">checks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SafetyCheck</span><span class="p">(</span>
+                <span class="n">parameter</span><span class="o">=</span><span class="s2">"Charge Current"</span><span class="p">,</span>
+                <span class="n">level</span><span class="o">=</span><span class="n">SafetyLevel</span><span class="o">.</span><span class="n">WARNING</span><span class="p">,</span>
+                <span class="n">message</span><span class="o">=</span><span class="s2">"Invalid charge current format"</span><span class="p">,</span>
+                <span class="n">value</span><span class="o">=</span><span class="n">current_str</span><span class="p">,</span>
+                <span class="n">limit</span><span class="o">=</span><span class="s2">"Valid C-rate"</span><span class="p">,</span>
+                <span class="n">recommendation</span><span class="o">=</span><span class="s2">"Use format like '1C', '0.5C', etc."</span>
+            <span class="p">))</span>
+        
+        <span class="k">return</span> <span class="n">checks</span></div>
+
+    
+    <span class="nd">@classmethod</span>
+<div class="viewcode-block" id="ProtocolSafetyChecker._check_discharge_current_safety">
+<a class="viewcode-back" href="../../../api/modules/protocols/safety_checker/index.html#modules.protocols.safety_checker.ProtocolSafetyChecker._check_discharge_current_safety">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_discharge_current_safety</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">current_str</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">SafetyCheck</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Check discharge current safety"""</span>
+        <span class="n">checks</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">limits</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">CURRENT_LIMITS</span>
+        
+        <span class="k">try</span><span class="p">:</span>
+            <span class="c1"># Parse C-rate (handle negative values for discharge)</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">current_str</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="s1">'C'</span> <span class="ow">in</span> <span class="n">current_str</span><span class="p">:</span>
+                <span class="n">c_rate</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">current_str</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'C'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">c_rate</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">current_str</span><span class="p">))</span>
+            
+            <span class="k">if</span> <span class="n">c_rate</span> <span class="o">&gt;</span> <span class="n">limits</span><span class="p">[</span><span class="s1">'discharge_critical'</span><span class="p">]:</span>
+                <span class="n">checks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SafetyCheck</span><span class="p">(</span>
+                    <span class="n">parameter</span><span class="o">=</span><span class="s2">"Discharge Current"</span><span class="p">,</span>
+                    <span class="n">level</span><span class="o">=</span><span class="n">SafetyLevel</span><span class="o">.</span><span class="n">CRITICAL</span><span class="p">,</span>
+                    <span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Discharge rate </span><span class="si">{</span><span class="n">c_rate</span><span class="si">}</span><span class="s2">C is critically high"</span><span class="p">,</span>
+                    <span class="n">value</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">c_rate</span><span class="si">}</span><span class="s2">C"</span><span class="p">,</span>
+                    <span class="n">limit</span><span class="o">=</span><span class="sa">f</span><span class="s2">"≤</span><span class="si">{</span><span class="n">limits</span><span class="p">[</span><span class="s1">'discharge_critical'</span><span class="p">]</span><span class="si">}</span><span class="s2">C"</span><span class="p">,</span>
+                    <span class="n">recommendation</span><span class="o">=</span><span class="s2">"Risk of overheating and thermal damage. Reduce to ≤2C."</span>
+                <span class="p">))</span>
+            <span class="k">elif</span> <span class="n">c_rate</span> <span class="o">&gt;</span> <span class="n">limits</span><span class="p">[</span><span class="s1">'discharge_warning'</span><span class="p">]:</span>
+                <span class="n">checks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SafetyCheck</span><span class="p">(</span>
+                    <span class="n">parameter</span><span class="o">=</span><span class="s2">"Discharge Current"</span><span class="p">,</span>
+                    <span class="n">level</span><span class="o">=</span><span class="n">SafetyLevel</span><span class="o">.</span><span class="n">WARNING</span><span class="p">,</span>
+                    <span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Discharge rate </span><span class="si">{</span><span class="n">c_rate</span><span class="si">}</span><span class="s2">C is high"</span><span class="p">,</span>
+                    <span class="n">value</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">c_rate</span><span class="si">}</span><span class="s2">C"</span><span class="p">,</span>
+                    <span class="n">limit</span><span class="o">=</span><span class="sa">f</span><span class="s2">"≤</span><span class="si">{</span><span class="n">limits</span><span class="p">[</span><span class="s1">'discharge_warning'</span><span class="p">]</span><span class="si">}</span><span class="s2">C"</span><span class="p">,</span>
+                    <span class="n">recommendation</span><span class="o">=</span><span class="s2">"High discharge rate reduces efficiency. Consider ≤1C for optimal performance."</span>
+                <span class="p">))</span>
+            <span class="k">elif</span> <span class="n">c_rate</span> <span class="o">&lt;=</span> <span class="n">limits</span><span class="p">[</span><span class="s1">'discharge_optimal'</span><span class="p">]:</span>
+                <span class="n">checks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SafetyCheck</span><span class="p">(</span>
+                    <span class="n">parameter</span><span class="o">=</span><span class="s2">"Discharge Current"</span><span class="p">,</span>
+                    <span class="n">level</span><span class="o">=</span><span class="n">SafetyLevel</span><span class="o">.</span><span class="n">OPTIMAL</span><span class="p">,</span>
+                    <span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Discharge rate </span><span class="si">{</span><span class="n">c_rate</span><span class="si">}</span><span class="s2">C is optimal"</span><span class="p">,</span>
+                    <span class="n">value</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">c_rate</span><span class="si">}</span><span class="s2">C"</span><span class="p">,</span>
+                    <span class="n">limit</span><span class="o">=</span><span class="s2">"≤1C"</span><span class="p">,</span>
+                    <span class="n">recommendation</span><span class="o">=</span><span class="s2">"Excellent discharge rate for efficiency and battery health."</span>
+                <span class="p">))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">checks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SafetyCheck</span><span class="p">(</span>
+                    <span class="n">parameter</span><span class="o">=</span><span class="s2">"Discharge Current"</span><span class="p">,</span>
+                    <span class="n">level</span><span class="o">=</span><span class="n">SafetyLevel</span><span class="o">.</span><span class="n">GOOD</span><span class="p">,</span>
+                    <span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Discharge rate </span><span class="si">{</span><span class="n">c_rate</span><span class="si">}</span><span class="s2">C is acceptable"</span><span class="p">,</span>
+                    <span class="n">value</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">c_rate</span><span class="si">}</span><span class="s2">C"</span><span class="p">,</span>
+                    <span class="n">limit</span><span class="o">=</span><span class="s2">"≤2C"</span><span class="p">,</span>
+                    <span class="n">recommendation</span><span class="o">=</span><span class="s2">"Good discharge rate. Consider ≤1C for maximum efficiency."</span>
+                <span class="p">))</span>
+                
+        <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">):</span>
+            <span class="n">checks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SafetyCheck</span><span class="p">(</span>
+                <span class="n">parameter</span><span class="o">=</span><span class="s2">"Discharge Current"</span><span class="p">,</span>
+                <span class="n">level</span><span class="o">=</span><span class="n">SafetyLevel</span><span class="o">.</span><span class="n">WARNING</span><span class="p">,</span>
+                <span class="n">message</span><span class="o">=</span><span class="s2">"Invalid discharge current format"</span><span class="p">,</span>
+                <span class="n">value</span><span class="o">=</span><span class="n">current_str</span><span class="p">,</span>
+                <span class="n">limit</span><span class="o">=</span><span class="s2">"Valid C-rate"</span><span class="p">,</span>
+                <span class="n">recommendation</span><span class="o">=</span><span class="s2">"Use format like '1C', '0.5C', etc."</span>
+            <span class="p">))</span>
+        
+        <span class="k">return</span> <span class="n">checks</span></div>
+
+    
+    <span class="nd">@classmethod</span>
+<div class="viewcode-block" id="ProtocolSafetyChecker._check_cycling_safety">
+<a class="viewcode-back" href="../../../api/modules/protocols/safety_checker/index.html#modules.protocols.safety_checker.ProtocolSafetyChecker._check_cycling_safety">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_cycling_safety</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">num_cycles</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">SafetyCheck</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Check cycling protocol safety"""</span>
+        <span class="n">checks</span> <span class="o">=</span> <span class="p">[]</span>
+        
+        <span class="k">if</span> <span class="n">num_cycles</span> <span class="o">&gt;</span> <span class="mi">10000</span><span class="p">:</span>
+            <span class="n">checks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SafetyCheck</span><span class="p">(</span>
+                <span class="n">parameter</span><span class="o">=</span><span class="s2">"Cycle Count"</span><span class="p">,</span>
+                <span class="n">level</span><span class="o">=</span><span class="n">SafetyLevel</span><span class="o">.</span><span class="n">WARNING</span><span class="p">,</span>
+                <span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Very high cycle count: </span><span class="si">{</span><span class="n">num_cycles</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="n">value</span><span class="o">=</span><span class="n">num_cycles</span><span class="p">,</span>
+                <span class="n">limit</span><span class="o">=</span><span class="s2">"≤5000 recommended"</span><span class="p">,</span>
+                <span class="n">recommendation</span><span class="o">=</span><span class="s2">"Extremely long test duration. Consider shorter test or accelerated conditions."</span>
+            <span class="p">))</span>
+        <span class="k">elif</span> <span class="n">num_cycles</span> <span class="o">&gt;</span> <span class="mi">5000</span><span class="p">:</span>
+            <span class="n">checks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SafetyCheck</span><span class="p">(</span>
+                <span class="n">parameter</span><span class="o">=</span><span class="s2">"Cycle Count"</span><span class="p">,</span>
+                <span class="n">level</span><span class="o">=</span><span class="n">SafetyLevel</span><span class="o">.</span><span class="n">CAUTION</span><span class="p">,</span>
+                <span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s2">"High cycle count: </span><span class="si">{</span><span class="n">num_cycles</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="n">value</span><span class="o">=</span><span class="n">num_cycles</span><span class="p">,</span>
+                <span class="n">limit</span><span class="o">=</span><span class="s2">"≤1000 typical"</span><span class="p">,</span>
+                <span class="n">recommendation</span><span class="o">=</span><span class="s2">"Long test duration. Ensure adequate monitoring and safety systems."</span>
+            <span class="p">))</span>
+        <span class="k">elif</span> <span class="n">num_cycles</span> <span class="o">&lt;=</span> <span class="mi">1000</span><span class="p">:</span>
+            <span class="n">checks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SafetyCheck</span><span class="p">(</span>
+                <span class="n">parameter</span><span class="o">=</span><span class="s2">"Cycle Count"</span><span class="p">,</span>
+                <span class="n">level</span><span class="o">=</span><span class="n">SafetyLevel</span><span class="o">.</span><span class="n">GOOD</span><span class="p">,</span>
+                <span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Reasonable cycle count: </span><span class="si">{</span><span class="n">num_cycles</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="n">value</span><span class="o">=</span><span class="n">num_cycles</span><span class="p">,</span>
+                <span class="n">limit</span><span class="o">=</span><span class="s2">"Standard range"</span><span class="p">,</span>
+                <span class="n">recommendation</span><span class="o">=</span><span class="s2">"Appropriate for characterization and validation testing."</span>
+            <span class="p">))</span>
+        
+        <span class="k">return</span> <span class="n">checks</span></div>
+
+    
+    <span class="nd">@classmethod</span>
+<div class="viewcode-block" id="ProtocolSafetyChecker._check_combined_safety">
+<a class="viewcode-back" href="../../../api/modules/protocols/safety_checker/index.html#modules.protocols.safety_checker.ProtocolSafetyChecker._check_combined_safety">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_combined_safety</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">temp</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="n">charge_v</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> 
+                              <span class="n">charge_i</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">SafetyCheck</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Check combined parameter safety interactions"""</span>
+        <span class="n">checks</span> <span class="o">=</span> <span class="p">[]</span>
+        
+        <span class="c1"># High temperature + high voltage combination</span>
+        <span class="k">if</span> <span class="n">temp</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">charge_v</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">temp</span> <span class="o">&gt;</span> <span class="mi">40</span> <span class="ow">and</span> <span class="n">charge_v</span> <span class="o">&gt;</span> <span class="mf">4.15</span><span class="p">:</span>
+                <span class="n">checks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SafetyCheck</span><span class="p">(</span>
+                    <span class="n">parameter</span><span class="o">=</span><span class="s2">"Temperature + Voltage"</span><span class="p">,</span>
+                    <span class="n">level</span><span class="o">=</span><span class="n">SafetyLevel</span><span class="o">.</span><span class="n">WARNING</span><span class="p">,</span>
+                    <span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s2">"High temperature (</span><span class="si">{</span><span class="n">temp</span><span class="si">}</span><span class="s2">°C) + high voltage (</span><span class="si">{</span><span class="n">charge_v</span><span class="si">}</span><span class="s2">V) combination"</span><span class="p">,</span>
+                    <span class="n">value</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">temp</span><span class="si">}</span><span class="s2">°C, </span><span class="si">{</span><span class="n">charge_v</span><span class="si">}</span><span class="s2">V"</span><span class="p">,</span>
+                    <span class="n">limit</span><span class="o">=</span><span class="s2">"&lt;40°C or &lt;4.15V"</span><span class="p">,</span>
+                    <span class="n">recommendation</span><span class="o">=</span><span class="s2">"Combination accelerates electrolyte degradation. Reduce temperature or voltage."</span>
+                <span class="p">))</span>
+        
+        <span class="c1"># High temperature + fast charging combination  </span>
+        <span class="k">if</span> <span class="n">temp</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">charge_i</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">charge_i</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="s1">'C'</span> <span class="ow">in</span> <span class="n">charge_i</span><span class="p">:</span>
+                    <span class="n">c_rate</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">charge_i</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'C'</span><span class="p">,</span> <span class="s1">''</span><span class="p">))</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">c_rate</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">charge_i</span><span class="p">)</span>
+                    
+                <span class="k">if</span> <span class="n">temp</span> <span class="o">&gt;</span> <span class="mi">35</span> <span class="ow">and</span> <span class="n">c_rate</span> <span class="o">&gt;</span> <span class="mf">1.0</span><span class="p">:</span>
+                    <span class="n">checks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SafetyCheck</span><span class="p">(</span>
+                        <span class="n">parameter</span><span class="o">=</span><span class="s2">"Temperature + Charge Rate"</span><span class="p">,</span>
+                        <span class="n">level</span><span class="o">=</span><span class="n">SafetyLevel</span><span class="o">.</span><span class="n">WARNING</span><span class="p">,</span>
+                        <span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Elevated temperature (</span><span class="si">{</span><span class="n">temp</span><span class="si">}</span><span class="s2">°C) + fast charging (</span><span class="si">{</span><span class="n">c_rate</span><span class="si">}</span><span class="s2">C)"</span><span class="p">,</span>
+                        <span class="n">value</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">temp</span><span class="si">}</span><span class="s2">°C, </span><span class="si">{</span><span class="n">c_rate</span><span class="si">}</span><span class="s2">C"</span><span class="p">,</span>
+                        <span class="n">limit</span><span class="o">=</span><span class="s2">"&lt;35°C or &lt;1C"</span><span class="p">,</span>
+                        <span class="n">recommendation</span><span class="o">=</span><span class="s2">"Heat generation may cause thermal stress. Reduce temperature or current."</span>
+                    <span class="p">))</span>
+            <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">):</span>
+                <span class="k">pass</span>
+        
+        <span class="k">return</span> <span class="n">checks</span></div>
+
+    
+    <span class="nd">@classmethod</span>
+<div class="viewcode-block" id="ProtocolSafetyChecker.get_safety_summary">
+<a class="viewcode-back" href="../../../api/modules/protocols/safety_checker/index.html#modules.protocols.safety_checker.ProtocolSafetyChecker.get_safety_summary">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_safety_summary</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">checks</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">SafetyCheck</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Generate overall safety summary"""</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">checks</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">{</span>
+                <span class="s2">"overall_level"</span><span class="p">:</span> <span class="n">SafetyLevel</span><span class="o">.</span><span class="n">GOOD</span><span class="p">,</span>
+                <span class="s2">"summary"</span><span class="p">:</span> <span class="s2">"No safety analysis performed - insufficient data"</span><span class="p">,</span>
+                <span class="s2">"critical_count"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+                <span class="s2">"warning_count"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+                <span class="s2">"recommendation"</span><span class="p">:</span> <span class="s2">"Ensure all parameters are specified for comprehensive analysis."</span>
+            <span class="p">}</span>
+        
+        <span class="c1"># Count safety levels</span>
+        <span class="n">level_counts</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">level</span> <span class="ow">in</span> <span class="n">SafetyLevel</span><span class="p">:</span>
+            <span class="n">level_counts</span><span class="p">[</span><span class="n">level</span><span class="o">.</span><span class="n">value</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">check</span> <span class="ow">in</span> <span class="n">checks</span> <span class="k">if</span> <span class="n">check</span><span class="o">.</span><span class="n">level</span> <span class="o">==</span> <span class="n">level</span><span class="p">)</span>
+        
+        <span class="c1"># Determine overall safety level</span>
+        <span class="k">if</span> <span class="n">level_counts</span><span class="p">[</span><span class="s1">'critical'</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">overall_level</span> <span class="o">=</span> <span class="n">SafetyLevel</span><span class="o">.</span><span class="n">CRITICAL</span>
+            <span class="n">summary</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"CRITICAL SAFETY ISSUES FOUND - </span><span class="si">{</span><span class="n">level_counts</span><span class="p">[</span><span class="s1">'critical'</span><span class="p">]</span><span class="si">}</span><span class="s2"> critical issues require immediate attention"</span>
+        <span class="k">elif</span> <span class="n">level_counts</span><span class="p">[</span><span class="s1">'warning'</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">overall_level</span> <span class="o">=</span> <span class="n">SafetyLevel</span><span class="o">.</span><span class="n">WARNING</span>
+            <span class="n">summary</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Safety warnings detected - </span><span class="si">{</span><span class="n">level_counts</span><span class="p">[</span><span class="s1">'warning'</span><span class="p">]</span><span class="si">}</span><span class="s2"> parameters need attention"</span>
+        <span class="k">elif</span> <span class="n">level_counts</span><span class="p">[</span><span class="s1">'caution'</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">overall_level</span> <span class="o">=</span> <span class="n">SafetyLevel</span><span class="o">.</span><span class="n">CAUTION</span>
+            <span class="n">summary</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Protocol requires careful monitoring - </span><span class="si">{</span><span class="n">level_counts</span><span class="p">[</span><span class="s1">'caution'</span><span class="p">]</span><span class="si">}</span><span class="s2"> caution items"</span>
+        <span class="k">elif</span> <span class="n">level_counts</span><span class="p">[</span><span class="s1">'optimal'</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">overall_level</span> <span class="o">=</span> <span class="n">SafetyLevel</span><span class="o">.</span><span class="n">OPTIMAL</span>
+            <span class="n">summary</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Excellent protocol configuration - </span><span class="si">{</span><span class="n">level_counts</span><span class="p">[</span><span class="s1">'optimal'</span><span class="p">]</span><span class="si">}</span><span class="s2"> parameters optimized"</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">overall_level</span> <span class="o">=</span> <span class="n">SafetyLevel</span><span class="o">.</span><span class="n">GOOD</span>
+            <span class="n">summary</span> <span class="o">=</span> <span class="s2">"Protocol parameters within safe operating limits"</span>
+        
+        <span class="c1"># Generate recommendation</span>
+        <span class="k">if</span> <span class="n">overall_level</span> <span class="o">==</span> <span class="n">SafetyLevel</span><span class="o">.</span><span class="n">CRITICAL</span><span class="p">:</span>
+            <span class="n">recommendation</span> <span class="o">=</span> <span class="s2">"DO NOT PROCEED - Address critical safety issues before testing"</span>
+        <span class="k">elif</span> <span class="n">overall_level</span> <span class="o">==</span> <span class="n">SafetyLevel</span><span class="o">.</span><span class="n">WARNING</span><span class="p">:</span>
+            <span class="n">recommendation</span> <span class="o">=</span> <span class="s2">"Review warnings and consider parameter adjustments for optimal safety"</span>
+        <span class="k">elif</span> <span class="n">overall_level</span> <span class="o">==</span> <span class="n">SafetyLevel</span><span class="o">.</span><span class="n">OPTIMAL</span><span class="p">:</span>
+            <span class="n">recommendation</span> <span class="o">=</span> <span class="s2">"Proceed with confidence - excellent parameter selection"</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">recommendation</span> <span class="o">=</span> <span class="s2">"Safe to proceed - consider optimizations for best performance"</span>
+        
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">"overall_level"</span><span class="p">:</span> <span class="n">overall_level</span><span class="p">,</span>
+            <span class="s2">"summary"</span><span class="p">:</span> <span class="n">summary</span><span class="p">,</span>
+            <span class="s2">"critical_count"</span><span class="p">:</span> <span class="n">level_counts</span><span class="p">[</span><span class="s1">'critical'</span><span class="p">],</span>
+            <span class="s2">"warning_count"</span><span class="p">:</span> <span class="n">level_counts</span><span class="p">[</span><span class="s1">'warning'</span><span class="p">],</span>
+            <span class="s2">"caution_count"</span><span class="p">:</span> <span class="n">level_counts</span><span class="p">[</span><span class="s1">'caution'</span><span class="p">],</span>
+            <span class="s2">"good_count"</span><span class="p">:</span> <span class="n">level_counts</span><span class="p">[</span><span class="s1">'good'</span><span class="p">],</span>
+            <span class="s2">"optimal_count"</span><span class="p">:</span> <span class="n">level_counts</span><span class="p">[</span><span class="s1">'optimal'</span><span class="p">],</span>
+            <span class="s2">"recommendation"</span><span class="p">:</span> <span class="n">recommendation</span><span class="p">,</span>
+            <span class="s2">"total_checks"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">checks</span><span class="p">)</span>
+        <span class="p">}</span></div>
+</div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, OpenBSA Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

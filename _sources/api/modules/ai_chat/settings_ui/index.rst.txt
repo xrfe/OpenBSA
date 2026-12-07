@@ -1,0 +1,27 @@
+modules.ai_chat.settings_ui
+===========================
+
+.. py:module:: modules.ai_chat.settings_ui
+
+.. autoapi-nested-parse::
+
+   Provider settings and user Markdown workflows beside the existing chat header.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.ai_chat.settings_ui._number
+   modules.ai_chat.settings_ui.create_ai_settings
+
+
+Module Contents
+---------------
+
+.. py:function:: _number(label, identifier, value, low, high)
+
+.. py:function:: create_ai_settings()
+

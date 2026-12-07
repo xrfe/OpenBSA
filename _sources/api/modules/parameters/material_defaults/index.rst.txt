@@ -1,0 +1,81 @@
+modules.parameters.material_defaults
+====================================
+
+.. py:module:: modules.parameters.material_defaults
+
+.. autoapi-nested-parse::
+
+   Material UI data and defaults, independent of UI builders and solver recipes.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.parameters.material_defaults.MATERIAL_PROPERTIES
+   modules.parameters.material_defaults.VOLTAGE_CONTROLS
+   modules.parameters.material_defaults.MATERIAL_DEFAULT_STORES
+   modules.parameters.material_defaults.ELECTRODE_DEFAULT_FIELDS
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.parameters.material_defaults.get_material_defaults
+   modules.parameters.material_defaults.electrode_control_defaults
+   modules.parameters.material_defaults.rebase_defaults
+   modules.parameters.material_defaults.protocol_voltage_defaults
+   modules.parameters.material_defaults._electrode_state
+   modules.parameters.material_defaults.rebase_ui_snapshot
+   modules.parameters.material_defaults.rendered_material_defaults
+   modules.parameters.material_defaults.electrode_transition
+
+
+Module Contents
+---------------
+
+.. py:data:: MATERIAL_PROPERTIES
+
+.. py:function:: get_material_defaults(material: str, electrode_type: str = 'anode') -> Dict[str, Any]
+
+   Get default parameters for a specific material
+
+
+.. py:function:: electrode_control_defaults(material, electrode)
+
+   Material-controlled starting values, in the existing UI units.
+
+
+.. py:function:: rebase_defaults(values, previous, current, *, explicit=())
+
+   Refresh empty or previous default values while keeping overrides.
+
+
+.. py:function:: protocol_voltage_defaults(anode, cathode)
+
+.. py:data:: VOLTAGE_CONTROLS
+
+.. py:data:: MATERIAL_DEFAULT_STORES
+   :value: ('anode_default_material', 'cathode_default_material', 'voltage_default_materials')
+
+
+.. py:data:: ELECTRODE_DEFAULT_FIELDS
+
+.. py:function:: _electrode_state(state)
+
+.. py:function:: rebase_ui_snapshot(values, rendered_defaults)
+
+   Capture consistent defaults even before the redraw response arrives.
+
+
+.. py:function:: rendered_material_defaults(rendered, imported, values)
+
+   An import updates values and their material identity in one response.
+
+
+.. py:function:: electrode_transition(values, previous_state, material, electrode, imported=None)
+

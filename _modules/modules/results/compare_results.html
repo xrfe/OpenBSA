@@ -1,0 +1,1180 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>modules.results.compare_results &mdash; OpenBSA 2.5 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=38d273f4"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html">
+            
+              <img src="../../../_static/OpenLi.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started.html">Getting Started with OpenBSA</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started.html#installation">Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../getting_started.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../getting_started.html#development-setup">Development Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../getting_started.html#ollama-ai-setup-optional">Ollama AI Setup (Optional)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started.html#first-simulation">First Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started.html#directory-structure">Directory Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started.html#configuration">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started.html#next-steps">Next Steps</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../architecture.html">Architecture Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#core-architecture">Core Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#modular-design">Modular Design</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#ui-modules">UI Modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#backend-modules">Backend Modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#callback-system">Callback System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#data-flow">Data Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#caching-strategy">Caching Strategy</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#input-caching">Input Caching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#result-caching">Result Caching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#extensibility">Extensibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#performance-considerations">Performance Considerations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#security">Security</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tutorials/index.html">OpenBSA tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorials/index.html#set-up-and-run-a-cell">Set up and run a cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorials/index.html#set-up-another-simulation">Set up another simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorials/index.html#use-ai-or-troubleshoot-a-run">Use AI or troubleshoot a run</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../development.html">Development Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#development-environment-setup">Development Environment Setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#initial-setup">Initial Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#development-dependencies">Development Dependencies</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#code-style-and-standards">Code Style and Standards</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#python-style-guide">Python Style Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#docstring-standards">Docstring Standards</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#testing">Testing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#test-structure">Test Structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#running-tests">Running Tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#writing-tests">Writing Tests</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#architecture-guidelines">Architecture Guidelines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#module-organization">Module Organization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#callback-organization">Callback Organization</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#adding-new-features">Adding New Features</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#new-geometry-type">1. New Geometry Type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#new-material">2. New Material</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#new-protocol">3. New Protocol</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#performance-optimization">Performance Optimization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#caching-strategies">Caching Strategies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#memory-management">Memory Management</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#documentation-generation">Documentation Generation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#sphinx-setup">Sphinx Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#documentation-workflow">Documentation Workflow</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#debugging">Debugging</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#logging">Logging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#cache-debugging">Cache Debugging</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#release-process">Release Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#version-management">Version Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#pre-release-checklist">Pre-release Checklist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#release-commands">Release Commands</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#contributing-guidelines">Contributing Guidelines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#pull-request-template">Pull Request Template</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Simulation guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../SCIENTIFIC_SCOPE.html">Scientific scope and verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SCOPE.html#differential-dfn-and-impedance">Differential DFN and impedance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SCOPE.html#chemistry-and-initial-state">Chemistry and initial state</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SCOPE.html#protocol-units-and-bounds">Protocol units and bounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SCOPE.html#independent-circuit-reference">Independent circuit reference</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../P2D_PARAMETER_MAP.html">Physical P2D / DFN parameter audit</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../P2D_PARAMETER_MAP.html#wiring-contract">Wiring contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../P2D_PARAMETER_MAP.html#degradation-controls">Degradation controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../P2D_PARAMETER_MAP.html#numerical-verification">Numerical verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../COIN_HALF_CELL.html">Coin half-cell contract</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../COIN_HALF_CELL.html#physical-dimensions-and-mapping">Physical dimensions and mapping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../COIN_HALF_CELL.html#scientific-limits">Scientific limits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../COIN_HALF_CELL.html#verification">Verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html">Modular composite and degradation implementation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#material-and-degradation-matrix">Material and degradation matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#degradation-controls">Degradation controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#research-assumptions-and-limits">Research assumptions and limits</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#equation-coupling">Equation coupling</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#validation-gate-before-release">Validation gate before release</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html">Coupled pack demo implementation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#run-the-demo-through-the-existing-ui">Run the demo through the existing UI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#opt-in-passive-balancing">Opt-in passive balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#opt-in-cell-to-cell-heat-transfer">Opt-in cell-to-cell heat transfer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#opt-in-interconnect-heating">Opt-in interconnect heating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#numerical-formulation">Numerical formulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#electrical-and-thermal-input-meaning">Electrical and thermal input meaning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#dependency-boundary">Dependency boundary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#verification-recorded-2026-10-20">Verification recorded 2026-10-20</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../AI_PROVIDERS_AND_SKILLS.html">AI providers and Markdown simulation skills</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../AI_PROVIDERS_AND_SKILLS.html#connection">Connection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AI_PROVIDERS_AND_SKILLS.html#skills-tools">Skills &amp; tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AI_PROVIDERS_AND_SKILLS.html#verification-and-remaining-gates">Verification and remaining gates</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../AI_PROVIDERS_AND_SKILLS.html#p2d-requests-and-simulation-permission">P2D requests and simulation permission</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../SCIENTIFIC_SKILL_ADOPTION.html">Scientific skill methods adopted without architectural changes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SKILL_ADOPTION.html#adapted-methods">Adapted methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SKILL_ADOPTION.html#environment-compatibility">Environment compatibility</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Workstation and release verification</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html">Local workstation installation and operation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#health-and-job-diagnostics">Health and job diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#backup-restore-and-rollback">Backup, restore and rollback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#local-container">Local container</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#jobs-and-recovery">Jobs and recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#orphan-solution-recovery">Orphan solution recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#verification-and-limitations">Verification and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../WORKSTATION_RELEASE_SCOPE.html">Workstation release qualification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../WORKSTATION_RELEASE_SCOPE.html#stage-0-and-1-verification">Stage 0 and 1 verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../WORKSTATION_RELEASE_SCOPE.html#stage-2-recipe-and-parameter-parity">Stage 2 recipe and parameter parity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../WORKSTATION_RELEASE_SCOPE.html#stage-3-numerical-and-measured-evidence">Stage 3 numerical and measured evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../WORKSTATION_RELEASE_SCOPE.html#stage-4-workstation-verification">Stage 4 workstation verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html">OpenBSA PyBaMM workflow audit and production release plan</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#release-decision">Release decision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#how-selections-reach-pybamm">How selections reach PyBaMM</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#what-a-material-selection-means">What a material selection means</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#modularity-assessment">Modularity assessment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#findings">Findings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#task-plan">Task plan</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#fix-distribution-and-agree-on-the-first-supported-scope">0. Fix distribution and agree on the first supported scope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#repair-experimental-evidence-and-analysis-ui">1. Repair experimental evidence and analysis UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#make-recipe-selection-request-preparation-and-overrides-consistent">2. Make recipe selection, request preparation, and overrides consistent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#qualify-numerics-and-measured-accuracy">3. Qualify numerics and measured accuracy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#qualify-workstation-operations-and-ai">4. Qualify workstation operations and AI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#gate-shared-deployment-separately">5. Gate shared deployment separately</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#release-order-and-sign-off">Release order and sign-off</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#verification-performed-for-this-audit">Verification performed for this audit</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../STAGE_4_WORKSTATION_VERIFICATION.html">Stage 4 workstation verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../STAGE_4_WORKSTATION_VERIFICATION.html#clean-install">Clean install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../STAGE_4_WORKSTATION_VERIFICATION.html#job-recovery">Job recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../STAGE_4_WORKSTATION_VERIFICATION.html#ai-triggered-dfn-runs">AI-triggered DFN runs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../STAGE_4_WORKSTATION_VERIFICATION.html#reproduce">Reproduce</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../EXHIBIT_READINESS.html">Exhibit simulation recipes and release checks</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../EXHIBIT_READINESS.html#loading-a-visitor-demonstration">Loading a visitor demonstration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../EXHIBIT_READINESS.html#defects-corrected">Defects corrected</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../EXHIBIT_READINESS.html#verification-coverage">Verification coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../EXHIBIT_READINESS.html#exhibit-operating-limits">Exhibit operating limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../UI_PERFORMANCE.html">UI compatibility and performance</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../UI_PERFORMANCE.html#data-and-update-boundaries">Data and update boundaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../UI_PERFORMANCE.html#recorded-local-benchmark">Recorded local benchmark</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../UI_PERFORMANCE.html#browser-profile">Browser profile</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../UI_PERFORMANCE.html#practical-limits">Practical limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../DEFAULT_CCCV_PERFORMANCE.html">Default CCCV latency and warning investigation — 2026-10-21</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../DEFAULT_CCCV_PERFORMANCE.html#latency">Latency</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DEFAULT_CCCV_PERFORMANCE.html#why-the-run-completes-with-a-warning">Why the run completes with a warning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DEFAULT_CCCV_PERFORMANCE.html#recommended-implementation-order">Recommended implementation order</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html">Stage 3 DFN benchmark</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#numerical-accuracy">Numerical accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#comparison-with-measured-lg-m50-data">Comparison with measured LG M50 data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#performance">Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#compatibility">Compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#release-decision">Release decision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html">LG M50 DFN v1</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#open-the-profile">Open the profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#calibration-and-numerical-accuracy">Calibration and numerical accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#measured-check-on-held-out-chen-cells">Measured check on held-out Chen cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#independent-stanford-check">Independent Stanford check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#runtime-and-compatibility">Runtime and compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html">LG M50 DFN v2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html#open-a-characterized-cell">Open a characterized cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html#stanford-measurements">Stanford measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html#numerical-settings-and-result-handling">Numerical settings and result handling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html#runtime-and-memory">Runtime and memory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE.html">OpenBSA 0.2.0rc1 Windows engineering qualification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE.html#windows-artifact">Windows artifact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE.html#measured-acceptance">Measured acceptance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE.html#workstation-acceptance">Workstation acceptance</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html">LG M50 v2 CCCV charge assessment at 25 °C</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#wheel-and-measurements">Wheel and measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#results">Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#reproduce-the-assessment">Reproduce the assessment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#rc2-requalification-at-25-c">0.2.0rc2 requalification at 25 C</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE_RC3.html">OpenBSA 0.2.0rc3 Windows workstation verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE_RC3.html#artifact-and-accuracy">Artifact and accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE_RC3.html#performance">Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE_RC3.html#browser-and-recovery">Browser and recovery</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html">OpenBSA 0.2.0 Windows production release</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#install-the-windows-verified-wheel">Install the Windows-verified wheel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#upgrade-and-rollback">Upgrade and rollback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#release-verification">Release verification</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#verified-on-the-final-wheel">Verified on the final wheel</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../README.html">OpenBSA Documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#documentation-overview">📚 Documentation Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#quick-generation">🚀 Quick Generation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#option-1-automated-script-recommended">Option 1: Automated Script (Recommended)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#option-2-manual-sphinx-build">Option 2: Manual Sphinx Build</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#current-coverage">📊 Current Coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#documentation-structure">📖 Documentation Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#available-formats">🌐 Available Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#documentation-types">🔧 Documentation Types</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#sphinx-autoapi-current">1. <strong>Sphinx + AutoAPI</strong> (Current)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#alternative-options">2. <strong>Alternative Options</strong></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#deployment-options">🚀 Deployment Options</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#github-pages-automated">GitHub Pages (Automated)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#local-development">Local Development</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#docker-deployment">Docker Deployment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#writing-documentation">📝 Writing Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#docstring-style-google-format">Docstring Style (Google Format)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#markdown-files">Markdown Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#tutorial-structure">Tutorial Structure</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#maintenance">🛠️ Maintenance</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#regular-updates">Regular Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#quality-checks">Quality Checks</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#contributing-to-documentation">🤝 Contributing to Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#documentation-guidelines">Documentation Guidelines</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#getting-help">📞 Getting Help</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/index.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/modules/index.html">modules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/modules/index.html#submodules">Submodules</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ai_chat/index.html">modules.ai_chat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/cache_manager/index.html">modules.cache_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/callbacks/index.html">modules.callbacks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/catalog/index.html">modules.catalog</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/composition/index.html">modules.composition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/core/index.html">modules.core</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/demo_presets/index.html">modules.demo_presets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/geometry/index.html">modules.geometry</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/job_events/index.html">modules.job_events</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/job_manager/index.html">modules.job_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/job_worker/index.html">modules.job_worker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/log/index.html">modules.log</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/models/index.html">modules.models</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/parameters/index.html">modules.parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/persistence_schema/index.html">modules.persistence_schema</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/protocols/index.html">modules.protocols</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/result_contract/index.html">modules.result_contract</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/result_transport/index.html">modules.result_transport</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/results/index.html">modules.results</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/scientific_scope/index.html">modules.scientific_scope</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/session_state/index.html">modules.session_state</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/sim_manager/index.html">modules.sim_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulation_button/index.html">modules.simulation_button</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/validation/index.html">modules.validation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/visualizations/index.html">modules.visualizations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/workstation_health/index.html">modules.workstation_health</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">OpenBSA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">modules.results.compare_results</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for modules.results.compare_results</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/env python3</span>
+<span class="sd">"""</span>
+<span class="sd">Compare Results Tool for OpenBSA App</span>
+<span class="sd">Comparison of simulation results with experimental data</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">base64</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">io</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">Union</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">interpolate</span><span class="p">,</span> <span class="n">stats</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">plotly.graph_objects</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">go</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">plotly.subplots</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_subplots</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dash</span><span class="w"> </span><span class="kn">import</span> <span class="n">html</span><span class="p">,</span> <span class="n">dcc</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">dash_bootstrap_components</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dbc</span>
+
+
+<div class="viewcode-block" id="ComparisonType">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ComparisonType">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ComparisonType</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Types of comparison analyses"""</span>
+<div class="viewcode-block" id="ComparisonType.VOLTAGE_PROFILE">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ComparisonType.VOLTAGE_PROFILE">[docs]</a>
+    <span class="n">VOLTAGE_PROFILE</span> <span class="o">=</span> <span class="s2">"voltage_profile"</span></div>
+
+<div class="viewcode-block" id="ComparisonType.TEMPERATURE_PROFILE">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ComparisonType.TEMPERATURE_PROFILE">[docs]</a>
+    <span class="n">TEMPERATURE_PROFILE</span> <span class="o">=</span> <span class="s2">"temperature_profile"</span> </div>
+
+<div class="viewcode-block" id="ComparisonType.CURRENT_PROFILE">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ComparisonType.CURRENT_PROFILE">[docs]</a>
+    <span class="n">CURRENT_PROFILE</span> <span class="o">=</span> <span class="s2">"current_profile"</span></div>
+
+<div class="viewcode-block" id="ComparisonType.CAPACITY_FADE">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ComparisonType.CAPACITY_FADE">[docs]</a>
+    <span class="n">CAPACITY_FADE</span> <span class="o">=</span> <span class="s2">"capacity_fade"</span></div>
+
+<div class="viewcode-block" id="ComparisonType.POWER_PROFILE">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ComparisonType.POWER_PROFILE">[docs]</a>
+    <span class="n">POWER_PROFILE</span> <span class="o">=</span> <span class="s2">"power_profile"</span></div>
+
+<div class="viewcode-block" id="ComparisonType.SOC_PROFILE">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ComparisonType.SOC_PROFILE">[docs]</a>
+    <span class="n">SOC_PROFILE</span> <span class="o">=</span> <span class="s2">"soc_profile"</span></div>
+
+<div class="viewcode-block" id="ComparisonType.IMPEDANCE_SPECTRUM">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ComparisonType.IMPEDANCE_SPECTRUM">[docs]</a>
+    <span class="n">IMPEDANCE_SPECTRUM</span> <span class="o">=</span> <span class="s2">"impedance_spectrum"</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="DataFormat">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.DataFormat">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DataFormat</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Supported experimental data formats"""</span>
+<div class="viewcode-block" id="DataFormat.TIME_SERIES">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.DataFormat.TIME_SERIES">[docs]</a>
+    <span class="n">TIME_SERIES</span> <span class="o">=</span> <span class="s2">"time_series"</span>  <span class="c1"># [time, value]</span></div>
+
+<div class="viewcode-block" id="DataFormat.CYCLE_SERIES">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.DataFormat.CYCLE_SERIES">[docs]</a>
+    <span class="n">CYCLE_SERIES</span> <span class="o">=</span> <span class="s2">"cycle_series"</span>  <span class="c1"># [cycle, value]</span></div>
+
+<div class="viewcode-block" id="DataFormat.FREQUENCY_SERIES">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.DataFormat.FREQUENCY_SERIES">[docs]</a>
+    <span class="n">FREQUENCY_SERIES</span> <span class="o">=</span> <span class="s2">"frequency_series"</span>  <span class="c1"># [frequency, real, imag]</span></div>
+</div>
+
+
+
+<span class="nd">@dataclass</span>
+<div class="viewcode-block" id="ExperimentalDataset">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ExperimentalDataset">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ExperimentalDataset</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Structure for experimental data"""</span>
+<div class="viewcode-block" id="ExperimentalDataset.name">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ExperimentalDataset.name">[docs]</a>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span></div>
+
+<div class="viewcode-block" id="ExperimentalDataset.data_type">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ExperimentalDataset.data_type">[docs]</a>
+    <span class="n">data_type</span><span class="p">:</span> <span class="n">ComparisonType</span></div>
+
+<div class="viewcode-block" id="ExperimentalDataset.format_type">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ExperimentalDataset.format_type">[docs]</a>
+    <span class="n">format_type</span><span class="p">:</span> <span class="n">DataFormat</span></div>
+
+<div class="viewcode-block" id="ExperimentalDataset.time">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ExperimentalDataset.time">[docs]</a>
+    <span class="n">time</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span></div>
+
+<div class="viewcode-block" id="ExperimentalDataset.values">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ExperimentalDataset.values">[docs]</a>
+    <span class="n">values</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span></div>
+
+<div class="viewcode-block" id="ExperimentalDataset.secondary_values">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ExperimentalDataset.secondary_values">[docs]</a>
+    <span class="n">secondary_values</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># For impedance imaginary part</span></div>
+
+<div class="viewcode-block" id="ExperimentalDataset.units">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ExperimentalDataset.units">[docs]</a>
+    <span class="n">units</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span></div>
+
+<div class="viewcode-block" id="ExperimentalDataset.metadata">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ExperimentalDataset.metadata">[docs]</a>
+    <span class="n">metadata</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+    
+<div class="viewcode-block" id="ExperimentalDataset.__post_init__">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ExperimentalDataset.__post_init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">metadata</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">metadata</span> <span class="o">=</span> <span class="p">{}</span></div>
+</div>
+
+
+
+<span class="nd">@dataclass</span> 
+<div class="viewcode-block" id="ComparisonResult">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ComparisonResult">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ComparisonResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Results from comparison analysis"""</span>
+<div class="viewcode-block" id="ComparisonResult.comparison_type">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ComparisonResult.comparison_type">[docs]</a>
+    <span class="n">comparison_type</span><span class="p">:</span> <span class="n">ComparisonType</span></div>
+
+<div class="viewcode-block" id="ComparisonResult.statistical_metrics">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ComparisonResult.statistical_metrics">[docs]</a>
+    <span class="n">statistical_metrics</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span></div>
+
+<div class="viewcode-block" id="ComparisonResult.alignment_quality">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ComparisonResult.alignment_quality">[docs]</a>
+    <span class="n">alignment_quality</span><span class="p">:</span> <span class="nb">float</span></div>
+
+<div class="viewcode-block" id="ComparisonResult.recommendation">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ComparisonResult.recommendation">[docs]</a>
+    <span class="n">recommendation</span><span class="p">:</span> <span class="nb">str</span></div>
+
+<div class="viewcode-block" id="ComparisonResult.plot_data">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ComparisonResult.plot_data">[docs]</a>
+    <span class="n">plot_data</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span></div>
+
+<div class="viewcode-block" id="ComparisonResult.error_analysis">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ComparisonResult.error_analysis">[docs]</a>
+    <span class="n">error_analysis</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="ResultsComparator">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ResultsComparator">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ResultsComparator</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Advanced comparison tool for simulation vs experimental results"""</span>
+    
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Initialize the comparator"""</span>
+        <span class="c1"># Statistical significance thresholds</span>
+<div class="viewcode-block" id="ResultsComparator.significance_thresholds">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ResultsComparator.significance_thresholds">[docs]</a>
+        <span class="bp">self</span><span class="o">.</span><span class="n">significance_thresholds</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"excellent"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"rmse_percent"</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span> <span class="s2">"r_squared"</span><span class="p">:</span> <span class="mf">0.95</span><span class="p">,</span> <span class="s2">"correlation"</span><span class="p">:</span> <span class="mf">0.95</span><span class="p">},</span>
+            <span class="s2">"good"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"rmse_percent"</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s2">"r_squared"</span><span class="p">:</span> <span class="mf">0.90</span><span class="p">,</span> <span class="s2">"correlation"</span><span class="p">:</span> <span class="mf">0.90</span><span class="p">},</span>
+            <span class="s2">"acceptable"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"rmse_percent"</span><span class="p">:</span> <span class="mi">15</span><span class="p">,</span> <span class="s2">"r_squared"</span><span class="p">:</span> <span class="mf">0.80</span><span class="p">,</span> <span class="s2">"correlation"</span><span class="p">:</span> <span class="mf">0.80</span><span class="p">},</span>
+            <span class="s2">"poor"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"rmse_percent"</span><span class="p">:</span> <span class="mi">25</span><span class="p">,</span> <span class="s2">"r_squared"</span><span class="p">:</span> <span class="mf">0.60</span><span class="p">,</span> <span class="s2">"correlation"</span><span class="p">:</span> <span class="mf">0.60</span><span class="p">}</span>
+        <span class="p">}</span></div>
+
+    
+<div class="viewcode-block" id="ResultsComparator.create_comparison_interface">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ResultsComparator.create_comparison_interface">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">create_comparison_interface</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">:</span><span class="c1"># use dbc.Modal now in modals.py</span>
+<span class="w">        </span><span class="sd">"""Create the comparison tool interface"""</span>
+        <span class="k">return</span> <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">([</span>
+            <span class="c1"># Upload section</span>
+            <span class="n">dbc</span><span class="o">.</span><span class="n">Card</span><span class="p">([</span>
+                <span class="n">dbc</span><span class="o">.</span><span class="n">CardHeader</span><span class="p">([</span>
+                    <span class="n">html</span><span class="o">.</span><span class="n">H5</span><span class="p">(</span><span class="s2">"📊 Compare Simulation vs Experimental Data"</span><span class="p">,</span> <span class="n">className</span><span class="o">=</span><span class="s2">"mb-0"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"#1f2937"</span><span class="p">})</span>
+                <span class="p">]),</span>
+                <span class="n">dbc</span><span class="o">.</span><span class="n">CardBody</span><span class="p">([</span>
+                    <span class="c1"># Data type selection</span>
+                    <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">([</span>
+                        <span class="n">html</span><span class="o">.</span><span class="n">Label</span><span class="p">(</span><span class="s2">"Select Data Type:"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"fontWeight"</span><span class="p">:</span> <span class="s2">"600"</span><span class="p">,</span> <span class="s2">"color"</span><span class="p">:</span> <span class="s2">"#374151"</span><span class="p">,</span> <span class="s2">"fontSize"</span><span class="p">:</span> <span class="s2">"14px"</span><span class="p">}),</span>
+                        <span class="n">dcc</span><span class="o">.</span><span class="n">Dropdown</span><span class="p">(</span>
+                            <span class="nb">id</span><span class="o">=</span><span class="s2">"comparison-data-type"</span><span class="p">,</span>
+                            <span class="n">options</span><span class="o">=</span><span class="p">[</span>
+                                <span class="p">{</span><span class="s2">"label"</span><span class="p">:</span> <span class="s2">"📈 Voltage Profile"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="s2">"voltage_profile"</span><span class="p">},</span>
+                                <span class="p">{</span><span class="s2">"label"</span><span class="p">:</span> <span class="s2">"🌡️ Temperature Profile"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="s2">"temperature_profile"</span><span class="p">},</span>
+                                <span class="p">{</span><span class="s2">"label"</span><span class="p">:</span> <span class="s2">"⚡ Current Profile"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="s2">"current_profile"</span><span class="p">},</span>
+                                <span class="p">{</span><span class="s2">"label"</span><span class="p">:</span> <span class="s2">"🔋 SOC Profile"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="s2">"soc_profile"</span><span class="p">},</span>
+                                <span class="p">{</span><span class="s2">"label"</span><span class="p">:</span> <span class="s2">"📉 Capacity Fade"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="s2">"capacity_fade"</span><span class="p">},</span>
+                                <span class="p">{</span><span class="s2">"label"</span><span class="p">:</span> <span class="s2">"⚡ Power Profile"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="s2">"power_profile"</span><span class="p">},</span>
+                                <span class="p">{</span><span class="s2">"label"</span><span class="p">:</span> <span class="s2">"🔬 Impedance Spectrum"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="s2">"impedance_spectrum"</span><span class="p">}</span>
+                            <span class="p">],</span>
+                            <span class="n">value</span><span class="o">=</span><span class="s2">"voltage_profile"</span><span class="p">,</span>
+                            <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"marginBottom"</span><span class="p">:</span> <span class="s2">"15px"</span><span class="p">}</span>
+                        <span class="p">)</span>
+                    <span class="p">]),</span>
+                    
+                    <span class="c1"># File upload</span>
+                    <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">([</span>
+                        <span class="n">html</span><span class="o">.</span><span class="n">Label</span><span class="p">(</span><span class="s2">"Upload Experimental Data (CSV):"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"fontWeight"</span><span class="p">:</span> <span class="s2">"600"</span><span class="p">,</span> <span class="s2">"color"</span><span class="p">:</span> <span class="s2">"#374151"</span><span class="p">,</span> <span class="s2">"fontSize"</span><span class="p">:</span> <span class="s2">"14px"</span><span class="p">}),</span>
+                        <span class="n">dcc</span><span class="o">.</span><span class="n">Upload</span><span class="p">(</span>
+                            <span class="nb">id</span><span class="o">=</span><span class="s2">"experimental-data-upload"</span><span class="p">,</span>
+                            <span class="n">children</span><span class="o">=</span><span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">([</span>
+                                <span class="n">html</span><span class="o">.</span><span class="n">I</span><span class="p">(</span><span class="n">className</span><span class="o">=</span><span class="s2">"fas fa-cloud-upload-alt"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"marginRight"</span><span class="p">:</span> <span class="s2">"8px"</span><span class="p">}),</span>
+                                <span class="s2">"Drag &amp; Drop or Click to Upload CSV File"</span>
+                            <span class="p">],</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span>
+                                <span class="s2">"textAlign"</span><span class="p">:</span> <span class="s2">"center"</span><span class="p">,</span>
+                                <span class="s2">"padding"</span><span class="p">:</span> <span class="s2">"20px"</span><span class="p">,</span>
+                                <span class="s2">"border"</span><span class="p">:</span> <span class="s2">"2px dashed #cbd5e1"</span><span class="p">,</span>
+                                <span class="s2">"borderRadius"</span><span class="p">:</span> <span class="s2">"8px"</span><span class="p">,</span>
+                                <span class="s2">"backgroundColor"</span><span class="p">:</span> <span class="s2">"#f8fafc"</span><span class="p">,</span>
+                                <span class="s2">"cursor"</span><span class="p">:</span> <span class="s2">"pointer"</span>
+                            <span class="p">}),</span>
+                            <span class="n">multiple</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                            <span class="n">accept</span><span class="o">=</span><span class="s2">".csv"</span>
+                        <span class="p">),</span>
+                        <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">"experimental-upload-status"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"marginTop"</span><span class="p">:</span> <span class="s2">"8px"</span><span class="p">})</span>
+                    <span class="p">],</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"marginBottom"</span><span class="p">:</span> <span class="s2">"15px"</span><span class="p">}),</span>
+                    
+                    <span class="c1"># Format information</span>
+                    <span class="n">dbc</span><span class="o">.</span><span class="n">Alert</span><span class="p">([</span>
+                        <span class="n">html</span><span class="o">.</span><span class="n">H6</span><span class="p">(</span><span class="s2">"📋 Expected CSV Formats:"</span><span class="p">,</span> <span class="n">className</span><span class="o">=</span><span class="s2">"alert-heading"</span><span class="p">),</span>
+                        <span class="n">html</span><span class="o">.</span><span class="n">Ul</span><span class="p">([</span>
+                            <span class="n">html</span><span class="o">.</span><span class="n">Li</span><span class="p">(</span><span class="s2">"Time Series: time, value (e.g., time_s, voltage_V)"</span><span class="p">),</span>
+                            <span class="n">html</span><span class="o">.</span><span class="n">Li</span><span class="p">(</span><span class="s2">"Cycle Series: cycle, value (e.g., cycle_number, capacity_Ah)"</span><span class="p">),</span>
+                            <span class="n">html</span><span class="o">.</span><span class="n">Li</span><span class="p">(</span><span class="s2">"Impedance: frequency, real, imaginary (Hz, Ohm, Ohm)"</span><span class="p">)</span>
+                        <span class="p">],</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"fontSize"</span><span class="p">:</span> <span class="s2">"13px"</span><span class="p">})</span>
+                    <span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"info"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"marginBottom"</span><span class="p">:</span> <span class="s2">"15px"</span><span class="p">}),</span>
+                    
+                    <span class="c1"># Simulation data selection</span>
+                    <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">([</span>
+                        <span class="n">html</span><span class="o">.</span><span class="n">Label</span><span class="p">(</span><span class="s2">"Select Simulation Data:"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"fontWeight"</span><span class="p">:</span> <span class="s2">"600"</span><span class="p">,</span> <span class="s2">"color"</span><span class="p">:</span> <span class="s2">"#374151"</span><span class="p">,</span> <span class="s2">"fontSize"</span><span class="p">:</span> <span class="s2">"14px"</span><span class="p">}),</span>
+                        <span class="n">dcc</span><span class="o">.</span><span class="n">Dropdown</span><span class="p">(</span>
+                            <span class="nb">id</span><span class="o">=</span><span class="s2">"simulation-data-selector"</span><span class="p">,</span>
+                            <span class="n">placeholder</span><span class="o">=</span><span class="s2">"Select corresponding simulation data..."</span><span class="p">,</span>
+                            <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"marginBottom"</span><span class="p">:</span> <span class="s2">"15px"</span><span class="p">}</span>
+                        <span class="p">)</span>
+                    <span class="p">]),</span>
+                    
+                    <span class="c1"># Compare button</span>
+                    <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">([</span>
+                        <span class="n">dbc</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span>
+                            <span class="p">[</span><span class="n">html</span><span class="o">.</span><span class="n">I</span><span class="p">(</span><span class="n">className</span><span class="o">=</span><span class="s2">"fas fa-chart-line"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"marginRight"</span><span class="p">:</span> <span class="s2">"8px"</span><span class="p">}),</span> <span class="s2">"Compare Data"</span><span class="p">],</span>
+                            <span class="nb">id</span><span class="o">=</span><span class="s2">"run-comparison-btn"</span><span class="p">,</span>
+                            <span class="n">color</span><span class="o">=</span><span class="s2">"primary"</span><span class="p">,</span>
+                            <span class="n">size</span><span class="o">=</span><span class="s2">"lg"</span><span class="p">,</span>
+                            <span class="n">disabled</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                            <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"width"</span><span class="p">:</span> <span class="s2">"100%"</span><span class="p">}</span>
+                        <span class="p">)</span>
+                    <span class="p">])</span>
+                <span class="p">])</span>
+            <span class="p">],</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"marginBottom"</span><span class="p">:</span> <span class="s2">"20px"</span><span class="p">}),</span>
+            
+            <span class="c1"># Results section</span>
+            <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">"comparison-results-container"</span><span class="p">)</span>
+        <span class="p">])</span></div>
+
+    
+<div class="viewcode-block" id="ResultsComparator.parse_experimental_data">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ResultsComparator.parse_experimental_data">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parse_experimental_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file_contents</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">data_type</span><span class="p">:</span> <span class="n">ComparisonType</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">ExperimentalDataset</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Parse uploaded experimental data"""</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="c1"># Decode file contents</span>
+            <span class="n">content_type</span><span class="p">,</span> <span class="n">content_string</span> <span class="o">=</span> <span class="n">file_contents</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">','</span><span class="p">)</span>
+            <span class="n">decoded</span> <span class="o">=</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64decode</span><span class="p">(</span><span class="n">content_string</span><span class="p">)</span>
+            
+            <span class="c1"># Parse CSV</span>
+            <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">io</span><span class="o">.</span><span class="n">StringIO</span><span class="p">(</span><span class="n">decoded</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s1">'utf-8'</span><span class="p">)))</span>
+            
+            <span class="c1"># Auto-detect format and parse</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="p">:</span>
+                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parse_csv_format</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">data_type</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"CSV must have at least 2 columns"</span><span class="p">)</span>
+                
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span></div>
+
+    
+<div class="viewcode-block" id="ResultsComparator._parse_csv_format">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ResultsComparator._parse_csv_format">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_parse_csv_format</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">data_type</span><span class="p">:</span> <span class="n">ComparisonType</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ExperimentalDataset</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Parse CSV format based on data type"""</span>
+        
+        <span class="c1"># Clean column names</span>
+        <span class="n">df</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="n">col</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span>
+        
+        <span class="c1"># Determine format type and extract data</span>
+        <span class="k">if</span> <span class="n">data_type</span> <span class="o">==</span> <span class="n">ComparisonType</span><span class="o">.</span><span class="n">IMPEDANCE_SPECTRUM</span><span class="p">:</span>
+            <span class="c1"># Impedance format: [frequency, real, imaginary]</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">3</span><span class="p">:</span>
+                <span class="n">freq_col</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_find_column</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="p">[</span><span class="s1">'frequency'</span><span class="p">,</span> <span class="s1">'freq'</span><span class="p">,</span> <span class="s1">'f'</span><span class="p">,</span> <span class="s1">'hz'</span><span class="p">])</span>
+                <span class="n">real_col</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_find_column</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="p">[</span><span class="s1">'real'</span><span class="p">,</span> <span class="s1">'re'</span><span class="p">,</span> <span class="s1">'z_real'</span><span class="p">,</span> <span class="s1">'resistance'</span><span class="p">])</span>
+                <span class="n">imag_col</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_find_column</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="p">[</span><span class="s1">'imaginary'</span><span class="p">,</span> <span class="s1">'imag'</span><span class="p">,</span> <span class="s1">'im'</span><span class="p">,</span> <span class="s1">'z_imag'</span><span class="p">,</span> <span class="s1">'reactance'</span><span class="p">])</span>
+                
+                <span class="k">if</span> <span class="nb">all</span><span class="p">([</span><span class="n">freq_col</span><span class="p">,</span> <span class="n">real_col</span><span class="p">,</span> <span class="n">imag_col</span><span class="p">]):</span>
+                    <span class="k">return</span> <span class="n">ExperimentalDataset</span><span class="p">(</span>
+                        <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Experimental </span><span class="si">{</span><span class="n">data_type</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                        <span class="n">data_type</span><span class="o">=</span><span class="n">data_type</span><span class="p">,</span>
+                        <span class="n">format_type</span><span class="o">=</span><span class="n">DataFormat</span><span class="o">.</span><span class="n">FREQUENCY_SERIES</span><span class="p">,</span>
+                        <span class="n">time</span><span class="o">=</span><span class="n">df</span><span class="p">[</span><span class="n">freq_col</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
+                        <span class="n">values</span><span class="o">=</span><span class="n">df</span><span class="p">[</span><span class="n">real_col</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
+                        <span class="n">secondary_values</span><span class="o">=</span><span class="n">df</span><span class="p">[</span><span class="n">imag_col</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
+                        <span class="n">units</span><span class="o">=</span><span class="s2">"Ohm"</span><span class="p">,</span>
+                        <span class="n">metadata</span><span class="o">=</span><span class="p">{</span><span class="s2">"frequency_units"</span><span class="p">:</span> <span class="s2">"Hz"</span><span class="p">}</span>
+                    <span class="p">)</span>
+        
+        <span class="c1"># Time series or cycle series format</span>
+        <span class="n">time_cols</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'time'</span><span class="p">,</span> <span class="s1">'t'</span><span class="p">,</span> <span class="s1">'time_s'</span><span class="p">,</span> <span class="s1">'time_h'</span><span class="p">,</span> <span class="s1">'timestamp'</span><span class="p">]</span>
+        <span class="n">cycle_cols</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'cycle'</span><span class="p">,</span> <span class="s1">'cycle_number'</span><span class="p">,</span> <span class="s1">'cyc'</span><span class="p">,</span> <span class="s1">'n_cycle'</span><span class="p">]</span>
+        
+        <span class="n">time_col</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_find_column</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">time_cols</span><span class="p">)</span>
+        <span class="n">cycle_col</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_find_column</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">cycle_cols</span><span class="p">)</span>
+        
+        <span class="c1"># Value column detection based on data type</span>
+        <span class="n">value_col_names</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="n">ComparisonType</span><span class="o">.</span><span class="n">VOLTAGE_PROFILE</span><span class="p">:</span> <span class="p">[</span><span class="s1">'voltage'</span><span class="p">,</span> <span class="s1">'v'</span><span class="p">,</span> <span class="s1">'volt'</span><span class="p">,</span> <span class="s1">'voltage_v'</span><span class="p">,</span> <span class="s1">'cell_voltage'</span><span class="p">],</span>
+            <span class="n">ComparisonType</span><span class="o">.</span><span class="n">TEMPERATURE_PROFILE</span><span class="p">:</span> <span class="p">[</span><span class="s1">'temperature'</span><span class="p">,</span> <span class="s1">'temp'</span><span class="p">,</span> <span class="s1">'t_c'</span><span class="p">,</span> <span class="s1">'temperature_c'</span><span class="p">,</span> <span class="s1">'temp_c'</span><span class="p">],</span>
+            <span class="n">ComparisonType</span><span class="o">.</span><span class="n">CURRENT_PROFILE</span><span class="p">:</span> <span class="p">[</span><span class="s1">'current'</span><span class="p">,</span> <span class="s1">'i'</span><span class="p">,</span> <span class="s1">'amp'</span><span class="p">,</span> <span class="s1">'current_a'</span><span class="p">,</span> <span class="s1">'i_app'</span><span class="p">],</span>
+            <span class="n">ComparisonType</span><span class="o">.</span><span class="n">SOC_PROFILE</span><span class="p">:</span> <span class="p">[</span><span class="s1">'soc'</span><span class="p">,</span> <span class="s1">'state_of_charge'</span><span class="p">,</span> <span class="s1">'soc_pct'</span><span class="p">,</span> <span class="s1">'charge_level'</span><span class="p">],</span>
+            <span class="n">ComparisonType</span><span class="o">.</span><span class="n">CAPACITY_FADE</span><span class="p">:</span> <span class="p">[</span><span class="s1">'capacity'</span><span class="p">,</span> <span class="s1">'cap'</span><span class="p">,</span> <span class="s1">'capacity_ah'</span><span class="p">,</span> <span class="s1">'q_discharge'</span><span class="p">],</span>
+            <span class="n">ComparisonType</span><span class="o">.</span><span class="n">POWER_PROFILE</span><span class="p">:</span> <span class="p">[</span><span class="s1">'power'</span><span class="p">,</span> <span class="s1">'p'</span><span class="p">,</span> <span class="s1">'power_w'</span><span class="p">,</span> <span class="s1">'p_cell'</span><span class="p">]</span>
+        <span class="p">}</span>
+        
+        <span class="n">value_col</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_find_column</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">value_col_names</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">data_type</span><span class="p">,</span> <span class="p">[</span><span class="s1">'value'</span><span class="p">,</span> <span class="s1">'y'</span><span class="p">,</span> <span class="s1">'data'</span><span class="p">]))</span>
+        
+        <span class="k">if</span> <span class="n">time_col</span> <span class="ow">and</span> <span class="n">value_col</span><span class="p">:</span>
+            <span class="c1"># Time series format</span>
+            <span class="k">return</span> <span class="n">ExperimentalDataset</span><span class="p">(</span>
+                <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Experimental </span><span class="si">{</span><span class="n">data_type</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="n">data_type</span><span class="o">=</span><span class="n">data_type</span><span class="p">,</span>
+                <span class="n">format_type</span><span class="o">=</span><span class="n">DataFormat</span><span class="o">.</span><span class="n">TIME_SERIES</span><span class="p">,</span>
+                <span class="n">time</span><span class="o">=</span><span class="n">df</span><span class="p">[</span><span class="n">time_col</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">60</span> <span class="k">if</span> <span class="n">time_col</span> <span class="o">==</span> <span class="s1">'time_s'</span> <span class="k">else</span> <span class="mi">60</span> <span class="k">if</span> <span class="n">time_col</span> <span class="o">==</span> <span class="s1">'time_h'</span> <span class="k">else</span> <span class="mi">1</span><span class="p">),</span>
+                <span class="n">values</span><span class="o">=</span><span class="n">df</span><span class="p">[</span><span class="n">value_col</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
+                <span class="n">units</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_guess_units</span><span class="p">(</span><span class="n">data_type</span><span class="p">),</span>
+                <span class="n">metadata</span><span class="o">=</span><span class="p">{</span><span class="s2">"time_units"</span><span class="p">:</span> <span class="s2">"min"</span><span class="p">}</span>
+            <span class="p">)</span>
+        
+        <span class="k">elif</span> <span class="n">cycle_col</span> <span class="ow">and</span> <span class="n">value_col</span><span class="p">:</span>
+            <span class="c1"># Cycle series format  </span>
+            <span class="k">return</span> <span class="n">ExperimentalDataset</span><span class="p">(</span>
+                <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Experimental </span><span class="si">{</span><span class="n">data_type</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="n">data_type</span><span class="o">=</span><span class="n">data_type</span><span class="p">,</span>
+                <span class="n">format_type</span><span class="o">=</span><span class="n">DataFormat</span><span class="o">.</span><span class="n">CYCLE_SERIES</span><span class="p">,</span>
+                <span class="n">time</span><span class="o">=</span><span class="n">df</span><span class="p">[</span><span class="n">cycle_col</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
+                <span class="n">values</span><span class="o">=</span><span class="n">df</span><span class="p">[</span><span class="n">value_col</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
+                <span class="n">units</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_guess_units</span><span class="p">(</span><span class="n">data_type</span><span class="p">),</span>
+                <span class="n">metadata</span><span class="o">=</span><span class="p">{</span><span class="s2">"time_units"</span><span class="p">:</span> <span class="s2">"cycles"</span><span class="p">}</span>
+            <span class="p">)</span>
+        
+        <span class="c1"># Fallback: use first two columns</span>
+        <span class="k">return</span> <span class="n">ExperimentalDataset</span><span class="p">(</span>
+            <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Experimental </span><span class="si">{</span><span class="n">data_type</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="n">data_type</span><span class="o">=</span><span class="n">data_type</span><span class="p">,</span>
+            <span class="n">format_type</span><span class="o">=</span><span class="n">DataFormat</span><span class="o">.</span><span class="n">TIME_SERIES</span><span class="p">,</span>
+            <span class="n">time</span><span class="o">=</span><span class="n">df</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
+            <span class="n">values</span><span class="o">=</span><span class="n">df</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
+            <span class="n">units</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_guess_units</span><span class="p">(</span><span class="n">data_type</span><span class="p">)</span>
+        <span class="p">)</span></div>
+
+    
+<div class="viewcode-block" id="ResultsComparator._find_column">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ResultsComparator._find_column">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_find_column</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">possible_names</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Find column by possible names"""</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">possible_names</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">col</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="n">col</span>
+        <span class="k">return</span> <span class="kc">None</span></div>
+
+    
+<div class="viewcode-block" id="ResultsComparator._guess_units">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ResultsComparator._guess_units">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_guess_units</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data_type</span><span class="p">:</span> <span class="n">ComparisonType</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Guess units based on data type"""</span>
+        <span class="n">unit_map</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="n">ComparisonType</span><span class="o">.</span><span class="n">VOLTAGE_PROFILE</span><span class="p">:</span> <span class="s2">"V"</span><span class="p">,</span>
+            <span class="n">ComparisonType</span><span class="o">.</span><span class="n">TEMPERATURE_PROFILE</span><span class="p">:</span> <span class="s2">"°C"</span><span class="p">,</span>
+            <span class="n">ComparisonType</span><span class="o">.</span><span class="n">CURRENT_PROFILE</span><span class="p">:</span> <span class="s2">"A"</span><span class="p">,</span> 
+            <span class="n">ComparisonType</span><span class="o">.</span><span class="n">SOC_PROFILE</span><span class="p">:</span> <span class="s2">"%"</span><span class="p">,</span>
+            <span class="n">ComparisonType</span><span class="o">.</span><span class="n">CAPACITY_FADE</span><span class="p">:</span> <span class="s2">"Ah"</span><span class="p">,</span>
+            <span class="n">ComparisonType</span><span class="o">.</span><span class="n">POWER_PROFILE</span><span class="p">:</span> <span class="s2">"W"</span><span class="p">,</span>
+            <span class="n">ComparisonType</span><span class="o">.</span><span class="n">IMPEDANCE_SPECTRUM</span><span class="p">:</span> <span class="s2">"Ohm"</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="n">unit_map</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">data_type</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span></div>
+
+    
+<div class="viewcode-block" id="ResultsComparator.compare_with_simulation">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ResultsComparator.compare_with_simulation">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">compare_with_simulation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">experimental_data</span><span class="p">:</span> <span class="n">ExperimentalDataset</span><span class="p">,</span>
+                               <span class="n">simulation_data</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">ComparisonResult</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Compare experimental data with simulation results"""</span>
+        
+        <span class="c1"># Extract simulation data based on comparison type</span>
+        <span class="n">sim_time</span><span class="p">,</span> <span class="n">sim_values</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_extract_simulation_data</span><span class="p">(</span><span class="n">simulation_data</span><span class="p">,</span> <span class="n">experimental_data</span><span class="o">.</span><span class="n">data_type</span><span class="p">)</span>
+        
+        <span class="k">if</span> <span class="n">sim_time</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">sim_values</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Simulation data for </span><span class="si">{</span><span class="n">experimental_data</span><span class="o">.</span><span class="n">data_type</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2"> not found"</span><span class="p">)</span>
+        
+        <span class="c1"># Align data to common time grid</span>
+        <span class="n">exp_aligned</span><span class="p">,</span> <span class="n">sim_aligned</span><span class="p">,</span> <span class="n">common_time</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_align_data</span><span class="p">(</span>
+            <span class="n">experimental_data</span><span class="o">.</span><span class="n">time</span><span class="p">,</span> <span class="n">experimental_data</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
+            <span class="n">sim_time</span><span class="p">,</span> <span class="n">sim_values</span>
+        <span class="p">)</span>
+        
+        <span class="c1"># Calculate statistical metrics</span>
+        <span class="n">metrics</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_calculate_comparison_metrics</span><span class="p">(</span><span class="n">exp_aligned</span><span class="p">,</span> <span class="n">sim_aligned</span><span class="p">)</span>
+        
+        <span class="c1"># Error analysis</span>
+        <span class="n">error_analysis</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_analyze_errors</span><span class="p">(</span><span class="n">exp_aligned</span><span class="p">,</span> <span class="n">sim_aligned</span><span class="p">,</span> <span class="n">common_time</span><span class="p">)</span>
+        
+        <span class="c1"># Generate recommendation</span>
+        <span class="n">recommendation</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_generate_recommendation</span><span class="p">(</span><span class="n">metrics</span><span class="p">,</span> <span class="n">experimental_data</span><span class="o">.</span><span class="n">data_type</span><span class="p">)</span>
+        
+        <span class="c1"># Create plot data</span>
+        <span class="n">plot_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_create_comparison_plot_data</span><span class="p">(</span>
+            <span class="n">experimental_data</span><span class="o">.</span><span class="n">time</span><span class="p">,</span> <span class="n">experimental_data</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
+            <span class="n">sim_time</span><span class="p">,</span> <span class="n">sim_values</span><span class="p">,</span>
+            <span class="n">common_time</span><span class="p">,</span> <span class="n">exp_aligned</span><span class="p">,</span> <span class="n">sim_aligned</span><span class="p">,</span>
+            <span class="n">experimental_data</span><span class="o">.</span><span class="n">data_type</span><span class="p">,</span> <span class="n">experimental_data</span><span class="o">.</span><span class="n">units</span>
+        <span class="p">)</span>
+        
+        <span class="k">return</span> <span class="n">ComparisonResult</span><span class="p">(</span>
+            <span class="n">comparison_type</span><span class="o">=</span><span class="n">experimental_data</span><span class="o">.</span><span class="n">data_type</span><span class="p">,</span>
+            <span class="n">statistical_metrics</span><span class="o">=</span><span class="n">metrics</span><span class="p">,</span>
+            <span class="n">alignment_quality</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_calculate_alignment_quality</span><span class="p">(</span><span class="n">metrics</span><span class="p">),</span>
+            <span class="n">recommendation</span><span class="o">=</span><span class="n">recommendation</span><span class="p">,</span>
+            <span class="n">plot_data</span><span class="o">=</span><span class="n">plot_data</span><span class="p">,</span>
+            <span class="n">error_analysis</span><span class="o">=</span><span class="n">error_analysis</span>
+        <span class="p">)</span></div>
+
+    
+<div class="viewcode-block" id="ResultsComparator._extract_simulation_data">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ResultsComparator._extract_simulation_data">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_extract_simulation_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sim_data</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> 
+                                <span class="n">data_type</span><span class="p">:</span> <span class="n">ComparisonType</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Optional</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span> <span class="n">Optional</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">"""Extract relevant data from simulation results"""</span>
+        
+        <span class="n">data_mapping</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="n">ComparisonType</span><span class="o">.</span><span class="n">VOLTAGE_PROFILE</span><span class="p">:</span> <span class="s2">"voltage"</span><span class="p">,</span>
+            <span class="n">ComparisonType</span><span class="o">.</span><span class="n">TEMPERATURE_PROFILE</span><span class="p">:</span> <span class="s2">"temperature"</span><span class="p">,</span>
+            <span class="n">ComparisonType</span><span class="o">.</span><span class="n">CURRENT_PROFILE</span><span class="p">:</span> <span class="s2">"current"</span><span class="p">,</span>
+            <span class="n">ComparisonType</span><span class="o">.</span><span class="n">SOC_PROFILE</span><span class="p">:</span> <span class="s2">"soc"</span><span class="p">,</span>
+            <span class="n">ComparisonType</span><span class="o">.</span><span class="n">CAPACITY_FADE</span><span class="p">:</span> <span class="s2">"capacity"</span><span class="p">,</span>
+            <span class="n">ComparisonType</span><span class="o">.</span><span class="n">POWER_PROFILE</span><span class="p">:</span> <span class="s2">"power"</span>
+        <span class="p">}</span>
+        
+        <span class="n">time_key</span> <span class="o">=</span> <span class="s2">"time"</span>
+        <span class="n">value_key</span> <span class="o">=</span> <span class="n">data_mapping</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">data_type</span><span class="p">)</span>
+        
+        <span class="k">if</span> <span class="n">time_key</span> <span class="ow">in</span> <span class="n">sim_data</span> <span class="ow">and</span> <span class="n">value_key</span> <span class="ow">in</span> <span class="n">sim_data</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">sim_data</span><span class="p">[</span><span class="n">time_key</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">sim_data</span><span class="p">[</span><span class="n">value_key</span><span class="p">])</span>
+        
+        <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span></div>
+
+    
+<div class="viewcode-block" id="ResultsComparator._align_data">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ResultsComparator._align_data">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_align_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exp_time</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">exp_values</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+                   <span class="n">sim_time</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">sim_values</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Align experimental and simulation data to common time grid"""</span>
+        
+        <span class="k">def</span><span class="w"> </span><span class="nf">validated</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">values</span><span class="p">):</span>
+            <span class="n">time</span><span class="p">,</span> <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">time</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">values</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">time</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">time</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Comparison requires at least two aligned time/value samples"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">time</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">values</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Comparison data must be finite"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">time</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Comparison time must be strictly increasing without duplicates"</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">time</span><span class="p">,</span> <span class="n">values</span>
+        <span class="n">exp_time</span><span class="p">,</span> <span class="n">exp_values</span> <span class="o">=</span> <span class="n">validated</span><span class="p">(</span><span class="n">exp_time</span><span class="p">,</span> <span class="n">exp_values</span><span class="p">)</span>
+        <span class="n">sim_time</span><span class="p">,</span> <span class="n">sim_values</span> <span class="o">=</span> <span class="n">validated</span><span class="p">(</span><span class="n">sim_time</span><span class="p">,</span> <span class="n">sim_values</span><span class="p">)</span>
+        <span class="n">t_min</span><span class="p">,</span> <span class="n">t_max</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">exp_time</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">sim_time</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">min</span><span class="p">(</span><span class="n">exp_time</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">sim_time</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">t_max</span> <span class="o">&lt;=</span> <span class="n">t_min</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Experimental and simulation time ranges do not overlap"</span><span class="p">)</span>
+        <span class="n">common_time</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">t_min</span><span class="p">,</span> <span class="n">t_max</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">exp_time</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">sim_time</span><span class="p">),</span> <span class="mi">1000</span><span class="p">))</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">common_time</span><span class="p">,</span> <span class="n">exp_time</span><span class="p">,</span> <span class="n">exp_values</span><span class="p">),</span>
+                <span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">common_time</span><span class="p">,</span> <span class="n">sim_time</span><span class="p">,</span> <span class="n">sim_values</span><span class="p">),</span> <span class="n">common_time</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ResultsComparator._align_data_nearest">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ResultsComparator._align_data_nearest">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_align_data_nearest</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exp_time</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">exp_values</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+                           <span class="n">sim_time</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">sim_values</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Fallback alignment using nearest neighbor"""</span>
+        
+        <span class="c1"># Use experimental time as reference</span>
+        <span class="n">sim_aligned</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">exp_aligned</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">time_aligned</span> <span class="o">=</span> <span class="p">[]</span>
+        
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">t_exp</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">exp_time</span><span class="p">):</span>
+            <span class="c1"># Find closest simulation time point</span>
+            <span class="n">idx_closest</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">sim_time</span> <span class="o">-</span> <span class="n">t_exp</span><span class="p">))</span>
+            
+            <span class="c1"># Only include if within reasonable tolerance</span>
+            <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">sim_time</span><span class="p">[</span><span class="n">idx_closest</span><span class="p">]</span> <span class="o">-</span> <span class="n">t_exp</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ptp</span><span class="p">(</span><span class="n">sim_time</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.1</span><span class="p">:</span>
+                <span class="n">exp_aligned</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">exp_values</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+                <span class="n">sim_aligned</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sim_values</span><span class="p">[</span><span class="n">idx_closest</span><span class="p">])</span>
+                <span class="n">time_aligned</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">t_exp</span><span class="p">)</span>
+        
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">exp_aligned</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">sim_aligned</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">time_aligned</span><span class="p">)</span></div>
+
+    
+<div class="viewcode-block" id="ResultsComparator._calculate_comparison_metrics">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ResultsComparator._calculate_comparison_metrics">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_calculate_comparison_metrics</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">experimental</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> 
+                                    <span class="n">simulation</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Calculate comprehensive comparison metrics"""</span>
+        
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">experimental</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">simulation</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">{}</span>
+        
+        <span class="n">metrics</span> <span class="o">=</span> <span class="p">{}</span>
+        
+        <span class="c1"># Root Mean Square Error</span>
+        <span class="n">metrics</span><span class="p">[</span><span class="s2">"rmse"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">((</span><span class="n">experimental</span> <span class="o">-</span> <span class="n">simulation</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)))</span>
+        
+        <span class="c1"># Mean Absolute Error</span>
+        <span class="n">metrics</span><span class="p">[</span><span class="s2">"mae"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">experimental</span> <span class="o">-</span> <span class="n">simulation</span><span class="p">)))</span>
+        
+        <span class="c1"># Mean Absolute Percentage Error</span>
+        <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">divide</span><span class="o">=</span><span class="s1">'ignore'</span><span class="p">,</span> <span class="n">invalid</span><span class="o">=</span><span class="s1">'ignore'</span><span class="p">):</span>
+            <span class="n">mape</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">((</span><span class="n">experimental</span> <span class="o">-</span> <span class="n">simulation</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">experimental</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">experimental</span><span class="p">,</span> <span class="mf">1e-8</span><span class="p">)))</span> <span class="o">*</span> <span class="mi">100</span>
+            <span class="n">metrics</span><span class="p">[</span><span class="s2">"mape"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">mape</span><span class="p">)</span>
+        
+        <span class="c1"># R-squared</span>
+        <span class="n">ss_res</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">((</span><span class="n">experimental</span> <span class="o">-</span> <span class="n">simulation</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="n">ss_tot</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">((</span><span class="n">experimental</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">experimental</span><span class="p">))</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">ss_tot</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">metrics</span><span class="p">[</span><span class="s2">"r_squared"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="p">(</span><span class="n">ss_res</span> <span class="o">/</span> <span class="n">ss_tot</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">metrics</span><span class="p">[</span><span class="s2">"r_squared"</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+        
+        <span class="c1"># Correlation coefficient</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">experimental</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">corr</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">pearsonr</span><span class="p">(</span><span class="n">experimental</span><span class="p">,</span> <span class="n">simulation</span><span class="p">)</span>
+            <span class="n">metrics</span><span class="p">[</span><span class="s2">"correlation"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">corr</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">metrics</span><span class="p">[</span><span class="s2">"correlation"</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+        
+        <span class="c1"># Maximum error</span>
+        <span class="n">metrics</span><span class="p">[</span><span class="s2">"max_error"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">experimental</span> <span class="o">-</span> <span class="n">simulation</span><span class="p">)))</span>
+        
+        <span class="c1"># Normalized RMSE (as percentage of range)</span>
+        <span class="n">exp_range</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ptp</span><span class="p">(</span><span class="n">experimental</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">exp_range</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">metrics</span><span class="p">[</span><span class="s2">"rmse_percent"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">metrics</span><span class="p">[</span><span class="s2">"rmse"</span><span class="p">]</span> <span class="o">/</span> <span class="n">exp_range</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">metrics</span><span class="p">[</span><span class="s2">"rmse_percent"</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+        
+        <span class="c1"># Bias (systematic error)</span>
+        <span class="n">metrics</span><span class="p">[</span><span class="s2">"bias"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">simulation</span> <span class="o">-</span> <span class="n">experimental</span><span class="p">))</span>
+        
+        <span class="k">return</span> <span class="n">metrics</span></div>
+
+    
+<div class="viewcode-block" id="ResultsComparator._analyze_errors">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ResultsComparator._analyze_errors">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_analyze_errors</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">experimental</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">simulation</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+                       <span class="n">time</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Analyze error patterns"""</span>
+        
+        <span class="n">errors</span> <span class="o">=</span> <span class="n">experimental</span> <span class="o">-</span> <span class="n">simulation</span>
+        
+        <span class="n">analysis</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"residual_mean"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">errors</span><span class="p">)),</span>
+            <span class="s2">"residual_std"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">errors</span><span class="p">)),</span>
+            <span class="s2">"residual_range"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ptp</span><span class="p">(</span><span class="n">errors</span><span class="p">)),</span>
+            <span class="s2">"systematic_bias"</span><span class="p">:</span> <span class="nb">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">errors</span><span class="p">))</span> <span class="o">&gt;</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">errors</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">errors</span><span class="p">)),</span>
+            <span class="s2">"outlier_count"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">errors</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">errors</span><span class="p">))),</span>
+            <span class="s2">"outlier_percentage"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">errors</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">errors</span><span class="p">))</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">errors</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span>
+        <span class="p">}</span>
+        
+        <span class="c1"># Time trend analysis</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">time</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">slope</span><span class="p">,</span> <span class="n">intercept</span><span class="p">,</span> <span class="n">r_value</span><span class="p">,</span> <span class="n">p_value</span><span class="p">,</span> <span class="n">std_err</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">linregress</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">errors</span><span class="p">)</span>
+                <span class="n">analysis</span><span class="p">[</span><span class="s2">"time_trend"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+                    <span class="s2">"slope"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">slope</span><span class="p">),</span>
+                    <span class="s2">"r_squared"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">r_value</span><span class="o">**</span><span class="mi">2</span><span class="p">),</span>
+                    <span class="s2">"p_value"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">p_value</span><span class="p">),</span>
+                    <span class="s2">"significant_trend"</span><span class="p">:</span> <span class="n">p_value</span> <span class="o">&lt;</span> <span class="mf">0.05</span>
+                <span class="p">}</span>
+            <span class="k">except</span><span class="p">:</span>
+                <span class="n">analysis</span><span class="p">[</span><span class="s2">"time_trend"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"error"</span><span class="p">:</span> <span class="s2">"Trend analysis failed"</span><span class="p">}</span>
+        
+        <span class="k">return</span> <span class="n">analysis</span></div>
+
+    
+<div class="viewcode-block" id="ResultsComparator._generate_recommendation">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ResultsComparator._generate_recommendation">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_generate_recommendation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">metrics</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> 
+                               <span class="n">data_type</span><span class="p">:</span> <span class="n">ComparisonType</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Generate recommendation based on comparison results"""</span>
+        
+        <span class="n">rmse_pct</span> <span class="o">=</span> <span class="n">metrics</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"rmse_percent"</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+        <span class="n">r_squared</span> <span class="o">=</span> <span class="n">metrics</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"r_squared"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="n">correlation</span> <span class="o">=</span> <span class="n">metrics</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"correlation"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+        
+        <span class="c1"># Determine quality level</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">rmse_pct</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">significance_thresholds</span><span class="p">[</span><span class="s2">"excellent"</span><span class="p">][</span><span class="s2">"rmse_percent"</span><span class="p">]</span> <span class="ow">and</span>
+            <span class="n">r_squared</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">significance_thresholds</span><span class="p">[</span><span class="s2">"excellent"</span><span class="p">][</span><span class="s2">"r_squared"</span><span class="p">]</span> <span class="ow">and</span>
+            <span class="n">correlation</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">significance_thresholds</span><span class="p">[</span><span class="s2">"excellent"</span><span class="p">][</span><span class="s2">"correlation"</span><span class="p">]):</span>
+            <span class="n">quality</span> <span class="o">=</span> <span class="s2">"excellent"</span>
+        <span class="k">elif</span> <span class="p">(</span><span class="n">rmse_pct</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">significance_thresholds</span><span class="p">[</span><span class="s2">"good"</span><span class="p">][</span><span class="s2">"rmse_percent"</span><span class="p">]</span> <span class="ow">and</span>
+              <span class="n">r_squared</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">significance_thresholds</span><span class="p">[</span><span class="s2">"good"</span><span class="p">][</span><span class="s2">"r_squared"</span><span class="p">]</span> <span class="ow">and</span>
+              <span class="n">correlation</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">significance_thresholds</span><span class="p">[</span><span class="s2">"good"</span><span class="p">][</span><span class="s2">"correlation"</span><span class="p">]):</span>
+            <span class="n">quality</span> <span class="o">=</span> <span class="s2">"good"</span>
+        <span class="k">elif</span> <span class="p">(</span><span class="n">rmse_pct</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">significance_thresholds</span><span class="p">[</span><span class="s2">"acceptable"</span><span class="p">][</span><span class="s2">"rmse_percent"</span><span class="p">]</span> <span class="ow">and</span>
+              <span class="n">r_squared</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">significance_thresholds</span><span class="p">[</span><span class="s2">"acceptable"</span><span class="p">][</span><span class="s2">"r_squared"</span><span class="p">]</span> <span class="ow">and</span>
+              <span class="n">correlation</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">significance_thresholds</span><span class="p">[</span><span class="s2">"acceptable"</span><span class="p">][</span><span class="s2">"correlation"</span><span class="p">]):</span>
+            <span class="n">quality</span> <span class="o">=</span> <span class="s2">"acceptable"</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">quality</span> <span class="o">=</span> <span class="s2">"poor"</span>
+        
+        <span class="c1"># Generate recommendations</span>
+        <span class="n">recommendations</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"excellent"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"✅ Excellent agreement between simulation and experimental </span><span class="si">{</span><span class="n">data_type</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'_'</span><span class="p">,</span><span class="w"> </span><span class="s1">' '</span><span class="p">)</span><span class="si">}</span><span class="s2">. The model accurately captures the experimental behavior with high fidelity. This simulation can be confidently used for design and optimization."</span><span class="p">,</span>
+            
+            <span class="s2">"good"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"🟢 Good agreement observed. The simulation shows strong correlation with experimental data for </span><span class="si">{</span><span class="n">data_type</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'_'</span><span class="p">,</span><span class="w"> </span><span class="s1">' '</span><span class="p">)</span><span class="si">}</span><span class="s2">. Minor discrepancies may be due to measurement uncertainty or model simplifications. Suitable for most practical applications."</span><span class="p">,</span>
+            
+            <span class="s2">"acceptable"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"🟡 Acceptable correlation found. The simulation captures general trends in </span><span class="si">{</span><span class="n">data_type</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'_'</span><span class="p">,</span><span class="w"> </span><span class="s1">' '</span><span class="p">)</span><span class="si">}</span><span class="s2"> but shows some deviations from experimental data. Consider parameter refinement or model improvements for better accuracy."</span><span class="p">,</span>
+            
+            <span class="s2">"poor"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"🔴 Poor agreement detected. Significant discrepancies exist between simulation and experimental </span><span class="si">{</span><span class="n">data_type</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'_'</span><span class="p">,</span><span class="w"> </span><span class="s1">' '</span><span class="p">)</span><span class="si">}</span><span class="s2">. Model validation and parameter calibration are strongly recommended before using for design decisions."</span>
+        <span class="p">}</span>
+        
+        <span class="k">return</span> <span class="n">recommendations</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">quality</span><span class="p">,</span> <span class="s2">"Unable to generate recommendation."</span><span class="p">)</span></div>
+
+    
+<div class="viewcode-block" id="ResultsComparator._calculate_alignment_quality">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ResultsComparator._calculate_alignment_quality">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_calculate_alignment_quality</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">metrics</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Calculate overall alignment quality score (0-100)"""</span>
+        
+        <span class="c1"># Weight factors for different metrics</span>
+        <span class="n">weights</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"r_squared"</span><span class="p">:</span> <span class="mf">0.4</span><span class="p">,</span> <span class="s2">"correlation"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">,</span> <span class="s2">"rmse_percent"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">}</span>
+        
+        <span class="n">score</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="n">total_weight</span> <span class="o">=</span> <span class="mf">0.0</span>
+        
+        <span class="c1"># R-squared contribution (higher is better)</span>
+        <span class="k">if</span> <span class="s2">"r_squared"</span> <span class="ow">in</span> <span class="n">metrics</span><span class="p">:</span>
+            <span class="n">score</span> <span class="o">+=</span> <span class="n">metrics</span><span class="p">[</span><span class="s2">"r_squared"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">weights</span><span class="p">[</span><span class="s2">"r_squared"</span><span class="p">]</span>
+            <span class="n">total_weight</span> <span class="o">+=</span> <span class="n">weights</span><span class="p">[</span><span class="s2">"r_squared"</span><span class="p">]</span>
+        
+        <span class="c1"># Correlation contribution (higher is better) </span>
+        <span class="k">if</span> <span class="s2">"correlation"</span> <span class="ow">in</span> <span class="n">metrics</span><span class="p">:</span>
+            <span class="n">score</span> <span class="o">+=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">metrics</span><span class="p">[</span><span class="s2">"correlation"</span><span class="p">])</span> <span class="o">*</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">weights</span><span class="p">[</span><span class="s2">"correlation"</span><span class="p">]</span>
+            <span class="n">total_weight</span> <span class="o">+=</span> <span class="n">weights</span><span class="p">[</span><span class="s2">"correlation"</span><span class="p">]</span>
+        
+        <span class="c1"># RMSE percentage contribution (lower is better, inverted)</span>
+        <span class="k">if</span> <span class="s2">"rmse_percent"</span> <span class="ow">in</span> <span class="n">metrics</span><span class="p">:</span>
+            <span class="n">rmse_score</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span> <span class="o">-</span> <span class="n">metrics</span><span class="p">[</span><span class="s2">"rmse_percent"</span><span class="p">])</span>
+            <span class="n">score</span> <span class="o">+=</span> <span class="n">rmse_score</span> <span class="o">*</span> <span class="n">weights</span><span class="p">[</span><span class="s2">"rmse_percent"</span><span class="p">]</span>
+            <span class="n">total_weight</span> <span class="o">+=</span> <span class="n">weights</span><span class="p">[</span><span class="s2">"rmse_percent"</span><span class="p">]</span>
+        
+        <span class="k">return</span> <span class="n">score</span> <span class="o">/</span> <span class="n">total_weight</span> <span class="k">if</span> <span class="n">total_weight</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">0.0</span></div>
+
+    
+<div class="viewcode-block" id="ResultsComparator._create_comparison_plot_data">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ResultsComparator._create_comparison_plot_data">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_create_comparison_plot_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exp_time</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">exp_values</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+                                   <span class="n">sim_time</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">sim_values</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+                                   <span class="n">common_time</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">exp_aligned</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+                                   <span class="n">sim_aligned</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">data_type</span><span class="p">:</span> <span class="n">ComparisonType</span><span class="p">,</span>
+                                   <span class="n">units</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Create plot data for comparison visualization"""</span>
+        
+        <span class="c1"># Main comparison plot</span>
+        <span class="n">plot_data</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"comparison_plot"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"experimental"</span><span class="p">:</span> <span class="p">{</span>
+                    <span class="s2">"x"</span><span class="p">:</span> <span class="n">exp_time</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span>
+                    <span class="s2">"y"</span><span class="p">:</span> <span class="n">exp_values</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span>
+                    <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Experimental Data"</span>
+                <span class="p">},</span>
+                <span class="s2">"simulation"</span><span class="p">:</span> <span class="p">{</span>
+                    <span class="s2">"x"</span><span class="p">:</span> <span class="n">sim_time</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> 
+                    <span class="s2">"y"</span><span class="p">:</span> <span class="n">sim_values</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span>
+                    <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Simulation Results"</span>
+                <span class="p">},</span>
+                <span class="s2">"title"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">data_type</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'_'</span><span class="p">,</span><span class="w"> </span><span class="s1">' '</span><span class="p">)</span><span class="o">.</span><span class="n">title</span><span class="p">()</span><span class="si">}</span><span class="s2"> Comparison"</span><span class="p">,</span>
+                <span class="s2">"x_label"</span><span class="p">:</span> <span class="s2">"Time [min]"</span> <span class="k">if</span> <span class="n">data_type</span> <span class="o">!=</span> <span class="n">ComparisonType</span><span class="o">.</span><span class="n">CAPACITY_FADE</span> <span class="k">else</span> <span class="s2">"Cycle Number"</span><span class="p">,</span>
+                <span class="s2">"y_label"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">data_type</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'_'</span><span class="p">,</span><span class="w"> </span><span class="s1">' '</span><span class="p">)</span><span class="o">.</span><span class="n">title</span><span class="p">()</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">units</span><span class="si">}</span><span class="s2">)"</span>
+            <span class="p">},</span>
+            
+            <span class="c1"># Residuals plot</span>
+            <span class="s2">"residuals_plot"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"x"</span><span class="p">:</span> <span class="n">common_time</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span>
+                <span class="s2">"y"</span><span class="p">:</span> <span class="p">(</span><span class="n">exp_aligned</span> <span class="o">-</span> <span class="n">sim_aligned</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span>
+                <span class="s2">"title"</span><span class="p">:</span> <span class="s2">"Residuals (Experimental - Simulation)"</span><span class="p">,</span>
+                <span class="s2">"x_label"</span><span class="p">:</span> <span class="s2">"Time [min]"</span><span class="p">,</span>
+                <span class="s2">"y_label"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Residual (</span><span class="si">{</span><span class="n">units</span><span class="si">}</span><span class="s2">)"</span>
+            <span class="p">},</span>
+            
+            <span class="c1"># Parity plot</span>
+            <span class="s2">"parity_plot"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"experimental"</span><span class="p">:</span> <span class="n">exp_aligned</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span>
+                <span class="s2">"simulation"</span><span class="p">:</span> <span class="n">sim_aligned</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> 
+                <span class="s2">"title"</span><span class="p">:</span> <span class="s2">"Parity Plot"</span><span class="p">,</span>
+                <span class="s2">"x_label"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Experimental (</span><span class="si">{</span><span class="n">units</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span>
+                <span class="s2">"y_label"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Simulation (</span><span class="si">{</span><span class="n">units</span><span class="si">}</span><span class="s2">)"</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+        
+        <span class="k">return</span> <span class="n">plot_data</span></div>
+</div>
+
+
+
+<span class="c1"># Helper function to create comparator instance</span>
+<div class="viewcode-block" id="create_results_comparator">
+<a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.create_results_comparator">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_results_comparator</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">ResultsComparator</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Create a new results comparator instance"""</span>
+    <span class="k">return</span> <span class="n">ResultsComparator</span><span class="p">()</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, OpenBSA Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

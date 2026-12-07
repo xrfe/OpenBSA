@@ -1,0 +1,54 @@
+modules.simulations.p2d_parameters
+==================================
+
+.. py:module:: modules.simulations.p2d_parameters
+
+.. autoapi-nested-parse::
+
+   Physical, audited parameter closures for porous-electrode models.
+
+   PyBaMM supplies the DFN conservation equations. This module supplies the UI's
+   constitutive choices; it never creates unused parameter names to imply wiring.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.simulations.p2d_parameters.FARADAY
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.simulations.p2d_parameters.positive
+   modules.simulations.p2d_parameters.number
+   modules.simulations.p2d_parameters.configure_physical_parameters
+   modules.simulations.p2d_parameters.configure_envelope
+   modules.simulations.p2d_parameters.physical_capacity
+
+
+Module Contents
+---------------
+
+.. py:data:: FARADAY
+   :value: 96485.33212
+
+
+.. py:function:: positive(value, name)
+
+.. py:function:: number(value)
+
+.. py:function:: configure_physical_parameters(base, user, degradation_modes=None)
+
+.. py:function:: configure_envelope(params, user, audit)
+
+.. py:function:: physical_capacity(params)
+
+   Usable capacity from electrode inventories, OCP curves and cutoff voltages.
+
+

@@ -1,0 +1,52 @@
+modules.visualizations.geometries.prismatic
+===========================================
+
+.. py:module:: modules.visualizations.geometries.prismatic
+
+.. autoapi-nested-parse::
+
+   OpenBSA Prismatic cell geometry visualization
+   3D prismatic battery cell plotting with efficient mesh-based rendering
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.visualizations.geometries.prismatic.create_chamfered_box_mesh
+   modules.visualizations.geometries.prismatic.create_chamfered_bottom_mesh
+   modules.visualizations.geometries.prismatic.create_terminal_tab_mesh
+   modules.visualizations.geometries.prismatic.get_prismatic_skin
+   modules.visualizations.geometries.prismatic.plot_prismatic_cell
+
+
+Module Contents
+---------------
+
+.. py:function:: create_chamfered_box_mesh(length, width, thickness, position=[0, 0, 0])
+
+   Create box with chamfered/beveled corners for realistic battery appearance
+
+
+.. py:function:: create_chamfered_bottom_mesh(length, width, thickness, position=[0, 0, 0])
+
+   Create chamfered bottom face mesh for metallic base
+
+
+.. py:function:: create_terminal_tab_mesh(tab_x, tab_y, tab_z_bottom, tab_z_top)
+
+   Create ultra high-resolution terminal tab mesh with clean geometry
+
+
+.. py:function:: get_prismatic_skin(length, width, thickness)
+
+   Get realistic prismatic battery skin colors based on size/type
+
+
+.. py:function:: plot_prismatic_cell(L=90.0, W=65.0, T=20.0)
+
+   Create 3D prismatic cell visualization using efficient mesh rendering
+
+

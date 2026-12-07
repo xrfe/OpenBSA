@@ -1,0 +1,55 @@
+modules.results.contract
+========================
+
+.. py:module:: modules.results.contract
+
+.. autoapi-nested-parse::
+
+   Measured result contract shared by simulation, history and analysis.
+
+   Display-compatible units: time=min, temperature=degC, soc=percent,
+   current=A (positive discharge), capacity=abs(signed net Ah), energy=Wh discharged.
+   Missing quantities stay missing; they are never replaced by example data.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.results.contract.migrate_legacy_result
+   modules.results.contract.cumulative_integral
+   modules.results.contract.time_mean
+   modules.results.contract.finalize_result
+   modules.results.contract.result_metrics
+
+
+Module Contents
+---------------
+
+.. py:function:: migrate_legacy_result(data, *, source_units, current_convention)
+
+   Explicit conversion for legacy arrays whose units are known by the caller.
+
+   Never infer SOC or temperature units from numerical ranges. The original
+   dictionary remains untouched; persistence/backups belong to the caller.
+
+
+.. py:function:: cumulative_integral(values, seconds)
+
+.. py:function:: time_mean(values, time)
+
+   Average along the final (time) axis, including adaptive grids.
+
+
+.. py:function:: finalize_result(data)
+
+   Validate primary series and add physically integrated derived series.
+
+
+.. py:function:: result_metrics(data)
+
+   Compute measured metrics; unavailable inputs produce None.
+
+

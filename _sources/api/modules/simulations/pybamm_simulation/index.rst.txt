@@ -1,0 +1,57 @@
+modules.simulations.pybamm_simulation
+=====================================
+
+.. py:module:: modules.simulations.pybamm_simulation
+
+.. autoapi-nested-parse::
+
+   OpenBSA PyBaMM Simulation Engine
+   Handles PyBaMM-specific simulation execution and data extraction
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.simulations.pybamm_simulation.PyBaMMSimulationEngine
+
+
+Module Contents
+---------------
+
+.. py:class:: PyBaMMSimulationEngine
+
+   Handles PyBaMM-specific simulation execution
+
+   Initialize with required managers
+
+
+   .. py:attribute:: model_manager
+
+
+   .. py:attribute:: protocol_manager
+
+
+   .. py:attribute:: pybamm_protocol_converter
+
+
+   .. py:method:: run_pybamm_simulation(config: Any, cancellation_flag=None) -> Dict[str, List[float]]
+
+      Run actual PyBaMM simulation
+
+
+
+   .. py:method:: _extract_pybamm_data(solution, model, *, release_observations=False) -> Dict[str, List[float]]
+
+      Extract data from PyBaMM solution object
+
+
+
+   .. py:method:: _run_dummy_simulation(config: Any) -> Dict[str, List[float]]
+
+      Generate realistic dummy simulation data
+
+
+

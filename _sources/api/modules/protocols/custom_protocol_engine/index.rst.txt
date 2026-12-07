@@ -1,0 +1,95 @@
+modules.protocols.custom_protocol_engine
+========================================
+
+.. py:module:: modules.protocols.custom_protocol_engine
+
+.. autoapi-nested-parse::
+
+   Domain contracts/behavior, separate from presentation adapters.
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.protocols.custom_protocol_engine.CustomProtocol
+
+
+Module Contents
+---------------
+
+.. py:class:: CustomProtocol
+
+   Custom Protocol generation and management
+
+
+   .. py:method:: current_profile(file_contents, num_cycles=1)
+      :staticmethod:
+
+
+      Actual scheduled profile; CV current is unknown until solving.
+
+
+
+   .. py:method:: parse(file_contents: str, **kwargs)
+      :staticmethod:
+
+
+      Parse custom protocol from uploaded file
+
+      Supports two formats:
+      1. Traditional format: [step_type, duration, current, voltage]
+      2. Drive current format: [time, current]
+
+
+
+   .. py:method:: _parse_drive_current_format(df: pandas.DataFrame, **kwargs)
+      :staticmethod:
+
+
+      Parse drive current format: [time, current]
+
+
+
+   .. py:method:: _parse_traditional_format(df: pandas.DataFrame, **kwargs)
+      :staticmethod:
+
+
+      Parse traditional step-based format: [step_type, duration, current, voltage]
+
+
+
+   .. py:method:: validate_parameters(**params) -> List[str]
+      :staticmethod:
+
+
+      Validate custom protocol parameters
+
+
+
+   .. py:method:: get_description(**params) -> str
+      :staticmethod:
+
+
+      Get human-readable description of custom protocol
+
+
+
+   .. py:method:: create_template_csv() -> str
+      :staticmethod:
+
+
+      Create a template CSV for download (traditional format)
+
+
+
+   .. py:method:: create_drive_current_template_csv() -> str
+      :staticmethod:
+
+
+      Create a drive current template CSV for download
+
+
+

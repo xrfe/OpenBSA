@@ -1,0 +1,27 @@
+modules.ai_chat.model_names
+===========================
+
+.. py:module:: modules.ai_chat.model_names
+
+.. autoapi-nested-parse::
+
+   Presentation-only model names; requests retain the exact server model ID.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.ai_chat.model_names.display_model_name
+   modules.ai_chat.model_names.badge_text
+
+
+Module Contents
+---------------
+
+.. py:function:: display_model_name(identifier)
+
+.. py:function:: badge_text(provider, model)
+

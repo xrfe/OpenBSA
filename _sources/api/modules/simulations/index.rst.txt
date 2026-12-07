@@ -1,0 +1,50 @@
+modules.simulations
+===================
+
+.. py:module:: modules.simulations
+
+.. autoapi-nested-parse::
+
+   Compatibility exports loaded on demand; domain imports stay lightweight.
+
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /api/modules/simulations/cccv_transition/index
+   /api/modules/simulations/coin_geometry/index
+   /api/modules/simulations/composite/index
+   /api/modules/simulations/configuration/index
+   /api/modules/simulations/contracts/index
+   /api/modules/simulations/degradation/index
+   /api/modules/simulations/ecm_parameters/index
+   /api/modules/simulations/equilibrium/index
+   /api/modules/simulations/half_cell/index
+   /api/modules/simulations/impedance/index
+   /api/modules/simulations/lg_m50/index
+   /api/modules/simulations/materials/index
+   /api/modules/simulations/p2d_parameters/index
+   /api/modules/simulations/pack_balancing/index
+   /api/modules/simulations/pack_cells/index
+   /api/modules/simulations/pack_controller/index
+   /api/modules/simulations/pack_interconnect/index
+   /api/modules/simulations/pack_network/index
+   /api/modules/simulations/pack_simulation/index
+   /api/modules/simulations/pack_thermal/index
+   /api/modules/simulations/parameter_functions/index
+   /api/modules/simulations/preflight/index
+   /api/modules/simulations/preparation/index
+   /api/modules/simulations/profile_results/index
+   /api/modules/simulations/protocol_execution/index
+   /api/modules/simulations/pybamm_compat/index
+   /api/modules/simulations/pybamm_models/index
+   /api/modules/simulations/pybamm_parameters/index
+   /api/modules/simulations/pybamm_protocols/index
+   /api/modules/simulations/pybamm_simulation/index
+   /api/modules/simulations/research_materials/index
+
+

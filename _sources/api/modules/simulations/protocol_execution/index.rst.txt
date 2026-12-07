@@ -1,0 +1,60 @@
+modules.simulations.protocol_execution
+======================================
+
+.. py:module:: modules.simulations.protocol_execution
+
+.. autoapi-nested-parse::
+
+   Evidence of phase coverage and termination from actual PyBaMM steps.
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.simulations.protocol_execution.ProtocolExecutionTrace
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.simulations.protocol_execution.describe_execution
+
+
+Module Contents
+---------------
+
+.. py:class:: ProtocolExecutionTrace
+
+   Track requested cycle numbers for the converter's flat experiment.
+
+   PyBaMM 26.10.1.1 calls on_step_end for a skipped single-step cycle but
+   bypasses on_cycle_end and omits the cycle from Solution.cycles.
+
+
+   .. py:attribute:: ended
+
+
+   .. py:attribute:: saved
+      :value: []
+
+
+
+   .. py:attribute:: blocked_cv
+
+
+   .. py:method:: on_step_end(logs)
+
+
+   .. py:method:: on_cycle_end(logs)
+
+
+   .. py:method:: snapshot()
+
+
+.. py:function:: describe_execution(solution, protocol, *, trace=None)
+

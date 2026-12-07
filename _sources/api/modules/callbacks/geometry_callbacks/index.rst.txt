@@ -1,0 +1,28 @@
+modules.callbacks.geometry_callbacks
+====================================
+
+.. py:module:: modules.callbacks.geometry_callbacks
+
+.. autoapi-nested-parse::
+
+   Geometry callbacks for OpenBSA App
+   Handles geometry tab switching and input updates
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.callbacks.geometry_callbacks.register_callbacks
+
+
+Module Contents
+---------------
+
+.. py:function:: register_callbacks(app)
+
+   Register all geometry-related callbacks
+
+

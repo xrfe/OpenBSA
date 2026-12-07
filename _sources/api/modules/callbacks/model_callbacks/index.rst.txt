@@ -1,0 +1,28 @@
+modules.callbacks.model_callbacks
+=================================
+
+.. py:module:: modules.callbacks.model_callbacks
+
+.. autoapi-nested-parse::
+
+   Model callbacks for OpenBSA App
+   Handles model selection and schematic updates with button group
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.callbacks.model_callbacks.register_callbacks
+
+
+Module Contents
+---------------
+
+.. py:function:: register_callbacks(app)
+
+   Register all model-related callbacks
+
+

@@ -1,0 +1,204 @@
+modules.simulations.lg_m50
+==========================
+
+.. py:module:: modules.simulations.lg_m50
+
+.. autoapi-nested-parse::
+
+   PyBaMM parameter overlay and numerics for the opt-in LG M50 DFN profile.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.simulations.lg_m50.OCP_REFERENCE
+   modules.simulations.lg_m50.OCP_BASIS
+   modules.simulations.lg_m50.FIT
+   modules.simulations.lg_m50.MESH
+   modules.simulations.lg_m50.TOLERANCES
+   modules.simulations.lg_m50.REPORTING_PERIOD_S
+   modules.simulations.lg_m50.INITIAL_SAMPLE_TIMES_S
+   modules.simulations.lg_m50.ADAPTIVE_SOLVER_OPTIONS
+   modules.simulations.lg_m50.STANFORD_FIT
+   modules.simulations.lg_m50.CHARGE_NEGATIVE_DIFFUSIVITY_SCALE
+   modules.simulations.lg_m50.CHARGE_POSITIVE_DIFFUSIVITY_SCALES
+   modules.simulations.lg_m50.CHARGE_POSITIVE_TRANSITION_STO
+   modules.simulations.lg_m50.CHARGE_POSITIVE_TRANSITION_WIDTH
+   modules.simulations.lg_m50.CHARGE_CATHODE_OCP_DROP_V
+   modules.simulations.lg_m50.CHARGE_CATHODE_OCP_TRANSITION_STO
+   modules.simulations.lg_m50.CHARGE_CATHODE_OCP_SHOULDER
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.simulations.lg_m50.CorrectedCathodeOCP
+   modules.simulations.lg_m50.ChargeCathodeDiffusivity
+   modules.simulations.lg_m50.ChargeCathodeOCP
+   modules.simulations.lg_m50.EarlySamples
+   modules.simulations.lg_m50.Current
+   modules.simulations.lg_m50.Voltage
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.simulations.lg_m50.profile_mesh
+   modules.simulations.lg_m50.apply_parameters
+   modules.simulations.lg_m50.reporting_experiment
+   modules.simulations.lg_m50.adaptive_experiment
+
+
+Module Contents
+---------------
+
+.. py:data:: OCP_REFERENCE
+   :value: 0.2638452245913301
+
+
+.. py:data:: OCP_BASIS
+   :value: ((0.42, 0.08), (0.65, 0.1), (0.81, 0.042))
+
+
+.. py:data:: FIT
+
+.. py:data:: MESH
+
+.. py:data:: TOLERANCES
+
+.. py:data:: REPORTING_PERIOD_S
+   :value: 10.0
+
+
+.. py:data:: INITIAL_SAMPLE_TIMES_S
+   :value: (0.01, 0.02, 0.05, 0.1, 0.2, 0.35, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 4.0, 5.0, 7.0, 9.0)
+
+
+.. py:data:: ADAPTIVE_SOLVER_OPTIONS
+
+.. py:data:: STANFORD_FIT
+
+.. py:data:: CHARGE_NEGATIVE_DIFFUSIVITY_SCALE
+   :value: 0.01380242
+
+
+.. py:data:: CHARGE_POSITIVE_DIFFUSIVITY_SCALES
+   :value: (0.83845958, 0.55018923)
+
+
+.. py:data:: CHARGE_POSITIVE_TRANSITION_STO
+   :value: 0.27315558
+
+
+.. py:data:: CHARGE_POSITIVE_TRANSITION_WIDTH
+   :value: 0.02
+
+
+.. py:data:: CHARGE_CATHODE_OCP_DROP_V
+   :value: 0.00836278
+
+
+.. py:data:: CHARGE_CATHODE_OCP_TRANSITION_STO
+   :value: 0.32
+
+
+.. py:data:: CHARGE_CATHODE_OCP_SHOULDER
+   :value: (0.03, 0.298, 0.022)
+
+
+.. py:function:: profile_mesh(profile, protocol, *, charge_calibration=False)
+
+.. py:class:: CorrectedCathodeOCP
+
+   .. py:attribute:: source
+      :type:  object
+
+
+   .. py:attribute:: coefficients
+      :type:  tuple[float, ...]
+
+
+   .. py:attribute:: offset
+      :type:  float
+      :value: 0.0
+
+
+
+   .. py:method:: __call__(sto)
+
+
+.. py:class:: ChargeCathodeDiffusivity
+
+   .. py:attribute:: base
+      :type:  float
+
+
+   .. py:method:: __call__(sto, temperature)
+
+
+.. py:class:: ChargeCathodeOCP
+
+   .. py:attribute:: base
+      :type:  CorrectedCathodeOCP
+
+
+   .. py:method:: __call__(sto)
+
+
+.. py:function:: apply_parameters(params, measurements=None, *, charge_calibration=False)
+
+.. py:class:: EarlySamples
+
+   .. py:attribute:: early_samples
+      :value: ()
+
+
+
+   .. py:method:: default_time_vector(solver, tf, t0=0)
+
+
+.. py:class:: Current(value, **kwargs)
+
+   Bases: :py:obj:`EarlySamples`, :py:obj:`pybamm.step.Current`
+
+
+   Current-controlled step, see :class:`pybamm.step.BaseStep` for arguments.
+   Current is positive for discharge and negative for charge.
+
+
+   .. py:attribute:: early_samples
+      :value: (0.01, 0.02, 0.05, 0.1, 0.2, 0.35, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 4.0, 5.0, 7.0, 9.0)
+
+
+
+.. py:class:: Voltage(*args, **kwargs)
+
+   Bases: :py:obj:`EarlySamples`, :py:obj:`pybamm.step.Voltage`
+
+
+   Voltage-controlled step, see :class:`pybamm.step.BaseStep` for arguments.
+   Voltage should always be positive.
+
+
+   .. py:attribute:: early_samples
+      :value: (0.01, 0.02, 0.05, 0.1, 0.2, 0.35, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 4.0, 5.0, 7.0, 9.0)
+
+
+
+.. py:function:: reporting_experiment(experiment, period=REPORTING_PERIOD_S)
+
+   Use PyBaMM's step-specific reporting API for early voltage transients.
+
+
+.. py:function:: adaptive_experiment(experiment)
+
+   Keep IDAKLU's accepted steps, including native event endpoints.
+
+

@@ -1,0 +1,155 @@
+modules.cache_manager
+=====================
+
+.. py:module:: modules.cache_manager
+
+.. autoapi-nested-parse::
+
+   Cache Manager for OpenBSA App
+   Handles caching of UI inputs and simulation configurations
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.cache_manager.cache_manager
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.cache_manager.CacheManager
+   modules.cache_manager.SessionCacheManager
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.cache_manager.input_transaction
+   modules.cache_manager.collect_all_ui_inputs
+
+
+Module Contents
+---------------
+
+.. py:function:: input_transaction(method)
+
+   Coordinate explicit migrations with history and cleanup operations.
+
+
+.. py:class:: CacheManager(cache_dir: str = 'cache')
+
+   Manages caching of UI inputs and simulation data
+
+   Initialize cache manager with cache directory
+
+
+   .. py:attribute:: cache_dir
+
+
+   .. py:attribute:: inputs_dir
+
+
+   .. py:attribute:: simulations_dir
+
+
+   .. py:attribute:: parameters_manager
+
+
+   .. py:method:: save_ui_inputs(ui_params: Dict[str, Any], model_type: str, protocol_type: str) -> str
+
+      Save all UI inputs to a timestamped JSON file in cache
+
+      :param ui_params: Dictionary of all UI parameters
+      :param model_type: Selected model type (DFN, SPMe, etc.)
+      :param protocol_type: Selected protocol type (cccv, pulse, etc.)
+
+      :returns: Path to the saved file
+      :rtype: str
+
+
+
+   .. py:method:: load_ui_inputs(filepath: str) -> Dict[str, Any]
+
+      Load UI inputs from a cached JSON file
+
+      :param filepath: Path to the cached file
+
+      :returns: Dict containing the loaded parameters
+
+
+
+   .. py:method:: migrate_ui_inputs(filepath)
+
+      Explicitly upgrade an index, preserving the original byte-for-byte.
+
+
+
+   .. py:method:: get_latest_inputs_file(model_type: Optional[str] = None, protocol_type: Optional[str] = None) -> Optional[str]
+
+      Get the most recent inputs file, optionally filtered by model/protocol type
+
+      :param model_type: Filter by model type (optional)
+      :param protocol_type: Filter by protocol type (optional)
+
+      :returns: Path to the most recent file, or None if no files found
+
+
+
+   .. py:method:: list_cached_inputs(limit: int = 10, model_type=None, protocol_type=None) -> List[Dict[str, Any]]
+
+      List recent cached input files with metadata
+
+      :param limit: Maximum number of files to return
+
+      :returns: List of dictionaries with file info and metadata
+
+
+
+   .. py:method:: cleanup_old_files(days_old: int = 30, *, dry_run=True, jobs_database='cache/jobs.sqlite3')
+
+      Remove cached files older than specified days
+
+      :param days_old: Files older than this many days will be removed
+
+
+
+   .. py:method:: _clean_parameters(params: Dict[str, Any]) -> Dict[str, Any]
+
+      Clean parameters by removing None values and converting non-serializable types
+
+      :param params: Raw parameters dictionary
+
+      :returns: Cleaned parameters dictionary
+
+
+
+.. py:function:: collect_all_ui_inputs(**kwargs) -> Dict[str, Any]
+
+   Collect ONLY ACTIVE UI inputs into a structured dictionary following UI flow order
+
+   Key principles:
+   - Only save active selections (empty dict/list for inactive)
+   - Pack inside geometry (empty dict if not enabled)
+   - Only active protocol type and phases
+   - Only selected degradation modes
+
+   UI Order: Geometry → Model → Physical Parameters → Protocols
+
+   :returns: Dictionary with only active UI parameters
+
+
+.. py:class:: SessionCacheManager
+
+   .. py:method:: __getattr__(name)
+
+
+.. py:data:: cache_manager
+

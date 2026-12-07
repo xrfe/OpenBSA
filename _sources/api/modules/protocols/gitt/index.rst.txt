@@ -1,0 +1,40 @@
+modules.protocols.gitt
+======================
+
+.. py:module:: modules.protocols.gitt
+
+.. autoapi-nested-parse::
+
+   OpenBSA
+   GITT (Galvanostatic Intermittent Titration Technique) Protocol Implementation
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.protocols.gitt.create_gitt_inputs
+   modules.protocols.gitt.create_gitt_phase_inputs
+   modules.protocols.gitt.create_gitt_phase_inputs_with_values
+
+
+Module Contents
+---------------
+
+.. py:function:: create_gitt_inputs(**kwargs)
+
+   Create GITT (Galvanostatic Intermittent Titration Technique) protocol inputs with phase organization
+
+
+.. py:function:: create_gitt_phase_inputs(selected_phases)
+
+   Create GITT phase input fields - always create all inputs but hide unselected ones
+
+
+.. py:function:: create_gitt_phase_inputs_with_values(selected_phases, **current_values)
+
+   Create GITT phase input fields with preserved current values
+
+

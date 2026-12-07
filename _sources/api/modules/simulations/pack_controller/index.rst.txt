@@ -1,0 +1,105 @@
+modules.simulations.pack_controller
+===================================
+
+.. py:module:: modules.simulations.pack_controller
+
+.. autoapi-nested-parse::
+
+   Implicit end-of-step cell/circuit coupling, including pack CV control.
+
+
+
+Exceptions
+----------
+
+.. autoapisummary::
+
+   modules.simulations.pack_controller.PackCVCurrentLimit
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.simulations.pack_controller.PackStep
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.simulations.pack_controller.coupled_step
+
+
+Module Contents
+---------------
+
+.. py:class:: PackStep
+
+   Bases: :py:obj:`NamedTuple`
+
+
+   Built-in immutable sequence.
+
+   If no argument is given, the constructor returns an empty tuple.
+   If iterable is specified the tuple is initialized from iterable's items.
+
+   If the argument is a tuple, the return value is the same object.
+
+   Initialize self.  See help(type(self)) for accurate signature.
+
+
+   .. py:attribute:: states
+      :type:  list
+
+
+   .. py:attribute:: cell_voltage
+      :type:  numpy.ndarray
+
+
+   .. py:attribute:: cell_temperature
+      :type:  numpy.ndarray
+
+
+   .. py:attribute:: cell_current
+      :type:  numpy.ndarray
+
+
+   .. py:attribute:: pack_current
+      :type:  float
+
+
+   .. py:attribute:: pack_voltage
+      :type:  float
+
+
+   .. py:attribute:: interconnect_loss
+      :type:  float
+
+
+   .. py:attribute:: bleed
+      :type:  Optional[modules.simulations.pack_network.BleedSample]
+
+
+   .. py:attribute:: heat
+      :type:  Optional[modules.simulations.pack_thermal.ThermalPower]
+
+
+   .. py:attribute:: interconnect_heat
+      :type:  numpy.ndarray | None
+
+
+.. py:exception:: PackCVCurrentLimit
+
+   Bases: :py:obj:`ValueError`
+
+
+   The voltage target would require current outside the CC envelope.
+
+   Initialize self.  See help(type(self)) for accurate signature.
+
+
+.. py:function:: coupled_step(cells, network, dt, current_guess, *, current=None, voltage=None, current_limit=None, shunts=(), check_cancel=lambda: None)
+

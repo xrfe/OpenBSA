@@ -1,0 +1,47 @@
+modules.geometry.features
+=========================
+
+.. py:module:: modules.geometry.features
+
+.. autoapi-nested-parse::
+
+   Geometry controls and dimensions; independent of presentation/solver.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.geometry.features.COIN_DEFAULTS
+   modules.geometry.features.COIN_FIELDS
+   modules.geometry.features.DIMENSIONS
+   modules.geometry.features.CAPTURE_FIELDS
+   modules.geometry.features.MAX_PACK_CELLS
+   modules.geometry.features.IMPORTED_PACK_OPTIONS
+
+
+Module Contents
+---------------
+
+.. py:data:: COIN_DEFAULTS
+
+.. py:data:: COIN_FIELDS
+   :value: ('coin_electrode_d', 'coin_li_d', 'coin_sep_d', 'coin_stack_h')
+
+
+.. py:data:: DIMENSIONS
+
+.. py:data:: CAPTURE_FIELDS
+   :value: ('cell_d', 'cell_h', 'pris_L', 'pris_W', 'pris_T', 'pouch_L', 'pouch_W', 'pouch_T',...
+
+
+.. py:data:: MAX_PACK_CELLS
+   :value: 8
+
+
+.. py:data:: IMPORTED_PACK_OPTIONS
+   :value: ('pack_balancing', 'pack_heat_transfer', 'pack_initial_temperature_c', 'pack_interconnect_heating')
+
+

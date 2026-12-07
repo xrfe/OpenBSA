@@ -1,0 +1,28 @@
+modules.results
+===============
+
+.. py:module:: modules.results
+
+.. autoapi-nested-parse::
+
+   Compatibility exports loaded on demand; domain imports stay lightweight.
+
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /api/modules/results/compare_results/index
+   /api/modules/results/contract/index
+   /api/modules/results/export_report/index
+   /api/modules/results/features/index
+   /api/modules/results/impedance_export/index
+   /api/modules/results/modals/index
+   /api/modules/results/pack_export/index
+   /api/modules/results/results_ui/index
+   /api/modules/results/solution_history/index
+
+

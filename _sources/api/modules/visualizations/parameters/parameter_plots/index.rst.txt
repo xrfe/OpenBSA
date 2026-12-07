@@ -1,0 +1,146 @@
+modules.visualizations.parameters.parameter_plots
+=================================================
+
+.. py:module:: modules.visualizations.parameters.parameter_plots
+
+.. autoapi-nested-parse::
+
+   OpenBSA Enhanced parameter visualization with enriched P2D schematic
+   Sophisticated particle physics, material-specific rendering, and parameter-driven scaling
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.visualizations.parameters.parameter_plots.ANODE_MATERIALS
+   modules.visualizations.parameters.parameter_plots.CATHODE_MATERIALS
+   modules.visualizations.parameters.parameter_plots.BASE_COLORS
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.visualizations.parameters.parameter_plots._get_color
+   modules.visualizations.parameters.parameter_plots._calculate_layers
+   modules.visualizations.parameters.parameter_plots._determine_active_sections
+   modules.visualizations.parameters.parameter_plots._draw_base_layers
+   modules.visualizations.parameters.parameter_plots._draw_particle
+   modules.visualizations.parameters.parameter_plots._draw_sei_layer
+   modules.visualizations.parameters.parameter_plots._draw_plating_dendrites
+   modules.visualizations.parameters.parameter_plots._draw_particle_cracks
+   modules.visualizations.parameters.parameter_plots._draw_grid
+   modules.visualizations.parameters.parameter_plots._draw_electrolyte_gradient
+   modules.visualizations.parameters.parameter_plots._add_component_labels
+   modules.visualizations.parameters.parameter_plots._configure_layout
+   modules.visualizations.parameters.parameter_plots.place_particles_p2d_accurate
+   modules.visualizations.parameters.parameter_plots.place_silicon_composite_particles
+   modules.visualizations.parameters.parameter_plots.create_enhanced_p2d_schematic
+   modules.visualizations.parameters.parameter_plots.create_spme_parameter_schematic
+   modules.visualizations.parameters.parameter_plots.create_spm_parameter_schematic
+   modules.visualizations.parameters.parameter_plots.create_ecm_parameter_schematic
+
+
+Module Contents
+---------------
+
+.. py:data:: ANODE_MATERIALS
+
+.. py:data:: CATHODE_MATERIALS
+
+.. py:data:: BASE_COLORS
+
+.. py:function:: _get_color(color, is_active)
+
+   Returns the color if active, otherwise returns gray.
+
+
+.. py:function:: _calculate_layers(anode_params, cathode_params, separator_params, current_collector_params)
+
+   Calculates the positions and scaled thicknesses of the battery layers.
+
+
+.. py:function:: _determine_active_sections(active_section)
+
+   Determines which battery sections are active based on the input string.
+
+
+.. py:function:: _draw_base_layers(fig, layers, anode_color_info, cathode_color_info, active)
+
+   Draws the main rectangular layers of the battery schematic.
+
+
+.. py:function:: _draw_particle(fig, cx, cy, r, color_set, is_active, li_content=0.8, is_cathode=False, lam_enabled=False)
+
+   Draws a single particle, handling its shape, color, and activity state.
+
+
+.. py:function:: _draw_sei_layer(fig, cx, cy, r, fill='tonext')
+
+   Draws a semi-transparent SEI layer around a particle.
+
+
+.. py:function:: _draw_plating_dendrites(fig, cx, cy, r, n_dendrites=3, n_segments=4, length_factor=0.02)
+
+   Draws jagged dendrite shapes originating from a particle's surface.
+
+
+.. py:function:: _draw_particle_cracks(fig, cx, cy, r, n_cracks=2)
+
+   Draws crack lines across a particle.
+
+
+.. py:function:: _draw_grid(fig, x0, x1, n_lines_factor, n_horizontal_factor=1.0, color='#e5e7eb', width=1.2, dash='dot')
+
+   Draws a grid structure for porosity representation.
+
+
+.. py:function:: _draw_electrolyte_gradient(fig, layers)
+
+   Draws a more visible and realistic background electrolyte concentration gradient.
+
+
+.. py:function:: _add_component_labels(fig, layers, anode_params, cathode_params, separator_params, current_collector_params, anode_material, cathode_material, active)
+
+   Adds labels for each component above the schematic.
+
+
+.. py:function:: _configure_layout(fig, title_text, layers)
+
+   Applies final layout settings to the figure.
+
+
+.. py:function:: place_particles_p2d_accurate(x_min, x_max, n_particles, avg_size, y_center=0.5)
+
+   Place particles in a single row for accurate P2D representation
+
+
+.. py:function:: place_silicon_composite_particles(x_min, x_max, n_graphite, n_silicon, graphite_size, silicon_size, y_center=0.5)
+
+   Place graphite and silicon particles for composite anode
+
+
+.. py:function:: create_enhanced_p2d_schematic(anode_params=None, cathode_params=None, separator_params=None, current_collector_params=None, active_section=None, anode_material='Graphite', cathode_material='NMC', degradation_modes=None, sei_enabled=False, plating_enabled=False, lam_enabled=False, cracking_enabled=False)
+
+   Create enhanced P2D schematic with sophisticated particle physics and parameter-driven scaling
+
+
+.. py:function:: create_spme_parameter_schematic(anode_params=None, cathode_params=None, separator_params=None, current_collector_params=None, active_section=None, anode_material='Graphite', cathode_material='NMC', degradation_modes=None, sei_enabled=False, plating_enabled=False, lam_enabled=False, cracking_enabled=False)
+
+   Create SPMe parameter schematic with single particles per electrode
+
+
+.. py:function:: create_spm_parameter_schematic(anode_params=None, cathode_params=None, separator_params=None, current_collector_params=None, active_section=None, anode_material='Graphite', cathode_material='NMC', degradation_modes=None, sei_enabled=False, plating_enabled=False, lam_enabled=False, cracking_enabled=False)
+
+   Create SPM parameter schematic with single particles, no electrolyte gradient
+
+
+.. py:function:: create_ecm_parameter_schematic(ecm_params=None, active_section=None)
+
+   Create a clean, accurate ECM model visualization
+
+

@@ -1,0 +1,1185 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>modules.geometry.optimization &mdash; OpenBSA 2.5 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=38d273f4"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html">
+            
+              <img src="../../../_static/OpenLi.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started.html">Getting Started with OpenBSA</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started.html#installation">Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../getting_started.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../getting_started.html#development-setup">Development Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../getting_started.html#ollama-ai-setup-optional">Ollama AI Setup (Optional)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started.html#first-simulation">First Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started.html#directory-structure">Directory Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started.html#configuration">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started.html#next-steps">Next Steps</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../architecture.html">Architecture Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#core-architecture">Core Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#modular-design">Modular Design</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#ui-modules">UI Modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#backend-modules">Backend Modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#callback-system">Callback System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#data-flow">Data Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#caching-strategy">Caching Strategy</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#input-caching">Input Caching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#result-caching">Result Caching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#extensibility">Extensibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#performance-considerations">Performance Considerations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#security">Security</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tutorials/index.html">OpenBSA tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorials/index.html#set-up-and-run-a-cell">Set up and run a cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorials/index.html#set-up-another-simulation">Set up another simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorials/index.html#use-ai-or-troubleshoot-a-run">Use AI or troubleshoot a run</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../development.html">Development Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#development-environment-setup">Development Environment Setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#initial-setup">Initial Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#development-dependencies">Development Dependencies</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#code-style-and-standards">Code Style and Standards</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#python-style-guide">Python Style Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#docstring-standards">Docstring Standards</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#testing">Testing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#test-structure">Test Structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#running-tests">Running Tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#writing-tests">Writing Tests</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#architecture-guidelines">Architecture Guidelines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#module-organization">Module Organization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#callback-organization">Callback Organization</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#adding-new-features">Adding New Features</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#new-geometry-type">1. New Geometry Type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#new-material">2. New Material</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#new-protocol">3. New Protocol</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#performance-optimization">Performance Optimization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#caching-strategies">Caching Strategies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#memory-management">Memory Management</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#documentation-generation">Documentation Generation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#sphinx-setup">Sphinx Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#documentation-workflow">Documentation Workflow</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#debugging">Debugging</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#logging">Logging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#cache-debugging">Cache Debugging</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#release-process">Release Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#version-management">Version Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#pre-release-checklist">Pre-release Checklist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#release-commands">Release Commands</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#contributing-guidelines">Contributing Guidelines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#pull-request-template">Pull Request Template</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Simulation guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../SCIENTIFIC_SCOPE.html">Scientific scope and verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SCOPE.html#differential-dfn-and-impedance">Differential DFN and impedance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SCOPE.html#chemistry-and-initial-state">Chemistry and initial state</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SCOPE.html#protocol-units-and-bounds">Protocol units and bounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SCOPE.html#independent-circuit-reference">Independent circuit reference</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../P2D_PARAMETER_MAP.html">Physical P2D / DFN parameter audit</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../P2D_PARAMETER_MAP.html#wiring-contract">Wiring contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../P2D_PARAMETER_MAP.html#degradation-controls">Degradation controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../P2D_PARAMETER_MAP.html#numerical-verification">Numerical verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../COIN_HALF_CELL.html">Coin half-cell contract</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../COIN_HALF_CELL.html#physical-dimensions-and-mapping">Physical dimensions and mapping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../COIN_HALF_CELL.html#scientific-limits">Scientific limits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../COIN_HALF_CELL.html#verification">Verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html">Modular composite and degradation implementation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#material-and-degradation-matrix">Material and degradation matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#degradation-controls">Degradation controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#research-assumptions-and-limits">Research assumptions and limits</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#equation-coupling">Equation coupling</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#validation-gate-before-release">Validation gate before release</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html">Coupled pack demo implementation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#run-the-demo-through-the-existing-ui">Run the demo through the existing UI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#opt-in-passive-balancing">Opt-in passive balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#opt-in-cell-to-cell-heat-transfer">Opt-in cell-to-cell heat transfer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#opt-in-interconnect-heating">Opt-in interconnect heating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#numerical-formulation">Numerical formulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#electrical-and-thermal-input-meaning">Electrical and thermal input meaning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#dependency-boundary">Dependency boundary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#verification-recorded-2026-10-20">Verification recorded 2026-10-20</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../AI_PROVIDERS_AND_SKILLS.html">AI providers and Markdown simulation skills</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../AI_PROVIDERS_AND_SKILLS.html#connection">Connection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AI_PROVIDERS_AND_SKILLS.html#skills-tools">Skills &amp; tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AI_PROVIDERS_AND_SKILLS.html#verification-and-remaining-gates">Verification and remaining gates</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../AI_PROVIDERS_AND_SKILLS.html#p2d-requests-and-simulation-permission">P2D requests and simulation permission</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../SCIENTIFIC_SKILL_ADOPTION.html">Scientific skill methods adopted without architectural changes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SKILL_ADOPTION.html#adapted-methods">Adapted methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SKILL_ADOPTION.html#environment-compatibility">Environment compatibility</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Workstation and release verification</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html">Local workstation installation and operation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#health-and-job-diagnostics">Health and job diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#backup-restore-and-rollback">Backup, restore and rollback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#local-container">Local container</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#jobs-and-recovery">Jobs and recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#orphan-solution-recovery">Orphan solution recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#verification-and-limitations">Verification and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../WORKSTATION_RELEASE_SCOPE.html">Workstation release qualification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../WORKSTATION_RELEASE_SCOPE.html#stage-0-and-1-verification">Stage 0 and 1 verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../WORKSTATION_RELEASE_SCOPE.html#stage-2-recipe-and-parameter-parity">Stage 2 recipe and parameter parity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../WORKSTATION_RELEASE_SCOPE.html#stage-3-numerical-and-measured-evidence">Stage 3 numerical and measured evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../WORKSTATION_RELEASE_SCOPE.html#stage-4-workstation-verification">Stage 4 workstation verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html">OpenBSA PyBaMM workflow audit and production release plan</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#release-decision">Release decision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#how-selections-reach-pybamm">How selections reach PyBaMM</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#what-a-material-selection-means">What a material selection means</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#modularity-assessment">Modularity assessment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#findings">Findings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#task-plan">Task plan</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#fix-distribution-and-agree-on-the-first-supported-scope">0. Fix distribution and agree on the first supported scope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#repair-experimental-evidence-and-analysis-ui">1. Repair experimental evidence and analysis UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#make-recipe-selection-request-preparation-and-overrides-consistent">2. Make recipe selection, request preparation, and overrides consistent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#qualify-numerics-and-measured-accuracy">3. Qualify numerics and measured accuracy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#qualify-workstation-operations-and-ai">4. Qualify workstation operations and AI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#gate-shared-deployment-separately">5. Gate shared deployment separately</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#release-order-and-sign-off">Release order and sign-off</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#verification-performed-for-this-audit">Verification performed for this audit</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../STAGE_4_WORKSTATION_VERIFICATION.html">Stage 4 workstation verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../STAGE_4_WORKSTATION_VERIFICATION.html#clean-install">Clean install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../STAGE_4_WORKSTATION_VERIFICATION.html#job-recovery">Job recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../STAGE_4_WORKSTATION_VERIFICATION.html#ai-triggered-dfn-runs">AI-triggered DFN runs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../STAGE_4_WORKSTATION_VERIFICATION.html#reproduce">Reproduce</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../EXHIBIT_READINESS.html">Exhibit simulation recipes and release checks</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../EXHIBIT_READINESS.html#loading-a-visitor-demonstration">Loading a visitor demonstration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../EXHIBIT_READINESS.html#defects-corrected">Defects corrected</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../EXHIBIT_READINESS.html#verification-coverage">Verification coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../EXHIBIT_READINESS.html#exhibit-operating-limits">Exhibit operating limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../UI_PERFORMANCE.html">UI compatibility and performance</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../UI_PERFORMANCE.html#data-and-update-boundaries">Data and update boundaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../UI_PERFORMANCE.html#recorded-local-benchmark">Recorded local benchmark</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../UI_PERFORMANCE.html#browser-profile">Browser profile</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../UI_PERFORMANCE.html#practical-limits">Practical limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../DEFAULT_CCCV_PERFORMANCE.html">Default CCCV latency and warning investigation — 2026-10-21</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../DEFAULT_CCCV_PERFORMANCE.html#latency">Latency</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DEFAULT_CCCV_PERFORMANCE.html#why-the-run-completes-with-a-warning">Why the run completes with a warning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DEFAULT_CCCV_PERFORMANCE.html#recommended-implementation-order">Recommended implementation order</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html">Stage 3 DFN benchmark</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#numerical-accuracy">Numerical accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#comparison-with-measured-lg-m50-data">Comparison with measured LG M50 data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#performance">Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#compatibility">Compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#release-decision">Release decision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html">LG M50 DFN v1</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#open-the-profile">Open the profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#calibration-and-numerical-accuracy">Calibration and numerical accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#measured-check-on-held-out-chen-cells">Measured check on held-out Chen cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#independent-stanford-check">Independent Stanford check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#runtime-and-compatibility">Runtime and compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html">LG M50 DFN v2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html#open-a-characterized-cell">Open a characterized cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html#stanford-measurements">Stanford measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html#numerical-settings-and-result-handling">Numerical settings and result handling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html#runtime-and-memory">Runtime and memory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE.html">OpenBSA 0.2.0rc1 Windows engineering qualification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE.html#windows-artifact">Windows artifact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE.html#measured-acceptance">Measured acceptance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE.html#workstation-acceptance">Workstation acceptance</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html">LG M50 v2 CCCV charge assessment at 25 °C</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#wheel-and-measurements">Wheel and measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#results">Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#reproduce-the-assessment">Reproduce the assessment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#rc2-requalification-at-25-c">0.2.0rc2 requalification at 25 C</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE_RC3.html">OpenBSA 0.2.0rc3 Windows workstation verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE_RC3.html#artifact-and-accuracy">Artifact and accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE_RC3.html#performance">Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE_RC3.html#browser-and-recovery">Browser and recovery</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html">OpenBSA 0.2.0 Windows production release</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#install-the-windows-verified-wheel">Install the Windows-verified wheel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#upgrade-and-rollback">Upgrade and rollback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#release-verification">Release verification</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#verified-on-the-final-wheel">Verified on the final wheel</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../README.html">OpenBSA Documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#documentation-overview">📚 Documentation Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#quick-generation">🚀 Quick Generation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#option-1-automated-script-recommended">Option 1: Automated Script (Recommended)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#option-2-manual-sphinx-build">Option 2: Manual Sphinx Build</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#current-coverage">📊 Current Coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#documentation-structure">📖 Documentation Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#available-formats">🌐 Available Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#documentation-types">🔧 Documentation Types</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#sphinx-autoapi-current">1. <strong>Sphinx + AutoAPI</strong> (Current)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#alternative-options">2. <strong>Alternative Options</strong></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#deployment-options">🚀 Deployment Options</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#github-pages-automated">GitHub Pages (Automated)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#local-development">Local Development</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#docker-deployment">Docker Deployment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#writing-documentation">📝 Writing Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#docstring-style-google-format">Docstring Style (Google Format)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#markdown-files">Markdown Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#tutorial-structure">Tutorial Structure</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#maintenance">🛠️ Maintenance</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#regular-updates">Regular Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#quality-checks">Quality Checks</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#contributing-to-documentation">🤝 Contributing to Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#documentation-guidelines">Documentation Guidelines</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#getting-help">📞 Getting Help</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/index.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/modules/index.html">modules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/modules/index.html#submodules">Submodules</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ai_chat/index.html">modules.ai_chat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/cache_manager/index.html">modules.cache_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/callbacks/index.html">modules.callbacks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/catalog/index.html">modules.catalog</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/composition/index.html">modules.composition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/core/index.html">modules.core</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/demo_presets/index.html">modules.demo_presets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/geometry/index.html">modules.geometry</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/job_events/index.html">modules.job_events</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/job_manager/index.html">modules.job_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/job_worker/index.html">modules.job_worker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/log/index.html">modules.log</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/models/index.html">modules.models</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/parameters/index.html">modules.parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/persistence_schema/index.html">modules.persistence_schema</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/protocols/index.html">modules.protocols</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/result_contract/index.html">modules.result_contract</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/result_transport/index.html">modules.result_transport</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/results/index.html">modules.results</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/scientific_scope/index.html">modules.scientific_scope</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/session_state/index.html">modules.session_state</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/sim_manager/index.html">modules.sim_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulation_button/index.html">modules.simulation_button</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/validation/index.html">modules.validation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/visualizations/index.html">modules.visualizations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/workstation_health/index.html">modules.workstation_health</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">OpenBSA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">modules.geometry.optimization</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for modules.geometry.optimization</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/env python3</span>
+<span class="sd">"""</span>
+<span class="sd">Geometry Optimization Module for OpenBSA App</span>
+<span class="sd">Implements optimization algorithms for battery cell geometry design</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Any</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+
+<div class="viewcode-block" id="ApplicationType">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.ApplicationType">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ApplicationType</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Target application types for geometry optimization"""</span>
+<div class="viewcode-block" id="ApplicationType.CONSUMER">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.ApplicationType.CONSUMER">[docs]</a>
+    <span class="n">CONSUMER</span> <span class="o">=</span> <span class="s2">"consumer"</span>      <span class="c1"># Consumer electronics - high energy density</span></div>
+
+<div class="viewcode-block" id="ApplicationType.EV">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.ApplicationType.EV">[docs]</a>
+    <span class="n">EV</span> <span class="o">=</span> <span class="s2">"ev"</span>                  <span class="c1"># Electric vehicles - balanced performance</span></div>
+
+<div class="viewcode-block" id="ApplicationType.POWER">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.ApplicationType.POWER">[docs]</a>
+    <span class="n">POWER</span> <span class="o">=</span> <span class="s2">"power"</span>            <span class="c1"># Power tools - high power density</span></div>
+
+<div class="viewcode-block" id="ApplicationType.STATIONARY">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.ApplicationType.STATIONARY">[docs]</a>
+    <span class="n">STATIONARY</span> <span class="o">=</span> <span class="s2">"stationary"</span>  <span class="c1"># Stationary storage - cost optimized</span></div>
+
+<div class="viewcode-block" id="ApplicationType.CUSTOM">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.ApplicationType.CUSTOM">[docs]</a>
+    <span class="n">CUSTOM</span> <span class="o">=</span> <span class="s2">"custom"</span>          <span class="c1"># Custom requirements</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="OptimizationPriority">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.OptimizationPriority">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">OptimizationPriority</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Optimization priority objectives"""</span>
+<div class="viewcode-block" id="OptimizationPriority.ENERGY">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.OptimizationPriority.ENERGY">[docs]</a>
+    <span class="n">ENERGY</span> <span class="o">=</span> <span class="s2">"energy"</span>          <span class="c1"># Energy density (Wh/kg)</span></div>
+
+<div class="viewcode-block" id="OptimizationPriority.POWER">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.OptimizationPriority.POWER">[docs]</a>
+    <span class="n">POWER</span> <span class="o">=</span> <span class="s2">"power"</span>            <span class="c1"># Power density (W/kg)</span></div>
+
+<div class="viewcode-block" id="OptimizationPriority.THERMAL">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.OptimizationPriority.THERMAL">[docs]</a>
+    <span class="n">THERMAL</span> <span class="o">=</span> <span class="s2">"thermal"</span>        <span class="c1"># Thermal management</span></div>
+
+<div class="viewcode-block" id="OptimizationPriority.COST">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.OptimizationPriority.COST">[docs]</a>
+    <span class="n">COST</span> <span class="o">=</span> <span class="s2">"cost"</span>              <span class="c1"># Manufacturing cost</span></div>
+
+<div class="viewcode-block" id="OptimizationPriority.MULTI">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.OptimizationPriority.MULTI">[docs]</a>
+    <span class="n">MULTI</span> <span class="o">=</span> <span class="s2">"multi"</span>            <span class="c1"># Multi-objective optimization</span></div>
+</div>
+
+
+
+<span class="nd">@dataclass</span>
+<div class="viewcode-block" id="GeometryConstraints">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.GeometryConstraints">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">GeometryConstraints</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Constraints for geometry optimization"""</span>
+<div class="viewcode-block" id="GeometryConstraints.max_volume">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.GeometryConstraints.max_volume">[docs]</a>
+    <span class="n">max_volume</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>      <span class="c1"># mL</span></div>
+
+<div class="viewcode-block" id="GeometryConstraints.max_weight">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.GeometryConstraints.max_weight">[docs]</a>
+    <span class="n">max_weight</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>      <span class="c1"># g</span></div>
+
+<div class="viewcode-block" id="GeometryConstraints.min_energy_density">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.GeometryConstraints.min_energy_density">[docs]</a>
+    <span class="n">min_energy_density</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># Wh/kg</span></div>
+
+<div class="viewcode-block" id="GeometryConstraints.min_power_density">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.GeometryConstraints.min_power_density">[docs]</a>
+    <span class="n">min_power_density</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>   <span class="c1"># W/kg</span></div>
+
+<div class="viewcode-block" id="GeometryConstraints.surface_area_factor">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.GeometryConstraints.surface_area_factor">[docs]</a>
+    <span class="n">surface_area_factor</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span>       <span class="c1"># Surface area importance</span></div>
+
+<div class="viewcode-block" id="GeometryConstraints.aspect_ratio_range">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.GeometryConstraints.aspect_ratio_range">[docs]</a>
+    <span class="n">aspect_ratio_range</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">)</span>  <span class="c1"># Min/max aspect ratio</span></div>
+</div>
+
+
+
+<span class="nd">@dataclass</span>
+<div class="viewcode-block" id="OptimizationResult">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.OptimizationResult">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">OptimizationResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Result of geometry optimization"""</span>
+<div class="viewcode-block" id="OptimizationResult.geometry_type">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.OptimizationResult.geometry_type">[docs]</a>
+    <span class="n">geometry_type</span><span class="p">:</span> <span class="nb">str</span></div>
+
+<div class="viewcode-block" id="OptimizationResult.dimensions">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.OptimizationResult.dimensions">[docs]</a>
+    <span class="n">dimensions</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span></div>
+
+<div class="viewcode-block" id="OptimizationResult.performance_metrics">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.OptimizationResult.performance_metrics">[docs]</a>
+    <span class="n">performance_metrics</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span></div>
+
+<div class="viewcode-block" id="OptimizationResult.score">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.OptimizationResult.score">[docs]</a>
+    <span class="n">score</span><span class="p">:</span> <span class="nb">float</span></div>
+
+<div class="viewcode-block" id="OptimizationResult.recommendations">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.OptimizationResult.recommendations">[docs]</a>
+    <span class="n">recommendations</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span></div>
+
+<div class="viewcode-block" id="OptimizationResult.standard_format">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.OptimizationResult.standard_format">[docs]</a>
+    <span class="n">standard_format</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="GeometryOptimizer">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.GeometryOptimizer">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">GeometryOptimizer</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Advanced geometry optimization for battery cells"""</span>
+    
+    <span class="c1"># Industry reference data for different applications</span>
+<div class="viewcode-block" id="GeometryOptimizer.APPLICATION_REQUIREMENTS">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.GeometryOptimizer.APPLICATION_REQUIREMENTS">[docs]</a>
+    <span class="n">APPLICATION_REQUIREMENTS</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">ApplicationType</span><span class="o">.</span><span class="n">CONSUMER</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"energy_density_target"</span><span class="p">:</span> <span class="mi">250</span><span class="p">,</span>      <span class="c1"># Wh/kg</span>
+            <span class="s2">"power_density_min"</span><span class="p">:</span> <span class="mi">150</span><span class="p">,</span>          <span class="c1"># W/kg</span>
+            <span class="s2">"volume_efficiency"</span><span class="p">:</span> <span class="mf">0.85</span><span class="p">,</span>         <span class="c1"># Pack volume utilization</span>
+            <span class="s2">"thermal_importance"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">,</span>         <span class="c1"># Thermal weight in optimization</span>
+            <span class="s2">"cost_importance"</span><span class="p">:</span> <span class="mf">0.7</span><span class="p">,</span>            <span class="c1"># Cost weight in optimization</span>
+        <span class="p">},</span>
+        <span class="n">ApplicationType</span><span class="o">.</span><span class="n">EV</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"energy_density_target"</span><span class="p">:</span> <span class="mi">200</span><span class="p">,</span>
+            <span class="s2">"power_density_min"</span><span class="p">:</span> <span class="mi">300</span><span class="p">,</span>
+            <span class="s2">"volume_efficiency"</span><span class="p">:</span> <span class="mf">0.75</span><span class="p">,</span>
+            <span class="s2">"thermal_importance"</span><span class="p">:</span> <span class="mf">0.6</span><span class="p">,</span>
+            <span class="s2">"cost_importance"</span><span class="p">:</span> <span class="mf">0.4</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="n">ApplicationType</span><span class="o">.</span><span class="n">POWER</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"energy_density_target"</span><span class="p">:</span> <span class="mi">150</span><span class="p">,</span>
+            <span class="s2">"power_density_min"</span><span class="p">:</span> <span class="mi">500</span><span class="p">,</span>
+            <span class="s2">"volume_efficiency"</span><span class="p">:</span> <span class="mf">0.70</span><span class="p">,</span>
+            <span class="s2">"thermal_importance"</span><span class="p">:</span> <span class="mf">0.8</span><span class="p">,</span>
+            <span class="s2">"cost_importance"</span><span class="p">:</span> <span class="mf">0.2</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="n">ApplicationType</span><span class="o">.</span><span class="n">STATIONARY</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"energy_density_target"</span><span class="p">:</span> <span class="mi">120</span><span class="p">,</span>
+            <span class="s2">"power_density_min"</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span>
+            <span class="s2">"volume_efficiency"</span><span class="p">:</span> <span class="mf">0.90</span><span class="p">,</span>
+            <span class="s2">"thermal_importance"</span><span class="p">:</span> <span class="mf">0.4</span><span class="p">,</span>
+            <span class="s2">"cost_importance"</span><span class="p">:</span> <span class="mf">0.8</span><span class="p">,</span>
+        <span class="p">}</span>
+    <span class="p">}</span></div>
+
+    
+    <span class="c1"># Standard cell formats database</span>
+<div class="viewcode-block" id="GeometryOptimizer.STANDARD_FORMATS">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.GeometryOptimizer.STANDARD_FORMATS">[docs]</a>
+    <span class="n">STANDARD_FORMATS</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"cylindrical"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"18650"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"diameter"</span><span class="p">:</span> <span class="mf">18.0</span><span class="p">,</span> <span class="s2">"height"</span><span class="p">:</span> <span class="mf">65.0</span><span class="p">,</span> <span class="s2">"volume"</span><span class="p">:</span> <span class="mf">16.5</span><span class="p">,</span> <span class="s2">"applications"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"consumer"</span><span class="p">,</span> <span class="s2">"ev"</span><span class="p">]},</span>
+            <span class="s2">"21700"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"diameter"</span><span class="p">:</span> <span class="mf">21.0</span><span class="p">,</span> <span class="s2">"height"</span><span class="p">:</span> <span class="mf">70.0</span><span class="p">,</span> <span class="s2">"volume"</span><span class="p">:</span> <span class="mf">24.2</span><span class="p">,</span> <span class="s2">"applications"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"ev"</span><span class="p">,</span> <span class="s2">"power"</span><span class="p">]},</span>
+            <span class="s2">"26650"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"diameter"</span><span class="p">:</span> <span class="mf">26.0</span><span class="p">,</span> <span class="s2">"height"</span><span class="p">:</span> <span class="mf">65.0</span><span class="p">,</span> <span class="s2">"volume"</span><span class="p">:</span> <span class="mf">34.5</span><span class="p">,</span> <span class="s2">"applications"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"power"</span><span class="p">,</span> <span class="s2">"stationary"</span><span class="p">]},</span>
+            <span class="s2">"32700"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"diameter"</span><span class="p">:</span> <span class="mf">32.0</span><span class="p">,</span> <span class="s2">"height"</span><span class="p">:</span> <span class="mf">70.0</span><span class="p">,</span> <span class="s2">"volume"</span><span class="p">:</span> <span class="mf">56.3</span><span class="p">,</span> <span class="s2">"applications"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"stationary"</span><span class="p">]},</span>
+        <span class="p">},</span>
+        <span class="s2">"prismatic"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"VDA355"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"length"</span><span class="p">:</span> <span class="mi">355</span><span class="p">,</span> <span class="s2">"width"</span><span class="p">:</span> <span class="mi">113</span><span class="p">,</span> <span class="s2">"thickness"</span><span class="p">:</span> <span class="mi">27</span><span class="p">,</span> <span class="s2">"volume"</span><span class="p">:</span> <span class="mi">1084</span><span class="p">,</span> <span class="s2">"applications"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"ev"</span><span class="p">]},</span>
+            <span class="s2">"PHEV2"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"length"</span><span class="p">:</span> <span class="mi">173</span><span class="p">,</span> <span class="s2">"width"</span><span class="p">:</span> <span class="mi">125</span><span class="p">,</span> <span class="s2">"thickness"</span><span class="p">:</span> <span class="mi">45</span><span class="p">,</span> <span class="s2">"volume"</span><span class="p">:</span> <span class="mi">971</span><span class="p">,</span> <span class="s2">"applications"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"ev"</span><span class="p">]},</span>
+            <span class="s2">"Module"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"length"</span><span class="p">:</span> <span class="mi">280</span><span class="p">,</span> <span class="s2">"width"</span><span class="p">:</span> <span class="mi">216</span><span class="p">,</span> <span class="s2">"thickness"</span><span class="p">:</span> <span class="mi">72</span><span class="p">,</span> <span class="s2">"volume"</span><span class="p">:</span> <span class="mi">4354</span><span class="p">,</span> <span class="s2">"applications"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"stationary"</span><span class="p">]},</span>
+        <span class="p">},</span>
+        <span class="s2">"pouch"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"Small"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"length"</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">"width"</span><span class="p">:</span> <span class="mi">60</span><span class="p">,</span> <span class="s2">"thickness"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"volume"</span><span class="p">:</span> <span class="mi">24</span><span class="p">,</span> <span class="s2">"applications"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"consumer"</span><span class="p">]},</span>
+            <span class="s2">"Medium"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"length"</span><span class="p">:</span> <span class="mi">200</span><span class="p">,</span> <span class="s2">"width"</span><span class="p">:</span> <span class="mi">120</span><span class="p">,</span> <span class="s2">"thickness"</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span> <span class="s2">"volume"</span><span class="p">:</span> <span class="mi">192</span><span class="p">,</span> <span class="s2">"applications"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"ev"</span><span class="p">]},</span>
+            <span class="s2">"Large"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"length"</span><span class="p">:</span> <span class="mi">300</span><span class="p">,</span> <span class="s2">"width"</span><span class="p">:</span> <span class="mi">200</span><span class="p">,</span> <span class="s2">"thickness"</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span> <span class="s2">"volume"</span><span class="p">:</span> <span class="mi">720</span><span class="p">,</span> <span class="s2">"applications"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"stationary"</span><span class="p">]},</span>
+        <span class="p">}</span>
+    <span class="p">}</span></div>
+
+    
+    <span class="nd">@classmethod</span>
+<div class="viewcode-block" id="GeometryOptimizer.optimize_geometry">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.GeometryOptimizer.optimize_geometry">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">optimize_geometry</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">geometry_type</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">application</span><span class="p">:</span> <span class="n">ApplicationType</span><span class="p">,</span> 
+                         <span class="n">priority</span><span class="p">:</span> <span class="n">OptimizationPriority</span><span class="p">,</span> <span class="n">constraints</span><span class="p">:</span> <span class="n">GeometryConstraints</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">OptimizationResult</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Optimize cell geometry for specific application and constraints</span>
+<span class="sd">        </span>
+<span class="sd">        Args:</span>
+<span class="sd">            geometry_type: "cylindrical", "prismatic", "pouch", or "coin"</span>
+<span class="sd">            application: Target application type</span>
+<span class="sd">            priority: Optimization priority</span>
+<span class="sd">            constraints: Optimization constraints</span>
+<span class="sd">            </span>
+<span class="sd">        Returns:</span>
+<span class="sd">            OptimizationResult with optimized dimensions and analysis</span>
+<span class="sd">        """</span>
+        
+        <span class="k">if</span> <span class="n">geometry_type</span> <span class="o">==</span> <span class="s2">"cylindrical"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_optimize_cylindrical</span><span class="p">(</span><span class="n">application</span><span class="p">,</span> <span class="n">priority</span><span class="p">,</span> <span class="n">constraints</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">geometry_type</span> <span class="o">==</span> <span class="s2">"prismatic"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_optimize_prismatic</span><span class="p">(</span><span class="n">application</span><span class="p">,</span> <span class="n">priority</span><span class="p">,</span> <span class="n">constraints</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">geometry_type</span> <span class="o">==</span> <span class="s2">"pouch"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_optimize_pouch</span><span class="p">(</span><span class="n">application</span><span class="p">,</span> <span class="n">priority</span><span class="p">,</span> <span class="n">constraints</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">geometry_type</span> <span class="o">==</span> <span class="s2">"coin"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_optimize_coin</span><span class="p">(</span><span class="n">application</span><span class="p">,</span> <span class="n">priority</span><span class="p">,</span> <span class="n">constraints</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported geometry type: </span><span class="si">{</span><span class="n">geometry_type</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
+
+    
+    <span class="nd">@classmethod</span>
+<div class="viewcode-block" id="GeometryOptimizer._optimize_cylindrical">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.GeometryOptimizer._optimize_cylindrical">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_optimize_cylindrical</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">application</span><span class="p">:</span> <span class="n">ApplicationType</span><span class="p">,</span> <span class="n">priority</span><span class="p">:</span> <span class="n">OptimizationPriority</span><span class="p">,</span> 
+                            <span class="n">constraints</span><span class="p">:</span> <span class="n">GeometryConstraints</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">OptimizationResult</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Optimize cylindrical cell geometry"""</span>
+        
+        <span class="n">app_req</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">APPLICATION_REQUIREMENTS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">application</span><span class="p">,</span> <span class="bp">cls</span><span class="o">.</span><span class="n">APPLICATION_REQUIREMENTS</span><span class="p">[</span><span class="n">ApplicationType</span><span class="o">.</span><span class="n">EV</span><span class="p">])</span>
+        
+        <span class="c1"># Define optimization space</span>
+        <span class="n">diameter_range</span> <span class="o">=</span> <span class="p">(</span><span class="mf">10.0</span><span class="p">,</span> <span class="mf">50.0</span><span class="p">)</span>  <span class="c1"># mm</span>
+        <span class="n">height_range</span> <span class="o">=</span> <span class="p">(</span><span class="mf">30.0</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">)</span>   <span class="c1"># mm</span>
+        
+        <span class="n">best_result</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">best_score</span> <span class="o">=</span> <span class="o">-</span><span class="nb">float</span><span class="p">(</span><span class="s1">'inf'</span><span class="p">)</span>
+        
+        <span class="c1"># Grid search optimization</span>
+        <span class="k">for</span> <span class="n">diameter</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">diameter_range</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">diameter_range</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="mi">20</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">height</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">height_range</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">height_range</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="mi">20</span><span class="p">):</span>
+                
+                <span class="c1"># Calculate geometry metrics</span>
+                <span class="n">volume</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="p">(</span><span class="n">diameter</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">height</span> <span class="o">/</span> <span class="mi">1000</span>  <span class="c1"># mL</span>
+                <span class="n">surface_area</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="p">(</span><span class="n">diameter</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">diameter</span> <span class="o">*</span> <span class="n">height</span>  <span class="c1"># mm²</span>
+                <span class="n">aspect_ratio</span> <span class="o">=</span> <span class="n">height</span> <span class="o">/</span> <span class="n">diameter</span>
+                
+                <span class="c1"># Check constraints</span>
+                <span class="k">if</span> <span class="n">constraints</span><span class="o">.</span><span class="n">max_volume</span> <span class="ow">and</span> <span class="n">volume</span> <span class="o">&gt;</span> <span class="n">constraints</span><span class="o">.</span><span class="n">max_volume</span><span class="p">:</span>
+                    <span class="k">continue</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">constraints</span><span class="o">.</span><span class="n">aspect_ratio_range</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">aspect_ratio</span> <span class="o">&lt;=</span> <span class="n">constraints</span><span class="o">.</span><span class="n">aspect_ratio_range</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>
+                    <span class="k">continue</span>
+                
+                <span class="c1"># Calculate performance metrics</span>
+                <span class="n">metrics</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_calculate_performance_metrics</span><span class="p">(</span><span class="s2">"cylindrical"</span><span class="p">,</span> 
+                    <span class="p">{</span><span class="s2">"diameter"</span><span class="p">:</span> <span class="n">diameter</span><span class="p">,</span> <span class="s2">"height"</span><span class="p">:</span> <span class="n">height</span><span class="p">,</span> <span class="s2">"volume"</span><span class="p">:</span> <span class="n">volume</span><span class="p">,</span> <span class="s2">"surface_area"</span><span class="p">:</span> <span class="n">surface_area</span><span class="p">},</span>
+                    <span class="n">application</span><span class="p">,</span> <span class="n">app_req</span><span class="p">)</span>
+                
+                <span class="c1"># Calculate optimization score</span>
+                <span class="n">score</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_calculate_optimization_score</span><span class="p">(</span><span class="n">metrics</span><span class="p">,</span> <span class="n">priority</span><span class="p">,</span> <span class="n">app_req</span><span class="p">,</span> <span class="n">constraints</span><span class="p">)</span>
+                
+                <span class="k">if</span> <span class="n">score</span> <span class="o">&gt;</span> <span class="n">best_score</span><span class="p">:</span>
+                    <span class="n">best_score</span> <span class="o">=</span> <span class="n">score</span>
+                    <span class="n">best_result</span> <span class="o">=</span> <span class="p">{</span>
+                        <span class="s2">"diameter"</span><span class="p">:</span> <span class="n">diameter</span><span class="p">,</span>
+                        <span class="s2">"height"</span><span class="p">:</span> <span class="n">height</span><span class="p">,</span>
+                        <span class="s2">"volume"</span><span class="p">:</span> <span class="n">volume</span><span class="p">,</span>
+                        <span class="s2">"surface_area"</span><span class="p">:</span> <span class="n">surface_area</span><span class="p">,</span>
+                        <span class="s2">"aspect_ratio"</span><span class="p">:</span> <span class="n">aspect_ratio</span><span class="p">,</span>
+                        <span class="s2">"metrics"</span><span class="p">:</span> <span class="n">metrics</span>
+                    <span class="p">}</span>
+        
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">best_result</span><span class="p">:</span>
+            <span class="c1"># Fallback to 18650 standard</span>
+            <span class="n">best_result</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="s2">"diameter"</span><span class="p">:</span> <span class="mf">18.0</span><span class="p">,</span>
+                <span class="s2">"height"</span><span class="p">:</span> <span class="mf">65.0</span><span class="p">,</span>
+                <span class="s2">"volume"</span><span class="p">:</span> <span class="mf">16.5</span><span class="p">,</span>
+                <span class="s2">"surface_area"</span><span class="p">:</span> <span class="mi">3770</span><span class="p">,</span>
+                <span class="s2">"aspect_ratio"</span><span class="p">:</span> <span class="mf">3.61</span><span class="p">,</span>
+                <span class="s2">"metrics"</span><span class="p">:</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_calculate_performance_metrics</span><span class="p">(</span><span class="s2">"cylindrical"</span><span class="p">,</span> 
+                    <span class="p">{</span><span class="s2">"diameter"</span><span class="p">:</span> <span class="mf">18.0</span><span class="p">,</span> <span class="s2">"height"</span><span class="p">:</span> <span class="mf">65.0</span><span class="p">,</span> <span class="s2">"volume"</span><span class="p">:</span> <span class="mf">16.5</span><span class="p">,</span> <span class="s2">"surface_area"</span><span class="p">:</span> <span class="mi">3770</span><span class="p">},</span> 
+                    <span class="n">application</span><span class="p">,</span> <span class="n">app_req</span><span class="p">)</span>
+            <span class="p">}</span>
+            <span class="n">best_score</span> <span class="o">=</span> <span class="mf">0.7</span>
+        
+        <span class="c1"># Find closest standard format</span>
+        <span class="n">standard_format</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_find_closest_standard</span><span class="p">(</span><span class="s2">"cylindrical"</span><span class="p">,</span> <span class="n">best_result</span><span class="p">)</span>
+        
+        <span class="c1"># Generate recommendations</span>
+        <span class="n">recommendations</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_generate_recommendations</span><span class="p">(</span><span class="s2">"cylindrical"</span><span class="p">,</span> <span class="n">best_result</span><span class="p">,</span> <span class="n">application</span><span class="p">,</span> <span class="n">priority</span><span class="p">)</span>
+        
+        <span class="k">return</span> <span class="n">OptimizationResult</span><span class="p">(</span>
+            <span class="n">geometry_type</span><span class="o">=</span><span class="s2">"cylindrical"</span><span class="p">,</span>
+            <span class="n">dimensions</span><span class="o">=</span><span class="p">{</span><span class="s2">"cell_d"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">best_result</span><span class="p">[</span><span class="s2">"diameter"</span><span class="p">],</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"cell_h"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">best_result</span><span class="p">[</span><span class="s2">"height"</span><span class="p">],</span> <span class="mi">1</span><span class="p">)},</span>
+            <span class="n">performance_metrics</span><span class="o">=</span><span class="n">best_result</span><span class="p">[</span><span class="s2">"metrics"</span><span class="p">],</span>
+            <span class="n">score</span><span class="o">=</span><span class="n">best_score</span><span class="p">,</span>
+            <span class="n">recommendations</span><span class="o">=</span><span class="n">recommendations</span><span class="p">,</span>
+            <span class="n">standard_format</span><span class="o">=</span><span class="n">standard_format</span>
+        <span class="p">)</span></div>
+
+    
+    <span class="nd">@classmethod</span>
+<div class="viewcode-block" id="GeometryOptimizer._optimize_prismatic">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.GeometryOptimizer._optimize_prismatic">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_optimize_prismatic</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">application</span><span class="p">:</span> <span class="n">ApplicationType</span><span class="p">,</span> <span class="n">priority</span><span class="p">:</span> <span class="n">OptimizationPriority</span><span class="p">,</span> 
+                          <span class="n">constraints</span><span class="p">:</span> <span class="n">GeometryConstraints</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">OptimizationResult</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Optimize prismatic cell geometry"""</span>
+        
+        <span class="n">app_req</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">APPLICATION_REQUIREMENTS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">application</span><span class="p">,</span> <span class="bp">cls</span><span class="o">.</span><span class="n">APPLICATION_REQUIREMENTS</span><span class="p">[</span><span class="n">ApplicationType</span><span class="o">.</span><span class="n">EV</span><span class="p">])</span>
+        
+        <span class="c1"># Define optimization space</span>
+        <span class="n">length_range</span> <span class="o">=</span> <span class="p">(</span><span class="mf">50.0</span><span class="p">,</span> <span class="mf">400.0</span><span class="p">)</span>    <span class="c1"># mm</span>
+        <span class="n">width_range</span> <span class="o">=</span> <span class="p">(</span><span class="mf">30.0</span><span class="p">,</span> <span class="mf">250.0</span><span class="p">)</span>     <span class="c1"># mm  </span>
+        <span class="n">thickness_range</span> <span class="o">=</span> <span class="p">(</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">80.0</span><span class="p">)</span>   <span class="c1"># mm</span>
+        
+        <span class="n">best_result</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">best_score</span> <span class="o">=</span> <span class="o">-</span><span class="nb">float</span><span class="p">(</span><span class="s1">'inf'</span><span class="p">)</span>
+        
+        <span class="c1"># Reduced grid search for efficiency</span>
+        <span class="k">for</span> <span class="n">length</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">length_range</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">length_range</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="mi">15</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">width</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">width_range</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">width_range</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="mi">12</span><span class="p">):</span>
+                <span class="k">for</span> <span class="n">thickness</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">thickness_range</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">thickness_range</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="mi">10</span><span class="p">):</span>
+                    
+                    <span class="n">volume</span> <span class="o">=</span> <span class="n">length</span> <span class="o">*</span> <span class="n">width</span> <span class="o">*</span> <span class="n">thickness</span> <span class="o">/</span> <span class="mi">1000</span>  <span class="c1"># mL</span>
+                    <span class="n">surface_area</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">length</span><span class="o">*</span><span class="n">width</span> <span class="o">+</span> <span class="n">length</span><span class="o">*</span><span class="n">thickness</span> <span class="o">+</span> <span class="n">width</span><span class="o">*</span><span class="n">thickness</span><span class="p">)</span>  <span class="c1"># mm²</span>
+                    <span class="n">aspect_ratio</span> <span class="o">=</span> <span class="n">length</span> <span class="o">/</span> <span class="n">thickness</span>
+                    
+                    <span class="c1"># Check constraints</span>
+                    <span class="k">if</span> <span class="n">constraints</span><span class="o">.</span><span class="n">max_volume</span> <span class="ow">and</span> <span class="n">volume</span> <span class="o">&gt;</span> <span class="n">constraints</span><span class="o">.</span><span class="n">max_volume</span><span class="p">:</span>
+                        <span class="k">continue</span>
+                    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">constraints</span><span class="o">.</span><span class="n">aspect_ratio_range</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">aspect_ratio</span> <span class="o">&lt;=</span> <span class="n">constraints</span><span class="o">.</span><span class="n">aspect_ratio_range</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>
+                        <span class="k">continue</span>
+                    
+                    <span class="c1"># Calculate performance metrics</span>
+                    <span class="n">metrics</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_calculate_performance_metrics</span><span class="p">(</span><span class="s2">"prismatic"</span><span class="p">,</span>
+                        <span class="p">{</span><span class="s2">"length"</span><span class="p">:</span> <span class="n">length</span><span class="p">,</span> <span class="s2">"width"</span><span class="p">:</span> <span class="n">width</span><span class="p">,</span> <span class="s2">"thickness"</span><span class="p">:</span> <span class="n">thickness</span><span class="p">,</span> 
+                         <span class="s2">"volume"</span><span class="p">:</span> <span class="n">volume</span><span class="p">,</span> <span class="s2">"surface_area"</span><span class="p">:</span> <span class="n">surface_area</span><span class="p">},</span>
+                        <span class="n">application</span><span class="p">,</span> <span class="n">app_req</span><span class="p">)</span>
+                    
+                    <span class="c1"># Calculate optimization score</span>
+                    <span class="n">score</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_calculate_optimization_score</span><span class="p">(</span><span class="n">metrics</span><span class="p">,</span> <span class="n">priority</span><span class="p">,</span> <span class="n">app_req</span><span class="p">,</span> <span class="n">constraints</span><span class="p">)</span>
+                    
+                    <span class="k">if</span> <span class="n">score</span> <span class="o">&gt;</span> <span class="n">best_score</span><span class="p">:</span>
+                        <span class="n">best_score</span> <span class="o">=</span> <span class="n">score</span>
+                        <span class="n">best_result</span> <span class="o">=</span> <span class="p">{</span>
+                            <span class="s2">"length"</span><span class="p">:</span> <span class="n">length</span><span class="p">,</span>
+                            <span class="s2">"width"</span><span class="p">:</span> <span class="n">width</span><span class="p">,</span> 
+                            <span class="s2">"thickness"</span><span class="p">:</span> <span class="n">thickness</span><span class="p">,</span>
+                            <span class="s2">"volume"</span><span class="p">:</span> <span class="n">volume</span><span class="p">,</span>
+                            <span class="s2">"surface_area"</span><span class="p">:</span> <span class="n">surface_area</span><span class="p">,</span>
+                            <span class="s2">"aspect_ratio"</span><span class="p">:</span> <span class="n">aspect_ratio</span><span class="p">,</span>
+                            <span class="s2">"metrics"</span><span class="p">:</span> <span class="n">metrics</span>
+                        <span class="p">}</span>
+        
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">best_result</span><span class="p">:</span>
+            <span class="c1"># Fallback to standard automotive format</span>
+            <span class="n">best_result</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="s2">"length"</span><span class="p">:</span> <span class="mf">173.0</span><span class="p">,</span>
+                <span class="s2">"width"</span><span class="p">:</span> <span class="mf">125.0</span><span class="p">,</span>
+                <span class="s2">"thickness"</span><span class="p">:</span> <span class="mf">45.0</span><span class="p">,</span>
+                <span class="s2">"volume"</span><span class="p">:</span> <span class="mf">971.0</span><span class="p">,</span>
+                <span class="s2">"surface_area"</span><span class="p">:</span> <span class="mi">65350</span><span class="p">,</span>
+                <span class="s2">"aspect_ratio"</span><span class="p">:</span> <span class="mf">3.84</span><span class="p">,</span>
+                <span class="s2">"metrics"</span><span class="p">:</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_calculate_performance_metrics</span><span class="p">(</span><span class="s2">"prismatic"</span><span class="p">,</span>
+                    <span class="p">{</span><span class="s2">"length"</span><span class="p">:</span> <span class="mf">173.0</span><span class="p">,</span> <span class="s2">"width"</span><span class="p">:</span> <span class="mf">125.0</span><span class="p">,</span> <span class="s2">"thickness"</span><span class="p">:</span> <span class="mf">45.0</span><span class="p">,</span> <span class="s2">"volume"</span><span class="p">:</span> <span class="mf">971.0</span><span class="p">,</span> <span class="s2">"surface_area"</span><span class="p">:</span> <span class="mi">65350</span><span class="p">},</span>
+                    <span class="n">application</span><span class="p">,</span> <span class="n">app_req</span><span class="p">)</span>
+            <span class="p">}</span>
+            <span class="n">best_score</span> <span class="o">=</span> <span class="mf">0.7</span>
+        
+        <span class="c1"># Find closest standard format</span>
+        <span class="n">standard_format</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_find_closest_standard</span><span class="p">(</span><span class="s2">"prismatic"</span><span class="p">,</span> <span class="n">best_result</span><span class="p">)</span>
+        
+        <span class="c1"># Generate recommendations</span>
+        <span class="n">recommendations</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_generate_recommendations</span><span class="p">(</span><span class="s2">"prismatic"</span><span class="p">,</span> <span class="n">best_result</span><span class="p">,</span> <span class="n">application</span><span class="p">,</span> <span class="n">priority</span><span class="p">)</span>
+        
+        <span class="k">return</span> <span class="n">OptimizationResult</span><span class="p">(</span>
+            <span class="n">geometry_type</span><span class="o">=</span><span class="s2">"prismatic"</span><span class="p">,</span>
+            <span class="n">dimensions</span><span class="o">=</span><span class="p">{</span>
+                <span class="s2">"pris_L"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">best_result</span><span class="p">[</span><span class="s2">"length"</span><span class="p">],</span> <span class="mi">1</span><span class="p">),</span>
+                <span class="s2">"pris_W"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">best_result</span><span class="p">[</span><span class="s2">"width"</span><span class="p">],</span> <span class="mi">1</span><span class="p">),</span> 
+                <span class="s2">"pris_T"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">best_result</span><span class="p">[</span><span class="s2">"thickness"</span><span class="p">],</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="p">},</span>
+            <span class="n">performance_metrics</span><span class="o">=</span><span class="n">best_result</span><span class="p">[</span><span class="s2">"metrics"</span><span class="p">],</span>
+            <span class="n">score</span><span class="o">=</span><span class="n">best_score</span><span class="p">,</span>
+            <span class="n">recommendations</span><span class="o">=</span><span class="n">recommendations</span><span class="p">,</span>
+            <span class="n">standard_format</span><span class="o">=</span><span class="n">standard_format</span>
+        <span class="p">)</span></div>
+
+    
+    <span class="nd">@classmethod</span>
+<div class="viewcode-block" id="GeometryOptimizer._optimize_pouch">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.GeometryOptimizer._optimize_pouch">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_optimize_pouch</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">application</span><span class="p">:</span> <span class="n">ApplicationType</span><span class="p">,</span> <span class="n">priority</span><span class="p">:</span> <span class="n">OptimizationPriority</span><span class="p">,</span>
+                       <span class="n">constraints</span><span class="p">:</span> <span class="n">GeometryConstraints</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">OptimizationResult</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Optimize pouch cell geometry"""</span>
+        
+        <span class="n">app_req</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">APPLICATION_REQUIREMENTS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">application</span><span class="p">,</span> <span class="bp">cls</span><span class="o">.</span><span class="n">APPLICATION_REQUIREMENTS</span><span class="p">[</span><span class="n">ApplicationType</span><span class="o">.</span><span class="n">EV</span><span class="p">])</span>
+        
+        <span class="c1"># Define optimization space</span>
+        <span class="n">length_range</span> <span class="o">=</span> <span class="p">(</span><span class="mf">80.0</span><span class="p">,</span> <span class="mf">350.0</span><span class="p">)</span>     <span class="c1"># mm</span>
+        <span class="n">width_range</span> <span class="o">=</span> <span class="p">(</span><span class="mf">50.0</span><span class="p">,</span> <span class="mf">250.0</span><span class="p">)</span>      <span class="c1"># mm</span>
+        <span class="n">thickness_range</span> <span class="o">=</span> <span class="p">(</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">15.0</span><span class="p">)</span>    <span class="c1"># mm (pouch cells are thin)</span>
+        
+        <span class="n">best_result</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">best_score</span> <span class="o">=</span> <span class="o">-</span><span class="nb">float</span><span class="p">(</span><span class="s1">'inf'</span><span class="p">)</span>
+        
+        <span class="c1"># Grid search optimization</span>
+        <span class="k">for</span> <span class="n">length</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">length_range</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">length_range</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="mi">15</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">width</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">width_range</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">width_range</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="mi">12</span><span class="p">):</span>
+                <span class="k">for</span> <span class="n">thickness</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">thickness_range</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">thickness_range</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="mi">8</span><span class="p">):</span>
+                    
+                    <span class="n">volume</span> <span class="o">=</span> <span class="n">length</span> <span class="o">*</span> <span class="n">width</span> <span class="o">*</span> <span class="n">thickness</span> <span class="o">/</span> <span class="mi">1000</span>  <span class="c1"># mL</span>
+                    <span class="n">surface_area</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">length</span><span class="o">*</span><span class="n">width</span> <span class="o">+</span> <span class="n">length</span><span class="o">*</span><span class="n">thickness</span> <span class="o">+</span> <span class="n">width</span><span class="o">*</span><span class="n">thickness</span><span class="p">)</span>  <span class="c1"># mm²</span>
+                    <span class="n">aspect_ratio</span> <span class="o">=</span> <span class="n">length</span> <span class="o">/</span> <span class="n">thickness</span>
+                    
+                    <span class="c1"># Check constraints</span>
+                    <span class="k">if</span> <span class="n">constraints</span><span class="o">.</span><span class="n">max_volume</span> <span class="ow">and</span> <span class="n">volume</span> <span class="o">&gt;</span> <span class="n">constraints</span><span class="o">.</span><span class="n">max_volume</span><span class="p">:</span>
+                        <span class="k">continue</span>
+                    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">constraints</span><span class="o">.</span><span class="n">aspect_ratio_range</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">aspect_ratio</span> <span class="o">&lt;=</span> <span class="n">constraints</span><span class="o">.</span><span class="n">aspect_ratio_range</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>
+                        <span class="k">continue</span>
+                    
+                    <span class="c1"># Calculate performance metrics</span>
+                    <span class="n">metrics</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_calculate_performance_metrics</span><span class="p">(</span><span class="s2">"pouch"</span><span class="p">,</span>
+                        <span class="p">{</span><span class="s2">"length"</span><span class="p">:</span> <span class="n">length</span><span class="p">,</span> <span class="s2">"width"</span><span class="p">:</span> <span class="n">width</span><span class="p">,</span> <span class="s2">"thickness"</span><span class="p">:</span> <span class="n">thickness</span><span class="p">,</span>
+                         <span class="s2">"volume"</span><span class="p">:</span> <span class="n">volume</span><span class="p">,</span> <span class="s2">"surface_area"</span><span class="p">:</span> <span class="n">surface_area</span><span class="p">},</span>
+                        <span class="n">application</span><span class="p">,</span> <span class="n">app_req</span><span class="p">)</span>
+                    
+                    <span class="c1"># Calculate optimization score</span>
+                    <span class="n">score</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_calculate_optimization_score</span><span class="p">(</span><span class="n">metrics</span><span class="p">,</span> <span class="n">priority</span><span class="p">,</span> <span class="n">app_req</span><span class="p">,</span> <span class="n">constraints</span><span class="p">)</span>
+                    
+                    <span class="k">if</span> <span class="n">score</span> <span class="o">&gt;</span> <span class="n">best_score</span><span class="p">:</span>
+                        <span class="n">best_score</span> <span class="o">=</span> <span class="n">score</span>
+                        <span class="n">best_result</span> <span class="o">=</span> <span class="p">{</span>
+                            <span class="s2">"length"</span><span class="p">:</span> <span class="n">length</span><span class="p">,</span>
+                            <span class="s2">"width"</span><span class="p">:</span> <span class="n">width</span><span class="p">,</span>
+                            <span class="s2">"thickness"</span><span class="p">:</span> <span class="n">thickness</span><span class="p">,</span>
+                            <span class="s2">"volume"</span><span class="p">:</span> <span class="n">volume</span><span class="p">,</span>
+                            <span class="s2">"surface_area"</span><span class="p">:</span> <span class="n">surface_area</span><span class="p">,</span>
+                            <span class="s2">"aspect_ratio"</span><span class="p">:</span> <span class="n">aspect_ratio</span><span class="p">,</span>
+                            <span class="s2">"metrics"</span><span class="p">:</span> <span class="n">metrics</span>
+                        <span class="p">}</span>
+        
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">best_result</span><span class="p">:</span>
+            <span class="c1"># Fallback to medium pouch format</span>
+            <span class="n">best_result</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="s2">"length"</span><span class="p">:</span> <span class="mf">200.0</span><span class="p">,</span>
+                <span class="s2">"width"</span><span class="p">:</span> <span class="mf">120.0</span><span class="p">,</span>
+                <span class="s2">"thickness"</span><span class="p">:</span> <span class="mf">8.0</span><span class="p">,</span>
+                <span class="s2">"volume"</span><span class="p">:</span> <span class="mf">192.0</span><span class="p">,</span>
+                <span class="s2">"surface_area"</span><span class="p">:</span> <span class="mi">51520</span><span class="p">,</span>
+                <span class="s2">"aspect_ratio"</span><span class="p">:</span> <span class="mf">25.0</span><span class="p">,</span>
+                <span class="s2">"metrics"</span><span class="p">:</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_calculate_performance_metrics</span><span class="p">(</span><span class="s2">"pouch"</span><span class="p">,</span>
+                    <span class="p">{</span><span class="s2">"length"</span><span class="p">:</span> <span class="mf">200.0</span><span class="p">,</span> <span class="s2">"width"</span><span class="p">:</span> <span class="mf">120.0</span><span class="p">,</span> <span class="s2">"thickness"</span><span class="p">:</span> <span class="mf">8.0</span><span class="p">,</span> <span class="s2">"volume"</span><span class="p">:</span> <span class="mf">192.0</span><span class="p">,</span> <span class="s2">"surface_area"</span><span class="p">:</span> <span class="mi">51520</span><span class="p">},</span>
+                    <span class="n">application</span><span class="p">,</span> <span class="n">app_req</span><span class="p">)</span>
+            <span class="p">}</span>
+            <span class="n">best_score</span> <span class="o">=</span> <span class="mf">0.7</span>
+        
+        <span class="c1"># Find closest standard format</span>
+        <span class="n">standard_format</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_find_closest_standard</span><span class="p">(</span><span class="s2">"pouch"</span><span class="p">,</span> <span class="n">best_result</span><span class="p">)</span>
+        
+        <span class="c1"># Generate recommendations  </span>
+        <span class="n">recommendations</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_generate_recommendations</span><span class="p">(</span><span class="s2">"pouch"</span><span class="p">,</span> <span class="n">best_result</span><span class="p">,</span> <span class="n">application</span><span class="p">,</span> <span class="n">priority</span><span class="p">)</span>
+        
+        <span class="k">return</span> <span class="n">OptimizationResult</span><span class="p">(</span>
+            <span class="n">geometry_type</span><span class="o">=</span><span class="s2">"pouch"</span><span class="p">,</span>
+            <span class="n">dimensions</span><span class="o">=</span><span class="p">{</span>
+                <span class="s2">"pouch_L"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">best_result</span><span class="p">[</span><span class="s2">"length"</span><span class="p">],</span> <span class="mi">1</span><span class="p">),</span>
+                <span class="s2">"pouch_W"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">best_result</span><span class="p">[</span><span class="s2">"width"</span><span class="p">],</span> <span class="mi">1</span><span class="p">),</span>
+                <span class="s2">"pouch_T"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">best_result</span><span class="p">[</span><span class="s2">"thickness"</span><span class="p">],</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="p">},</span>
+            <span class="n">performance_metrics</span><span class="o">=</span><span class="n">best_result</span><span class="p">[</span><span class="s2">"metrics"</span><span class="p">],</span>
+            <span class="n">score</span><span class="o">=</span><span class="n">best_score</span><span class="p">,</span>
+            <span class="n">recommendations</span><span class="o">=</span><span class="n">recommendations</span><span class="p">,</span>
+            <span class="n">standard_format</span><span class="o">=</span><span class="n">standard_format</span>
+        <span class="p">)</span></div>
+
+    
+    <span class="nd">@classmethod</span>
+<div class="viewcode-block" id="GeometryOptimizer._optimize_coin">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.GeometryOptimizer._optimize_coin">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_optimize_coin</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">application</span><span class="p">:</span> <span class="n">ApplicationType</span><span class="p">,</span> <span class="n">priority</span><span class="p">:</span> <span class="n">OptimizationPriority</span><span class="p">,</span>
+                      <span class="n">constraints</span><span class="p">:</span> <span class="n">GeometryConstraints</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">OptimizationResult</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Optimize coin cell geometry (mainly for research applications)"""</span>
+        
+        <span class="c1"># Coin cells are typically used for research, so optimize for electrode testing</span>
+        <span class="n">diameter_range</span> <span class="o">=</span> <span class="p">(</span><span class="mf">15.0</span><span class="p">,</span> <span class="mf">25.0</span><span class="p">)</span>  <span class="c1"># mm</span>
+        <span class="n">height_range</span> <span class="o">=</span> <span class="p">(</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">)</span>      <span class="c1"># mm</span>
+        
+        <span class="n">best_result</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">best_score</span> <span class="o">=</span> <span class="o">-</span><span class="nb">float</span><span class="p">(</span><span class="s1">'inf'</span><span class="p">)</span>
+        
+        <span class="c1"># Grid search optimization</span>
+        <span class="k">for</span> <span class="n">diameter</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">diameter_range</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">diameter_range</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="mi">15</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">height</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">height_range</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">height_range</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="mi">10</span><span class="p">):</span>
+                
+                <span class="n">volume</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="p">(</span><span class="n">diameter</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">height</span> <span class="o">/</span> <span class="mi">1000</span>  <span class="c1"># mL</span>
+                <span class="n">surface_area</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="p">(</span><span class="n">diameter</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">diameter</span> <span class="o">*</span> <span class="n">height</span>  <span class="c1"># mm²</span>
+                <span class="n">aspect_ratio</span> <span class="o">=</span> <span class="n">diameter</span> <span class="o">/</span> <span class="n">height</span>  <span class="c1"># For coins, diameter is usually larger</span>
+                
+                <span class="c1"># Check constraints</span>
+                <span class="k">if</span> <span class="n">constraints</span><span class="o">.</span><span class="n">max_volume</span> <span class="ow">and</span> <span class="n">volume</span> <span class="o">&gt;</span> <span class="n">constraints</span><span class="o">.</span><span class="n">max_volume</span><span class="p">:</span>
+                    <span class="k">continue</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">constraints</span><span class="o">.</span><span class="n">aspect_ratio_range</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">aspect_ratio</span> <span class="o">&lt;=</span> <span class="n">constraints</span><span class="o">.</span><span class="n">aspect_ratio_range</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>
+                    <span class="k">continue</span>
+                
+                <span class="c1"># For coin cells, optimize for electrode characterization</span>
+                <span class="n">electrode_area</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="p">(</span><span class="n">diameter</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span>  <span class="c1"># Active electrode area</span>
+                <span class="n">electrolyte_volume</span> <span class="o">=</span> <span class="n">volume</span> <span class="o">*</span> <span class="mf">0.3</span>  <span class="c1"># Approximate electrolyte fraction</span>
+                
+                <span class="c1"># Score based on electrode testing suitability</span>
+                <span class="n">score</span> <span class="o">=</span> <span class="n">electrode_area</span> <span class="o">*</span> <span class="mf">0.4</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="n">height</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.3</span> <span class="o">+</span> <span class="n">electrolyte_volume</span> <span class="o">*</span> <span class="mf">0.3</span>
+                
+                <span class="k">if</span> <span class="n">score</span> <span class="o">&gt;</span> <span class="n">best_score</span><span class="p">:</span>
+                    <span class="n">best_score</span> <span class="o">=</span> <span class="n">score</span>
+                    <span class="n">best_result</span> <span class="o">=</span> <span class="p">{</span>
+                        <span class="s2">"diameter"</span><span class="p">:</span> <span class="n">diameter</span><span class="p">,</span>
+                        <span class="s2">"height"</span><span class="p">:</span> <span class="n">height</span><span class="p">,</span>
+                        <span class="s2">"volume"</span><span class="p">:</span> <span class="n">volume</span><span class="p">,</span>
+                        <span class="s2">"surface_area"</span><span class="p">:</span> <span class="n">surface_area</span><span class="p">,</span>
+                        <span class="s2">"aspect_ratio"</span><span class="p">:</span> <span class="n">aspect_ratio</span><span class="p">,</span>
+                        <span class="s2">"electrode_area"</span><span class="p">:</span> <span class="n">electrode_area</span><span class="p">,</span>
+                        <span class="s2">"electrolyte_volume"</span><span class="p">:</span> <span class="n">electrolyte_volume</span>
+                    <span class="p">}</span>
+        
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">best_result</span><span class="p">:</span>
+            <span class="c1"># Fallback to CR2032 standard</span>
+            <span class="n">best_result</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="s2">"diameter"</span><span class="p">:</span> <span class="mf">20.0</span><span class="p">,</span>
+                <span class="s2">"height"</span><span class="p">:</span> <span class="mf">3.2</span><span class="p">,</span>
+                <span class="s2">"volume"</span><span class="p">:</span> <span class="mf">1.005</span><span class="p">,</span>
+                <span class="s2">"surface_area"</span><span class="p">:</span> <span class="mi">829</span><span class="p">,</span>
+                <span class="s2">"aspect_ratio"</span><span class="p">:</span> <span class="mf">6.25</span><span class="p">,</span>
+                <span class="s2">"electrode_area"</span><span class="p">:</span> <span class="mi">314</span><span class="p">,</span>
+                <span class="s2">"electrolyte_volume"</span><span class="p">:</span> <span class="mf">0.3</span>
+            <span class="p">}</span>
+            <span class="n">best_score</span> <span class="o">=</span> <span class="mf">0.8</span>
+        
+        <span class="c1"># Generate coin cell specific metrics</span>
+        <span class="n">metrics</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"electrode_area"</span><span class="p">:</span> <span class="n">best_result</span><span class="p">[</span><span class="s2">"electrode_area"</span><span class="p">],</span>
+            <span class="s2">"electrolyte_volume"</span><span class="p">:</span> <span class="n">best_result</span><span class="p">[</span><span class="s2">"electrolyte_volume"</span><span class="p">],</span>
+            <span class="s2">"aspect_ratio"</span><span class="p">:</span> <span class="n">best_result</span><span class="p">[</span><span class="s2">"aspect_ratio"</span><span class="p">],</span>
+            <span class="s2">"volume_efficiency"</span><span class="p">:</span> <span class="mf">0.9</span><span class="p">,</span>  <span class="c1"># Coin cells have high volume utilization</span>
+            <span class="s2">"testing_suitability"</span><span class="p">:</span> <span class="s2">"Excellent"</span> <span class="k">if</span> <span class="n">best_result</span><span class="p">[</span><span class="s2">"electrode_area"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">300</span> <span class="k">else</span> <span class="s2">"Good"</span>
+        <span class="p">}</span>
+        
+        <span class="n">recommendations</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="sa">f</span><span class="s2">"Electrode area: </span><span class="si">{</span><span class="n">best_result</span><span class="p">[</span><span class="s1">'electrode_area'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> mm² - </span><span class="si">{</span><span class="s1">'Excellent'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">best_result</span><span class="p">[</span><span class="s1">'electrode_area'</span><span class="p">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">300</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'Good'</span><span class="si">}</span><span class="s2"> for testing"</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"Aspect ratio: </span><span class="si">{</span><span class="n">best_result</span><span class="p">[</span><span class="s1">'aspect_ratio'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><span class="s1">'Optimal'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">best_result</span><span class="p">[</span><span class="s1">'aspect_ratio'</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">8</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'Acceptable'</span><span class="si">}</span><span class="s2"> for uniform current distribution"</span><span class="p">,</span>
+            <span class="s2">"Suitable for half-cell and full-cell electrode characterization"</span><span class="p">,</span>
+            <span class="s2">"Compatible with standard coin cell hardware (springs, spacers)"</span>
+        <span class="p">]</span>
+        
+        <span class="k">return</span> <span class="n">OptimizationResult</span><span class="p">(</span>
+            <span class="n">geometry_type</span><span class="o">=</span><span class="s2">"coin"</span><span class="p">,</span>
+            <span class="n">dimensions</span><span class="o">=</span><span class="p">{</span><span class="s2">"coin_d"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">best_result</span><span class="p">[</span><span class="s2">"diameter"</span><span class="p">],</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"coin_h"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">best_result</span><span class="p">[</span><span class="s2">"height"</span><span class="p">],</span> <span class="mi">1</span><span class="p">)},</span>
+            <span class="n">performance_metrics</span><span class="o">=</span><span class="n">metrics</span><span class="p">,</span>
+            <span class="n">score</span><span class="o">=</span><span class="n">best_score</span><span class="p">,</span>
+            <span class="n">recommendations</span><span class="o">=</span><span class="n">recommendations</span><span class="p">,</span>
+            <span class="n">standard_format</span><span class="o">=</span><span class="s2">"CR2032"</span> <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">best_result</span><span class="p">[</span><span class="s2">"diameter"</span><span class="p">]</span> <span class="o">-</span> <span class="mf">20.0</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1.0</span> <span class="k">else</span> <span class="s2">"Custom"</span>
+        <span class="p">)</span></div>
+
+    
+    <span class="nd">@classmethod</span>
+<div class="viewcode-block" id="GeometryOptimizer._calculate_performance_metrics">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.GeometryOptimizer._calculate_performance_metrics">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_calculate_performance_metrics</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">geometry_type</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">geometry_data</span><span class="p">:</span> <span class="n">Dict</span><span class="p">,</span> 
+                                     <span class="n">application</span><span class="p">:</span> <span class="n">ApplicationType</span><span class="p">,</span> <span class="n">app_req</span><span class="p">:</span> <span class="n">Dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Calculate performance metrics for given geometry"""</span>
+        
+        <span class="n">volume</span> <span class="o">=</span> <span class="n">geometry_data</span><span class="p">[</span><span class="s2">"volume"</span><span class="p">]</span>
+        <span class="n">surface_area</span> <span class="o">=</span> <span class="n">geometry_data</span><span class="p">[</span><span class="s2">"surface_area"</span><span class="p">]</span>
+        
+        <span class="c1"># Estimate performance based on geometry (simplified model)</span>
+        <span class="c1"># These would be replaced with actual electrochemical models in production</span>
+        
+        <span class="c1"># Energy density estimation (Wh/kg) - larger volume generally allows more active material</span>
+        <span class="n">base_energy_density</span> <span class="o">=</span> <span class="mi">150</span> <span class="o">+</span> <span class="nb">min</span><span class="p">(</span><span class="n">volume</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>  <span class="c1"># Cap at reasonable values</span>
+        
+        <span class="c1"># Power density estimation (W/kg) - higher surface area helps power</span>
+        <span class="n">base_power_density</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">+</span> <span class="nb">min</span><span class="p">(</span><span class="n">surface_area</span> <span class="o">/</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
+        
+        <span class="c1"># Thermal performance - surface area to volume ratio</span>
+        <span class="n">thermal_performance</span> <span class="o">=</span> <span class="n">surface_area</span> <span class="o">/</span> <span class="n">volume</span> <span class="k">if</span> <span class="n">volume</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">0</span>
+        
+        <span class="c1"># Volume efficiency (pack level)</span>
+        <span class="n">volume_efficiency</span> <span class="o">=</span> <span class="n">app_req</span><span class="p">[</span><span class="s2">"volume_efficiency"</span><span class="p">]</span>
+        
+        <span class="c1"># Manufacturing cost index (relative)</span>
+        <span class="n">cost_index</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">+</span> <span class="p">(</span><span class="n">volume</span> <span class="o">/</span> <span class="mi">100</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.1</span>  <span class="c1"># Larger cells slightly more expensive per unit</span>
+        
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">"energy_density"</span><span class="p">:</span> <span class="n">base_energy_density</span><span class="p">,</span>
+            <span class="s2">"power_density"</span><span class="p">:</span> <span class="n">base_power_density</span><span class="p">,</span>
+            <span class="s2">"thermal_performance"</span><span class="p">:</span> <span class="n">thermal_performance</span><span class="p">,</span>
+            <span class="s2">"volume_efficiency"</span><span class="p">:</span> <span class="n">volume_efficiency</span><span class="p">,</span>
+            <span class="s2">"manufacturing_cost"</span><span class="p">:</span> <span class="n">cost_index</span><span class="p">,</span>
+            <span class="s2">"surface_to_volume"</span><span class="p">:</span> <span class="n">thermal_performance</span>
+        <span class="p">}</span></div>
+
+    
+    <span class="nd">@classmethod</span>
+<div class="viewcode-block" id="GeometryOptimizer._calculate_optimization_score">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.GeometryOptimizer._calculate_optimization_score">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_calculate_optimization_score</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">metrics</span><span class="p">:</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">priority</span><span class="p">:</span> <span class="n">OptimizationPriority</span><span class="p">,</span>
+                                    <span class="n">app_req</span><span class="p">:</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">constraints</span><span class="p">:</span> <span class="n">GeometryConstraints</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Calculate optimization score based on priority and constraints"""</span>
+        
+        <span class="n">score</span> <span class="o">=</span> <span class="mf">0.0</span>
+        
+        <span class="k">if</span> <span class="n">priority</span> <span class="o">==</span> <span class="n">OptimizationPriority</span><span class="o">.</span><span class="n">ENERGY</span><span class="p">:</span>
+            <span class="c1"># Prioritize energy density</span>
+            <span class="n">score</span> <span class="o">+=</span> <span class="p">(</span><span class="n">metrics</span><span class="p">[</span><span class="s2">"energy_density"</span><span class="p">]</span> <span class="o">/</span> <span class="mi">250</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.6</span>
+            <span class="n">score</span> <span class="o">+=</span> <span class="p">(</span><span class="n">metrics</span><span class="p">[</span><span class="s2">"volume_efficiency"</span><span class="p">])</span> <span class="o">*</span> <span class="mf">0.2</span>
+            <span class="n">score</span> <span class="o">+=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">metrics</span><span class="p">[</span><span class="s2">"manufacturing_cost"</span><span class="p">])</span> <span class="o">*</span> <span class="mf">0.2</span>
+            
+        <span class="k">elif</span> <span class="n">priority</span> <span class="o">==</span> <span class="n">OptimizationPriority</span><span class="o">.</span><span class="n">POWER</span><span class="p">:</span>
+            <span class="c1"># Prioritize power density</span>
+            <span class="n">score</span> <span class="o">+=</span> <span class="p">(</span><span class="n">metrics</span><span class="p">[</span><span class="s2">"power_density"</span><span class="p">]</span> <span class="o">/</span> <span class="mi">400</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.6</span>
+            <span class="n">score</span> <span class="o">+=</span> <span class="p">(</span><span class="n">metrics</span><span class="p">[</span><span class="s2">"thermal_performance"</span><span class="p">]</span> <span class="o">/</span> <span class="mi">100</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.3</span>
+            <span class="n">score</span> <span class="o">+=</span> <span class="p">(</span><span class="n">metrics</span><span class="p">[</span><span class="s2">"volume_efficiency"</span><span class="p">])</span> <span class="o">*</span> <span class="mf">0.1</span>
+            
+        <span class="k">elif</span> <span class="n">priority</span> <span class="o">==</span> <span class="n">OptimizationPriority</span><span class="o">.</span><span class="n">THERMAL</span><span class="p">:</span>
+            <span class="c1"># Prioritize thermal management</span>
+            <span class="n">score</span> <span class="o">+=</span> <span class="p">(</span><span class="n">metrics</span><span class="p">[</span><span class="s2">"thermal_performance"</span><span class="p">]</span> <span class="o">/</span> <span class="mi">100</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.5</span>
+            <span class="n">score</span> <span class="o">+=</span> <span class="p">(</span><span class="n">metrics</span><span class="p">[</span><span class="s2">"surface_to_volume"</span><span class="p">]</span> <span class="o">/</span> <span class="mi">50</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.3</span>
+            <span class="n">score</span> <span class="o">+=</span> <span class="p">(</span><span class="n">metrics</span><span class="p">[</span><span class="s2">"power_density"</span><span class="p">]</span> <span class="o">/</span> <span class="mi">400</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.2</span>
+            
+        <span class="k">elif</span> <span class="n">priority</span> <span class="o">==</span> <span class="n">OptimizationPriority</span><span class="o">.</span><span class="n">COST</span><span class="p">:</span>
+            <span class="c1"># Prioritize cost optimization</span>
+            <span class="n">score</span> <span class="o">+=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">metrics</span><span class="p">[</span><span class="s2">"manufacturing_cost"</span><span class="p">])</span> <span class="o">*</span> <span class="mf">0.5</span>
+            <span class="n">score</span> <span class="o">+=</span> <span class="p">(</span><span class="n">metrics</span><span class="p">[</span><span class="s2">"volume_efficiency"</span><span class="p">])</span> <span class="o">*</span> <span class="mf">0.3</span>
+            <span class="n">score</span> <span class="o">+=</span> <span class="p">(</span><span class="n">metrics</span><span class="p">[</span><span class="s2">"energy_density"</span><span class="p">]</span> <span class="o">/</span> <span class="mi">250</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.2</span>
+            
+        <span class="k">elif</span> <span class="n">priority</span> <span class="o">==</span> <span class="n">OptimizationPriority</span><span class="o">.</span><span class="n">MULTI</span><span class="p">:</span>
+            <span class="c1"># Multi-objective optimization</span>
+            <span class="n">score</span> <span class="o">+=</span> <span class="p">(</span><span class="n">metrics</span><span class="p">[</span><span class="s2">"energy_density"</span><span class="p">]</span> <span class="o">/</span> <span class="mi">250</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.25</span>
+            <span class="n">score</span> <span class="o">+=</span> <span class="p">(</span><span class="n">metrics</span><span class="p">[</span><span class="s2">"power_density"</span><span class="p">]</span> <span class="o">/</span> <span class="mi">400</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.25</span>
+            <span class="n">score</span> <span class="o">+=</span> <span class="p">(</span><span class="n">metrics</span><span class="p">[</span><span class="s2">"thermal_performance"</span><span class="p">]</span> <span class="o">/</span> <span class="mi">100</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.25</span>
+            <span class="n">score</span> <span class="o">+=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">metrics</span><span class="p">[</span><span class="s2">"manufacturing_cost"</span><span class="p">])</span> <span class="o">*</span> <span class="mf">0.25</span>
+        
+        <span class="c1"># Apply constraint penalties</span>
+        <span class="k">if</span> <span class="n">constraints</span><span class="o">.</span><span class="n">min_energy_density</span> <span class="ow">and</span> <span class="n">metrics</span><span class="p">[</span><span class="s2">"energy_density"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">constraints</span><span class="o">.</span><span class="n">min_energy_density</span><span class="p">:</span>
+            <span class="n">score</span> <span class="o">*=</span> <span class="mf">0.5</span>
+        <span class="k">if</span> <span class="n">constraints</span><span class="o">.</span><span class="n">min_power_density</span> <span class="ow">and</span> <span class="n">metrics</span><span class="p">[</span><span class="s2">"power_density"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">constraints</span><span class="o">.</span><span class="n">min_power_density</span><span class="p">:</span>
+            <span class="n">score</span> <span class="o">*=</span> <span class="mf">0.5</span>
+        
+        <span class="c1"># Surface area factor</span>
+        <span class="n">score</span> <span class="o">*=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="p">(</span><span class="n">constraints</span><span class="o">.</span><span class="n">surface_area_factor</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.1</span><span class="p">)</span>
+        
+        <span class="k">return</span> <span class="n">score</span></div>
+
+    
+    <span class="nd">@classmethod</span>
+<div class="viewcode-block" id="GeometryOptimizer._find_closest_standard">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.GeometryOptimizer._find_closest_standard">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_find_closest_standard</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">geometry_type</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">result</span><span class="p">:</span> <span class="n">Dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Find closest standard format to optimized geometry"""</span>
+        
+        <span class="k">if</span> <span class="n">geometry_type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="n">STANDARD_FORMATS</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        
+        <span class="n">standards</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">STANDARD_FORMATS</span><span class="p">[</span><span class="n">geometry_type</span><span class="p">]</span>
+        <span class="n">min_diff</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="s1">'inf'</span><span class="p">)</span>
+        <span class="n">closest_format</span> <span class="o">=</span> <span class="kc">None</span>
+        
+        <span class="k">for</span> <span class="n">format_name</span><span class="p">,</span> <span class="n">format_data</span> <span class="ow">in</span> <span class="n">standards</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">geometry_type</span> <span class="o">==</span> <span class="s2">"cylindrical"</span><span class="p">:</span>
+                <span class="n">diff</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">"diameter"</span><span class="p">]</span> <span class="o">-</span> <span class="n">format_data</span><span class="p">[</span><span class="s2">"diameter"</span><span class="p">])</span> <span class="o">+</span> <span class="nb">abs</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">"height"</span><span class="p">]</span> <span class="o">-</span> <span class="n">format_data</span><span class="p">[</span><span class="s2">"height"</span><span class="p">])</span>
+            <span class="k">elif</span> <span class="n">geometry_type</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"prismatic"</span><span class="p">,</span> <span class="s2">"pouch"</span><span class="p">]:</span>
+                <span class="n">diff</span> <span class="o">=</span> <span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">"length"</span><span class="p">]</span> <span class="o">-</span> <span class="n">format_data</span><span class="p">[</span><span class="s2">"length"</span><span class="p">])</span> <span class="o">+</span> 
+                       <span class="nb">abs</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">"width"</span><span class="p">]</span> <span class="o">-</span> <span class="n">format_data</span><span class="p">[</span><span class="s2">"width"</span><span class="p">])</span> <span class="o">+</span> 
+                       <span class="nb">abs</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">"thickness"</span><span class="p">]</span> <span class="o">-</span> <span class="n">format_data</span><span class="p">[</span><span class="s2">"thickness"</span><span class="p">]))</span> <span class="o">/</span> <span class="mi">3</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">continue</span>
+                
+            <span class="k">if</span> <span class="n">diff</span> <span class="o">&lt;</span> <span class="n">min_diff</span> <span class="ow">and</span> <span class="n">diff</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">:</span>  <span class="c1"># Within reasonable tolerance</span>
+                <span class="n">min_diff</span> <span class="o">=</span> <span class="n">diff</span>
+                <span class="n">closest_format</span> <span class="o">=</span> <span class="n">format_name</span>
+        
+        <span class="k">return</span> <span class="n">closest_format</span></div>
+
+    
+    <span class="nd">@classmethod</span>
+<div class="viewcode-block" id="GeometryOptimizer._generate_recommendations">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.GeometryOptimizer._generate_recommendations">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_generate_recommendations</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">geometry_type</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">result</span><span class="p">:</span> <span class="n">Dict</span><span class="p">,</span> 
+                                <span class="n">application</span><span class="p">:</span> <span class="n">ApplicationType</span><span class="p">,</span> <span class="n">priority</span><span class="p">:</span> <span class="n">OptimizationPriority</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Generate optimization recommendations"""</span>
+        
+        <span class="n">recommendations</span> <span class="o">=</span> <span class="p">[]</span>
+        
+        <span class="c1"># Geometry-specific recommendations</span>
+        <span class="k">if</span> <span class="n">geometry_type</span> <span class="o">==</span> <span class="s2">"cylindrical"</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">result</span><span class="p">[</span><span class="s2">"aspect_ratio"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">5</span><span class="p">:</span>
+                <span class="n">recommendations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"High aspect ratio may require additional mechanical support"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">result</span><span class="p">[</span><span class="s2">"diameter"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">30</span><span class="p">:</span>
+                <span class="n">recommendations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Large diameter cells may have thermal management challenges"</span><span class="p">)</span>
+                
+        <span class="k">elif</span> <span class="n">geometry_type</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"prismatic"</span><span class="p">,</span> <span class="s2">"pouch"</span><span class="p">]:</span>
+            <span class="k">if</span> <span class="n">result</span><span class="p">[</span><span class="s2">"thickness"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">5</span><span class="p">:</span>
+                <span class="n">recommendations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Thin cells may have manufacturing challenges"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">result</span><span class="p">[</span><span class="s2">"aspect_ratio"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">20</span><span class="p">:</span>
+                <span class="n">recommendations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"High aspect ratio may affect structural integrity"</span><span class="p">)</span>
+        
+        <span class="c1"># Performance recommendations</span>
+        <span class="n">energy_density</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">"metrics"</span><span class="p">][</span><span class="s2">"energy_density"</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">energy_density</span> <span class="o">&gt;</span> <span class="mi">200</span><span class="p">:</span>
+            <span class="n">recommendations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"High energy density achieved - excellent for long runtime applications"</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">energy_density</span> <span class="o">&lt;</span> <span class="mi">150</span><span class="p">:</span>
+            <span class="n">recommendations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Consider larger dimensions to improve energy density"</span><span class="p">)</span>
+        
+        <span class="n">power_density</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">"metrics"</span><span class="p">][</span><span class="s2">"power_density"</span><span class="p">]</span>  
+        <span class="k">if</span> <span class="n">power_density</span> <span class="o">&gt;</span> <span class="mi">300</span><span class="p">:</span>
+            <span class="n">recommendations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"High power density suitable for high-rate applications"</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">power_density</span> <span class="o">&lt;</span> <span class="mi">200</span><span class="p">:</span>
+            <span class="n">recommendations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Consider optimizing surface area for better power performance"</span><span class="p">)</span>
+        
+        <span class="c1"># Application-specific recommendations</span>
+        <span class="k">if</span> <span class="n">application</span> <span class="o">==</span> <span class="n">ApplicationType</span><span class="o">.</span><span class="n">EV</span><span class="p">:</span>
+            <span class="n">recommendations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Optimized for automotive applications - balanced energy/power performance"</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">application</span> <span class="o">==</span> <span class="n">ApplicationType</span><span class="o">.</span><span class="n">CONSUMER</span><span class="p">:</span>
+            <span class="n">recommendations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Optimized for consumer electronics - prioritizes energy density"</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">application</span> <span class="o">==</span> <span class="n">ApplicationType</span><span class="o">.</span><span class="n">POWER</span><span class="p">:</span>
+            <span class="n">recommendations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Optimized for power tools - prioritizes high discharge capability"</span><span class="p">)</span>
+        
+        <span class="k">return</span> <span class="n">recommendations</span></div>
+</div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, OpenBSA Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

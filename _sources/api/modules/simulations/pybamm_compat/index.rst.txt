@@ -1,0 +1,117 @@
+modules.simulations.pybamm_compat
+=================================
+
+.. py:module:: modules.simulations.pybamm_compat
+
+.. autoapi-nested-parse::
+
+   Narrow PyBaMM API/numerical compatibility fixes, without changing the environment.
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.simulations.pybamm_compat.StableCrackPropagation
+   modules.simulations.pybamm_compat.PhaseSEIOnCracks
+   modules.simulations.pybamm_compat.PhaseSEIThickness
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.simulations.pybamm_compat.allow_ecm_soc_boundary_initialization
+   modules.simulations.pybamm_compat.paris_rate
+   modules.simulations.pybamm_compat.build
+
+
+Module Contents
+---------------
+
+.. py:function:: allow_ecm_soc_boundary_initialization(model)
+
+   Keep exact 0/1 initial SOC while retaining both terminating guards.
+
+   PyBaMM 26 rejects non-positive events at initialization, including a zero
+   SOC guard while charging inward. A 1e-10 fraction margin is below solver
+   state tolerances; it does not replace or remove either physical guard.
+
+
+.. py:function:: paris_rate(coefficient, stress, geometry_factor, length, exponent)
+
+   Paris law with a negligible stress-intensity regularization at K=0.
+
+   Prevent fractional powers of signed zero/invalid Newton-trial crack lengths.
+   K_regularization=1e-12 Pa.sqrt(m), far below a physically resolved stress.
+
+
+.. py:class:: StableCrackPropagation(param, domain, x_average, options, phase='primary')
+
+   Bases: :py:obj:`pybamm.particle_mechanics.CrackPropagation`
+
+
+   Evaluate the particle cracking rate with a regularized stress intensity.
+
+   The underlying mechanics and fatigue models are described by
+   `Ai et al. <https://www.imperial.ac.uk/electrochem-sci-eng/publications/batteries-and-supercapacitors/?id=1107196&noscript=noscript&respub-t4-action=citation.html>`_
+   and `Deshpande et al. <https://scholars.uky.edu/en/publications/battery-cycle-life-prediction-with-coupled-chemical-degradation-a/>`_.
+
+
+   .. py:method:: get_coupled_variables(variables)
+
+      A public method that creates and returns the variables in a submodel which
+      require variables in other submodels to be set first. For example, the
+      exchange current density requires the concentration in the electrolyte to
+      be created before it can be created. If a variable can be created independent
+      of other submodels then it should be created in 'get_fundamental_variables'
+      instead of this method.
+
+      :param variables: The variables in the whole model.
+      :type variables: dict
+
+      :returns: The variables created in this submodel which depend on variables in
+                other submodels.
+      :rtype: dict
+
+
+
+.. py:class:: PhaseSEIOnCracks(param, domain, options, phase='primary', cracks=False)
+
+   Bases: :py:obj:`pybamm.sei.SEIGrowth`
+
+
+   Qualify crack variables and roughness using this SEI submodel's phase.
+
+
+   .. py:method:: set_rhs(variables)
+
+      A method to set the right hand side of the differential equations which contain
+      a time derivative. Note: this method modifies the state of self.rhs. Unless
+      overwritten by a submodel, the default behaviour of 'pass' is used as
+      implemented in :class:`pybamm.BaseSubModel`.
+
+      :param variables: The variables in the whole model.
+      :type variables: dict
+
+
+
+.. py:class:: PhaseSEIThickness(param, domain, options, phase='primary', cracks=False)
+
+   Bases: :py:obj:`getattr`\ (\ :py:obj:`pybamm.sei`\ , :py:obj:`'SEIThickness'`\ , :py:obj:`object`\ )
+
+
+   26.10 crack-film thickness uses the matching phase's crack area.
+
+
+   .. py:method:: get_coupled_variables(variables)
+
+      Update variables related to the SEI thickness.
+
+
+
+.. py:function:: build(model)
+

@@ -1,0 +1,27 @@
+modules.results.features
+========================
+
+.. py:module:: modules.results.features
+
+.. autoapi-nested-parse::
+
+   Measured-result sources and canonical units; extraction adapters consume these.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.results.features.RESULT_UNITS
+   modules.results.features.RESULTS
+
+
+Module Contents
+---------------
+
+.. py:data:: RESULT_UNITS
+
+.. py:data:: RESULTS
+

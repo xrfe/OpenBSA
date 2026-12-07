@@ -1,0 +1,47 @@
+modules.simulations.pack_simulation
+===================================
+
+.. py:module:: modules.simulations.pack_simulation
+
+.. autoapi-nested-parse::
+
+   Bounded research/demo pack engine, sharing the application's cell parameters.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.simulations.pack_simulation.MAX_CELLS
+   modules.simulations.pack_simulation.MAX_STEPS
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.simulations.pack_simulation.validate_pack
+   modules.simulations.pack_simulation.prepare_pack
+   modules.simulations.pack_simulation.run_pack_simulation
+
+
+Module Contents
+---------------
+
+.. py:data:: MAX_CELLS
+   :value: 8
+
+
+.. py:data:: MAX_STEPS
+   :value: 2000
+
+
+.. py:function:: validate_pack(config)
+
+.. py:function:: prepare_pack(config, protocol_manager, converter)
+
+.. py:function:: run_pack_simulation(config, cancellation_flag=None)
+

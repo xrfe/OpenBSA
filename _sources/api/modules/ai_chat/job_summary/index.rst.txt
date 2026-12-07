@@ -1,0 +1,52 @@
+modules.ai_chat.job_summary
+===========================
+
+.. py:module:: modules.ai_chat.job_summary
+
+.. autoapi-nested-parse::
+
+   Compact, read-only evidence for recovering a post-job AI summary.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.ai_chat.job_summary.METRIC_LABELS
+   modules.ai_chat.job_summary.TERMINAL_STATUSES
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.ai_chat.job_summary.terminal_evidence
+   modules.ai_chat.job_summary.compact_result
+   modules.ai_chat.job_summary.summary_prompt
+   modules.ai_chat.job_summary.format_verified_summary
+
+
+Module Contents
+---------------
+
+.. py:data:: METRIC_LABELS
+
+.. py:data:: TERMINAL_STATUSES
+
+.. py:function:: terminal_evidence(created, trace)
+
+   Use only this turn's known terminal jobs, preferring result evidence.
+
+
+.. py:function:: compact_result(result)
+
+   Keep endpoints, units, and protocol outcomes without repeating config or series.
+
+
+.. py:function:: summary_prompt(request, results)
+
+.. py:function:: format_verified_summary(results)
+

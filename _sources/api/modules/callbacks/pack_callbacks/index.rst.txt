@@ -1,0 +1,28 @@
+modules.callbacks.pack_callbacks
+================================
+
+.. py:module:: modules.callbacks.pack_callbacks
+
+.. autoapi-nested-parse::
+
+   Pack callbacks for OpenBSA App
+   Handles pack configuration and input updates
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.callbacks.pack_callbacks.register_callbacks
+
+
+Module Contents
+---------------
+
+.. py:function:: register_callbacks(app)
+
+   Register all pack-related callbacks
+
+

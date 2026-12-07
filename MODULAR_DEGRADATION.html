@@ -1,0 +1,662 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modular composite and degradation implementation &mdash; OpenBSA 2.5 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=38d273f4"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Coupled pack demo implementation" href="PACK_IMPLEMENTATION.html" />
+    <link rel="prev" title="Coin half-cell contract" href="COIN_HALF_CELL.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html">
+            
+              <img src="_static/OpenLi.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting Started with OpenBSA</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#installation">Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="getting_started.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="getting_started.html#development-setup">Development Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="getting_started.html#ollama-ai-setup-optional">Ollama AI Setup (Optional)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#first-simulation">First Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#directory-structure">Directory Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#configuration">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#next-steps">Next Steps</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#core-architecture">Core Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#modular-design">Modular Design</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="architecture.html#ui-modules">UI Modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="architecture.html#backend-modules">Backend Modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="architecture.html#callback-system">Callback System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#data-flow">Data Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#caching-strategy">Caching Strategy</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="architecture.html#input-caching">Input Caching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="architecture.html#result-caching">Result Caching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#extensibility">Extensibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#performance-considerations">Performance Considerations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#security">Security</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">OpenBSA tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/index.html#set-up-and-run-a-cell">Set up and run a cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/index.html#set-up-another-simulation">Set up another simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/index.html#use-ai-or-troubleshoot-a-run">Use AI or troubleshoot a run</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="development.html">Development Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="development.html#development-environment-setup">Development Environment Setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#initial-setup">Initial Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#development-dependencies">Development Dependencies</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="development.html#code-style-and-standards">Code Style and Standards</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development.html#python-style-guide">Python Style Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#docstring-standards">Docstring Standards</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="development.html#testing">Testing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development.html#test-structure">Test Structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#running-tests">Running Tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#writing-tests">Writing Tests</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="development.html#architecture-guidelines">Architecture Guidelines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development.html#module-organization">Module Organization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#callback-organization">Callback Organization</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="development.html#adding-new-features">Adding New Features</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development.html#new-geometry-type">1. New Geometry Type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#new-material">2. New Material</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#new-protocol">3. New Protocol</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="development.html#performance-optimization">Performance Optimization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development.html#caching-strategies">Caching Strategies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#memory-management">Memory Management</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="development.html#documentation-generation">Documentation Generation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development.html#sphinx-setup">Sphinx Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#documentation-workflow">Documentation Workflow</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="development.html#debugging">Debugging</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development.html#logging">Logging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#cache-debugging">Cache Debugging</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="development.html#release-process">Release Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development.html#version-management">Version Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#pre-release-checklist">Pre-release Checklist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#release-commands">Release Commands</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="development.html#contributing-guidelines">Contributing Guidelines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development.html#pull-request-template">Pull Request Template</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Simulation guides</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="SCIENTIFIC_SCOPE.html">Scientific scope and verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="SCIENTIFIC_SCOPE.html#differential-dfn-and-impedance">Differential DFN and impedance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="SCIENTIFIC_SCOPE.html#chemistry-and-initial-state">Chemistry and initial state</a></li>
+<li class="toctree-l2"><a class="reference internal" href="SCIENTIFIC_SCOPE.html#protocol-units-and-bounds">Protocol units and bounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="SCIENTIFIC_SCOPE.html#independent-circuit-reference">Independent circuit reference</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="P2D_PARAMETER_MAP.html">Physical P2D / DFN parameter audit</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="P2D_PARAMETER_MAP.html#wiring-contract">Wiring contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="P2D_PARAMETER_MAP.html#degradation-controls">Degradation controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="P2D_PARAMETER_MAP.html#numerical-verification">Numerical verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="COIN_HALF_CELL.html">Coin half-cell contract</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="COIN_HALF_CELL.html#physical-dimensions-and-mapping">Physical dimensions and mapping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="COIN_HALF_CELL.html#scientific-limits">Scientific limits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="COIN_HALF_CELL.html#verification">Verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Modular composite and degradation implementation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#material-and-degradation-matrix">Material and degradation matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#degradation-controls">Degradation controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#research-assumptions-and-limits">Research assumptions and limits</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#equation-coupling">Equation coupling</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#validation-gate-before-release">Validation gate before release</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="PACK_IMPLEMENTATION.html">Coupled pack demo implementation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="PACK_IMPLEMENTATION.html#run-the-demo-through-the-existing-ui">Run the demo through the existing UI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PACK_IMPLEMENTATION.html#opt-in-passive-balancing">Opt-in passive balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PACK_IMPLEMENTATION.html#opt-in-cell-to-cell-heat-transfer">Opt-in cell-to-cell heat transfer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PACK_IMPLEMENTATION.html#opt-in-interconnect-heating">Opt-in interconnect heating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PACK_IMPLEMENTATION.html#numerical-formulation">Numerical formulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PACK_IMPLEMENTATION.html#electrical-and-thermal-input-meaning">Electrical and thermal input meaning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PACK_IMPLEMENTATION.html#dependency-boundary">Dependency boundary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PACK_IMPLEMENTATION.html#verification-recorded-2026-10-20">Verification recorded 2026-10-20</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="AI_PROVIDERS_AND_SKILLS.html">AI providers and Markdown simulation skills</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="AI_PROVIDERS_AND_SKILLS.html#connection">Connection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="AI_PROVIDERS_AND_SKILLS.html#skills-tools">Skills &amp; tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="AI_PROVIDERS_AND_SKILLS.html#verification-and-remaining-gates">Verification and remaining gates</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="AI_PROVIDERS_AND_SKILLS.html#p2d-requests-and-simulation-permission">P2D requests and simulation permission</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="SCIENTIFIC_SKILL_ADOPTION.html">Scientific skill methods adopted without architectural changes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="SCIENTIFIC_SKILL_ADOPTION.html#adapted-methods">Adapted methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="SCIENTIFIC_SKILL_ADOPTION.html#environment-compatibility">Environment compatibility</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Workstation and release verification</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="LOCAL_OPERATIONS.html">Local workstation installation and operation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="LOCAL_OPERATIONS.html#health-and-job-diagnostics">Health and job diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LOCAL_OPERATIONS.html#backup-restore-and-rollback">Backup, restore and rollback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LOCAL_OPERATIONS.html#local-container">Local container</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LOCAL_OPERATIONS.html#jobs-and-recovery">Jobs and recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LOCAL_OPERATIONS.html#orphan-solution-recovery">Orphan solution recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LOCAL_OPERATIONS.html#verification-and-limitations">Verification and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="WORKSTATION_RELEASE_SCOPE.html">Workstation release qualification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="WORKSTATION_RELEASE_SCOPE.html#stage-0-and-1-verification">Stage 0 and 1 verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="WORKSTATION_RELEASE_SCOPE.html#stage-2-recipe-and-parameter-parity">Stage 2 recipe and parameter parity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="WORKSTATION_RELEASE_SCOPE.html#stage-3-numerical-and-measured-evidence">Stage 3 numerical and measured evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="WORKSTATION_RELEASE_SCOPE.html#stage-4-workstation-verification">Stage 4 workstation verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="PRODUCTION_READINESS_AUDIT.html">OpenBSA PyBaMM workflow audit and production release plan</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="PRODUCTION_READINESS_AUDIT.html#release-decision">Release decision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PRODUCTION_READINESS_AUDIT.html#how-selections-reach-pybamm">How selections reach PyBaMM</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="PRODUCTION_READINESS_AUDIT.html#what-a-material-selection-means">What a material selection means</a></li>
+<li class="toctree-l3"><a class="reference internal" href="PRODUCTION_READINESS_AUDIT.html#modularity-assessment">Modularity assessment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="PRODUCTION_READINESS_AUDIT.html#findings">Findings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PRODUCTION_READINESS_AUDIT.html#task-plan">Task plan</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="PRODUCTION_READINESS_AUDIT.html#fix-distribution-and-agree-on-the-first-supported-scope">0. Fix distribution and agree on the first supported scope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="PRODUCTION_READINESS_AUDIT.html#repair-experimental-evidence-and-analysis-ui">1. Repair experimental evidence and analysis UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="PRODUCTION_READINESS_AUDIT.html#make-recipe-selection-request-preparation-and-overrides-consistent">2. Make recipe selection, request preparation, and overrides consistent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="PRODUCTION_READINESS_AUDIT.html#qualify-numerics-and-measured-accuracy">3. Qualify numerics and measured accuracy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="PRODUCTION_READINESS_AUDIT.html#qualify-workstation-operations-and-ai">4. Qualify workstation operations and AI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="PRODUCTION_READINESS_AUDIT.html#gate-shared-deployment-separately">5. Gate shared deployment separately</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="PRODUCTION_READINESS_AUDIT.html#release-order-and-sign-off">Release order and sign-off</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PRODUCTION_READINESS_AUDIT.html#verification-performed-for-this-audit">Verification performed for this audit</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="STAGE_4_WORKSTATION_VERIFICATION.html">Stage 4 workstation verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="STAGE_4_WORKSTATION_VERIFICATION.html#clean-install">Clean install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="STAGE_4_WORKSTATION_VERIFICATION.html#job-recovery">Job recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="STAGE_4_WORKSTATION_VERIFICATION.html#ai-triggered-dfn-runs">AI-triggered DFN runs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="STAGE_4_WORKSTATION_VERIFICATION.html#reproduce">Reproduce</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="EXHIBIT_READINESS.html">Exhibit simulation recipes and release checks</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="EXHIBIT_READINESS.html#loading-a-visitor-demonstration">Loading a visitor demonstration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="EXHIBIT_READINESS.html#defects-corrected">Defects corrected</a></li>
+<li class="toctree-l2"><a class="reference internal" href="EXHIBIT_READINESS.html#verification-coverage">Verification coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="EXHIBIT_READINESS.html#exhibit-operating-limits">Exhibit operating limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="UI_PERFORMANCE.html">UI compatibility and performance</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="UI_PERFORMANCE.html#data-and-update-boundaries">Data and update boundaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="UI_PERFORMANCE.html#recorded-local-benchmark">Recorded local benchmark</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="UI_PERFORMANCE.html#browser-profile">Browser profile</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="UI_PERFORMANCE.html#practical-limits">Practical limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="DEFAULT_CCCV_PERFORMANCE.html">Default CCCV latency and warning investigation — 2026-10-21</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="DEFAULT_CCCV_PERFORMANCE.html#latency">Latency</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DEFAULT_CCCV_PERFORMANCE.html#why-the-run-completes-with-a-warning">Why the run completes with a warning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DEFAULT_CCCV_PERFORMANCE.html#recommended-implementation-order">Recommended implementation order</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="DFN_STAGE_3_BENCHMARK.html">Stage 3 DFN benchmark</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="DFN_STAGE_3_BENCHMARK.html#numerical-accuracy">Numerical accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DFN_STAGE_3_BENCHMARK.html#comparison-with-measured-lg-m50-data">Comparison with measured LG M50 data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DFN_STAGE_3_BENCHMARK.html#performance">Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DFN_STAGE_3_BENCHMARK.html#compatibility">Compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DFN_STAGE_3_BENCHMARK.html#release-decision">Release decision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DFN_STAGE_3_BENCHMARK.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="LG_M50_DFN_PROFILE.html">LG M50 DFN v1</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_DFN_PROFILE.html#open-the-profile">Open the profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_DFN_PROFILE.html#calibration-and-numerical-accuracy">Calibration and numerical accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_DFN_PROFILE.html#measured-check-on-held-out-chen-cells">Measured check on held-out Chen cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_DFN_PROFILE.html#independent-stanford-check">Independent Stanford check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_DFN_PROFILE.html#runtime-and-compatibility">Runtime and compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_DFN_PROFILE.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="LG_M50_DFN_V2_PROFILE.html">LG M50 DFN v2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_DFN_V2_PROFILE.html#open-a-characterized-cell">Open a characterized cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_DFN_V2_PROFILE.html#stanford-measurements">Stanford measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_DFN_V2_PROFILE.html#numerical-settings-and-result-handling">Numerical settings and result handling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_DFN_V2_PROFILE.html#runtime-and-memory">Runtime and memory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_DFN_V2_PROFILE.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="LG_M50_WINDOWS_RELEASE.html">OpenBSA 0.2.0rc1 Windows engineering qualification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_RELEASE.html#windows-artifact">Windows artifact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_RELEASE.html#measured-acceptance">Measured acceptance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_RELEASE.html#workstation-acceptance">Workstation acceptance</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="LG_M50_WINDOWS_CHARGE_QUALIFICATION.html">LG M50 v2 CCCV charge assessment at 25 °C</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#wheel-and-measurements">Wheel and measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#results">Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#reproduce-the-assessment">Reproduce the assessment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#rc2-requalification-at-25-c">0.2.0rc2 requalification at 25 C</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="LG_M50_WINDOWS_RELEASE_RC3.html">OpenBSA 0.2.0rc3 Windows workstation verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_RELEASE_RC3.html#artifact-and-accuracy">Artifact and accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_RELEASE_RC3.html#performance">Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_RELEASE_RC3.html#browser-and-recovery">Browser and recovery</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="LG_M50_WINDOWS_PRODUCTION_RELEASE.html">OpenBSA 0.2.0 Windows production release</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_PRODUCTION_RELEASE.html#install-the-windows-verified-wheel">Install the Windows-verified wheel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_PRODUCTION_RELEASE.html#upgrade-and-rollback">Upgrade and rollback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_PRODUCTION_RELEASE.html#release-verification">Release verification</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="LG_M50_WINDOWS_PRODUCTION_RELEASE.html#verified-on-the-final-wheel">Verified on the final wheel</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="README.html">OpenBSA Documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="README.html#documentation-overview">📚 Documentation Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="README.html#quick-generation">🚀 Quick Generation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="README.html#option-1-automated-script-recommended">Option 1: Automated Script (Recommended)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="README.html#option-2-manual-sphinx-build">Option 2: Manual Sphinx Build</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="README.html#current-coverage">📊 Current Coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="README.html#documentation-structure">📖 Documentation Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="README.html#available-formats">🌐 Available Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="README.html#documentation-types">🔧 Documentation Types</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="README.html#sphinx-autoapi-current">1. <strong>Sphinx + AutoAPI</strong> (Current)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="README.html#alternative-options">2. <strong>Alternative Options</strong></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="README.html#deployment-options">🚀 Deployment Options</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="README.html#github-pages-automated">GitHub Pages (Automated)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="README.html#local-development">Local Development</a></li>
+<li class="toctree-l3"><a class="reference internal" href="README.html#docker-deployment">Docker Deployment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="README.html#writing-documentation">📝 Writing Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="README.html#docstring-style-google-format">Docstring Style (Google Format)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="README.html#markdown-files">Markdown Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="README.html#tutorial-structure">Tutorial Structure</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="README.html#maintenance">🛠️ Maintenance</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="README.html#regular-updates">Regular Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="README.html#quality-checks">Quality Checks</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="README.html#contributing-to-documentation">🤝 Contributing to Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="README.html#documentation-guidelines">Documentation Guidelines</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="README.html#getting-help">📞 Getting Help</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api/index.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api/modules/index.html">modules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/modules/index.html#submodules">Submodules</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/ai_chat/index.html">modules.ai_chat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/cache_manager/index.html">modules.cache_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/callbacks/index.html">modules.callbacks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/catalog/index.html">modules.catalog</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/composition/index.html">modules.composition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/core/index.html">modules.core</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/demo_presets/index.html">modules.demo_presets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/geometry/index.html">modules.geometry</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/job_events/index.html">modules.job_events</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/job_manager/index.html">modules.job_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/job_worker/index.html">modules.job_worker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/log/index.html">modules.log</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/models/index.html">modules.models</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/parameters/index.html">modules.parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/persistence_schema/index.html">modules.persistence_schema</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/protocols/index.html">modules.protocols</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/result_contract/index.html">modules.result_contract</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/result_transport/index.html">modules.result_transport</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/results/index.html">modules.results</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/scientific_scope/index.html">modules.scientific_scope</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/session_state/index.html">modules.session_state</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/sim_manager/index.html">modules.sim_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/simulation_button/index.html">modules.simulation_button</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/validation/index.html">modules.validation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/visualizations/index.html">modules.visualizations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/workstation_health/index.html">modules.workstation_health</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">OpenBSA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Modular composite and degradation implementation</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/MODULAR_DEGRADATION.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="modular-composite-and-degradation-implementation">
+<h1>Modular composite and degradation implementation<a class="headerlink" href="#modular-composite-and-degradation-implementation" title="Link to this heading"></a></h1>
+<p>Status: research implementation, 2026-10-19. Fresh and degraded paths have been
+tested with actual PyBaMM 25.8 solves. The material extension passed 234 tests
+before the coin changes. The isolated 8051 browser preview also completed a real
+graphite/Li coin run (7.2 s simulated, 6.3 s wall time). See the roadmap and current
+test artifacts for final regression results; scientific calibration remains a
+release gate. The earlier 198-test result predates this extension.</p>
+<p>Coin now explicitly means a half-cell in this application. See
+<a class="reference internal" href="COIN_HALF_CELL.html"><span class="std std-doc">COIN_HALF_CELL.md</span></a> for working-electrode selection, projected
+disc area, stack/casing dimensions and the through-thickness model’s limits.</p>
+<section id="modules">
+<h2>Modules<a class="headerlink" href="#modules" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">modules/simulations/degradation.py</span></code>: mechanism registry, compatibility policy,
+model options, dimensional parameter overrides and audits for SEI, plating,
+stress-driven LAM and Paris-law cracking. PyBaMM owns their governing equations.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">modules/simulations/composite.py</span></code>: two negative phases, physical parameter
+mapping and lithium-inventory-conserving initialization/capacity calculation.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">modules/simulations/parameter_functions.py</span></code>: serializable constitutive adapters.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">materials.py</span></code>: canonical material names, topology and UI/backend capability policy.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">half_cell.py</span></code>: explicit working-electrode domain conversion and SOC/capacity.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">research_materials.py</span></code>: clearly assumed LTO and silicon mechanics extensions.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">equilibrium.py</span></code>: bounded OCP inversion, including depleted/saturated phases.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pybamm_compat.py</span></code>: narrow phase-name fix for SEI-on-cracks in PyBaMM 25.8.0.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">p2d_parameters.py</span></code>: shared porous-electrode and thermal parameter wiring.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pybamm_simulation.py</span></code>: orchestration, solver execution and result extraction.</p></li>
+</ul>
+</section>
+<section id="material-and-degradation-matrix">
+<h2>Material and degradation matrix<a class="headerlink" href="#material-and-degradation-matrix" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Electrode pair</p></th>
+<th class="head"><p>Base bundle</p></th>
+<th class="head"><p>Mechanisms</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Graphite/NMC</p></td>
+<td><p>Chen2020 when fresh; OKane2022 with ageing</p></td>
+<td><p>SEI, plating, graphite LAM, graphite cracking, combinations</p></td>
+</tr>
+<tr class="row-odd"><td><p>Graphite/silicon–NMC</p></td>
+<td><p>Chen2020_composite + research ageing extension</p></td>
+<td><p>SEI, plating, LAM and cracking, separate active phases</p></td>
+</tr>
+<tr class="row-even"><td><p>Graphite/LCO</p></td>
+<td><p>Marquis2019</p></td>
+<td><p>Fresh only</p></td>
+</tr>
+<tr class="row-odd"><td><p>LTO/NMC</p></td>
+<td><p>Labelled OpenBSA research example + OKane2022</p></td>
+<td><p>SEI, stress-LAM and cracking; plating excluded</p></td>
+</tr>
+<tr class="row-even"><td><p>Li metal/NMC</p></td>
+<td><p>Chen2020 or OKane2022 working electrode + Xu2019 metal</p></td>
+<td><p>Main plating/stripping reaction; SEI; no particle LAM/cracking or separate plating loss</p></td>
+</tr>
+<tr class="row-odd"><td><p>Graphite, graphite/silicon or LTO versus Li</p></td>
+<td><p>Working material mapped to positive solver domain + Xu2019 metal</p></td>
+<td><p>Same working-material mechanisms; composite half-cell isothermal</p></td>
+</tr>
+</tbody>
+</table>
+<p>The same policy disables UI checkboxes, clears stale selections when switching
+materials, validates imported parameter files and rejects incompatible backend
+requests. LTO plating is excluded because this normal-insertion research example
+does not model over-lithiation and has no validated LTO plating kinetics; this is
+not a statement that plating can never occur in an abused LTO electrode.</p>
+<p>The composite uses separate graphite/silicon diffusion, kinetics, particle radii
+and active fractions, with shared electronic potential and electrolyte. Silicon
+fraction means the share of total negative active material volume, not a mass
+fraction or a fraction of the entire electrode. Total active fraction remains a
+separate control. The negative capacity/density, diffusivity and exchange-current
+controls apply to primary graphite. Secondary controls independently override
+silicon radius, cmax, diffusivity, reference exchange current, LAM coefficient,
+critical stress and Paris-law coefficient. Blank overrides use the declared
+source/research values. The dynamic model uses graphite’s OCP and silicon’s
+separate lithiation/delithiation OCPs with PyBaMM’s current-sigmoid selection.
+This direction-dependent model does not have persistent path-memory hysteresis.</p>
+<p>PyBaMM’s single-phase eSOH initialization is not used for the composite. The new
+initializer solves common negative equilibrium potential, specified cell voltage,
+and total particle lithium conservation at each endpoint. Initial SOC is the
+fraction of transferable charge between these voltage endpoints. It checks
+nonlinear residuals, bounded stoichiometries and positive capacity, and fails
+inconsistent inventories rather than substituting a nominal capacity. This new
+closure includes a bounded complementarity approximation: depleted/saturated
+phases stay at a stoichiometry bound while other phases continue responding.
+Initialization follows the first active current’s silicon OCP branch; capacity
+and SOC are consequently branch-dependent. Broader sensitivity/refinement and
+measured endpoint validation remain release gates.</p>
+</section>
+<section id="degradation-controls">
+<h2>Degradation controls<a class="headerlink" href="#degradation-controls" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">sei_rate</span></code>: EC-reaction-limited kinetic coefficient, m/s.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sei_diff</span></code>: EC diffusivity through SEI, m²/s.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">plating_rate</span></code>: partially reversible lithium plating coefficient, m/s.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dead_li_growth</span></code>: constant first-order plated-to-dead lithium conversion, 1/s.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lam_coefficient</span></code>: graphite stress-LAM proportional coefficient, 1/s.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lam_critical_stress</span></code>: graphite critical stress, Pa.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">crack_length_m</span></code>: initial graphite crack length, metres, below particle radius.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cracking_multiplier</span></code>: dimensionless multiplier on the source temperature-
+dependent graphite Paris-law coefficient. Other crack geometry and mechanical
+constants remain explicitly those of OKane2022.</p></li>
+</ul>
+<p>LAM uses tensile hydrostatic particle stress and the source exponent. Cracking
+uses tensile tangential stress. Selecting SEI and cracking also enables SEI on
+cracks. Cathode mechanics/LAM are disabled in full cells. In a negative-material
+half-cell, working material and its mechanics are explicitly moved to the
+positive solver domain; result names/provenance identify that convention.
+Inactive saved degradation controls are audited and do not alter a fresh model.
+The old per-cycle rates/fractional crack depth are not dimensionally equivalent;
+imports selecting those legacy controls are rejected rather than reinterpreted.</p>
+</section>
+<section id="research-assumptions-and-limits">
+<h2>Research assumptions and limits<a class="headerlink" href="#research-assumptions-and-limits" title="Link to this heading"></a></h2>
+<section id="equation-coupling">
+<h3>Equation coupling<a class="headerlink" href="#equation-coupling" title="Link to this heading"></a></h3>
+<p>SEI growth uses <code class="docutils literal notranslate"><span class="pre">dL_SEI/dt</span> <span class="pre">=</span> <span class="pre">-Vbar_SEI*j_SEI/(z_SEI*F)</span></code> and removes the
+corresponding lithium from the cyclable inventory. Film resistance and particle
+surface area feed back into the electrochemical reactions. With cracking, new
+area has its own SEI state and the spreading term <code class="docutils literal notranslate"><span class="pre">(dl_cr/dt)/l_cr*(L_initial-L)</span></code>.</p>
+<p>Porous-electrode plating is a separate bidirectional side reaction. Plated
+lithium accumulates from its Faradaic current, can strip back, and converts to
+dead lithium with the selected first-order rate. Both composite phases have
+independent states and phase-specific kinetic parameter references; the same
+UI coefficient may intentionally set both. It is not added to the metal main
+reaction, which already represents metal deposition/dissolution.</p>
+<p>Stress-LAM uses <code class="docutils literal notranslate"><span class="pre">d(eps_active)/dt</span> <span class="pre">=</span> <span class="pre">-beta*(max(sigma_h,0)/sigma_critical)^m</span></code>,
+where <code class="docutils literal notranslate"><span class="pre">sigma_h=(sigma_r+2*sigma_t)/3</span></code>. Changing active volume changes reaction
+area and available capacity; lithium in disconnected active material is tracked
+as lost lithium. Each composite phase has its own mechanics and active fraction.</p>
+<p>Cracking uses <code class="docutils literal notranslate"><span class="pre">K=b*max(sigma_t,0)*sqrt(pi*l_cr)</span></code> and
+<code class="docutils literal notranslate"><span class="pre">dl_cr/dt=k_cr*K^m/3600</span></code>, retaining PyBaMM’s hour normalization. Crack growth
+increases exposed area, enabling additional SEI when both modes are selected.
+The phase-name compatibility fix changes key lookup, not these equations.</p>
+<p>Graphite, silicon and LTO share porous intercalation conservation equations but
+have different OCP, site capacity, transport and strain laws. Lithium metal is
+a planar interface with <code class="docutils literal notranslate"><span class="pre">U_Li=0</span> <span class="pre">V</span></code> and Butler–Volmer main plating/stripping; it has
+no spherical intercalation concentration or particle active-fraction state, so
+these particle LAM/cracking models cannot be attached to it.</p>
+<p>LTO uses <code class="docutils literal notranslate"><span class="pre">U=1.55</span> <span class="pre">+</span> <span class="pre">0.02*ln((1-x)/x)</span></code> V: an ideal lattice-gas plateau approximation,
+not a fitted LTO OCP. Insertable-site cmax is derived from 175 Ah/kg and active
+density 3510 kg/m³. Example radius is 1 µm, diffusivity 1e-14 m²/s, total volume
+change 0.002, Young’s modulus 100 GPa and Poisson ratio 0.3. Its partial molar
+volume is 0.002/cmax. The research Paris law uses exponent 2 and coefficient
+1e-20 in PyBaMM’s exponent-2/hour convention; this explicitly assumed quadratic
+law avoids fractional-power derivatives near LTO’s essentially zero initial
+stress. It is not a measured LTO fracture law. Other transport, thermal, SEI and stress-LAM coefficients
+remain explicitly assumed OKane2022 example infrastructure. These are not a
+measured LTO parameter set. The user requested this labelled research example.</p>
+<p>The silicon ageing extension assumes E=50 GPa, nu=0.22, linear full-lithiation
+volume change 3.0 and partial molar volume 3/cmax, critical stress 1 GPa,
+stress-LAM coefficient 1e-9/s and a constant Paris-law coefficient 1e-28 in the
+source m=2.2 convention. Other crack geometry and ageing coefficients are example
+values carried from OKane2022. These assumptions are for sensitivity exploration,
+not lifetime prediction. A small-strain elastic particle model cannot reproduce
+large-strain silicon plasticity, stress relaxation, amorphization or contact
+percolation. Independent phase OCP/diffusion is much better founded than this
+assumed mechanics extension. Calibration and a suitable constitutive model are
+required before interpreting predicted silicon damage quantitatively.</p>
+<p>Metal is a lithium reservoir with fixed zero equilibrium potential and a main
+Butler–Volmer plating/stripping reaction. It does not simulate finite-foil
+depletion, dendrite morphology, short circuits, metal fracture or metal-specific
+dead-lithium morphology. Negative-material half-cell voltage is always working
+electrode potential versus Li, regardless of its position in the app’s full-cell
+anode/cathode selectors. Positive measured current lithiates the working material;
+protocol input retains positive-charge/negative-discharge convention.</p>
+<p>PyBaMM 25.8 has two relevant implementation limitations. Its SEI-on-cracks RHS
+omits phase names; a narrow application subclass repairs those two key lookups.
+Its surface-form composite half-cell thermal gradients have incompatible edge
+shapes; those half-cells explicitly use an isothermal model. No thermal evolution
+is claimed for that path, and provenance/audit records the restriction. Native
+half-cell total-lithium diagnostics also need independent spatial-integral
+verification before conservation claims; metal exchanges lithium with the working
+electrode and full-cell closed-inventory assumptions do not apply.</p>
+<p>Crack-growth kinetics are regularized at an unresolvably small stress intensity:
+<code class="docutils literal notranslate"><span class="pre">K^m</span></code> is evaluated as <code class="docutils literal notranslate"><span class="pre">max((K^2+Kreg^2)^(m/2)-Kreg^m,0)</span></code> with
+<code class="docutils literal notranslate"><span class="pre">Kreg=1e-12</span> <span class="pre">Pa.sqrt(m)</span></code>. Crack lengths are protected against nonphysical negative
+Newton trial values. This avoids PyBaMM 25.8’s fractional-power initialization
+failures around signed zero. Tests verify zero growth in compression/at zero
+stress, a finite zero-stress derivative, and agreement with the unregularized
+Paris law to 1e-12 relative accuracy at resolved tensile stresses.</p>
+</section>
+</section>
+<section id="validation-gate-before-release">
+<h2>Validation gate before release<a class="headerlink" href="#validation-gate-before-release" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Material solver tests execute in the existing Python environment; keep them
+passing alongside the full regression suite.</p></li>
+<li><p>Verify actual mechanism growth and rate sensitivities, including cycle tests.</p></li>
+<li><p>Verify composite SOC endpoints, inventory conservation, phase redistribution,
+voltage/SOC sensitivity, and mesh convergence across UI ranges.</p></li>
+<li><p>Run the full regression suite; verify history serialization and UI save/load.</p></li>
+<li><p>Browser verification covers coin working-role switching, material gating and
+one completed run; broader browser/interaction and performance checks remain.</p></li>
+<li><p>Calibrate against measured cell ageing and composite hysteresis data.</p></li>
+</ol>
+<p>References: installed PyBaMM 25.8.0 source; <a class="reference external" href="https://docs.pybamm.org/en/v25.8.0/source/examples/notebooks/models/loss_of_active_materials.html">LAM/composite examples</a>
+and <a class="reference external" href="https://docs.pybamm.org/en/v25.4.1/source/examples/notebooks/models/coupled-degradation.html">coupled degradation</a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="COIN_HALF_CELL.html" class="btn btn-neutral float-left" title="Coin half-cell contract" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="PACK_IMPLEMENTATION.html" class="btn btn-neutral float-right" title="Coupled pack demo implementation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, OpenBSA Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

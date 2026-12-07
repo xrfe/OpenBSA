@@ -1,0 +1,162 @@
+modules.validation.validate
+===========================
+
+.. py:module:: modules.validation.validate
+
+.. autoapi-nested-parse::
+
+   Enhanced validation module for OpenBSA App
+   Comprehensive parameter validation with battery domain expertise
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.validation.validate.validator
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.validation.validate.ValidationResult
+   modules.validation.validate.BatteryParameterValidator
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.validation.validate.validate_all_parameters
+   modules.validation.validate.validate_single_parameter
+   modules.validation.validate.get_parameter_suggestions
+   modules.validation.validate.add_tooltip_to_existing_input
+   modules.validation.validate.register_tooltip_validation
+   modules.validation.validate.create_input_with_tooltip
+
+
+Module Contents
+---------------
+
+.. py:class:: ValidationResult
+
+   Result of parameter validation
+
+
+   .. py:attribute:: is_valid
+      :type:  bool
+
+
+   .. py:attribute:: errors
+      :type:  List[str]
+
+
+   .. py:attribute:: warnings
+      :type:  List[str]
+
+
+   .. py:attribute:: suggestions
+      :type:  List[str]
+
+
+   .. py:property:: has_issues
+      :type: bool
+
+
+
+.. py:class:: BatteryParameterValidator
+
+   Enhanced battery parameter validator with domain expertise
+
+
+   .. py:attribute:: PARAMETER_RANGES
+
+
+   .. py:attribute:: MATERIAL_RULES
+
+
+   .. py:method:: validate_all_parameters(params: Dict[str, Any], geometry_type: str = None, anode_material: str = None, cathode_material: str = None) -> ValidationResult
+
+      Comprehensive parameter validation
+
+
+
+   .. py:method:: _validate_parameter_ranges(params: Dict[str, Any]) -> ValidationResult
+
+      Validate parameters against industry standard ranges
+
+
+
+   .. py:method:: _validate_volume_fractions(params: Dict[str, Any]) -> ValidationResult
+
+      Validate volume fraction consistency
+
+
+
+   .. py:method:: _validate_material_compatibility(params: Dict[str, Any], material: str, electrode: str) -> ValidationResult
+
+      Validate material-specific parameters
+
+
+
+   .. py:method:: _validate_cross_parameters(params: Dict[str, Any]) -> ValidationResult
+
+      Validate relationships between parameters
+
+
+
+   .. py:method:: _validate_performance_feasibility(params: Dict[str, Any], anode_material: str = None, cathode_material: str = None) -> ValidationResult
+
+      Validate performance feasibility and provide recommendations
+
+
+
+   .. py:method:: get_parameter_info(param_name: str) -> Dict[str, Any]
+
+      Get detailed information about a parameter
+
+
+
+   .. py:method:: suggest_parameter_value(param_name: str, material: str = None) -> float
+
+      Suggest a typical value for a parameter
+
+
+
+.. py:data:: validator
+
+.. py:function:: validate_all_parameters(params: Dict[str, Any], **kwargs) -> ValidationResult
+
+   Convenience function for full parameter validation
+
+
+.. py:function:: validate_single_parameter(param_name: str, value: Any, **context) -> ValidationResult
+
+   Validate a single parameter with context
+
+
+.. py:function:: get_parameter_suggestions(param_name: str, material: str = None) -> Dict[str, Any]
+
+   Get suggestions for parameter values
+
+
+.. py:function:: add_tooltip_to_existing_input(input_id: str)
+
+   Add static tooltip that always shows range/typical info
+
+
+.. py:function:: register_tooltip_validation(app)
+
+   Register static tooltip validation - no callbacks needed for static mode
+
+
+.. py:function:: create_input_with_tooltip(input_id: str, label: str, value=None, unit='', **input_props)
+
+   Create input with built-in validation tooltip
+
+

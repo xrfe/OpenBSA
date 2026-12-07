@@ -1,0 +1,28 @@
+modules.callbacks.protocols_callbacks
+=====================================
+
+.. py:module:: modules.callbacks.protocols_callbacks
+
+.. autoapi-nested-parse::
+
+   Protocols callbacks for OpenBSA App
+   Handles protocol tab switching and parameter updates
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.callbacks.protocols_callbacks.register_callbacks
+
+
+Module Contents
+---------------
+
+.. py:function:: register_callbacks(app)
+
+   Register all protocol-related callbacks
+
+

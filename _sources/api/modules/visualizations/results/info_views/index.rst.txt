@@ -1,0 +1,34 @@
+modules.visualizations.results.info_views
+=========================================
+
+.. py:module:: modules.visualizations.results.info_views
+
+.. autoapi-nested-parse::
+
+   Results info view components for OpenBSA App
+   Contains HTML-based info views for simulation results sections
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.visualizations.results.info_views.create_results_info_html
+   modules.visualizations.results.info_views.create_results_dashboard_html
+
+
+Module Contents
+---------------
+
+.. py:function:: create_results_info_html(experience_level='newcomer', results_data=None, performance_metrics=None, analysis_status=None)
+
+   Create results info screen using HTML components - adaptive based on experience
+
+
+.. py:function:: create_results_dashboard_html(results_data=None, performance_metrics=None, analysis_status=None)
+
+   Create professional results dashboard for battery engineers
+
+

@@ -1,0 +1,167 @@
+modules.sim_manager
+===================
+
+.. py:module:: modules.sim_manager
+
+.. autoapi-nested-parse::
+
+   Simulation Manager for OpenBSA App
+   Handles simulation execution, caching, and result management
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.sim_manager.SimulationManager
+   modules.sim_manager.SimulationQueue
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.sim_manager.create_simulation_config_from_structured_data
+   modules.sim_manager.estimate_simulation_time
+
+
+Module Contents
+---------------
+
+.. py:class:: SimulationManager(cache_enabled: bool = True, max_cache_size: int = 100)
+
+   Manages battery simulation execution and caching
+
+
+   .. py:attribute:: pybamm_engine
+
+
+   .. py:attribute:: cache_enabled
+      :value: True
+
+
+
+   .. py:attribute:: max_cache_size
+      :value: 100
+
+
+
+   .. py:attribute:: _cache
+      :type:  Dict[str, modules.simulations.contracts.SimulationResult]
+
+
+   .. py:attribute:: _running_simulations
+      :type:  Dict[str, bool]
+
+
+   .. py:attribute:: _simulation_threads
+      :type:  Dict[str, threading.Thread]
+
+
+   .. py:attribute:: _cancellation_flags
+      :type:  Dict[str, threading.Event]
+
+
+   .. py:method:: run_simulation(config: modules.simulations.contracts.SimulationConfig, cache_filepath: str = None) -> modules.simulations.contracts.SimulationResult
+
+      Run a simulation with the given configuration
+
+
+
+   .. py:method:: _validate_config(config: modules.simulations.contracts.SimulationConfig) -> List[str]
+
+      Validate simulation configuration
+
+
+
+   .. py:method:: _generate_simulation_id(config: modules.simulations.contracts.SimulationConfig) -> str
+
+      Generate unique ID for simulation configuration
+
+
+
+   .. py:method:: _generate_metadata(config: modules.simulations.contracts.SimulationConfig, duration: float) -> Dict[str, Any]
+
+      Generate metadata for simulation result
+
+
+
+   .. py:method:: _cache_result(sim_id: str, result: modules.simulations.contracts.SimulationResult)
+
+      Cache simulation result
+
+
+
+   .. py:method:: get_cache_info() -> Dict[str, Any]
+
+      Get information about the simulation cache
+
+
+
+   .. py:method:: clear_cache()
+
+      Clear the simulation cache
+
+
+
+   .. py:method:: is_simulation_running(config: modules.simulations.contracts.SimulationConfig) -> bool
+
+      Check if a simulation with this configuration is currently running
+
+
+
+   .. py:method:: cancel_simulation(config: modules.simulations.contracts.SimulationConfig) -> bool
+
+      Cancel a running simulation
+
+
+
+.. py:class:: SimulationQueue(max_concurrent: int = 2)
+
+   Queue manager for simulation jobs (for future async implementation)
+
+
+   .. py:attribute:: max_concurrent
+      :value: 2
+
+
+
+   .. py:attribute:: queue
+      :type:  List[modules.simulations.contracts.SimulationConfig]
+      :value: []
+
+
+
+   .. py:attribute:: running
+      :type:  Dict[str, modules.simulations.contracts.SimulationConfig]
+
+
+   .. py:attribute:: completed
+      :type:  Dict[str, modules.simulations.contracts.SimulationResult]
+
+
+   .. py:method:: add_simulation(config: modules.simulations.contracts.SimulationConfig) -> str
+
+      Add simulation to queue and return job ID
+
+
+
+   .. py:method:: get_queue_status() -> Dict[str, Any]
+
+      Get current queue status
+
+
+
+.. py:function:: create_simulation_config_from_structured_data(structured_params: Dict[str, Any], *, parameter_manager_factory=None) -> modules.simulations.contracts.SimulationConfig
+
+   Legacy API with a source-capacity lookup for existing Python callers.
+
+
+.. py:function:: estimate_simulation_time(config: modules.simulations.contracts.SimulationConfig) -> float
+
+   Estimate simulation time in seconds
+
+

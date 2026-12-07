@@ -1,0 +1,255 @@
+modules.geometry.optimization
+=============================
+
+.. py:module:: modules.geometry.optimization
+
+.. autoapi-nested-parse::
+
+   Geometry Optimization Module for OpenBSA App
+   Implements optimization algorithms for battery cell geometry design
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.geometry.optimization.ApplicationType
+   modules.geometry.optimization.OptimizationPriority
+   modules.geometry.optimization.GeometryConstraints
+   modules.geometry.optimization.OptimizationResult
+   modules.geometry.optimization.GeometryOptimizer
+
+
+Module Contents
+---------------
+
+.. py:class:: ApplicationType(*args, **kwds)
+
+   Bases: :py:obj:`enum.Enum`
+
+
+   Target application types for geometry optimization
+
+
+   .. py:attribute:: CONSUMER
+      :value: 'consumer'
+
+
+
+   .. py:attribute:: EV
+      :value: 'ev'
+
+
+
+   .. py:attribute:: POWER
+      :value: 'power'
+
+
+
+   .. py:attribute:: STATIONARY
+      :value: 'stationary'
+
+
+
+   .. py:attribute:: CUSTOM
+      :value: 'custom'
+
+
+
+.. py:class:: OptimizationPriority(*args, **kwds)
+
+   Bases: :py:obj:`enum.Enum`
+
+
+   Optimization priority objectives
+
+
+   .. py:attribute:: ENERGY
+      :value: 'energy'
+
+
+
+   .. py:attribute:: POWER
+      :value: 'power'
+
+
+
+   .. py:attribute:: THERMAL
+      :value: 'thermal'
+
+
+
+   .. py:attribute:: COST
+      :value: 'cost'
+
+
+
+   .. py:attribute:: MULTI
+      :value: 'multi'
+
+
+
+.. py:class:: GeometryConstraints
+
+   Constraints for geometry optimization
+
+
+   .. py:attribute:: max_volume
+      :type:  Optional[float]
+      :value: None
+
+
+
+   .. py:attribute:: max_weight
+      :type:  Optional[float]
+      :value: None
+
+
+
+   .. py:attribute:: min_energy_density
+      :type:  Optional[float]
+      :value: None
+
+
+
+   .. py:attribute:: min_power_density
+      :type:  Optional[float]
+      :value: None
+
+
+
+   .. py:attribute:: surface_area_factor
+      :type:  float
+      :value: 1.0
+
+
+
+   .. py:attribute:: aspect_ratio_range
+      :type:  Tuple[float, float]
+      :value: (0.5, 10.0)
+
+
+
+.. py:class:: OptimizationResult
+
+   Result of geometry optimization
+
+
+   .. py:attribute:: geometry_type
+      :type:  str
+
+
+   .. py:attribute:: dimensions
+      :type:  Dict[str, float]
+
+
+   .. py:attribute:: performance_metrics
+      :type:  Dict[str, float]
+
+
+   .. py:attribute:: score
+      :type:  float
+
+
+   .. py:attribute:: recommendations
+      :type:  List[str]
+
+
+   .. py:attribute:: standard_format
+      :type:  Optional[str]
+      :value: None
+
+
+
+.. py:class:: GeometryOptimizer
+
+   Advanced geometry optimization for battery cells
+
+
+   .. py:attribute:: APPLICATION_REQUIREMENTS
+
+
+   .. py:attribute:: STANDARD_FORMATS
+
+
+   .. py:method:: optimize_geometry(geometry_type: str, application: ApplicationType, priority: OptimizationPriority, constraints: GeometryConstraints) -> OptimizationResult
+      :classmethod:
+
+
+      Optimize cell geometry for specific application and constraints
+
+      :param geometry_type: "cylindrical", "prismatic", "pouch", or "coin"
+      :param application: Target application type
+      :param priority: Optimization priority
+      :param constraints: Optimization constraints
+
+      :returns: OptimizationResult with optimized dimensions and analysis
+
+
+
+   .. py:method:: _optimize_cylindrical(application: ApplicationType, priority: OptimizationPriority, constraints: GeometryConstraints) -> OptimizationResult
+      :classmethod:
+
+
+      Optimize cylindrical cell geometry
+
+
+
+   .. py:method:: _optimize_prismatic(application: ApplicationType, priority: OptimizationPriority, constraints: GeometryConstraints) -> OptimizationResult
+      :classmethod:
+
+
+      Optimize prismatic cell geometry
+
+
+
+   .. py:method:: _optimize_pouch(application: ApplicationType, priority: OptimizationPriority, constraints: GeometryConstraints) -> OptimizationResult
+      :classmethod:
+
+
+      Optimize pouch cell geometry
+
+
+
+   .. py:method:: _optimize_coin(application: ApplicationType, priority: OptimizationPriority, constraints: GeometryConstraints) -> OptimizationResult
+      :classmethod:
+
+
+      Optimize coin cell geometry (mainly for research applications)
+
+
+
+   .. py:method:: _calculate_performance_metrics(geometry_type: str, geometry_data: Dict, application: ApplicationType, app_req: Dict) -> Dict[str, Any]
+      :classmethod:
+
+
+      Calculate performance metrics for given geometry
+
+
+
+   .. py:method:: _calculate_optimization_score(metrics: Dict, priority: OptimizationPriority, app_req: Dict, constraints: GeometryConstraints) -> float
+      :classmethod:
+
+
+      Calculate optimization score based on priority and constraints
+
+
+
+   .. py:method:: _find_closest_standard(geometry_type: str, result: Dict) -> Optional[str]
+      :classmethod:
+
+
+      Find closest standard format to optimized geometry
+
+
+
+   .. py:method:: _generate_recommendations(geometry_type: str, result: Dict, application: ApplicationType, priority: OptimizationPriority) -> List[str]
+      :classmethod:
+
+
+      Generate optimization recommendations
+
+
+

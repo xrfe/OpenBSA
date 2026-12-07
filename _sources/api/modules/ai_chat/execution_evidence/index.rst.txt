@@ -1,0 +1,24 @@
+modules.ai_chat.execution_evidence
+==================================
+
+.. py:module:: modules.ai_chat.execution_evidence
+
+.. autoapi-nested-parse::
+
+   Check execution claims against tool evidence, never provider prose.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.ai_chat.execution_evidence.unsupported_execution_claim
+
+
+Module Contents
+---------------
+
+.. py:function:: unsupported_execution_claim(text, created, trace)
+

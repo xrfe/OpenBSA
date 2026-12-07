@@ -1,0 +1,934 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>modules.visualizations.geometries.prismatic &mdash; OpenBSA 2.5 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=38d273f4"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html">
+            
+              <img src="../../../../_static/OpenLi.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../getting_started.html">Getting Started with OpenBSA</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../getting_started.html#installation">Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../getting_started.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../getting_started.html#development-setup">Development Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../getting_started.html#ollama-ai-setup-optional">Ollama AI Setup (Optional)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../getting_started.html#first-simulation">First Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../getting_started.html#directory-structure">Directory Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../getting_started.html#configuration">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../getting_started.html#next-steps">Next Steps</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../architecture.html">Architecture Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../architecture.html#core-architecture">Core Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../architecture.html#modular-design">Modular Design</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../architecture.html#ui-modules">UI Modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../architecture.html#backend-modules">Backend Modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../architecture.html#callback-system">Callback System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../architecture.html#data-flow">Data Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../architecture.html#caching-strategy">Caching Strategy</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../architecture.html#input-caching">Input Caching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../architecture.html#result-caching">Result Caching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../architecture.html#extensibility">Extensibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../architecture.html#performance-considerations">Performance Considerations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../architecture.html#security">Security</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../tutorials/index.html">OpenBSA tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorials/index.html#set-up-and-run-a-cell">Set up and run a cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorials/index.html#set-up-another-simulation">Set up another simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorials/index.html#use-ai-or-troubleshoot-a-run">Use AI or troubleshoot a run</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../development.html">Development Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../development.html#development-environment-setup">Development Environment Setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#initial-setup">Initial Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#development-dependencies">Development Dependencies</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../development.html#code-style-and-standards">Code Style and Standards</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#python-style-guide">Python Style Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#docstring-standards">Docstring Standards</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../development.html#testing">Testing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#test-structure">Test Structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#running-tests">Running Tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#writing-tests">Writing Tests</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../development.html#architecture-guidelines">Architecture Guidelines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#module-organization">Module Organization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#callback-organization">Callback Organization</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../development.html#adding-new-features">Adding New Features</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#new-geometry-type">1. New Geometry Type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#new-material">2. New Material</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#new-protocol">3. New Protocol</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../development.html#performance-optimization">Performance Optimization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#caching-strategies">Caching Strategies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#memory-management">Memory Management</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../development.html#documentation-generation">Documentation Generation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#sphinx-setup">Sphinx Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#documentation-workflow">Documentation Workflow</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../development.html#debugging">Debugging</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#logging">Logging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#cache-debugging">Cache Debugging</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../development.html#release-process">Release Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#version-management">Version Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#pre-release-checklist">Pre-release Checklist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#release-commands">Release Commands</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../development.html#contributing-guidelines">Contributing Guidelines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#pull-request-template">Pull Request Template</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Simulation guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../SCIENTIFIC_SCOPE.html">Scientific scope and verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../SCIENTIFIC_SCOPE.html#differential-dfn-and-impedance">Differential DFN and impedance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../SCIENTIFIC_SCOPE.html#chemistry-and-initial-state">Chemistry and initial state</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../SCIENTIFIC_SCOPE.html#protocol-units-and-bounds">Protocol units and bounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../SCIENTIFIC_SCOPE.html#independent-circuit-reference">Independent circuit reference</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../P2D_PARAMETER_MAP.html">Physical P2D / DFN parameter audit</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../P2D_PARAMETER_MAP.html#wiring-contract">Wiring contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../P2D_PARAMETER_MAP.html#degradation-controls">Degradation controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../P2D_PARAMETER_MAP.html#numerical-verification">Numerical verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../COIN_HALF_CELL.html">Coin half-cell contract</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../COIN_HALF_CELL.html#physical-dimensions-and-mapping">Physical dimensions and mapping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../COIN_HALF_CELL.html#scientific-limits">Scientific limits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../COIN_HALF_CELL.html#verification">Verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../MODULAR_DEGRADATION.html">Modular composite and degradation implementation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../MODULAR_DEGRADATION.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../MODULAR_DEGRADATION.html#material-and-degradation-matrix">Material and degradation matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../MODULAR_DEGRADATION.html#degradation-controls">Degradation controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../MODULAR_DEGRADATION.html#research-assumptions-and-limits">Research assumptions and limits</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../MODULAR_DEGRADATION.html#equation-coupling">Equation coupling</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../MODULAR_DEGRADATION.html#validation-gate-before-release">Validation gate before release</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../PACK_IMPLEMENTATION.html">Coupled pack demo implementation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PACK_IMPLEMENTATION.html#run-the-demo-through-the-existing-ui">Run the demo through the existing UI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PACK_IMPLEMENTATION.html#opt-in-passive-balancing">Opt-in passive balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PACK_IMPLEMENTATION.html#opt-in-cell-to-cell-heat-transfer">Opt-in cell-to-cell heat transfer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PACK_IMPLEMENTATION.html#opt-in-interconnect-heating">Opt-in interconnect heating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PACK_IMPLEMENTATION.html#numerical-formulation">Numerical formulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PACK_IMPLEMENTATION.html#electrical-and-thermal-input-meaning">Electrical and thermal input meaning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PACK_IMPLEMENTATION.html#dependency-boundary">Dependency boundary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PACK_IMPLEMENTATION.html#verification-recorded-2026-10-20">Verification recorded 2026-10-20</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../AI_PROVIDERS_AND_SKILLS.html">AI providers and Markdown simulation skills</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../AI_PROVIDERS_AND_SKILLS.html#connection">Connection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../AI_PROVIDERS_AND_SKILLS.html#skills-tools">Skills &amp; tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../AI_PROVIDERS_AND_SKILLS.html#verification-and-remaining-gates">Verification and remaining gates</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../AI_PROVIDERS_AND_SKILLS.html#p2d-requests-and-simulation-permission">P2D requests and simulation permission</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../SCIENTIFIC_SKILL_ADOPTION.html">Scientific skill methods adopted without architectural changes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../SCIENTIFIC_SKILL_ADOPTION.html#adapted-methods">Adapted methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../SCIENTIFIC_SKILL_ADOPTION.html#environment-compatibility">Environment compatibility</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Workstation and release verification</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../LOCAL_OPERATIONS.html">Local workstation installation and operation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LOCAL_OPERATIONS.html#health-and-job-diagnostics">Health and job diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LOCAL_OPERATIONS.html#backup-restore-and-rollback">Backup, restore and rollback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LOCAL_OPERATIONS.html#local-container">Local container</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LOCAL_OPERATIONS.html#jobs-and-recovery">Jobs and recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LOCAL_OPERATIONS.html#orphan-solution-recovery">Orphan solution recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LOCAL_OPERATIONS.html#verification-and-limitations">Verification and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../WORKSTATION_RELEASE_SCOPE.html">Workstation release qualification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../WORKSTATION_RELEASE_SCOPE.html#stage-0-and-1-verification">Stage 0 and 1 verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../WORKSTATION_RELEASE_SCOPE.html#stage-2-recipe-and-parameter-parity">Stage 2 recipe and parameter parity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../WORKSTATION_RELEASE_SCOPE.html#stage-3-numerical-and-measured-evidence">Stage 3 numerical and measured evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../WORKSTATION_RELEASE_SCOPE.html#stage-4-workstation-verification">Stage 4 workstation verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html">OpenBSA PyBaMM workflow audit and production release plan</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#release-decision">Release decision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#how-selections-reach-pybamm">How selections reach PyBaMM</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#what-a-material-selection-means">What a material selection means</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#modularity-assessment">Modularity assessment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#findings">Findings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#task-plan">Task plan</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#fix-distribution-and-agree-on-the-first-supported-scope">0. Fix distribution and agree on the first supported scope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#repair-experimental-evidence-and-analysis-ui">1. Repair experimental evidence and analysis UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#make-recipe-selection-request-preparation-and-overrides-consistent">2. Make recipe selection, request preparation, and overrides consistent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#qualify-numerics-and-measured-accuracy">3. Qualify numerics and measured accuracy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#qualify-workstation-operations-and-ai">4. Qualify workstation operations and AI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#gate-shared-deployment-separately">5. Gate shared deployment separately</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#release-order-and-sign-off">Release order and sign-off</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#verification-performed-for-this-audit">Verification performed for this audit</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../STAGE_4_WORKSTATION_VERIFICATION.html">Stage 4 workstation verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../STAGE_4_WORKSTATION_VERIFICATION.html#clean-install">Clean install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../STAGE_4_WORKSTATION_VERIFICATION.html#job-recovery">Job recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../STAGE_4_WORKSTATION_VERIFICATION.html#ai-triggered-dfn-runs">AI-triggered DFN runs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../STAGE_4_WORKSTATION_VERIFICATION.html#reproduce">Reproduce</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../EXHIBIT_READINESS.html">Exhibit simulation recipes and release checks</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../EXHIBIT_READINESS.html#loading-a-visitor-demonstration">Loading a visitor demonstration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../EXHIBIT_READINESS.html#defects-corrected">Defects corrected</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../EXHIBIT_READINESS.html#verification-coverage">Verification coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../EXHIBIT_READINESS.html#exhibit-operating-limits">Exhibit operating limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../UI_PERFORMANCE.html">UI compatibility and performance</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../UI_PERFORMANCE.html#data-and-update-boundaries">Data and update boundaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../UI_PERFORMANCE.html#recorded-local-benchmark">Recorded local benchmark</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../UI_PERFORMANCE.html#browser-profile">Browser profile</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../UI_PERFORMANCE.html#practical-limits">Practical limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../DEFAULT_CCCV_PERFORMANCE.html">Default CCCV latency and warning investigation — 2026-10-21</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../DEFAULT_CCCV_PERFORMANCE.html#latency">Latency</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../DEFAULT_CCCV_PERFORMANCE.html#why-the-run-completes-with-a-warning">Why the run completes with a warning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../DEFAULT_CCCV_PERFORMANCE.html#recommended-implementation-order">Recommended implementation order</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../DFN_STAGE_3_BENCHMARK.html">Stage 3 DFN benchmark</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../DFN_STAGE_3_BENCHMARK.html#numerical-accuracy">Numerical accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../DFN_STAGE_3_BENCHMARK.html#comparison-with-measured-lg-m50-data">Comparison with measured LG M50 data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../DFN_STAGE_3_BENCHMARK.html#performance">Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../DFN_STAGE_3_BENCHMARK.html#compatibility">Compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../DFN_STAGE_3_BENCHMARK.html#release-decision">Release decision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../DFN_STAGE_3_BENCHMARK.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../LG_M50_DFN_PROFILE.html">LG M50 DFN v1</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_DFN_PROFILE.html#open-the-profile">Open the profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_DFN_PROFILE.html#calibration-and-numerical-accuracy">Calibration and numerical accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_DFN_PROFILE.html#measured-check-on-held-out-chen-cells">Measured check on held-out Chen cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_DFN_PROFILE.html#independent-stanford-check">Independent Stanford check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_DFN_PROFILE.html#runtime-and-compatibility">Runtime and compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_DFN_PROFILE.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../LG_M50_DFN_V2_PROFILE.html">LG M50 DFN v2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_DFN_V2_PROFILE.html#open-a-characterized-cell">Open a characterized cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_DFN_V2_PROFILE.html#stanford-measurements">Stanford measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_DFN_V2_PROFILE.html#numerical-settings-and-result-handling">Numerical settings and result handling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_DFN_V2_PROFILE.html#runtime-and-memory">Runtime and memory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_DFN_V2_PROFILE.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../LG_M50_WINDOWS_RELEASE.html">OpenBSA 0.2.0rc1 Windows engineering qualification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_RELEASE.html#windows-artifact">Windows artifact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_RELEASE.html#measured-acceptance">Measured acceptance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_RELEASE.html#workstation-acceptance">Workstation acceptance</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html">LG M50 v2 CCCV charge assessment at 25 °C</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#wheel-and-measurements">Wheel and measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#results">Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#reproduce-the-assessment">Reproduce the assessment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#rc2-requalification-at-25-c">0.2.0rc2 requalification at 25 C</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../LG_M50_WINDOWS_RELEASE_RC3.html">OpenBSA 0.2.0rc3 Windows workstation verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_RELEASE_RC3.html#artifact-and-accuracy">Artifact and accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_RELEASE_RC3.html#performance">Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_RELEASE_RC3.html#browser-and-recovery">Browser and recovery</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html">OpenBSA 0.2.0 Windows production release</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#install-the-windows-verified-wheel">Install the Windows-verified wheel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#upgrade-and-rollback">Upgrade and rollback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#release-verification">Release verification</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#verified-on-the-final-wheel">Verified on the final wheel</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../README.html">OpenBSA Documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../README.html#documentation-overview">📚 Documentation Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../README.html#quick-generation">🚀 Quick Generation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#option-1-automated-script-recommended">Option 1: Automated Script (Recommended)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#option-2-manual-sphinx-build">Option 2: Manual Sphinx Build</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../README.html#current-coverage">📊 Current Coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../README.html#documentation-structure">📖 Documentation Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../README.html#available-formats">🌐 Available Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../README.html#documentation-types">🔧 Documentation Types</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#sphinx-autoapi-current">1. <strong>Sphinx + AutoAPI</strong> (Current)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#alternative-options">2. <strong>Alternative Options</strong></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../README.html#deployment-options">🚀 Deployment Options</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#github-pages-automated">GitHub Pages (Automated)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#local-development">Local Development</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#docker-deployment">Docker Deployment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../README.html#writing-documentation">📝 Writing Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#docstring-style-google-format">Docstring Style (Google Format)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#markdown-files">Markdown Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#tutorial-structure">Tutorial Structure</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../README.html#maintenance">🛠️ Maintenance</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#regular-updates">Regular Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#quality-checks">Quality Checks</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../README.html#contributing-to-documentation">🤝 Contributing to Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#documentation-guidelines">Documentation Guidelines</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../README.html#getting-help">📞 Getting Help</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/index.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../api/modules/index.html">modules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/modules/index.html#submodules">Submodules</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/ai_chat/index.html">modules.ai_chat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/cache_manager/index.html">modules.cache_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/callbacks/index.html">modules.callbacks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/catalog/index.html">modules.catalog</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/composition/index.html">modules.composition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/core/index.html">modules.core</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/demo_presets/index.html">modules.demo_presets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/geometry/index.html">modules.geometry</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/job_events/index.html">modules.job_events</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/job_manager/index.html">modules.job_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/job_worker/index.html">modules.job_worker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/log/index.html">modules.log</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/models/index.html">modules.models</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/parameters/index.html">modules.parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/persistence_schema/index.html">modules.persistence_schema</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/protocols/index.html">modules.protocols</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/result_contract/index.html">modules.result_contract</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/result_transport/index.html">modules.result_transport</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/results/index.html">modules.results</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/scientific_scope/index.html">modules.scientific_scope</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/session_state/index.html">modules.session_state</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/sim_manager/index.html">modules.sim_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/simulation_button/index.html">modules.simulation_button</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/validation/index.html">modules.validation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/visualizations/index.html">modules.visualizations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/workstation_health/index.html">modules.workstation_health</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">OpenBSA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">modules.visualizations.geometries.prismatic</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for modules.visualizations.geometries.prismatic</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/env python3</span>
+<span class="sd">"""</span>
+<span class="sd">OpenBSA Prismatic cell geometry visualization</span>
+<span class="sd">3D prismatic battery cell plotting with efficient mesh-based rendering</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">plotly.graph_objects</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">go</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">lru_cache</span>
+
+<div class="viewcode-block" id="create_chamfered_box_mesh">
+<a class="viewcode-back" href="../../../../api/modules/visualizations/geometries/prismatic/index.html#modules.visualizations.geometries.prismatic.create_chamfered_box_mesh">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_chamfered_box_mesh</span><span class="p">(</span><span class="n">length</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">thickness</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]):</span>
+<span class="w">    </span><span class="sd">"""Create box with chamfered/beveled corners for realistic battery appearance"""</span>
+    <span class="c1"># Chamfer size - small cut on each corner</span>
+    <span class="n">chamfer</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">length</span><span class="p">,</span> <span class="n">width</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.05</span>  <span class="c1"># 5% chamfer on corners</span>
+    
+    <span class="c1"># Create vertices for chamfered box</span>
+    <span class="c1"># Instead of 8 corners, we have 16 vertices (4 corners become 2 vertices each)</span>
+    <span class="n">vertices</span> <span class="o">=</span> <span class="p">[]</span>
+    
+    <span class="c1"># Bottom face vertices (z=0) with chamfered corners</span>
+    <span class="c1"># Front edge: left corner chamfered</span>
+    <span class="n">vertices</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span>
+        <span class="p">[</span><span class="n">chamfer</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>           <span class="c1"># bottom front-left chamfer start</span>
+        <span class="p">[</span><span class="n">length</span><span class="o">-</span><span class="n">chamfer</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>    <span class="c1"># bottom front-right chamfer start </span>
+        <span class="p">[</span><span class="n">length</span><span class="p">,</span> <span class="n">chamfer</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>      <span class="c1"># bottom front-right chamfer end</span>
+        <span class="p">[</span><span class="n">length</span><span class="p">,</span> <span class="n">width</span><span class="o">-</span><span class="n">chamfer</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="c1"># bottom back-right chamfer start</span>
+        <span class="p">[</span><span class="n">length</span><span class="o">-</span><span class="n">chamfer</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="c1"># bottom back-right chamfer end</span>
+        <span class="p">[</span><span class="n">chamfer</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>       <span class="c1"># bottom back-left chamfer end</span>
+        <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">width</span><span class="o">-</span><span class="n">chamfer</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>     <span class="c1"># bottom back-left chamfer start</span>
+        <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">chamfer</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>            <span class="c1"># bottom front-left chamfer end</span>
+    <span class="p">])</span>
+    
+    <span class="c1"># Top face vertices (z=thickness) with same chamfered pattern</span>
+    <span class="n">vertices</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span>
+        <span class="p">[</span><span class="n">chamfer</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">thickness</span><span class="p">],</span>           <span class="c1"># top front-left chamfer start</span>
+        <span class="p">[</span><span class="n">length</span><span class="o">-</span><span class="n">chamfer</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">thickness</span><span class="p">],</span>    <span class="c1"># top front-right chamfer start </span>
+        <span class="p">[</span><span class="n">length</span><span class="p">,</span> <span class="n">chamfer</span><span class="p">,</span> <span class="n">thickness</span><span class="p">],</span>      <span class="c1"># top front-right chamfer end</span>
+        <span class="p">[</span><span class="n">length</span><span class="p">,</span> <span class="n">width</span><span class="o">-</span><span class="n">chamfer</span><span class="p">,</span> <span class="n">thickness</span><span class="p">],</span> <span class="c1"># top back-right chamfer start</span>
+        <span class="p">[</span><span class="n">length</span><span class="o">-</span><span class="n">chamfer</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">thickness</span><span class="p">],</span> <span class="c1"># top back-right chamfer end</span>
+        <span class="p">[</span><span class="n">chamfer</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">thickness</span><span class="p">],</span>       <span class="c1"># top back-left chamfer end</span>
+        <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">width</span><span class="o">-</span><span class="n">chamfer</span><span class="p">,</span> <span class="n">thickness</span><span class="p">],</span>     <span class="c1"># top back-left chamfer start</span>
+        <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">chamfer</span><span class="p">,</span> <span class="n">thickness</span><span class="p">]</span>            <span class="c1"># top front-left chamfer end</span>
+    <span class="p">])</span>
+    
+    <span class="c1"># Apply position offset and separate coordinates</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">position</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">vertices</span><span class="p">]</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="n">v</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">position</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">vertices</span><span class="p">]</span> 
+    <span class="n">z</span> <span class="o">=</span> <span class="p">[</span><span class="n">v</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="n">position</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">vertices</span><span class="p">]</span>
+    
+    <span class="c1"># Create triangular faces</span>
+    <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">k</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+    
+    <span class="c1"># Top face (chamfered octagon) with high resolution - fan triangulation from center</span>
+    <span class="n">center_x</span> <span class="o">=</span> <span class="n">length</span><span class="o">/</span><span class="mi">2</span> <span class="o">+</span> <span class="n">position</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">center_y</span> <span class="o">=</span> <span class="n">width</span><span class="o">/</span><span class="mi">2</span> <span class="o">+</span> <span class="n">position</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">center_z</span> <span class="o">=</span> <span class="n">thickness</span> <span class="o">+</span> <span class="n">position</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+    
+    <span class="c1"># Add center vertex for top face</span>
+    <span class="n">x</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">center_x</span><span class="p">)</span>
+    <span class="n">y</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">center_y</span><span class="p">)</span> 
+    <span class="n">z</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">center_z</span><span class="p">)</span>
+    <span class="n">center_top_idx</span> <span class="o">=</span> <span class="mi">16</span>  <span class="c1"># Index of top center</span>
+    
+    <span class="c1"># Add intermediate vertices between each corner for higher resolution</span>
+    <span class="n">subdivisions_per_edge</span> <span class="o">=</span> <span class="mi">4</span>  <span class="c1"># 4 subdivisions per edge for smoother curves</span>
+    <span class="n">top_vertices_high_res</span> <span class="o">=</span> <span class="p">[]</span>
+    
+    <span class="c1"># Create high-resolution vertices around the octagon perimeter</span>
+    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">8</span><span class="p">):</span>
+        <span class="n">next_n</span> <span class="o">=</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="mi">8</span>
+        
+        <span class="c1"># Start vertex of current edge</span>
+        <span class="n">start_vertex</span> <span class="o">=</span> <span class="p">[</span><span class="n">vertices</span><span class="p">[</span><span class="mi">8</span> <span class="o">+</span> <span class="n">n</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">vertices</span><span class="p">[</span><span class="mi">8</span> <span class="o">+</span> <span class="n">n</span><span class="p">][</span><span class="mi">1</span><span class="p">],</span> <span class="n">thickness</span><span class="p">]</span>
+        <span class="c1"># End vertex of current edge  </span>
+        <span class="n">end_vertex</span> <span class="o">=</span> <span class="p">[</span><span class="n">vertices</span><span class="p">[</span><span class="mi">8</span> <span class="o">+</span> <span class="n">next_n</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">vertices</span><span class="p">[</span><span class="mi">8</span> <span class="o">+</span> <span class="n">next_n</span><span class="p">][</span><span class="mi">1</span><span class="p">],</span> <span class="n">thickness</span><span class="p">]</span>
+        
+        <span class="c1"># Add the start vertex</span>
+        <span class="n">top_vertices_high_res</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">start_vertex</span><span class="p">)</span>
+        
+        <span class="c1"># Add intermediate vertices along the edge</span>
+        <span class="k">for</span> <span class="n">sub</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">subdivisions_per_edge</span><span class="p">):</span>
+            <span class="n">t</span> <span class="o">=</span> <span class="n">sub</span> <span class="o">/</span> <span class="n">subdivisions_per_edge</span>
+            <span class="n">interp_vertex</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="n">start_vertex</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">t</span> <span class="o">*</span> <span class="p">(</span><span class="n">end_vertex</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">start_vertex</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">+</span> <span class="n">position</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+                <span class="n">start_vertex</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">t</span> <span class="o">*</span> <span class="p">(</span><span class="n">end_vertex</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">start_vertex</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">+</span> <span class="n">position</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> 
+                <span class="n">thickness</span> <span class="o">+</span> <span class="n">position</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+            <span class="p">]</span>
+            <span class="n">top_vertices_high_res</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">interp_vertex</span><span class="p">)</span>
+    
+    <span class="c1"># Add high-resolution vertices to main vertex list</span>
+    <span class="n">high_res_start_idx</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">vertex</span> <span class="ow">in</span> <span class="n">top_vertices_high_res</span><span class="p">:</span>
+        <span class="n">x</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">vertex</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="n">y</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">vertex</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+        <span class="n">z</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">vertex</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+    
+    <span class="c1"># Create triangles from center to high-resolution perimeter</span>
+    <span class="n">total_perimeter_vertices</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">top_vertices_high_res</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">v_idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">total_perimeter_vertices</span><span class="p">):</span>
+        <span class="n">next_v_idx</span> <span class="o">=</span> <span class="p">(</span><span class="n">v_idx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="n">total_perimeter_vertices</span>
+        
+        <span class="c1"># Triangle from center to consecutive perimeter vertices</span>
+        <span class="n">i</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">center_top_idx</span><span class="p">)</span>
+        <span class="n">j</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">high_res_start_idx</span> <span class="o">+</span> <span class="n">v_idx</span><span class="p">)</span>
+        <span class="n">k</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">high_res_start_idx</span> <span class="o">+</span> <span class="n">next_v_idx</span><span class="p">)</span>
+    
+    <span class="c1"># Side faces connecting bottom to top (8 rectangular faces)</span>
+    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">8</span><span class="p">):</span>
+        <span class="n">next_n</span> <span class="o">=</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="mi">8</span>
+        
+        <span class="c1"># Rectangle: bottom[n], bottom[next_n], top[next_n], top[n]</span>
+        <span class="c1"># Triangle 1: bottom[n], top[n], bottom[next_n]</span>
+        <span class="n">i</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+        <span class="n">j</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">8</span> <span class="o">+</span> <span class="n">n</span><span class="p">)</span>
+        <span class="n">k</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">next_n</span><span class="p">)</span>
+        
+        <span class="c1"># Triangle 2: bottom[next_n], top[n], top[next_n]</span>
+        <span class="n">i</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">next_n</span><span class="p">)</span>
+        <span class="n">j</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">8</span> <span class="o">+</span> <span class="n">n</span><span class="p">)</span>
+        <span class="n">k</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">8</span> <span class="o">+</span> <span class="n">next_n</span><span class="p">)</span>
+    
+    <span class="k">return</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">k</span></div>
+
+
+
+<div class="viewcode-block" id="create_chamfered_bottom_mesh">
+<a class="viewcode-back" href="../../../../api/modules/visualizations/geometries/prismatic/index.html#modules.visualizations.geometries.prismatic.create_chamfered_bottom_mesh">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_chamfered_bottom_mesh</span><span class="p">(</span><span class="n">length</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">thickness</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]):</span>
+<span class="w">    </span><span class="sd">"""Create chamfered bottom face mesh for metallic base"""</span>
+    <span class="c1"># Chamfer size matching the shell</span>
+    <span class="n">chamfer</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">length</span><span class="p">,</span> <span class="n">width</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.05</span>
+    
+    <span class="c1"># Bottom face vertices (chamfered octagon) - same pattern as top</span>
+    <span class="n">vertices</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">[</span><span class="n">chamfer</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>           <span class="c1"># front-left chamfer start</span>
+        <span class="p">[</span><span class="n">length</span><span class="o">-</span><span class="n">chamfer</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>    <span class="c1"># front-right chamfer start </span>
+        <span class="p">[</span><span class="n">length</span><span class="p">,</span> <span class="n">chamfer</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>      <span class="c1"># front-right chamfer end</span>
+        <span class="p">[</span><span class="n">length</span><span class="p">,</span> <span class="n">width</span><span class="o">-</span><span class="n">chamfer</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="c1"># back-right chamfer start</span>
+        <span class="p">[</span><span class="n">length</span><span class="o">-</span><span class="n">chamfer</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="c1"># back-right chamfer end</span>
+        <span class="p">[</span><span class="n">chamfer</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>       <span class="c1"># back-left chamfer end</span>
+        <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">width</span><span class="o">-</span><span class="n">chamfer</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>     <span class="c1"># back-left chamfer start</span>
+        <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">chamfer</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>            <span class="c1"># front-left chamfer end</span>
+    <span class="p">]</span>
+    
+    <span class="c1"># Apply position offset and separate coordinates</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">position</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">vertices</span><span class="p">]</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="n">v</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">position</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">vertices</span><span class="p">]</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="p">[</span><span class="n">v</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="n">position</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">vertices</span><span class="p">]</span>
+    
+    <span class="c1"># Add center vertex for fan triangulation</span>
+    <span class="n">center_x</span> <span class="o">=</span> <span class="n">length</span><span class="o">/</span><span class="mi">2</span> <span class="o">+</span> <span class="n">position</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">center_y</span> <span class="o">=</span> <span class="n">width</span><span class="o">/</span><span class="mi">2</span> <span class="o">+</span> <span class="n">position</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">center_z</span> <span class="o">=</span> <span class="mi">0</span> <span class="o">+</span> <span class="n">position</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+    
+    <span class="n">x</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">center_x</span><span class="p">)</span>
+    <span class="n">y</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">center_y</span><span class="p">)</span>
+    <span class="n">z</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">center_z</span><span class="p">)</span>
+    <span class="n">center_idx</span> <span class="o">=</span> <span class="mi">8</span>
+    
+    <span class="c1"># Create triangular faces (fan from center)</span>
+    <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">k</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">8</span><span class="p">):</span>
+        <span class="n">next_n</span> <span class="o">=</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="mi">8</span>
+        <span class="n">i</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">center_idx</span><span class="p">)</span>
+        <span class="n">j</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+        <span class="n">k</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">next_n</span><span class="p">)</span>
+    
+    <span class="k">return</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">k</span></div>
+
+
+
+<div class="viewcode-block" id="create_terminal_tab_mesh">
+<a class="viewcode-back" href="../../../../api/modules/visualizations/geometries/prismatic/index.html#modules.visualizations.geometries.prismatic.create_terminal_tab_mesh">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_terminal_tab_mesh</span><span class="p">(</span><span class="n">tab_x</span><span class="p">,</span> <span class="n">tab_y</span><span class="p">,</span> <span class="n">tab_z_bottom</span><span class="p">,</span> <span class="n">tab_z_top</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Create ultra high-resolution terminal tab mesh with clean geometry"""</span>
+    <span class="c1"># Higher resolution for smooth metallic terminals</span>
+    <span class="n">subdivisions</span> <span class="o">=</span> <span class="mi">3</span>  <span class="c1"># 3x3 grid per face for smooth terminals</span>
+    
+    <span class="n">vertices</span> <span class="o">=</span> <span class="p">[]</span>
+    
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_tab_face_vertices</span><span class="p">(</span><span class="n">face_points</span><span class="p">,</span> <span class="n">subdivisions</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Add subdivided vertices for a tab face with clean geometry"""</span>
+        <span class="n">face_verts</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">p1</span><span class="p">,</span> <span class="n">p2</span><span class="p">,</span> <span class="n">p3</span><span class="p">,</span> <span class="n">p4</span> <span class="o">=</span> <span class="n">face_points</span>
+        
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">subdivisions</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">subdivisions</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+                <span class="n">u</span> <span class="o">=</span> <span class="n">i</span> <span class="o">/</span> <span class="n">subdivisions</span>
+                <span class="n">v</span> <span class="o">=</span> <span class="n">j</span> <span class="o">/</span> <span class="n">subdivisions</span>
+                
+                <span class="c1"># Simple bilinear interpolation for clean surfaces</span>
+                <span class="n">point</span> <span class="o">=</span> <span class="p">[</span>
+                    <span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">u</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">v</span><span class="p">)</span><span class="o">*</span><span class="n">p1</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">u</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">v</span><span class="p">)</span><span class="o">*</span><span class="n">p2</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">u</span><span class="o">*</span><span class="n">v</span><span class="o">*</span><span class="n">p3</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">u</span><span class="p">)</span><span class="o">*</span><span class="n">v</span><span class="o">*</span><span class="n">p4</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+                    <span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">u</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">v</span><span class="p">)</span><span class="o">*</span><span class="n">p1</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">u</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">v</span><span class="p">)</span><span class="o">*</span><span class="n">p2</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">u</span><span class="o">*</span><span class="n">v</span><span class="o">*</span><span class="n">p3</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">u</span><span class="p">)</span><span class="o">*</span><span class="n">v</span><span class="o">*</span><span class="n">p4</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+                    <span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">u</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">v</span><span class="p">)</span><span class="o">*</span><span class="n">p1</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="n">u</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">v</span><span class="p">)</span><span class="o">*</span><span class="n">p2</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="n">u</span><span class="o">*</span><span class="n">v</span><span class="o">*</span><span class="n">p3</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">u</span><span class="p">)</span><span class="o">*</span><span class="n">v</span><span class="o">*</span><span class="n">p4</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+                <span class="p">]</span>
+                <span class="n">face_verts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">point</span><span class="p">)</span>
+                
+        <span class="k">return</span> <span class="n">face_verts</span>
+    
+    <span class="c1"># Define all 6 faces of the terminal tab with clean geometry</span>
+    <span class="n">faces</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">[(</span><span class="n">tab_x</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">tab_y</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">tab_z_bottom</span><span class="p">),</span> <span class="p">(</span><span class="n">tab_x</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">tab_y</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">tab_z_bottom</span><span class="p">),</span> 
+         <span class="p">(</span><span class="n">tab_x</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">tab_y</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">tab_z_bottom</span><span class="p">),</span> <span class="p">(</span><span class="n">tab_x</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">tab_y</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">tab_z_bottom</span><span class="p">)],</span>  <span class="c1"># bottom</span>
+        <span class="p">[(</span><span class="n">tab_x</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">tab_y</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">tab_z_top</span><span class="p">),</span> <span class="p">(</span><span class="n">tab_x</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">tab_y</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">tab_z_top</span><span class="p">),</span> 
+         <span class="p">(</span><span class="n">tab_x</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">tab_y</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">tab_z_top</span><span class="p">),</span> <span class="p">(</span><span class="n">tab_x</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">tab_y</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">tab_z_top</span><span class="p">)],</span>  <span class="c1"># top</span>
+        <span class="p">[(</span><span class="n">tab_x</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">tab_y</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">tab_z_bottom</span><span class="p">),</span> <span class="p">(</span><span class="n">tab_x</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">tab_y</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">tab_z_bottom</span><span class="p">),</span> 
+         <span class="p">(</span><span class="n">tab_x</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">tab_y</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">tab_z_top</span><span class="p">),</span> <span class="p">(</span><span class="n">tab_x</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">tab_y</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">tab_z_top</span><span class="p">)],</span>  <span class="c1"># front</span>
+        <span class="p">[(</span><span class="n">tab_x</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">tab_y</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">tab_z_bottom</span><span class="p">),</span> <span class="p">(</span><span class="n">tab_x</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">tab_y</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">tab_z_bottom</span><span class="p">),</span> 
+         <span class="p">(</span><span class="n">tab_x</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">tab_y</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">tab_z_top</span><span class="p">),</span> <span class="p">(</span><span class="n">tab_x</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">tab_y</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">tab_z_top</span><span class="p">)],</span>  <span class="c1"># back</span>
+        <span class="p">[(</span><span class="n">tab_x</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">tab_y</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">tab_z_bottom</span><span class="p">),</span> <span class="p">(</span><span class="n">tab_x</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">tab_y</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">tab_z_bottom</span><span class="p">),</span> 
+         <span class="p">(</span><span class="n">tab_x</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">tab_y</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">tab_z_top</span><span class="p">),</span> <span class="p">(</span><span class="n">tab_x</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">tab_y</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">tab_z_top</span><span class="p">)],</span>  <span class="c1"># left</span>
+        <span class="p">[(</span><span class="n">tab_x</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">tab_y</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">tab_z_bottom</span><span class="p">),</span> <span class="p">(</span><span class="n">tab_x</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">tab_y</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">tab_z_bottom</span><span class="p">),</span> 
+         <span class="p">(</span><span class="n">tab_x</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">tab_y</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">tab_z_top</span><span class="p">),</span> <span class="p">(</span><span class="n">tab_x</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">tab_y</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">tab_z_top</span><span class="p">)]</span>  <span class="c1"># right</span>
+    <span class="p">]</span>
+    
+    <span class="c1"># Generate vertices for all faces</span>
+    <span class="n">face_starts</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">face_points</span> <span class="ow">in</span> <span class="n">faces</span><span class="p">:</span>
+        <span class="n">face_starts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">vertices</span><span class="p">))</span>
+        <span class="n">vertices</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">add_tab_face_vertices</span><span class="p">(</span><span class="n">face_points</span><span class="p">,</span> <span class="n">subdivisions</span><span class="p">))</span>
+    
+    <span class="c1"># Separate coordinates</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">vertices</span><span class="p">]</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="n">v</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">vertices</span><span class="p">]</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="p">[</span><span class="n">v</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">vertices</span><span class="p">]</span>
+    
+    <span class="c1"># Create triangular faces for each subdivided surface</span>
+    <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">k</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+    
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_face_triangles</span><span class="p">(</span><span class="n">start_idx</span><span class="p">,</span> <span class="n">subdivisions</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Add triangles for a subdivided face"""</span>
+        <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">subdivisions</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">subdivisions</span><span class="p">):</span>
+                <span class="c1"># Two triangles per grid cell</span>
+                <span class="n">v1</span> <span class="o">=</span> <span class="n">start_idx</span> <span class="o">+</span> <span class="n">row</span> <span class="o">*</span> <span class="p">(</span><span class="n">subdivisions</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="n">col</span>
+                <span class="n">v2</span> <span class="o">=</span> <span class="n">v1</span> <span class="o">+</span> <span class="mi">1</span>
+                <span class="n">v3</span> <span class="o">=</span> <span class="n">v1</span> <span class="o">+</span> <span class="p">(</span><span class="n">subdivisions</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+                <span class="n">v4</span> <span class="o">=</span> <span class="n">v3</span> <span class="o">+</span> <span class="mi">1</span>
+                
+                <span class="c1"># Triangle 1: v1, v3, v2</span>
+                <span class="n">i</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">v1</span><span class="p">)</span>
+                <span class="n">j</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">v3</span><span class="p">)</span>
+                <span class="n">k</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">v2</span><span class="p">)</span>
+                
+                <span class="c1"># Triangle 2: v2, v3, v4</span>
+                <span class="n">i</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">v2</span><span class="p">)</span>
+                <span class="n">j</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">v3</span><span class="p">)</span>
+                <span class="n">k</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">v4</span><span class="p">)</span>
+    
+    <span class="c1"># Add triangles for all faces</span>
+    <span class="k">for</span> <span class="n">start_idx</span> <span class="ow">in</span> <span class="n">face_starts</span><span class="p">:</span>
+        <span class="n">add_face_triangles</span><span class="p">(</span><span class="n">start_idx</span><span class="p">,</span> <span class="n">subdivisions</span><span class="p">)</span>
+    
+    <span class="k">return</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">k</span></div>
+
+
+
+<div class="viewcode-block" id="get_prismatic_skin">
+<a class="viewcode-back" href="../../../../api/modules/visualizations/geometries/prismatic/index.html#modules.visualizations.geometries.prismatic.get_prismatic_skin">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_prismatic_skin</span><span class="p">(</span><span class="n">length</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">thickness</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Get realistic prismatic battery skin colors based on size/type"""</span>
+    <span class="c1"># Typical prismatic battery color schemes based on size (lighter colors for better visibility)</span>
+    <span class="k">if</span> <span class="n">length</span> <span class="o">&gt;=</span> <span class="mi">100</span> <span class="ow">and</span> <span class="n">width</span> <span class="o">&gt;=</span> <span class="mi">60</span><span class="p">:</span>  <span class="c1"># Large format (like automotive)</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">"body_color"</span><span class="p">:</span> <span class="s2">"#4a6b9a"</span><span class="p">,</span>      <span class="c1"># Lighter blue (easier to see details)</span>
+            <span class="s2">"bottom_color"</span><span class="p">:</span> <span class="s2">"#c8c8c8"</span><span class="p">,</span>    <span class="c1"># Metallic aluminum base</span>
+            <span class="s2">"pos_tab_color"</span><span class="p">:</span> <span class="s2">"#cd7f32"</span><span class="p">,</span>   <span class="c1"># Copper positive</span>
+            <span class="s2">"neg_tab_color"</span><span class="p">:</span> <span class="s2">"#b8b8b8"</span><span class="p">,</span>   <span class="c1"># Aluminum negative</span>
+            <span class="s2">"cell_type"</span><span class="p">:</span> <span class="s2">"Automotive"</span>
+        <span class="p">}</span>
+    <span class="k">elif</span> <span class="n">length</span> <span class="o">&gt;=</span> <span class="mi">60</span> <span class="ow">and</span> <span class="n">width</span> <span class="o">&gt;=</span> <span class="mi">40</span><span class="p">:</span>  <span class="c1"># Medium format (like consumer electronics)</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">"body_color"</span><span class="p">:</span> <span class="s2">"#b8824a"</span><span class="p">,</span>      <span class="c1"># Lighter brown/gold (better visibility)</span>
+            <span class="s2">"bottom_color"</span><span class="p">:</span> <span class="s2">"#c8c8c8"</span><span class="p">,</span>    <span class="c1"># Metallic aluminum base</span>
+            <span class="s2">"pos_tab_color"</span><span class="p">:</span> <span class="s2">"#cd7f32"</span><span class="p">,</span>   <span class="c1"># Copper positive  </span>
+            <span class="s2">"neg_tab_color"</span><span class="p">:</span> <span class="s2">"#b8b8b8"</span><span class="p">,</span>   <span class="c1"># Aluminum negative</span>
+            <span class="s2">"cell_type"</span><span class="p">:</span> <span class="s2">"Consumer"</span>
+        <span class="p">}</span>
+    <span class="k">else</span><span class="p">:</span>  <span class="c1"># Small format</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">"body_color"</span><span class="p">:</span> <span class="s2">"#5a7a5a"</span><span class="p">,</span>      <span class="c1"># Lighter green (improved visibility)</span>
+            <span class="s2">"bottom_color"</span><span class="p">:</span> <span class="s2">"#c8c8c8"</span><span class="p">,</span>    <span class="c1"># Metallic aluminum base</span>
+            <span class="s2">"pos_tab_color"</span><span class="p">:</span> <span class="s2">"#cd7f32"</span><span class="p">,</span>   <span class="c1"># Copper positive</span>
+            <span class="s2">"neg_tab_color"</span><span class="p">:</span> <span class="s2">"#b8b8b8"</span><span class="p">,</span>   <span class="c1"># Aluminum negative</span>
+            <span class="s2">"cell_type"</span><span class="p">:</span> <span class="s2">"Compact"</span>
+        <span class="p">}</span></div>
+
+
+<span class="nd">@lru_cache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="mi">32</span><span class="p">)</span>
+<div class="viewcode-block" id="plot_prismatic_cell">
+<a class="viewcode-back" href="../../../../api/modules/visualizations/geometries/prismatic/index.html#modules.visualizations.geometries.prismatic.plot_prismatic_cell">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_prismatic_cell</span><span class="p">(</span><span class="n">L</span><span class="o">=</span><span class="mf">90.0</span><span class="p">,</span> <span class="n">W</span><span class="o">=</span><span class="mf">65.0</span><span class="p">,</span> <span class="n">T</span><span class="o">=</span><span class="mf">20.0</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Create 3D prismatic cell visualization using efficient mesh rendering"""</span>
+    
+    <span class="c1"># Get realistic skin colors</span>
+    <span class="n">skin</span> <span class="o">=</span> <span class="n">get_prismatic_skin</span><span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+    
+    <span class="c1"># Main battery body shell with chamfered corners</span>
+    <span class="n">x_shell</span><span class="p">,</span> <span class="n">y_shell</span><span class="p">,</span> <span class="n">z_shell</span><span class="p">,</span> <span class="n">i_shell</span><span class="p">,</span> <span class="n">j_shell</span><span class="p">,</span> <span class="n">k_shell</span> <span class="o">=</span> <span class="n">create_chamfered_box_mesh</span><span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+    
+    <span class="n">battery_shell</span> <span class="o">=</span> <span class="n">go</span><span class="o">.</span><span class="n">Mesh3d</span><span class="p">(</span>
+        <span class="n">x</span><span class="o">=</span><span class="n">x_shell</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">y_shell</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="n">z_shell</span><span class="p">,</span>
+        <span class="n">i</span><span class="o">=</span><span class="n">i_shell</span><span class="p">,</span> <span class="n">j</span><span class="o">=</span><span class="n">j_shell</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">k_shell</span><span class="p">,</span>
+        <span class="n">color</span><span class="o">=</span><span class="n">skin</span><span class="p">[</span><span class="s2">"body_color"</span><span class="p">],</span>  <span class="c1"># Realistic battery wrapper color</span>
+        <span class="n">opacity</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"Battery Shell"</span><span class="p">,</span>
+        <span class="n">lighting</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">diffuse</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">specular</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">ambient</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">roughness</span><span class="o">=</span><span class="mf">0.7</span><span class="p">),</span>  <span class="c1"># Matte wrapper</span>
+        <span class="n">hovertemplate</span><span class="o">=</span><span class="sa">f</span><span class="s1">'&lt;b&gt;</span><span class="si">{</span><span class="n">skin</span><span class="p">[</span><span class="s2">"cell_type"</span><span class="p">]</span><span class="si">}</span><span class="s1"> Prismatic Battery&lt;/b&gt;&lt;br&gt;'</span> <span class="o">+</span>
+                     <span class="sa">f</span><span class="s1">'Size: </span><span class="si">{</span><span class="n">L</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1">×</span><span class="si">{</span><span class="n">W</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1">×</span><span class="si">{</span><span class="n">T</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1">mm&lt;extra&gt;&lt;/extra&gt;'</span>
+    <span class="p">)</span>
+    
+    <span class="c1"># Bottom metallic base with matching chamfered shape</span>
+    <span class="n">x_bottom</span><span class="p">,</span> <span class="n">y_bottom</span><span class="p">,</span> <span class="n">z_bottom</span><span class="p">,</span> <span class="n">i_bottom</span><span class="p">,</span> <span class="n">j_bottom</span><span class="p">,</span> <span class="n">k_bottom</span> <span class="o">=</span> <span class="n">create_chamfered_bottom_mesh</span><span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+    
+    <span class="n">battery_bottom</span> <span class="o">=</span> <span class="n">go</span><span class="o">.</span><span class="n">Mesh3d</span><span class="p">(</span>
+        <span class="n">x</span><span class="o">=</span><span class="n">x_bottom</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">y_bottom</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="n">z_bottom</span><span class="p">,</span>
+        <span class="n">i</span><span class="o">=</span><span class="n">i_bottom</span><span class="p">,</span> <span class="n">j</span><span class="o">=</span><span class="n">j_bottom</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">k_bottom</span><span class="p">,</span>
+        <span class="n">color</span><span class="o">=</span><span class="n">skin</span><span class="p">[</span><span class="s2">"bottom_color"</span><span class="p">],</span>  <span class="c1"># Metallic aluminum base</span>
+        <span class="n">opacity</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"Battery Base"</span><span class="p">,</span>
+        <span class="n">lighting</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">diffuse</span><span class="o">=</span><span class="mf">0.9</span><span class="p">,</span> <span class="n">specular</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">ambient</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">roughness</span><span class="o">=</span><span class="mf">0.3</span><span class="p">),</span>  <span class="c1"># Metallic</span>
+        <span class="n">hoverinfo</span><span class="o">=</span><span class="s1">'skip'</span>
+    <span class="p">)</span>
+    
+    <span class="c1"># Terminal tabs - positioned on top surface</span>
+    <span class="n">tab_width</span> <span class="o">=</span> <span class="n">L</span> <span class="o">*</span> <span class="mf">0.15</span>   <span class="c1"># Width along X-axis (length direction)</span>
+    <span class="n">tab_length</span> <span class="o">=</span> <span class="n">W</span> <span class="o">*</span> <span class="mf">0.12</span>  <span class="c1"># Length along Y-axis (width direction) </span>
+    <span class="n">tab_height</span> <span class="o">=</span> <span class="n">T</span> <span class="o">*</span> <span class="mf">0.15</span>
+    
+    <span class="c1"># Positive terminal (copper) - upper center of top surface</span>
+    <span class="n">pos_tab_x</span> <span class="o">=</span> <span class="p">[</span><span class="n">L</span><span class="o">*</span><span class="mf">0.5</span> <span class="o">-</span> <span class="n">tab_width</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="n">L</span><span class="o">*</span><span class="mf">0.5</span> <span class="o">+</span> <span class="n">tab_width</span><span class="o">/</span><span class="mi">2</span><span class="p">]</span>
+    <span class="n">pos_tab_y</span> <span class="o">=</span> <span class="p">[</span><span class="n">W</span><span class="o">*</span><span class="mf">0.7</span> <span class="o">-</span> <span class="n">tab_length</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="n">W</span><span class="o">*</span><span class="mf">0.7</span> <span class="o">+</span> <span class="n">tab_length</span><span class="o">/</span><span class="mi">2</span><span class="p">]</span>
+    
+    <span class="n">x_pos_tab</span><span class="p">,</span> <span class="n">y_pos_tab</span><span class="p">,</span> <span class="n">z_pos_tab</span><span class="p">,</span> <span class="n">i_pos_tab</span><span class="p">,</span> <span class="n">j_pos_tab</span><span class="p">,</span> <span class="n">k_pos_tab</span> <span class="o">=</span> <span class="n">create_terminal_tab_mesh</span><span class="p">(</span>
+        <span class="n">pos_tab_x</span><span class="p">,</span> <span class="n">pos_tab_y</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">T</span> <span class="o">+</span> <span class="n">tab_height</span>
+    <span class="p">)</span>
+    
+    <span class="n">positive_terminal</span> <span class="o">=</span> <span class="n">go</span><span class="o">.</span><span class="n">Mesh3d</span><span class="p">(</span>
+        <span class="n">x</span><span class="o">=</span><span class="n">x_pos_tab</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">y_pos_tab</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="n">z_pos_tab</span><span class="p">,</span>
+        <span class="n">i</span><span class="o">=</span><span class="n">i_pos_tab</span><span class="p">,</span> <span class="n">j</span><span class="o">=</span><span class="n">j_pos_tab</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">k_pos_tab</span><span class="p">,</span>
+        <span class="n">color</span><span class="o">=</span><span class="n">skin</span><span class="p">[</span><span class="s2">"pos_tab_color"</span><span class="p">],</span>  <span class="c1"># Copper color</span>
+        <span class="n">opacity</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"Positive Terminal"</span><span class="p">,</span>
+        <span class="n">lighting</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">diffuse</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">specular</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">ambient</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">roughness</span><span class="o">=</span><span class="mf">0.2</span><span class="p">),</span>  <span class="c1"># Metallic copper</span>
+        <span class="n">hoverinfo</span><span class="o">=</span><span class="s1">'skip'</span>
+    <span class="p">)</span>
+    
+    <span class="c1"># Negative terminal (aluminum) - lower center of top surface</span>
+    <span class="n">neg_tab_x</span> <span class="o">=</span> <span class="p">[</span><span class="n">L</span><span class="o">*</span><span class="mf">0.5</span> <span class="o">-</span> <span class="n">tab_width</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="n">L</span><span class="o">*</span><span class="mf">0.5</span> <span class="o">+</span> <span class="n">tab_width</span><span class="o">/</span><span class="mi">2</span><span class="p">]</span>
+    <span class="n">neg_tab_y</span> <span class="o">=</span> <span class="p">[</span><span class="n">W</span><span class="o">*</span><span class="mf">0.3</span> <span class="o">-</span> <span class="n">tab_length</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="n">W</span><span class="o">*</span><span class="mf">0.3</span> <span class="o">+</span> <span class="n">tab_length</span><span class="o">/</span><span class="mi">2</span><span class="p">]</span>
+    
+    <span class="n">x_neg_tab</span><span class="p">,</span> <span class="n">y_neg_tab</span><span class="p">,</span> <span class="n">z_neg_tab</span><span class="p">,</span> <span class="n">i_neg_tab</span><span class="p">,</span> <span class="n">j_neg_tab</span><span class="p">,</span> <span class="n">k_neg_tab</span> <span class="o">=</span> <span class="n">create_terminal_tab_mesh</span><span class="p">(</span>
+        <span class="n">neg_tab_x</span><span class="p">,</span> <span class="n">neg_tab_y</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">T</span> <span class="o">+</span> <span class="n">tab_height</span>
+    <span class="p">)</span>
+    
+    <span class="n">negative_terminal</span> <span class="o">=</span> <span class="n">go</span><span class="o">.</span><span class="n">Mesh3d</span><span class="p">(</span>
+        <span class="n">x</span><span class="o">=</span><span class="n">x_neg_tab</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">y_neg_tab</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="n">z_neg_tab</span><span class="p">,</span>
+        <span class="n">i</span><span class="o">=</span><span class="n">i_neg_tab</span><span class="p">,</span> <span class="n">j</span><span class="o">=</span><span class="n">j_neg_tab</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">k_neg_tab</span><span class="p">,</span>
+        <span class="n">color</span><span class="o">=</span><span class="n">skin</span><span class="p">[</span><span class="s2">"neg_tab_color"</span><span class="p">],</span>  <span class="c1"># Aluminum color</span>
+        <span class="n">opacity</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"Negative Terminal"</span><span class="p">,</span> 
+        <span class="n">lighting</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">diffuse</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">specular</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">ambient</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">roughness</span><span class="o">=</span><span class="mf">0.2</span><span class="p">),</span>  <span class="c1"># Metallic aluminum</span>
+        <span class="n">hoverinfo</span><span class="o">=</span><span class="s1">'skip'</span>
+    <span class="p">)</span>
+    
+    <span class="c1"># Create figure with all mesh components</span>
+    <span class="n">fig</span> <span class="o">=</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span><span class="p">([</span><span class="n">battery_shell</span><span class="p">,</span> <span class="n">battery_bottom</span><span class="p">,</span> <span class="n">positive_terminal</span><span class="p">,</span> <span class="n">negative_terminal</span><span class="p">])</span>
+
+    <span class="n">fig</span><span class="o">.</span><span class="n">update_layout</span><span class="p">(</span>
+        <span class="n">uirevision</span><span class="o">=</span><span class="s1">'constant_value_pris'</span><span class="p">,</span>
+        <span class="n">scene</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span>
+            <span class="n">aspectmode</span><span class="o">=</span><span class="s1">'manual'</span><span class="p">,</span>
+            <span class="n">aspectratio</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span>
+                <span class="n">x</span><span class="o">=</span><span class="nb">max</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">L</span><span class="o">/</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">W</span><span class="p">,</span><span class="n">T</span><span class="p">))</span> <span class="o">*</span> <span class="mf">0.8</span><span class="p">),</span>
+                <span class="n">y</span><span class="o">=</span><span class="nb">max</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">W</span><span class="o">/</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="n">T</span><span class="p">))</span> <span class="o">*</span> <span class="mf">0.8</span><span class="p">),</span>
+                <span class="n">z</span><span class="o">=</span><span class="nb">max</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">T</span><span class="o">/</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="n">W</span><span class="p">))</span> <span class="o">*</span> <span class="mf">0.8</span><span class="p">)</span>
+            <span class="p">),</span>
+            <span class="c1"># Professional axis styling matching cylindrical cells</span>
+            <span class="n">xaxis</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span>
+                <span class="n">title</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span>
+                    <span class="n">text</span><span class="o">=</span><span class="s2">"Length (mm)"</span><span class="p">,</span>
+                    <span class="n">font</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#2d3748"</span><span class="p">,</span> <span class="n">family</span><span class="o">=</span><span class="s2">"Inter, sans-serif"</span><span class="p">)</span>
+                <span class="p">),</span>
+                <span class="n">tickfont</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#4a5568"</span><span class="p">,</span> <span class="n">family</span><span class="o">=</span><span class="s2">"Inter, sans-serif"</span><span class="p">),</span>
+                <span class="n">showgrid</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="n">gridcolor</span><span class="o">=</span><span class="s2">"rgba(107, 114, 128, 0.8)"</span><span class="p">,</span>
+                <span class="n">gridwidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+                <span class="n">tickmode</span><span class="o">=</span><span class="s1">'linear'</span><span class="p">,</span>
+                <span class="n">tick0</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+                <span class="n">dtick</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+                <span class="n">showline</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+                <span class="n">linecolor</span><span class="o">=</span><span class="s2">"#2d3748"</span><span class="p">,</span>
+                <span class="n">mirror</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="n">ticks</span><span class="o">=</span><span class="s2">"outside"</span><span class="p">,</span>
+                <span class="n">tickwidth</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span>
+                <span class="n">tickcolor</span><span class="o">=</span><span class="s2">"#4a5568"</span><span class="p">,</span>
+                <span class="n">ticklen</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+                <span class="nb">range</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">L</span><span class="o">*</span><span class="mf">1.15</span><span class="p">],</span>
+                <span class="n">showbackground</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="n">backgroundcolor</span><span class="o">=</span><span class="s2">"rgba(248, 250, 252, 0.4)"</span>
+            <span class="p">),</span>
+            <span class="n">yaxis</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span>
+                <span class="n">title</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span>
+                    <span class="n">text</span><span class="o">=</span><span class="s2">"Width (mm)"</span><span class="p">,</span>
+                    <span class="n">font</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#2d3748"</span><span class="p">,</span> <span class="n">family</span><span class="o">=</span><span class="s2">"Inter, sans-serif"</span><span class="p">)</span>
+                <span class="p">),</span>
+                <span class="n">tickfont</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#4a5568"</span><span class="p">,</span> <span class="n">family</span><span class="o">=</span><span class="s2">"Inter, sans-serif"</span><span class="p">),</span>
+                <span class="n">showgrid</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="n">gridcolor</span><span class="o">=</span><span class="s2">"rgba(107, 114, 128, 0.8)"</span><span class="p">,</span>
+                <span class="n">gridwidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+                <span class="n">tick0</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+                <span class="n">dtick</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+                <span class="n">showline</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+                <span class="n">linecolor</span><span class="o">=</span><span class="s2">"#2d3748"</span><span class="p">,</span>
+                <span class="n">mirror</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="n">ticks</span><span class="o">=</span><span class="s2">"outside"</span><span class="p">,</span>
+                <span class="n">tickwidth</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span>
+                <span class="n">tickcolor</span><span class="o">=</span><span class="s2">"#4a5568"</span><span class="p">,</span>
+                <span class="n">ticklen</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+                <span class="nb">range</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">W</span><span class="o">*</span><span class="mf">1.1</span><span class="p">],</span>
+                <span class="n">showbackground</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="n">backgroundcolor</span><span class="o">=</span><span class="s2">"rgba(248, 250, 252, 0.4)"</span>
+            <span class="p">),</span>
+            <span class="n">zaxis</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span>
+                <span class="n">title</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span>
+                    <span class="n">text</span><span class="o">=</span><span class="s2">"Thickness (mm)"</span><span class="p">,</span>
+                    <span class="n">font</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#2d3748"</span><span class="p">,</span> <span class="n">family</span><span class="o">=</span><span class="s2">"Inter, sans-serif"</span><span class="p">)</span>
+                <span class="p">),</span>
+                <span class="n">tickfont</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#4a5568"</span><span class="p">,</span> <span class="n">family</span><span class="o">=</span><span class="s2">"Inter, sans-serif"</span><span class="p">),</span>
+                <span class="n">showgrid</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="n">gridcolor</span><span class="o">=</span><span class="s2">"rgba(107, 114, 128, 0.8)"</span><span class="p">,</span>
+                <span class="n">gridwidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+                <span class="n">tick0</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+                <span class="n">dtick</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+                <span class="n">showline</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+                <span class="n">linecolor</span><span class="o">=</span><span class="s2">"#2d3748"</span><span class="p">,</span>
+                <span class="n">mirror</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="n">ticks</span><span class="o">=</span><span class="s2">"outside"</span><span class="p">,</span>
+                <span class="n">tickwidth</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span>
+                <span class="n">tickcolor</span><span class="o">=</span><span class="s2">"#4a5568"</span><span class="p">,</span>
+                <span class="n">ticklen</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+                <span class="nb">range</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">T</span><span class="o">*</span><span class="mf">1.15</span><span class="p">],</span>
+                <span class="n">showbackground</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="n">backgroundcolor</span><span class="o">=</span><span class="s2">"rgba(248, 250, 252, 0.4)"</span>
+            <span class="p">),</span>
+            <span class="n">camera</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span>
+                <span class="n">eye</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="mf">1.1</span><span class="p">),</span>
+                <span class="n">up</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+                <span class="n">center</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">z</span><span class="o">=-</span><span class="mf">0.2</span><span class="p">)</span>
+            <span class="p">),</span>
+            <span class="n">bgcolor</span><span class="o">=</span><span class="s1">'rgba(248, 250, 252, 1.0)'</span>  <span class="c1"># Match cylindrical cell background</span>
+        <span class="p">),</span>
+        <span class="c1"># Consistent margins and styling with cylindrical cells</span>
+        <span class="n">margin</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">l</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mi">30</span><span class="p">),</span>
+        <span class="n">paper_bgcolor</span><span class="o">=</span><span class="s1">'rgba(248, 250, 252, 1.0)'</span><span class="p">,</span>
+        <span class="n">plot_bgcolor</span><span class="o">=</span><span class="s1">'rgba(248, 250, 252, 1.0)'</span><span class="p">,</span>
+        <span class="n">showlegend</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">font</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span>
+            <span class="n">family</span><span class="o">=</span><span class="s2">"Inter, -apple-system, sans-serif"</span><span class="p">,</span>
+            <span class="n">size</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span>
+            <span class="n">color</span><span class="o">=</span><span class="s2">"#2d3748"</span>
+        <span class="p">),</span>
+        <span class="n">title</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span>
+            <span class="n">text</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">skin</span><span class="p">[</span><span class="s1">'cell_type'</span><span class="p">]</span><span class="si">}</span><span class="s2"> Prismatic Battery Cell (</span><span class="si">{</span><span class="n">L</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">×</span><span class="si">{</span><span class="n">W</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">×</span><span class="si">{</span><span class="n">T</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">mm)"</span><span class="p">,</span>
+            <span class="n">font</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#1a202c"</span><span class="p">,</span> <span class="n">family</span><span class="o">=</span><span class="s2">"Inter, sans-serif"</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="mi">600</span><span class="p">),</span>
+            <span class="n">x</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">0.95</span><span class="p">,</span>
+            <span class="n">xanchor</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span>
+            <span class="n">yanchor</span><span class="o">=</span><span class="s2">"top"</span>
+        <span class="p">),</span>
+        <span class="n">autosize</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">annotations</span><span class="o">=</span><span class="p">[]</span>
+    <span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">fig</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, OpenBSA Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

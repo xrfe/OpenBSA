@@ -1,0 +1,29 @@
+modules.visualizations.models.spm
+=================================
+
+.. py:module:: modules.visualizations.models.spm
+
+.. autoapi-nested-parse::
+
+   OpenBSA SPM model schematic visualization
+   Single Particle Model (simplified electrochemical model)
+   Focus on radial diffusion within single representative particles
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.visualizations.models.spm.plot_spm_schematic
+
+
+Module Contents
+---------------
+
+.. py:function:: plot_spm_schematic()
+
+   Create SPM model schematic visualization emphasizing single particle concept
+
+

@@ -1,0 +1,1112 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>modules.callbacks.parameters_callbacks &mdash; OpenBSA 2.5 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=38d273f4"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html">
+            
+              <img src="../../../_static/OpenLi.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started.html">Getting Started with OpenBSA</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started.html#installation">Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../getting_started.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../getting_started.html#development-setup">Development Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../getting_started.html#ollama-ai-setup-optional">Ollama AI Setup (Optional)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started.html#first-simulation">First Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started.html#directory-structure">Directory Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started.html#configuration">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started.html#next-steps">Next Steps</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../architecture.html">Architecture Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#core-architecture">Core Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#modular-design">Modular Design</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#ui-modules">UI Modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#backend-modules">Backend Modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#callback-system">Callback System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#data-flow">Data Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#caching-strategy">Caching Strategy</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#input-caching">Input Caching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#result-caching">Result Caching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#extensibility">Extensibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#performance-considerations">Performance Considerations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#security">Security</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tutorials/index.html">OpenBSA tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorials/index.html#set-up-and-run-a-cell">Set up and run a cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorials/index.html#set-up-another-simulation">Set up another simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorials/index.html#use-ai-or-troubleshoot-a-run">Use AI or troubleshoot a run</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../development.html">Development Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#development-environment-setup">Development Environment Setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#initial-setup">Initial Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#development-dependencies">Development Dependencies</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#code-style-and-standards">Code Style and Standards</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#python-style-guide">Python Style Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#docstring-standards">Docstring Standards</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#testing">Testing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#test-structure">Test Structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#running-tests">Running Tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#writing-tests">Writing Tests</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#architecture-guidelines">Architecture Guidelines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#module-organization">Module Organization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#callback-organization">Callback Organization</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#adding-new-features">Adding New Features</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#new-geometry-type">1. New Geometry Type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#new-material">2. New Material</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#new-protocol">3. New Protocol</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#performance-optimization">Performance Optimization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#caching-strategies">Caching Strategies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#memory-management">Memory Management</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#documentation-generation">Documentation Generation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#sphinx-setup">Sphinx Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#documentation-workflow">Documentation Workflow</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#debugging">Debugging</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#logging">Logging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#cache-debugging">Cache Debugging</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#release-process">Release Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#version-management">Version Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#pre-release-checklist">Pre-release Checklist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#release-commands">Release Commands</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#contributing-guidelines">Contributing Guidelines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#pull-request-template">Pull Request Template</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Simulation guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../SCIENTIFIC_SCOPE.html">Scientific scope and verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SCOPE.html#differential-dfn-and-impedance">Differential DFN and impedance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SCOPE.html#chemistry-and-initial-state">Chemistry and initial state</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SCOPE.html#protocol-units-and-bounds">Protocol units and bounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SCOPE.html#independent-circuit-reference">Independent circuit reference</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../P2D_PARAMETER_MAP.html">Physical P2D / DFN parameter audit</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../P2D_PARAMETER_MAP.html#wiring-contract">Wiring contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../P2D_PARAMETER_MAP.html#degradation-controls">Degradation controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../P2D_PARAMETER_MAP.html#numerical-verification">Numerical verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../COIN_HALF_CELL.html">Coin half-cell contract</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../COIN_HALF_CELL.html#physical-dimensions-and-mapping">Physical dimensions and mapping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../COIN_HALF_CELL.html#scientific-limits">Scientific limits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../COIN_HALF_CELL.html#verification">Verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html">Modular composite and degradation implementation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#material-and-degradation-matrix">Material and degradation matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#degradation-controls">Degradation controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#research-assumptions-and-limits">Research assumptions and limits</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#equation-coupling">Equation coupling</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#validation-gate-before-release">Validation gate before release</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html">Coupled pack demo implementation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#run-the-demo-through-the-existing-ui">Run the demo through the existing UI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#opt-in-passive-balancing">Opt-in passive balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#opt-in-cell-to-cell-heat-transfer">Opt-in cell-to-cell heat transfer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#opt-in-interconnect-heating">Opt-in interconnect heating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#numerical-formulation">Numerical formulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#electrical-and-thermal-input-meaning">Electrical and thermal input meaning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#dependency-boundary">Dependency boundary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#verification-recorded-2026-10-20">Verification recorded 2026-10-20</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../AI_PROVIDERS_AND_SKILLS.html">AI providers and Markdown simulation skills</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../AI_PROVIDERS_AND_SKILLS.html#connection">Connection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AI_PROVIDERS_AND_SKILLS.html#skills-tools">Skills &amp; tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AI_PROVIDERS_AND_SKILLS.html#verification-and-remaining-gates">Verification and remaining gates</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../AI_PROVIDERS_AND_SKILLS.html#p2d-requests-and-simulation-permission">P2D requests and simulation permission</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../SCIENTIFIC_SKILL_ADOPTION.html">Scientific skill methods adopted without architectural changes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SKILL_ADOPTION.html#adapted-methods">Adapted methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SKILL_ADOPTION.html#environment-compatibility">Environment compatibility</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Workstation and release verification</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html">Local workstation installation and operation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#health-and-job-diagnostics">Health and job diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#backup-restore-and-rollback">Backup, restore and rollback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#local-container">Local container</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#jobs-and-recovery">Jobs and recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#orphan-solution-recovery">Orphan solution recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#verification-and-limitations">Verification and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../WORKSTATION_RELEASE_SCOPE.html">Workstation release qualification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../WORKSTATION_RELEASE_SCOPE.html#stage-0-and-1-verification">Stage 0 and 1 verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../WORKSTATION_RELEASE_SCOPE.html#stage-2-recipe-and-parameter-parity">Stage 2 recipe and parameter parity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../WORKSTATION_RELEASE_SCOPE.html#stage-3-numerical-and-measured-evidence">Stage 3 numerical and measured evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../WORKSTATION_RELEASE_SCOPE.html#stage-4-workstation-verification">Stage 4 workstation verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html">OpenBSA PyBaMM workflow audit and production release plan</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#release-decision">Release decision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#how-selections-reach-pybamm">How selections reach PyBaMM</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#what-a-material-selection-means">What a material selection means</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#modularity-assessment">Modularity assessment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#findings">Findings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#task-plan">Task plan</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#fix-distribution-and-agree-on-the-first-supported-scope">0. Fix distribution and agree on the first supported scope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#repair-experimental-evidence-and-analysis-ui">1. Repair experimental evidence and analysis UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#make-recipe-selection-request-preparation-and-overrides-consistent">2. Make recipe selection, request preparation, and overrides consistent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#qualify-numerics-and-measured-accuracy">3. Qualify numerics and measured accuracy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#qualify-workstation-operations-and-ai">4. Qualify workstation operations and AI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#gate-shared-deployment-separately">5. Gate shared deployment separately</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#release-order-and-sign-off">Release order and sign-off</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#verification-performed-for-this-audit">Verification performed for this audit</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../STAGE_4_WORKSTATION_VERIFICATION.html">Stage 4 workstation verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../STAGE_4_WORKSTATION_VERIFICATION.html#clean-install">Clean install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../STAGE_4_WORKSTATION_VERIFICATION.html#job-recovery">Job recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../STAGE_4_WORKSTATION_VERIFICATION.html#ai-triggered-dfn-runs">AI-triggered DFN runs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../STAGE_4_WORKSTATION_VERIFICATION.html#reproduce">Reproduce</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../EXHIBIT_READINESS.html">Exhibit simulation recipes and release checks</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../EXHIBIT_READINESS.html#loading-a-visitor-demonstration">Loading a visitor demonstration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../EXHIBIT_READINESS.html#defects-corrected">Defects corrected</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../EXHIBIT_READINESS.html#verification-coverage">Verification coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../EXHIBIT_READINESS.html#exhibit-operating-limits">Exhibit operating limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../UI_PERFORMANCE.html">UI compatibility and performance</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../UI_PERFORMANCE.html#data-and-update-boundaries">Data and update boundaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../UI_PERFORMANCE.html#recorded-local-benchmark">Recorded local benchmark</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../UI_PERFORMANCE.html#browser-profile">Browser profile</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../UI_PERFORMANCE.html#practical-limits">Practical limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../DEFAULT_CCCV_PERFORMANCE.html">Default CCCV latency and warning investigation — 2026-10-21</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../DEFAULT_CCCV_PERFORMANCE.html#latency">Latency</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DEFAULT_CCCV_PERFORMANCE.html#why-the-run-completes-with-a-warning">Why the run completes with a warning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DEFAULT_CCCV_PERFORMANCE.html#recommended-implementation-order">Recommended implementation order</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html">Stage 3 DFN benchmark</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#numerical-accuracy">Numerical accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#comparison-with-measured-lg-m50-data">Comparison with measured LG M50 data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#performance">Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#compatibility">Compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#release-decision">Release decision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html">LG M50 DFN v1</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#open-the-profile">Open the profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#calibration-and-numerical-accuracy">Calibration and numerical accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#measured-check-on-held-out-chen-cells">Measured check on held-out Chen cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#independent-stanford-check">Independent Stanford check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#runtime-and-compatibility">Runtime and compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html">LG M50 DFN v2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html#open-a-characterized-cell">Open a characterized cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html#stanford-measurements">Stanford measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html#numerical-settings-and-result-handling">Numerical settings and result handling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html#runtime-and-memory">Runtime and memory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE.html">OpenBSA 0.2.0rc1 Windows engineering qualification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE.html#windows-artifact">Windows artifact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE.html#measured-acceptance">Measured acceptance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE.html#workstation-acceptance">Workstation acceptance</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html">LG M50 v2 CCCV charge assessment at 25 °C</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#wheel-and-measurements">Wheel and measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#results">Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#reproduce-the-assessment">Reproduce the assessment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#rc2-requalification-at-25-c">0.2.0rc2 requalification at 25 C</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE_RC3.html">OpenBSA 0.2.0rc3 Windows workstation verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE_RC3.html#artifact-and-accuracy">Artifact and accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE_RC3.html#performance">Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE_RC3.html#browser-and-recovery">Browser and recovery</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html">OpenBSA 0.2.0 Windows production release</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#install-the-windows-verified-wheel">Install the Windows-verified wheel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#upgrade-and-rollback">Upgrade and rollback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#release-verification">Release verification</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#verified-on-the-final-wheel">Verified on the final wheel</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../README.html">OpenBSA Documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#documentation-overview">📚 Documentation Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#quick-generation">🚀 Quick Generation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#option-1-automated-script-recommended">Option 1: Automated Script (Recommended)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#option-2-manual-sphinx-build">Option 2: Manual Sphinx Build</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#current-coverage">📊 Current Coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#documentation-structure">📖 Documentation Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#available-formats">🌐 Available Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#documentation-types">🔧 Documentation Types</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#sphinx-autoapi-current">1. <strong>Sphinx + AutoAPI</strong> (Current)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#alternative-options">2. <strong>Alternative Options</strong></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#deployment-options">🚀 Deployment Options</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#github-pages-automated">GitHub Pages (Automated)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#local-development">Local Development</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#docker-deployment">Docker Deployment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#writing-documentation">📝 Writing Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#docstring-style-google-format">Docstring Style (Google Format)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#markdown-files">Markdown Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#tutorial-structure">Tutorial Structure</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#maintenance">🛠️ Maintenance</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#regular-updates">Regular Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#quality-checks">Quality Checks</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#contributing-to-documentation">🤝 Contributing to Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#documentation-guidelines">Documentation Guidelines</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#getting-help">📞 Getting Help</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/index.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/modules/index.html">modules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/modules/index.html#submodules">Submodules</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ai_chat/index.html">modules.ai_chat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/cache_manager/index.html">modules.cache_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/callbacks/index.html">modules.callbacks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/catalog/index.html">modules.catalog</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/composition/index.html">modules.composition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/core/index.html">modules.core</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/demo_presets/index.html">modules.demo_presets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/geometry/index.html">modules.geometry</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/job_events/index.html">modules.job_events</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/job_manager/index.html">modules.job_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/job_worker/index.html">modules.job_worker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/log/index.html">modules.log</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/models/index.html">modules.models</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/parameters/index.html">modules.parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/persistence_schema/index.html">modules.persistence_schema</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/protocols/index.html">modules.protocols</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/result_contract/index.html">modules.result_contract</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/result_transport/index.html">modules.result_transport</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/results/index.html">modules.results</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/scientific_scope/index.html">modules.scientific_scope</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/session_state/index.html">modules.session_state</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/sim_manager/index.html">modules.sim_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulation_button/index.html">modules.simulation_button</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/validation/index.html">modules.validation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/visualizations/index.html">modules.visualizations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/workstation_health/index.html">modules.workstation_health</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">OpenBSA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">modules.callbacks.parameters_callbacks</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for modules.callbacks.parameters_callbacks</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/env python3</span>
+<span class="sd">"""</span>
+<span class="sd">Parameters callbacks for OpenBSA App</span>
+<span class="sd">Handles parameter input updates, save/load, and validation</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">base64</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dash</span><span class="w"> </span><span class="kn">import</span> <span class="n">callback</span><span class="p">,</span> <span class="n">Input</span><span class="p">,</span> <span class="n">Output</span><span class="p">,</span> <span class="n">State</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">no_update</span><span class="p">,</span> <span class="n">html</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dash.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">PreventUpdate</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">dash_bootstrap_components</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dbc</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">PARAM_NAMES</span><span class="p">,</span> <span class="n">DEFAULT_PARAMS</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">modules.simulations.materials</span><span class="w"> </span><span class="kn">import</span> <span class="n">MATERIAL_FIELDS</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">modules.models.features</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEGRADATION_CONTROL_KEYS</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">modules.parameters.material_defaults</span><span class="w"> </span><span class="kn">import</span> <span class="n">VOLTAGE_CONTROLS</span> <span class="k">as</span> <span class="n">voltage_controls</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">modules.parameters</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">create_anode_inputs</span><span class="p">,</span> <span class="n">create_cathode_inputs</span><span class="p">,</span> <span class="n">create_separator_inputs</span><span class="p">,</span>
+    <span class="n">create_electrolyte_inputs</span><span class="p">,</span> <span class="n">validate_parameters</span><span class="p">,</span> <span class="n">decode_uploaded_file</span>
+<span class="p">)</span>
+
+
+<div class="viewcode-block" id="register_callbacks">
+<a class="viewcode-back" href="../../../api/modules/callbacks/parameters_callbacks/index.html#modules.callbacks.parameters_callbacks.register_callbacks">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">register_callbacks</span><span class="p">(</span><span class="n">app</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Register all parameter-related callbacks"""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">modules.parameters.parameter_io</span><span class="w"> </span><span class="kn">import</span> <span class="n">register_parameter_io_callbacks</span>
+    <span class="n">register_parameter_io_callbacks</span><span class="p">(</span><span class="n">app</span><span class="p">)</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">modules.parameters.parameter_io</span><span class="w"> </span><span class="kn">import</span> <span class="n">FIELDS</span>
+
+    <span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span><span class="n">Output</span><span class="p">(</span><span class="s2">"degradation_modes"</span><span class="p">,</span> <span class="s2">"options"</span><span class="p">),</span>
+                  <span class="n">Output</span><span class="p">(</span><span class="s2">"degradation_modes"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">,</span> <span class="n">allow_duplicate</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+                  <span class="n">Input</span><span class="p">(</span><span class="s2">"anode_material"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"cathode_material"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+                  <span class="n">Input</span><span class="p">(</span><span class="s2">"model_type_store"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"degradation_modes"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+                  <span class="n">prevent_initial_call</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update_material_degradation_options</span><span class="p">(</span><span class="n">anode</span><span class="p">,</span> <span class="n">cathode</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">selected</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">modules.parameters.material_policy</span><span class="w"> </span><span class="kn">import</span> <span class="n">degradation_options</span><span class="p">,</span> <span class="n">eligible_degradations</span>
+        <span class="n">filtered</span> <span class="o">=</span> <span class="n">eligible_degradations</span><span class="p">(</span><span class="n">anode</span><span class="p">,</span> <span class="n">cathode</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">selected</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">degradation_options</span><span class="p">(</span><span class="n">anode</span><span class="p">,</span> <span class="n">cathode</span><span class="p">,</span> <span class="n">model</span><span class="p">),</span> <span class="n">filtered</span> <span class="k">if</span> <span class="n">filtered</span> <span class="o">!=</span> <span class="p">(</span><span class="n">selected</span> <span class="ow">or</span> <span class="p">[])</span> <span class="k">else</span> <span class="n">no_update</span>
+
+    <span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span>
+        <span class="o">*</span><span class="p">[</span><span class="n">Output</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">)</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">voltage_controls</span><span class="p">],</span>
+        <span class="n">Output</span><span class="p">(</span><span class="s2">"voltage_default_materials"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">),</span>
+        <span class="n">Input</span><span class="p">(</span><span class="s2">"anode_material"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"cathode_material"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+        <span class="n">Input</span><span class="p">(</span><span class="s2">"parameter_import_revision"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">),</span>
+        <span class="o">*</span><span class="p">[</span><span class="n">State</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">,</span> <span class="n">allow_optional</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">voltage_controls</span><span class="p">],</span>
+        <span class="n">State</span><span class="p">(</span><span class="s2">"voltage_default_materials"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">),</span>
+        <span class="n">prevent_initial_call</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update_material_voltage_window</span><span class="p">(</span><span class="n">anode</span><span class="p">,</span> <span class="n">cathode</span><span class="p">,</span> <span class="n">imported</span><span class="p">,</span> <span class="o">*</span><span class="n">values</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">modules.parameters.material_defaults</span><span class="w"> </span><span class="kn">import</span> <span class="n">protocol_voltage_defaults</span><span class="p">,</span> <span class="n">rebase_defaults</span>
+        <span class="n">pair</span> <span class="o">=</span> <span class="p">[</span><span class="n">anode</span> <span class="ow">or</span> <span class="s2">"Graphite"</span><span class="p">,</span> <span class="n">cathode</span> <span class="ow">or</span> <span class="s2">"NMC"</span><span class="p">]</span>
+        <span class="n">previous</span> <span class="o">=</span> <span class="n">values</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="ow">or</span> <span class="p">[</span><span class="s2">"Graphite"</span><span class="p">,</span> <span class="s2">"NMC"</span><span class="p">]</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">defaults</span> <span class="o">=</span> <span class="n">protocol_voltage_defaults</span><span class="p">(</span><span class="o">*</span><span class="n">pair</span><span class="p">)</span>
+            <span class="n">old_defaults</span> <span class="o">=</span> <span class="n">protocol_voltage_defaults</span><span class="p">(</span><span class="o">*</span><span class="n">previous</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">PreventUpdate</span>
+        <span class="k">if</span> <span class="s2">"parameter_import_revision.data"</span> <span class="ow">in</span> <span class="n">ctx</span><span class="o">.</span><span class="n">triggered_prop_ids</span> <span class="ow">and</span> <span class="n">imported</span> <span class="ow">and</span> <span class="n">imported</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"protocol"</span><span class="p">):</span>
+            <span class="k">return</span> <span class="p">(</span><span class="o">*</span><span class="p">[</span><span class="n">no_update</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">voltage_controls</span><span class="p">],</span> <span class="n">pair</span><span class="p">)</span>
+        <span class="n">current</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">voltage_controls</span><span class="p">,</span> <span class="n">values</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]))</span>
+        <span class="n">updates</span> <span class="o">=</span> <span class="n">rebase_defaults</span><span class="p">(</span><span class="n">current</span><span class="p">,</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">old_defaults</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">voltage_controls</span><span class="o">.</span><span class="n">items</span><span class="p">()},</span>
+                                  <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">defaults</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">voltage_controls</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
+        <span class="k">return</span> <span class="p">(</span><span class="o">*</span><span class="p">[</span><span class="n">updates</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">no_update</span><span class="p">)</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">voltage_controls</span><span class="p">],</span> <span class="n">pair</span><span class="p">)</span>
+
+    <span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span>
+        <span class="p">[</span>
+            <span class="n">Output</span><span class="p">(</span><span class="s2">"anode-inputs-div"</span><span class="p">,</span> <span class="s2">"children"</span><span class="p">),</span>
+            <span class="n">Output</span><span class="p">(</span><span class="s2">"anode-adv-collapse"</span><span class="p">,</span> <span class="s2">"is_open"</span><span class="p">),</span>
+            <span class="n">Output</span><span class="p">(</span><span class="s2">"anode_default_material"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">)</span>
+        <span class="p">],</span>
+        <span class="p">[</span>
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"anode_material"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"anode-adv-btn"</span><span class="p">,</span> <span class="s2">"n_clicks"</span><span class="p">),</span>
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"parameter_import_revision"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">)</span>
+        <span class="p">],</span>
+        <span class="p">[</span>
+            <span class="n">State</span><span class="p">(</span><span class="s2">"anode-adv-collapse"</span><span class="p">,</span> <span class="s2">"is_open"</span><span class="p">),</span>
+            <span class="n">State</span><span class="p">(</span><span class="s2">"anode_default_material"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">),</span>
+            <span class="n">State</span><span class="p">(</span><span class="s2">"model_type_store"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">),</span>
+            <span class="n">State</span><span class="p">(</span><span class="s2">"an_thk"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">State</span><span class="p">(</span><span class="s2">"an_part"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">State</span><span class="p">(</span><span class="s2">"an_si_part"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">State</span><span class="p">(</span><span class="s2">"an_si_frac"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+            <span class="n">State</span><span class="p">(</span><span class="s2">"an_amvf"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">State</span><span class="p">(</span><span class="s2">"an_por"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">State</span><span class="p">(</span><span class="s2">"an_bvf"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+            <span class="n">State</span><span class="p">(</span><span class="s2">"an_sigma"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">State</span><span class="p">(</span><span class="s2">"an_D_eff"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">State</span><span class="p">(</span><span class="s2">"an_i_ref"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> 
+            <span class="n">State</span><span class="p">(</span><span class="s2">"an_tau"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">State</span><span class="p">(</span><span class="s2">"an_qs"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+            <span class="n">State</span><span class="p">(</span><span class="s2">"an_rho_active"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">,</span> <span class="n">allow_optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+            <span class="o">*</span><span class="p">[</span><span class="n">State</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">,</span> <span class="n">allow_optional</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">MATERIAL_FIELDS</span><span class="p">],</span>
+        <span class="p">],</span>
+        <span class="n">prevent_initial_call</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update_anode_inputs</span><span class="p">(</span><span class="n">material</span><span class="p">,</span> <span class="n">adv_btn</span><span class="p">,</span> <span class="n">imported</span><span class="p">,</span> <span class="n">adv_open</span><span class="p">,</span> <span class="n">previous_material</span><span class="p">,</span> <span class="n">model_type</span><span class="p">,</span>
+                           <span class="n">an_thk</span><span class="p">,</span> <span class="n">an_part</span><span class="p">,</span> <span class="n">an_si_part</span><span class="p">,</span> <span class="n">an_si_frac</span><span class="p">,</span> <span class="n">an_amvf</span><span class="p">,</span> <span class="n">an_por</span><span class="p">,</span> <span class="n">an_bvf</span><span class="p">,</span>
+                           <span class="n">an_sigma</span><span class="p">,</span> <span class="n">an_D_eff</span><span class="p">,</span> <span class="n">an_i_ref</span><span class="p">,</span> <span class="n">an_tau</span><span class="p">,</span> <span class="n">an_qs</span><span class="p">,</span> <span class="n">an_rho_active</span><span class="p">,</span> <span class="o">*</span><span class="n">material_values</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Update anode inputs based on material selection and advanced toggle"""</span>
+        
+        <span class="c1"># Only handle electrochemical models (not ECM)</span>
+        <span class="k">if</span> <span class="n">model_type</span> <span class="o">==</span> <span class="s2">"ECM"</span><span class="p">:</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">dash.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">PreventUpdate</span>
+            <span class="k">raise</span> <span class="n">PreventUpdate</span>
+            
+        <span class="n">trigger</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">triggered_id</span> <span class="k">if</span> <span class="n">ctx</span><span class="o">.</span><span class="n">triggered_id</span> <span class="k">else</span> <span class="kc">None</span>
+
+        <span class="c1"># Handle advanced button toggle</span>
+        <span class="n">show_advanced</span> <span class="o">=</span> <span class="n">adv_open</span> <span class="k">if</span> <span class="n">adv_open</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">False</span>
+        <span class="k">if</span> <span class="n">trigger</span> <span class="o">==</span> <span class="s2">"anode-adv-btn"</span> <span class="ow">and</span> <span class="n">adv_btn</span><span class="p">:</span>
+            <span class="n">show_advanced</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">adv_open</span>
+
+        <span class="kn">from</span><span class="w"> </span><span class="nn">modules.parameters.material_defaults</span><span class="w"> </span><span class="kn">import</span> <span class="n">electrode_transition</span>
+        <span class="n">fields</span><span class="p">,</span> <span class="n">material_state</span> <span class="o">=</span> <span class="n">electrode_transition</span><span class="p">(</span>
+            <span class="p">{</span><span class="s2">"an_sigma"</span><span class="p">:</span> <span class="n">an_sigma</span><span class="p">,</span> <span class="s2">"an_qs"</span><span class="p">:</span> <span class="n">an_qs</span><span class="p">,</span> <span class="s2">"an_rho_active"</span><span class="p">:</span> <span class="n">an_rho_active</span><span class="p">,</span> <span class="s2">"an_part"</span><span class="p">:</span> <span class="n">an_part</span><span class="p">,</span> <span class="s2">"an_D_eff"</span><span class="p">:</span> <span class="n">an_D_eff</span><span class="p">},</span> <span class="n">previous_material</span><span class="p">,</span>
+            <span class="n">material</span> <span class="ow">or</span> <span class="s2">"Graphite"</span><span class="p">,</span> <span class="s2">"anode"</span><span class="p">,</span>
+            <span class="n">imported</span> <span class="k">if</span> <span class="s2">"parameter_import_revision.data"</span> <span class="ow">in</span> <span class="n">ctx</span><span class="o">.</span><span class="n">triggered_prop_ids</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">an_sigma</span><span class="p">,</span> <span class="n">an_qs</span><span class="p">,</span> <span class="n">an_rho_active</span><span class="p">,</span> <span class="n">an_part</span><span class="p">,</span> <span class="n">an_D_eff</span> <span class="o">=</span> <span class="p">(</span><span class="n">fields</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'an_sigma'</span><span class="p">,</span> <span class="s1">'an_qs'</span><span class="p">,</span> <span class="s1">'an_rho_active'</span><span class="p">,</span> <span class="s1">'an_part'</span><span class="p">,</span> <span class="s1">'an_D_eff'</span><span class="p">))</span>
+
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="n">create_anode_inputs</span><span class="p">(</span>
+                <span class="n">anode_material</span><span class="o">=</span><span class="n">material</span> <span class="ow">or</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"anode_material"</span><span class="p">],</span>
+                <span class="n">show_advanced</span><span class="o">=</span><span class="n">show_advanced</span><span class="p">,</span>
+                <span class="n">an_thk</span><span class="o">=</span><span class="n">an_thk</span> <span class="k">if</span> <span class="n">an_thk</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"an_thk"</span><span class="p">],</span>
+                <span class="n">an_part</span><span class="o">=</span><span class="n">an_part</span> <span class="k">if</span> <span class="n">an_part</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"an_part"</span><span class="p">],</span>
+                <span class="n">an_si_part</span><span class="o">=</span><span class="n">an_si_part</span> <span class="k">if</span> <span class="n">an_si_part</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"an_si_part"</span><span class="p">],</span>
+                <span class="n">an_si_frac</span><span class="o">=</span><span class="n">an_si_frac</span> <span class="k">if</span> <span class="n">an_si_frac</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"an_si_frac"</span><span class="p">],</span>
+                <span class="n">an_amvf</span><span class="o">=</span><span class="n">an_amvf</span> <span class="k">if</span> <span class="n">an_amvf</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"an_amvf"</span><span class="p">],</span>
+                <span class="n">an_por</span><span class="o">=</span><span class="n">an_por</span> <span class="k">if</span> <span class="n">an_por</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"an_por"</span><span class="p">],</span>
+                <span class="n">an_bvf</span><span class="o">=</span><span class="n">an_bvf</span> <span class="k">if</span> <span class="n">an_bvf</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"an_bvf"</span><span class="p">],</span>
+                <span class="n">an_sigma</span><span class="o">=</span><span class="n">an_sigma</span> <span class="k">if</span> <span class="n">an_sigma</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"an_sigma"</span><span class="p">],</span>
+                <span class="n">an_D_eff</span><span class="o">=</span><span class="n">an_D_eff</span> <span class="k">if</span> <span class="n">an_D_eff</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"an_D_eff"</span><span class="p">],</span>
+                <span class="n">an_i_ref</span><span class="o">=</span><span class="n">an_i_ref</span> <span class="k">if</span> <span class="n">an_i_ref</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"an_i_ref"</span><span class="p">],</span>
+                <span class="n">an_tau</span><span class="o">=</span><span class="n">an_tau</span> <span class="k">if</span> <span class="n">an_tau</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"an_tau"</span><span class="p">],</span>
+                <span class="n">an_qs</span><span class="o">=</span><span class="n">an_qs</span> <span class="k">if</span> <span class="n">an_qs</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"an_qs"</span><span class="p">],</span>
+                <span class="n">an_rho_active</span><span class="o">=</span><span class="n">an_rho_active</span> <span class="k">if</span> <span class="n">an_rho_active</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"an_rho_active"</span><span class="p">],</span>
+                <span class="o">**</span><span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">MATERIAL_FIELDS</span><span class="p">,</span> <span class="n">material_values</span><span class="p">)),</span>
+            <span class="p">),</span>
+            <span class="n">show_advanced</span><span class="p">,</span> <span class="n">material_state</span>
+        <span class="p">)</span>
+    
+    <span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span>
+        <span class="p">[</span>
+            <span class="n">Output</span><span class="p">(</span><span class="s2">"cathode-inputs-div"</span><span class="p">,</span> <span class="s2">"children"</span><span class="p">),</span>
+            <span class="n">Output</span><span class="p">(</span><span class="s2">"cathode-adv-collapse"</span><span class="p">,</span> <span class="s2">"is_open"</span><span class="p">),</span>
+            <span class="n">Output</span><span class="p">(</span><span class="s2">"cathode_default_material"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">)</span>
+        <span class="p">],</span>
+        <span class="p">[</span>
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"cathode_material"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"cathode-adv-btn"</span><span class="p">,</span> <span class="s2">"n_clicks"</span><span class="p">),</span>
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"parameter_import_revision"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">)</span>
+        <span class="p">],</span>
+        <span class="p">[</span>
+            <span class="n">State</span><span class="p">(</span><span class="s2">"cathode-adv-collapse"</span><span class="p">,</span> <span class="s2">"is_open"</span><span class="p">),</span>
+            <span class="n">State</span><span class="p">(</span><span class="s2">"cathode_default_material"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">),</span>
+            <span class="n">State</span><span class="p">(</span><span class="s2">"model_type_store"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">),</span>
+            <span class="n">State</span><span class="p">(</span><span class="s2">"ca_thk"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">State</span><span class="p">(</span><span class="s2">"ca_part"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+            <span class="n">State</span><span class="p">(</span><span class="s2">"ca_amvf"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">State</span><span class="p">(</span><span class="s2">"ca_por"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">State</span><span class="p">(</span><span class="s2">"ca_bvf"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+            <span class="n">State</span><span class="p">(</span><span class="s2">"ca_sigma"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">State</span><span class="p">(</span><span class="s2">"ca_D_eff"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">State</span><span class="p">(</span><span class="s2">"ca_i_ref"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+            <span class="n">State</span><span class="p">(</span><span class="s2">"ca_tau"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">State</span><span class="p">(</span><span class="s2">"ca_qs"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+            <span class="n">State</span><span class="p">(</span><span class="s2">"ca_rho_active"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">,</span> <span class="n">allow_optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="p">],</span>
+        <span class="n">prevent_initial_call</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update_cathode_inputs</span><span class="p">(</span><span class="n">material</span><span class="p">,</span> <span class="n">adv_btn</span><span class="p">,</span> <span class="n">imported</span><span class="p">,</span> <span class="n">adv_open</span><span class="p">,</span> <span class="n">previous_material</span><span class="p">,</span> <span class="n">model_type</span><span class="p">,</span>
+                             <span class="n">ca_thk</span><span class="p">,</span> <span class="n">ca_part</span><span class="p">,</span> <span class="n">ca_amvf</span><span class="p">,</span> <span class="n">ca_por</span><span class="p">,</span> <span class="n">ca_bvf</span><span class="p">,</span>
+                             <span class="n">ca_sigma</span><span class="p">,</span> <span class="n">ca_D_eff</span><span class="p">,</span> <span class="n">ca_i_ref</span><span class="p">,</span> <span class="n">ca_tau</span><span class="p">,</span> <span class="n">ca_qs</span><span class="p">,</span> <span class="n">ca_rho_active</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Update cathode inputs based on material selection and advanced toggle"""</span>
+        
+        <span class="c1"># Only handle electrochemical models (not ECM)</span>
+        <span class="k">if</span> <span class="n">model_type</span> <span class="o">==</span> <span class="s2">"ECM"</span><span class="p">:</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">dash.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">PreventUpdate</span>
+            <span class="k">raise</span> <span class="n">PreventUpdate</span>
+            
+        <span class="n">trigger</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">triggered_id</span> <span class="k">if</span> <span class="n">ctx</span><span class="o">.</span><span class="n">triggered_id</span> <span class="k">else</span> <span class="kc">None</span>
+        
+        <span class="n">show_advanced</span> <span class="o">=</span> <span class="n">adv_open</span> <span class="k">if</span> <span class="n">adv_open</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">False</span>
+        <span class="k">if</span> <span class="n">trigger</span> <span class="o">==</span> <span class="s2">"cathode-adv-btn"</span> <span class="ow">and</span> <span class="n">adv_btn</span><span class="p">:</span>
+            <span class="n">show_advanced</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">adv_open</span>
+        
+        <span class="kn">from</span><span class="w"> </span><span class="nn">modules.parameters.material_defaults</span><span class="w"> </span><span class="kn">import</span> <span class="n">electrode_transition</span>
+        <span class="n">fields</span><span class="p">,</span> <span class="n">material_state</span> <span class="o">=</span> <span class="n">electrode_transition</span><span class="p">(</span>
+            <span class="p">{</span><span class="s2">"ca_sigma"</span><span class="p">:</span> <span class="n">ca_sigma</span><span class="p">},</span> <span class="n">previous_material</span><span class="p">,</span>
+            <span class="n">material</span> <span class="ow">or</span> <span class="s2">"NMC"</span><span class="p">,</span> <span class="s2">"cathode"</span><span class="p">,</span>
+            <span class="n">imported</span> <span class="k">if</span> <span class="s2">"parameter_import_revision.data"</span> <span class="ow">in</span> <span class="n">ctx</span><span class="o">.</span><span class="n">triggered_prop_ids</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">ca_sigma</span> <span class="o">=</span> <span class="n">fields</span><span class="p">[</span><span class="s2">"ca_sigma"</span><span class="p">]</span>
+
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="n">create_cathode_inputs</span><span class="p">(</span>
+                <span class="n">cathode_material</span><span class="o">=</span><span class="n">material</span> <span class="ow">or</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"cathode_material"</span><span class="p">],</span>
+                <span class="n">show_advanced</span><span class="o">=</span><span class="n">show_advanced</span><span class="p">,</span>
+                <span class="n">ca_thk</span><span class="o">=</span><span class="n">ca_thk</span> <span class="k">if</span> <span class="n">ca_thk</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"ca_thk"</span><span class="p">],</span>
+                <span class="n">ca_part</span><span class="o">=</span><span class="n">ca_part</span> <span class="k">if</span> <span class="n">ca_part</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"ca_part"</span><span class="p">],</span>
+                <span class="n">ca_amvf</span><span class="o">=</span><span class="n">ca_amvf</span> <span class="k">if</span> <span class="n">ca_amvf</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"ca_amvf"</span><span class="p">],</span>
+                <span class="n">ca_por</span><span class="o">=</span><span class="n">ca_por</span> <span class="k">if</span> <span class="n">ca_por</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"ca_por"</span><span class="p">],</span>
+                <span class="n">ca_bvf</span><span class="o">=</span><span class="n">ca_bvf</span> <span class="k">if</span> <span class="n">ca_bvf</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"ca_bvf"</span><span class="p">],</span>
+                <span class="n">ca_sigma</span><span class="o">=</span><span class="n">ca_sigma</span> <span class="k">if</span> <span class="n">ca_sigma</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"ca_sigma"</span><span class="p">],</span>
+                <span class="n">ca_D_eff</span><span class="o">=</span><span class="n">ca_D_eff</span> <span class="k">if</span> <span class="n">ca_D_eff</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"ca_D_eff"</span><span class="p">],</span>
+                <span class="n">ca_i_ref</span><span class="o">=</span><span class="n">ca_i_ref</span> <span class="k">if</span> <span class="n">ca_i_ref</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"ca_i_ref"</span><span class="p">],</span>
+                <span class="n">ca_tau</span><span class="o">=</span><span class="n">ca_tau</span> <span class="k">if</span> <span class="n">ca_tau</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"ca_tau"</span><span class="p">],</span>
+                <span class="n">ca_qs</span><span class="o">=</span><span class="n">ca_qs</span> <span class="k">if</span> <span class="n">ca_qs</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"ca_qs"</span><span class="p">],</span>
+                <span class="n">ca_rho_active</span><span class="o">=</span><span class="n">ca_rho_active</span> <span class="k">if</span> <span class="n">ca_rho_active</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"ca_rho_active"</span><span class="p">],</span>
+            <span class="p">),</span>
+            <span class="n">show_advanced</span><span class="p">,</span> <span class="n">material_state</span>
+        <span class="p">)</span>
+
+    <span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span>
+        <span class="p">[</span>
+            <span class="n">Output</span><span class="p">(</span><span class="s2">"separator-inputs-div"</span><span class="p">,</span> <span class="s2">"children"</span><span class="p">),</span>
+            <span class="n">Output</span><span class="p">(</span><span class="s2">"sep-adv-collapse"</span><span class="p">,</span> <span class="s2">"is_open"</span><span class="p">)</span>
+        <span class="p">],</span>
+        <span class="p">[</span><span class="n">Input</span><span class="p">(</span><span class="s2">"sep-adv-btn"</span><span class="p">,</span> <span class="s2">"n_clicks"</span><span class="p">)],</span>
+        <span class="p">[</span>
+            <span class="n">State</span><span class="p">(</span><span class="s2">"sep-adv-collapse"</span><span class="p">,</span> <span class="s2">"is_open"</span><span class="p">),</span>
+            <span class="n">State</span><span class="p">(</span><span class="s2">"sep_thk"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">State</span><span class="p">(</span><span class="s2">"sep_por"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+            <span class="n">State</span><span class="p">(</span><span class="s2">"sep_rho"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">State</span><span class="p">(</span><span class="s2">"sep_tau"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+        <span class="p">],</span>
+        <span class="n">prevent_initial_call</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update_separator_inputs</span><span class="p">(</span><span class="n">adv_btn</span><span class="p">,</span> <span class="n">adv_open</span><span class="p">,</span> <span class="n">sep_thk</span><span class="p">,</span> <span class="n">sep_por</span><span class="p">,</span> <span class="n">sep_rho</span><span class="p">,</span> <span class="n">sep_tau</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Update separator inputs with advanced toggle"""</span>
+        <span class="n">show_advanced</span> <span class="o">=</span> <span class="n">adv_open</span> <span class="k">if</span> <span class="n">adv_open</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">False</span>
+        <span class="k">if</span> <span class="n">adv_btn</span><span class="p">:</span>
+            <span class="n">show_advanced</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">adv_open</span>
+
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="n">create_separator_inputs</span><span class="p">(</span>
+                <span class="n">show_advanced</span><span class="o">=</span><span class="n">show_advanced</span><span class="p">,</span>
+                <span class="n">sep_thk</span><span class="o">=</span><span class="n">sep_thk</span> <span class="ow">or</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"sep_thk"</span><span class="p">],</span>
+                <span class="n">sep_por</span><span class="o">=</span><span class="n">sep_por</span> <span class="ow">or</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"sep_por"</span><span class="p">],</span>
+                <span class="n">sep_rho</span><span class="o">=</span><span class="n">sep_rho</span> <span class="ow">or</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"sep_rho"</span><span class="p">],</span>
+                <span class="n">sep_tau</span><span class="o">=</span><span class="n">sep_tau</span> <span class="ow">or</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"sep_tau"</span><span class="p">]</span>
+            <span class="p">),</span>
+            <span class="n">show_advanced</span>
+        <span class="p">)</span>
+
+    <span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span>
+        <span class="p">[</span>
+            <span class="n">Output</span><span class="p">(</span><span class="s2">"electrolyte-inputs-div"</span><span class="p">,</span> <span class="s2">"children"</span><span class="p">),</span>
+            <span class="n">Output</span><span class="p">(</span><span class="s2">"elyt-adv-collapse"</span><span class="p">,</span> <span class="s2">"is_open"</span><span class="p">)</span>
+        <span class="p">],</span>
+        <span class="p">[</span><span class="n">Input</span><span class="p">(</span><span class="s2">"elyt-adv-btn"</span><span class="p">,</span> <span class="s2">"n_clicks"</span><span class="p">)],</span>
+        <span class="p">[</span>
+            <span class="n">State</span><span class="p">(</span><span class="s2">"elyt-adv-collapse"</span><span class="p">,</span> <span class="s2">"is_open"</span><span class="p">),</span>
+            <span class="n">State</span><span class="p">(</span><span class="s2">"elyt_conc"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">State</span><span class="p">(</span><span class="s2">"elyt_cond"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">State</span><span class="p">(</span><span class="s2">"elyt_diff"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+            <span class="n">State</span><span class="p">(</span><span class="s2">"elyt_visc"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">State</span><span class="p">(</span><span class="s2">"elyt_solvent"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+        <span class="p">],</span>
+        <span class="n">prevent_initial_call</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update_electrolyte_inputs</span><span class="p">(</span><span class="n">adv_btn</span><span class="p">,</span> <span class="n">adv_open</span><span class="p">,</span>
+                                 <span class="n">elyt_conc</span><span class="p">,</span> <span class="n">elyt_cond</span><span class="p">,</span> <span class="n">elyt_diff</span><span class="p">,</span> <span class="n">elyt_visc</span><span class="p">,</span> <span class="n">elyt_solvent</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Update electrolyte inputs with advanced toggle"""</span>
+        <span class="n">show_advanced</span> <span class="o">=</span> <span class="n">adv_open</span> <span class="k">if</span> <span class="n">adv_open</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">False</span>
+        <span class="k">if</span> <span class="n">adv_btn</span><span class="p">:</span>
+            <span class="n">show_advanced</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">adv_open</span>
+
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="n">create_electrolyte_inputs</span><span class="p">(</span>
+                <span class="n">show_advanced</span><span class="o">=</span><span class="n">show_advanced</span><span class="p">,</span>
+                <span class="n">elyt_conc</span><span class="o">=</span><span class="n">elyt_conc</span> <span class="ow">or</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"elyt_conc"</span><span class="p">],</span>
+                <span class="n">elyt_cond</span><span class="o">=</span><span class="n">elyt_cond</span> <span class="ow">or</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"elyt_cond"</span><span class="p">],</span>
+                <span class="n">elyt_diff</span><span class="o">=</span><span class="n">elyt_diff</span> <span class="ow">or</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"elyt_diff"</span><span class="p">],</span>
+                <span class="n">elyt_visc</span><span class="o">=</span><span class="n">elyt_visc</span> <span class="ow">or</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"elyt_visc"</span><span class="p">],</span>
+                <span class="n">elyt_solvent</span><span class="o">=</span><span class="n">elyt_solvent</span> <span class="ow">or</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"elyt_solvent"</span><span class="p">],</span>
+            <span class="p">),</span>
+            <span class="n">show_advanced</span>
+        <span class="p">)</span>
+
+    <span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span>
+        <span class="n">Output</span><span class="p">(</span><span class="s2">"degradation_inputs_div"</span><span class="p">,</span> <span class="s2">"children"</span><span class="p">),</span>
+        <span class="n">Input</span><span class="p">(</span><span class="s2">"degradation_modes"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+        <span class="p">[</span><span class="n">State</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">,</span> <span class="n">allow_optional</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">DEGRADATION_CONTROL_KEYS</span><span class="p">],</span>
+        <span class="n">prevent_initial_call</span><span class="o">=</span><span class="kc">False</span>
+    <span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update_degradation_inputs</span><span class="p">(</span><span class="n">selected_modes</span><span class="p">,</span> <span class="o">*</span><span class="n">values</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Update degradation inputs based on selected modes"""</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">modules.parameters</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_degradation_inputs</span>
+        <span class="n">current</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">value</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">DEGRADATION_CONTROL_KEYS</span><span class="p">,</span> <span class="n">values</span><span class="p">)</span> <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">}</span>
+        <span class="k">return</span> <span class="n">create_degradation_inputs</span><span class="p">(</span><span class="n">selected_modes</span> <span class="ow">or</span> <span class="p">[],</span> <span class="o">**</span><span class="n">current</span><span class="p">)</span>
+
+
+    <span class="c1"># Save parameters callback - simplified approach</span>
+
+    <span class="c1"># Load parameters callback - simplified approach</span>
+    
+    <span class="c1"># Model-dependent parameters accordion callback</span>
+    <span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span>
+        <span class="n">Output</span><span class="p">(</span><span class="s2">"physical-params-container"</span><span class="p">,</span> <span class="s2">"children"</span><span class="p">),</span>
+        <span class="p">[</span>
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"model_type_store"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">),</span>
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"geometry_type_store"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">),</span>
+        <span class="p">],</span>
+        <span class="p">[</span><span class="n">State</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">,</span> <span class="n">allow_optional</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">FIELDS</span><span class="p">],</span>
+        <span class="n">prevent_initial_call</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update_parameter_accordion_for_model</span><span class="p">(</span><span class="n">model_type</span><span class="p">,</span> <span class="n">geometry_type</span><span class="p">,</span> <span class="o">*</span><span class="n">values</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Update parameter accordion based on selected model type and geometry"""</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">modules.parameters</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_parameter_accordion</span>
+        
+        <span class="c1"># Default to DFN if model_type is None</span>
+        <span class="n">model_type</span> <span class="o">=</span> <span class="n">model_type</span> <span class="ow">or</span> <span class="s2">"DFN"</span>
+        <span class="n">geometry_type</span> <span class="o">=</span> <span class="n">geometry_type</span> <span class="ow">or</span> <span class="s2">"cyl"</span>
+        
+        <span class="n">current</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">value</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">FIELDS</span><span class="p">,</span> <span class="n">values</span><span class="p">)</span> <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">}</span>
+        <span class="k">if</span> <span class="n">model_type</span> <span class="o">==</span> <span class="s2">"ECM"</span><span class="p">:</span>
+            <span class="n">current</span><span class="p">[</span><span class="s2">"degradation_modes"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">return</span> <span class="n">create_parameter_accordion</span><span class="p">(</span><span class="n">model_type</span><span class="o">=</span><span class="n">model_type</span><span class="p">,</span> <span class="n">geometry_type</span><span class="o">=</span><span class="n">geometry_type</span><span class="p">,</span> <span class="o">**</span><span class="n">current</span><span class="p">)</span>
+    
+    <span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span>
+        <span class="n">Output</span><span class="p">(</span><span class="s2">"anode_material"</span><span class="p">,</span> <span class="s2">"options"</span><span class="p">),</span>
+        <span class="n">Input</span><span class="p">(</span><span class="s2">"cathode_material"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"model_type_store"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">),</span>
+        <span class="n">Input</span><span class="p">(</span><span class="s2">"geometry_type_store"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update_anode_options_based_on_cathode</span><span class="p">(</span><span class="n">cathode</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">geometry</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">ANODE_MATERIALS</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">modules.parameters.material_policy</span><span class="w"> </span><span class="kn">import</span> <span class="n">material_options</span>
+        <span class="k">return</span> <span class="n">material_options</span><span class="p">(</span><span class="n">ANODE_MATERIALS</span><span class="p">,</span> <span class="n">cathode</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">geometry</span><span class="p">,</span> <span class="n">electrode</span><span class="o">=</span><span class="s2">"anode"</span><span class="p">)</span>
+
+    <span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span>
+        <span class="n">Output</span><span class="p">(</span><span class="s2">"cathode_material"</span><span class="p">,</span> <span class="s2">"options"</span><span class="p">),</span>
+        <span class="n">Input</span><span class="p">(</span><span class="s2">"anode_material"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"geometry_type_store"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">),</span>
+        <span class="n">Input</span><span class="p">(</span><span class="s2">"model_type_store"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update_cathode_options_based_on_anode_and_geometry</span><span class="p">(</span><span class="n">anode</span><span class="p">,</span> <span class="n">geometry</span><span class="p">,</span> <span class="n">model</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">CATHODE_MATERIALS</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">modules.parameters.material_policy</span><span class="w"> </span><span class="kn">import</span> <span class="n">material_options</span>
+        <span class="k">return</span> <span class="n">material_options</span><span class="p">(</span><span class="n">CATHODE_MATERIALS</span><span class="p">,</span> <span class="n">anode</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">geometry</span><span class="p">,</span> <span class="n">electrode</span><span class="o">=</span><span class="s2">"cathode"</span><span class="p">)</span>
+
+    <span class="c1"># Enhanced save button status callback with parameter change detection</span>
+    <span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span>
+        <span class="n">Output</span><span class="p">(</span><span class="s2">"save_btn"</span><span class="p">,</span> <span class="s2">"children"</span><span class="p">),</span>
+        <span class="p">[</span>
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"save_btn"</span><span class="p">,</span> <span class="s2">"n_clicks"</span><span class="p">),</span>
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"model_type_store"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">),</span>  <span class="c1"># Listen to model changes</span>
+            <span class="c1"># Listen to all parameter inputs to detect changes (will be ignored for ECM)</span>
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"an_thk"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"an_part"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"an_si_part"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> 
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"an_si_frac"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"an_amvf"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"an_por"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> 
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"an_bvf"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"an_sigma"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"an_D_eff"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> 
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"an_i_ref"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"an_tau"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"an_qs"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"ca_thk"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"ca_part"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"ca_amvf"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> 
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"ca_por"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"ca_bvf"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"ca_sigma"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> 
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"ca_D_eff"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"ca_i_ref"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"ca_tau"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> 
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"ca_qs"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"sep_thk"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"sep_por"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"sep_rho"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> 
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"sep_tau"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"elyt_conc"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"elyt_cond"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"elyt_diff"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> 
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"elyt_visc"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"elyt_solvent"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"cu_thk"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"al_thk"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"kappa_eff_cc"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"ambient_temperature"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"anode_material"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"cathode_material"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"num_cycles"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+        <span class="p">],</span>
+        <span class="n">prevent_initial_call</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update_save_button_status</span><span class="p">(</span><span class="n">n_clicks</span><span class="p">,</span> <span class="n">model_type</span><span class="p">,</span> <span class="o">*</span><span class="n">parameter_values</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Update save button text when clicked or reset when parameters change"""</span>
+        <span class="n">trigger</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">triggered_id</span> <span class="k">if</span> <span class="n">ctx</span><span class="o">.</span><span class="n">triggered_id</span> <span class="k">else</span> <span class="kc">None</span>
+        
+        <span class="c1"># If save button was clicked</span>
+        <span class="k">if</span> <span class="n">trigger</span> <span class="o">==</span> <span class="s2">"save_btn"</span> <span class="ow">and</span> <span class="n">n_clicks</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"✅ Saved!"</span>
+        
+        <span class="c1"># If any parameter changed, reset to original state</span>
+        <span class="k">elif</span> <span class="n">trigger</span> <span class="o">!=</span> <span class="s2">"save_btn"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"💾 Save"</span>
+        
+        <span class="k">return</span> <span class="s2">"💾 Save"</span>
+    
+    <span class="c1"># Simple upload button status callback</span>
+    <span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span>
+        <span class="p">[</span>
+            <span class="n">Output</span><span class="p">(</span><span class="s2">"upload_json"</span><span class="p">,</span> <span class="s2">"children"</span><span class="p">),</span>
+            <span class="n">Output</span><span class="p">(</span><span class="s2">"upload_timestamp_store"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">),</span>
+        <span class="p">],</span>
+        <span class="n">Input</span><span class="p">(</span><span class="s2">"upload_json"</span><span class="p">,</span> <span class="s2">"contents"</span><span class="p">),</span>
+        <span class="n">State</span><span class="p">(</span><span class="s2">"model_type_store"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">),</span>
+        <span class="n">prevent_initial_call</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update_upload_button_status</span><span class="p">(</span><span class="n">contents</span><span class="p">,</span> <span class="n">active_model</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Update upload button when file is loaded"""</span>
+        <span class="k">if</span> <span class="n">contents</span><span class="p">:</span>
+            <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="kn">from</span><span class="w"> </span><span class="nn">modules.parameters.parameter_io</span><span class="w"> </span><span class="kn">import</span> <span class="n">decode_parameters</span>
+                <span class="n">data</span> <span class="o">=</span> <span class="n">decode_parameters</span><span class="p">(</span><span class="n">contents</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"profile_id"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">active_model</span> <span class="o">!=</span> <span class="s2">"DFN"</span><span class="p">:</span>
+                    <span class="kn">from</span><span class="w"> </span><span class="nn">modules.parameters.cell_profiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_profile</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Select DFN before opening </span><span class="si">{</span><span class="n">get_profile</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">'profile_id'</span><span class="p">])</span><span class="o">.</span><span class="n">label</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">IndexError</span><span class="p">,</span> <span class="ne">UnicodeError</span><span class="p">)</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">dbc</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span><span class="s2">"❌ Invalid file"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"danger"</span><span class="p">,</span> <span class="n">className</span><span class="o">=</span><span class="s2">"w-100"</span><span class="p">,</span>
+                                  <span class="n">title</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">exc</span><span class="p">),</span> <span class="o">**</span><span class="p">{</span><span class="s2">"aria-label"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Parameter import failed: </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">"</span><span class="p">}),</span> <span class="kc">None</span>
+            <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"profile_id"</span><span class="p">):</span>
+                <span class="kn">from</span><span class="w"> </span><span class="nn">modules.parameters.cell_profiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_profile</span>
+                <span class="n">label</span> <span class="o">=</span> <span class="n">get_profile</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"profile_id"</span><span class="p">])</span><span class="o">.</span><span class="n">label</span>
+                <span class="k">return</span> <span class="n">dbc</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span><span class="s2">"✅ Loaded!"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"success"</span><span class="p">,</span> <span class="n">className</span><span class="o">=</span><span class="s2">"w-100"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="n">label</span><span class="p">,</span>
+                                  <span class="o">**</span><span class="p">{</span><span class="s2">"aria-label"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Loaded </span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">"</span><span class="p">}),</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+            <span class="k">return</span> <span class="n">dbc</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span><span class="s2">"✅ Loaded!"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"success"</span><span class="p">,</span> <span class="n">className</span><span class="o">=</span><span class="s2">"w-100"</span><span class="p">),</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">dbc</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span><span class="s2">"📂 Open"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"info"</span><span class="p">,</span> <span class="n">className</span><span class="o">=</span><span class="s2">"w-100"</span><span class="p">),</span> <span class="kc">None</span>
+    
+    <span class="c1"># Separate callback to reset upload button after parameter changes (with delay protection)</span>
+    <span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span>
+        <span class="n">Output</span><span class="p">(</span><span class="s2">"upload_json"</span><span class="p">,</span> <span class="s2">"children"</span><span class="p">,</span> <span class="n">allow_duplicate</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="p">[</span>
+            <span class="c1"># Listen to all parameter inputs to detect changes</span>
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"an_thk"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"an_part"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"an_si_part"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> 
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"an_si_frac"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"an_amvf"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"an_por"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> 
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"an_bvf"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"an_sigma"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"an_D_eff"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> 
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"an_i_ref"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"an_tau"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"an_qs"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"ca_thk"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"ca_part"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"ca_amvf"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> 
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"ca_por"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"ca_bvf"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"ca_sigma"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> 
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"ca_D_eff"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"ca_i_ref"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> 
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"ca_tau"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"ca_qs"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"sep_thk"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"sep_por"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"sep_rho"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> 
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"sep_tau"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"elyt_conc"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"elyt_cond"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"elyt_diff"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> 
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"elyt_visc"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"elyt_solvent"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"cu_thk"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"al_thk"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"kappa_eff_cc"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"ambient_temperature"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"anode_material"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"cathode_material"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"num_cycles"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+        <span class="p">],</span>
+        <span class="n">State</span><span class="p">(</span><span class="s2">"upload_timestamp_store"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">),</span>
+        <span class="n">prevent_initial_call</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reset_upload_button_on_parameter_change</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Reset upload button when parameters change (with 3-second protection)"""</span>
+        <span class="n">upload_timestamp</span> <span class="o">=</span> <span class="n">args</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>  <span class="c1"># Last argument is the State</span>
+        
+        <span class="c1"># If no upload timestamp, return original state</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">upload_timestamp</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">dbc</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span><span class="s2">"📂 Open"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"info"</span><span class="p">,</span> <span class="n">className</span><span class="o">=</span><span class="s2">"w-100"</span><span class="p">)</span>
+        
+        <span class="c1"># Check if 3 seconds have passed since upload</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+        <span class="n">current_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">current_time</span> <span class="o">-</span> <span class="n">upload_timestamp</span> <span class="o">&lt;</span> <span class="mf">3.0</span><span class="p">:</span>
+            <span class="c1"># Still within 3 seconds of upload, don't reset</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">dash</span><span class="w"> </span><span class="kn">import</span> <span class="n">no_update</span>
+            <span class="k">return</span> <span class="n">no_update</span>
+        
+        <span class="c1"># More than 3 seconds have passed, reset to original state</span>
+        <span class="k">return</span> <span class="n">dbc</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span><span class="s2">"📂 Open"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"info"</span><span class="p">,</span> <span class="n">className</span><span class="o">=</span><span class="s2">"w-100"</span><span class="p">)</span>
+
+    <span class="c1"># Dashboard Save parameters callback - same as original save_btn but for dashboard</span>
+
+    <span class="c1"># Dashboard Load parameters callback</span>
+
+    <span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span>
+        <span class="p">[</span>
+            <span class="n">Output</span><span class="p">(</span><span class="s2">"np_optimizer_modal"</span><span class="p">,</span> <span class="s2">"is_open"</span><span class="p">),</span>
+            <span class="n">Output</span><span class="p">(</span><span class="s2">"np_optimizer_modal_body"</span><span class="p">,</span> <span class="s2">"children"</span><span class="p">)</span>
+        <span class="p">],</span>
+        <span class="p">[</span>
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"np_optimizer_btn"</span><span class="p">,</span> <span class="s2">"n_clicks"</span><span class="p">)</span>
+        <span class="p">],</span>
+        <span class="p">[</span>
+            <span class="n">State</span><span class="p">(</span><span class="s2">"an_thk"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">State</span><span class="p">(</span><span class="s2">"an_por"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">State</span><span class="p">(</span><span class="s2">"an_qs"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+            <span class="n">State</span><span class="p">(</span><span class="s2">"ca_thk"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">State</span><span class="p">(</span><span class="s2">"ca_por"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">State</span><span class="p">(</span><span class="s2">"ca_qs"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+            <span class="n">State</span><span class="p">(</span><span class="s2">"anode_material"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">State</span><span class="p">(</span><span class="s2">"cathode_material"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+            <span class="n">State</span><span class="p">(</span><span class="s2">"model_type_store"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">)</span>
+        <span class="p">],</span>
+        <span class="n">prevent_initial_call</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">run_np_optimizer</span><span class="p">(</span><span class="n">n_clicks</span><span class="p">,</span> <span class="n">an_thk</span><span class="p">,</span> <span class="n">an_por</span><span class="p">,</span> <span class="n">an_qs</span><span class="p">,</span> <span class="n">ca_thk</span><span class="p">,</span> <span class="n">ca_por</span><span class="p">,</span> <span class="n">ca_qs</span><span class="p">,</span> 
+                        <span class="n">anode_material</span><span class="p">,</span> <span class="n">cathode_material</span><span class="p">,</span> <span class="n">model_type</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Run N/P ratio optimization when button is clicked"""</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">n_clicks</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">PreventUpdate</span>
+            
+        <span class="c1"># Only run for electrochemical models</span>
+        <span class="k">if</span> <span class="n">model_type</span> <span class="o">==</span> <span class="s2">"ECM"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">[</span>
+                <span class="kc">True</span><span class="p">,</span>  <span class="c1"># Open modal</span>
+                <span class="n">dbc</span><span class="o">.</span><span class="n">Alert</span><span class="p">(</span><span class="s2">"N/P optimization is only available for electrochemical models (DFN, SPM, SPMe)"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"warning"</span><span class="p">)</span>
+            <span class="p">]</span>
+        
+        <span class="k">try</span><span class="p">:</span>
+            <span class="c1"># Import our N/P optimization modules</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">modules.simulations.parameters.np_ratio_optimizer</span><span class="w"> </span><span class="kn">import</span> <span class="n">ElectrodeProperties</span><span class="p">,</span> <span class="n">NPRatioOptimizer</span><span class="p">,</span> <span class="n">OptimizationMethod</span><span class="p">,</span> <span class="n">quick_np_optimize</span>
+            
+            <span class="c1"># Get material properties </span>
+            <span class="n">material_props</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="s2">"Graphite"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"capacity"</span><span class="p">:</span> <span class="mi">372</span><span class="p">,</span> <span class="s2">"density"</span><span class="p">:</span> <span class="mf">2.24</span><span class="p">},</span>
+                <span class="s2">"Silicon"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"capacity"</span><span class="p">:</span> <span class="mi">3579</span><span class="p">,</span> <span class="s2">"density"</span><span class="p">:</span> <span class="mf">2.33</span><span class="p">},</span>
+                <span class="s2">"NMC"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"capacity"</span><span class="p">:</span> <span class="mi">180</span><span class="p">,</span> <span class="s2">"density"</span><span class="p">:</span> <span class="mf">4.7</span><span class="p">},</span>
+                <span class="s2">"NMC811"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"capacity"</span><span class="p">:</span> <span class="mi">200</span><span class="p">,</span> <span class="s2">"density"</span><span class="p">:</span> <span class="mf">4.8</span><span class="p">},</span>
+                <span class="s2">"NMC622"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"capacity"</span><span class="p">:</span> <span class="mi">180</span><span class="p">,</span> <span class="s2">"density"</span><span class="p">:</span> <span class="mf">4.7</span><span class="p">},</span>
+                <span class="s2">"LFP"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"capacity"</span><span class="p">:</span> <span class="mi">170</span><span class="p">,</span> <span class="s2">"density"</span><span class="p">:</span> <span class="mf">3.6</span><span class="p">}</span>
+            <span class="p">}</span>
+            
+            <span class="c1"># Use current parameter values or defaults</span>
+            <span class="n">anode_props</span> <span class="o">=</span> <span class="n">material_props</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">anode_material</span> <span class="ow">or</span> <span class="s2">"Graphite"</span><span class="p">,</span> <span class="n">material_props</span><span class="p">[</span><span class="s2">"Graphite"</span><span class="p">])</span>
+            <span class="n">cathode_props</span> <span class="o">=</span> <span class="n">material_props</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">cathode_material</span> <span class="ow">or</span> <span class="s2">"NMC"</span><span class="p">,</span> <span class="n">material_props</span><span class="p">[</span><span class="s2">"NMC"</span><span class="p">])</span>
+            
+            <span class="c1"># Create electrode objects with current parameters</span>
+            <span class="n">anode</span> <span class="o">=</span> <span class="n">ElectrodeProperties</span><span class="p">(</span>
+                <span class="n">theoretical_capacity</span><span class="o">=</span><span class="n">anode_props</span><span class="p">[</span><span class="s2">"capacity"</span><span class="p">],</span>
+                <span class="n">density</span><span class="o">=</span><span class="n">anode_props</span><span class="p">[</span><span class="s2">"density"</span><span class="p">],</span>
+                <span class="n">porosity</span><span class="o">=</span><span class="p">(</span><span class="n">an_por</span> <span class="ow">or</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"an_por"</span><span class="p">])</span> <span class="o">/</span> <span class="mi">100</span> <span class="k">if</span> <span class="p">(</span><span class="n">an_por</span> <span class="ow">or</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"an_por"</span><span class="p">])</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="p">(</span><span class="n">an_por</span> <span class="ow">or</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"an_por"</span><span class="p">]),</span>
+                <span class="n">active_material_fraction</span><span class="o">=</span><span class="mf">0.95</span><span class="p">,</span>  <span class="c1"># Typical value</span>
+                <span class="n">thickness</span><span class="o">=</span><span class="n">an_thk</span> <span class="ow">or</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"an_thk"</span><span class="p">],</span>
+                <span class="n">area</span><span class="o">=</span><span class="mi">100</span>  <span class="c1"># cm²</span>
+            <span class="p">)</span>
+            
+            <span class="n">cathode</span> <span class="o">=</span> <span class="n">ElectrodeProperties</span><span class="p">(</span>
+                <span class="n">theoretical_capacity</span><span class="o">=</span><span class="n">cathode_props</span><span class="p">[</span><span class="s2">"capacity"</span><span class="p">],</span>
+                <span class="n">density</span><span class="o">=</span><span class="n">cathode_props</span><span class="p">[</span><span class="s2">"density"</span><span class="p">],</span>
+                <span class="n">porosity</span><span class="o">=</span><span class="p">(</span><span class="n">ca_por</span> <span class="ow">or</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"ca_por"</span><span class="p">])</span> <span class="o">/</span> <span class="mi">100</span> <span class="k">if</span> <span class="p">(</span><span class="n">ca_por</span> <span class="ow">or</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"ca_por"</span><span class="p">])</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="p">(</span><span class="n">ca_por</span> <span class="ow">or</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"ca_por"</span><span class="p">]),</span>
+                <span class="n">active_material_fraction</span><span class="o">=</span><span class="mf">0.95</span><span class="p">,</span>  <span class="c1"># Typical value</span>
+                <span class="n">thickness</span><span class="o">=</span><span class="n">ca_thk</span> <span class="ow">or</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"ca_thk"</span><span class="p">],</span>
+                <span class="n">area</span><span class="o">=</span><span class="mi">100</span>  <span class="c1"># cm²</span>
+            <span class="p">)</span>
+            
+            <span class="c1"># Run optimization using grid search (most reliable)</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">quick_np_optimize</span><span class="p">(</span><span class="n">OptimizationMethod</span><span class="o">.</span><span class="n">GRID_SEARCH</span><span class="p">,</span> <span class="n">anode</span><span class="p">,</span> <span class="n">cathode</span><span class="p">)</span>
+            
+            <span class="k">if</span> <span class="n">result</span><span class="p">[</span><span class="s2">"success"</span><span class="p">]:</span>
+                <span class="c1"># Format results for display</span>
+                <span class="n">np_ratio</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">"optimal_np_ratio"</span><span class="p">]</span>
+                <span class="n">energy_density</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">"performance_metrics"</span><span class="p">][</span><span class="s2">"energy_density_wh_kg"</span><span class="p">]</span>
+                <span class="n">cycle_life</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">"performance_metrics"</span><span class="p">][</span><span class="s2">"estimated_cycle_life"</span><span class="p">]</span>
+                <span class="n">anode_thickness</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">"optimal_thicknesses"</span><span class="p">][</span><span class="s2">"anode_um"</span><span class="p">]</span>
+                <span class="n">cathode_thickness</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">"optimal_thicknesses"</span><span class="p">][</span><span class="s2">"cathode_um"</span><span class="p">]</span>
+                <span class="n">plating_risk</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">"performance_metrics"</span><span class="p">][</span><span class="s2">"lithium_plating_risk"</span><span class="p">]</span>
+                
+                <span class="c1"># Create comprehensive modal content</span>
+                <span class="n">modal_content</span> <span class="o">=</span> <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">([</span>
+                    <span class="c1"># Header with status indicator</span>
+                    <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">([</span>
+                        <span class="n">html</span><span class="o">.</span><span class="n">H5</span><span class="p">([</span>
+                            <span class="s2">"✅ "</span> <span class="k">if</span> <span class="mf">1.05</span> <span class="o">&lt;=</span> <span class="n">np_ratio</span> <span class="o">&lt;=</span> <span class="mf">1.15</span> <span class="k">else</span> <span class="s2">"⚠️ "</span> <span class="k">if</span> <span class="n">np_ratio</span> <span class="o">&lt;</span> <span class="mf">1.05</span> <span class="k">else</span> <span class="s2">"ℹ️ "</span><span class="p">,</span>
+                            <span class="s2">"N/P Ratio Optimization Complete"</span>
+                        <span class="p">],</span> <span class="n">className</span><span class="o">=</span><span class="s2">"text-center mb-4"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"#059669"</span> <span class="k">if</span> <span class="mf">1.05</span> <span class="o">&lt;=</span> <span class="n">np_ratio</span> <span class="o">&lt;=</span> <span class="mf">1.15</span> <span class="k">else</span> <span class="s2">"#f59e0b"</span> <span class="k">if</span> <span class="n">np_ratio</span> <span class="o">&lt;</span> <span class="mf">1.05</span> <span class="k">else</span> <span class="s2">"#6366f1"</span><span class="p">})</span>
+                    <span class="p">]),</span>
+                    
+                    <span class="c1"># Main results in professional layout</span>
+                    <span class="n">dbc</span><span class="o">.</span><span class="n">Row</span><span class="p">([</span>
+                        <span class="c1"># Left column - Key metrics</span>
+                        <span class="n">dbc</span><span class="o">.</span><span class="n">Col</span><span class="p">([</span>
+                            <span class="n">dbc</span><span class="o">.</span><span class="n">Card</span><span class="p">([</span>
+                                <span class="n">dbc</span><span class="o">.</span><span class="n">CardHeader</span><span class="p">(</span><span class="n">html</span><span class="o">.</span><span class="n">H6</span><span class="p">(</span><span class="s2">"🎯 Optimal Configuration"</span><span class="p">,</span> <span class="n">className</span><span class="o">=</span><span class="s2">"mb-0"</span><span class="p">)),</span>
+                                <span class="n">dbc</span><span class="o">.</span><span class="n">CardBody</span><span class="p">([</span>
+                                    <span class="n">html</span><span class="o">.</span><span class="n">P</span><span class="p">([</span>
+                                        <span class="n">html</span><span class="o">.</span><span class="n">Strong</span><span class="p">(</span><span class="s2">"N/P Ratio: "</span><span class="p">),</span> 
+                                        <span class="n">html</span><span class="o">.</span><span class="n">Span</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">np_ratio</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"fontSize"</span><span class="p">:</span> <span class="s2">"1.2em"</span><span class="p">,</span> <span class="s2">"fontWeight"</span><span class="p">:</span> <span class="s2">"bold"</span><span class="p">,</span> <span class="s2">"color"</span><span class="p">:</span> <span class="s2">"#059669"</span> <span class="k">if</span> <span class="mf">1.05</span> <span class="o">&lt;=</span> <span class="n">np_ratio</span> <span class="o">&lt;=</span> <span class="mf">1.15</span> <span class="k">else</span> <span class="s2">"#f59e0b"</span><span class="p">}),</span>
+                                        <span class="n">html</span><span class="o">.</span><span class="n">Br</span><span class="p">(),</span>
+                                        <span class="n">html</span><span class="o">.</span><span class="n">Small</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Status: </span><span class="si">{</span><span class="s1">'Optimal'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="mf">1.05</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">np_ratio</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">1.15</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'Suboptimal'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">np_ratio</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">1.05</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'Conservative'</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> 
+                                                 <span class="n">className</span><span class="o">=</span><span class="s2">"text-muted"</span><span class="p">)</span>
+                                    <span class="p">],</span> <span class="n">className</span><span class="o">=</span><span class="s2">"mb-3"</span><span class="p">),</span>
+                                    
+                                    <span class="n">html</span><span class="o">.</span><span class="n">P</span><span class="p">([</span>
+                                        <span class="n">html</span><span class="o">.</span><span class="n">Strong</span><span class="p">(</span><span class="s2">"Recommended Thicknesses:"</span><span class="p">),</span> <span class="n">html</span><span class="o">.</span><span class="n">Br</span><span class="p">(),</span>
+                                        <span class="n">html</span><span class="o">.</span><span class="n">Span</span><span class="p">(</span><span class="sa">f</span><span class="s2">"🖤 Anode (</span><span class="si">{</span><span class="n">anode_material</span><span class="si">}</span><span class="s2">): "</span><span class="p">),</span> 
+                                        <span class="n">html</span><span class="o">.</span><span class="n">Span</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">anode_thickness</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> μm"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"fontWeight"</span><span class="p">:</span> <span class="s2">"600"</span><span class="p">}),</span> <span class="n">html</span><span class="o">.</span><span class="n">Br</span><span class="p">(),</span>
+                                        <span class="n">html</span><span class="o">.</span><span class="n">Span</span><span class="p">(</span><span class="sa">f</span><span class="s2">"🔴 Cathode (</span><span class="si">{</span><span class="n">cathode_material</span><span class="si">}</span><span class="s2">): "</span><span class="p">),</span> 
+                                        <span class="n">html</span><span class="o">.</span><span class="n">Span</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">cathode_thickness</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> μm"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"fontWeight"</span><span class="p">:</span> <span class="s2">"600"</span><span class="p">})</span>
+                                    <span class="p">])</span>
+                                <span class="p">])</span>
+                            <span class="p">],</span> <span class="n">className</span><span class="o">=</span><span class="s2">"mb-3"</span><span class="p">)</span>
+                        <span class="p">],</span> <span class="n">width</span><span class="o">=</span><span class="mi">6</span><span class="p">),</span>
+                        
+                        <span class="c1"># Right column - Performance predictions</span>
+                        <span class="n">dbc</span><span class="o">.</span><span class="n">Col</span><span class="p">([</span>
+                            <span class="n">dbc</span><span class="o">.</span><span class="n">Card</span><span class="p">([</span>
+                                <span class="n">dbc</span><span class="o">.</span><span class="n">CardHeader</span><span class="p">(</span><span class="n">html</span><span class="o">.</span><span class="n">H6</span><span class="p">(</span><span class="s2">"⚡ Performance Predictions"</span><span class="p">,</span> <span class="n">className</span><span class="o">=</span><span class="s2">"mb-0"</span><span class="p">)),</span>
+                                <span class="n">dbc</span><span class="o">.</span><span class="n">CardBody</span><span class="p">([</span>
+                                    <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">([</span>
+                                        <span class="n">html</span><span class="o">.</span><span class="n">P</span><span class="p">([</span>
+                                            <span class="n">html</span><span class="o">.</span><span class="n">I</span><span class="p">(</span><span class="n">className</span><span class="o">=</span><span class="s2">"fas fa-battery-three-quarters me-2"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"#10b981"</span><span class="p">}),</span>
+                                            <span class="n">html</span><span class="o">.</span><span class="n">Strong</span><span class="p">(</span><span class="s2">"Energy Density: "</span><span class="p">),</span> 
+                                            <span class="n">html</span><span class="o">.</span><span class="n">Span</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">energy_density</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> Wh/kg"</span><span class="p">)</span>
+                                        <span class="p">],</span> <span class="n">className</span><span class="o">=</span><span class="s2">"mb-2"</span><span class="p">),</span>
+                                        
+                                        <span class="n">html</span><span class="o">.</span><span class="n">P</span><span class="p">([</span>
+                                            <span class="n">html</span><span class="o">.</span><span class="n">I</span><span class="p">(</span><span class="n">className</span><span class="o">=</span><span class="s2">"fas fa-sync-alt me-2"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"#3b82f6"</span><span class="p">}),</span>
+                                            <span class="n">html</span><span class="o">.</span><span class="n">Strong</span><span class="p">(</span><span class="s2">"Cycle Life: "</span><span class="p">),</span> 
+                                            <span class="n">html</span><span class="o">.</span><span class="n">Span</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">cycle_life</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> cycles"</span><span class="p">)</span>
+                                        <span class="p">],</span> <span class="n">className</span><span class="o">=</span><span class="s2">"mb-2"</span><span class="p">),</span>
+                                        
+                                        <span class="n">html</span><span class="o">.</span><span class="n">P</span><span class="p">([</span>
+                                            <span class="n">html</span><span class="o">.</span><span class="n">I</span><span class="p">(</span><span class="n">className</span><span class="o">=</span><span class="s2">"fas fa-shield-alt me-2"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"#ef4444"</span> <span class="k">if</span> <span class="n">plating_risk</span> <span class="o">&gt;</span> <span class="mf">0.3</span> <span class="k">else</span> <span class="s2">"#f59e0b"</span> <span class="k">if</span> <span class="n">plating_risk</span> <span class="o">&gt;</span> <span class="mf">0.1</span> <span class="k">else</span> <span class="s2">"#10b981"</span><span class="p">}),</span>
+                                            <span class="n">html</span><span class="o">.</span><span class="n">Strong</span><span class="p">(</span><span class="s2">"Li Plating Risk: "</span><span class="p">),</span> 
+                                            <span class="n">html</span><span class="o">.</span><span class="n">Span</span><span class="p">([</span>
+                                                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">plating_risk</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> "</span><span class="p">,</span>
+                                                <span class="n">html</span><span class="o">.</span><span class="n">Small</span><span class="p">(</span><span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="s1">'High'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">plating_risk</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.3</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'Moderate'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">plating_risk</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.1</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'Low'</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span> 
+                                                         <span class="n">className</span><span class="o">=</span><span class="s2">"text-muted"</span><span class="p">)</span>
+                                            <span class="p">])</span>
+                                        <span class="p">],</span> <span class="n">className</span><span class="o">=</span><span class="s2">"mb-0"</span><span class="p">)</span>
+                                    <span class="p">])</span>
+                                <span class="p">])</span>
+                            <span class="p">],</span> <span class="n">className</span><span class="o">=</span><span class="s2">"mb-3"</span><span class="p">)</span>
+                        <span class="p">],</span> <span class="n">width</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
+                    <span class="p">]),</span>
+                    
+                    <span class="c1"># Engineering recommendations</span>
+                    <span class="n">dbc</span><span class="o">.</span><span class="n">Card</span><span class="p">([</span>
+                        <span class="n">dbc</span><span class="o">.</span><span class="n">CardHeader</span><span class="p">(</span><span class="n">html</span><span class="o">.</span><span class="n">H6</span><span class="p">(</span><span class="s2">"🔧 Engineering Recommendations"</span><span class="p">,</span> <span class="n">className</span><span class="o">=</span><span class="s2">"mb-0"</span><span class="p">)),</span>
+                        <span class="n">dbc</span><span class="o">.</span><span class="n">CardBody</span><span class="p">([</span>
+                            <span class="n">html</span><span class="o">.</span><span class="n">Ul</span><span class="p">([</span>
+                                <span class="n">html</span><span class="o">.</span><span class="n">Li</span><span class="p">(</span><span class="n">rec</span><span class="p">,</span> <span class="n">className</span><span class="o">=</span><span class="s2">"mb-1"</span><span class="p">)</span> 
+                                <span class="k">for</span> <span class="n">rec</span> <span class="ow">in</span> <span class="n">result</span><span class="p">[</span><span class="s2">"recommendations"</span><span class="p">][:</span><span class="mi">4</span><span class="p">]</span>  <span class="c1"># Show up to 4 recommendations</span>
+                            <span class="p">])</span> <span class="k">if</span> <span class="n">result</span><span class="p">[</span><span class="s2">"recommendations"</span><span class="p">]</span> <span class="k">else</span> <span class="n">html</span><span class="o">.</span><span class="n">P</span><span class="p">(</span><span class="s2">"No specific recommendations at this time."</span><span class="p">,</span> <span class="n">className</span><span class="o">=</span><span class="s2">"text-muted mb-0"</span><span class="p">)</span>
+                        <span class="p">])</span>
+                    <span class="p">],</span> <span class="n">className</span><span class="o">=</span><span class="s2">"mb-3"</span><span class="p">),</span>
+                    
+                    <span class="c1"># Technical details (collapsible)</span>
+                    <span class="n">dbc</span><span class="o">.</span><span class="n">Accordion</span><span class="p">([</span>
+                        <span class="n">dbc</span><span class="o">.</span><span class="n">AccordionItem</span><span class="p">([</span>
+                            <span class="n">html</span><span class="o">.</span><span class="n">P</span><span class="p">([</span>
+                                <span class="n">html</span><span class="o">.</span><span class="n">Strong</span><span class="p">(</span><span class="s2">"Electrode Capacities:"</span><span class="p">),</span> <span class="n">html</span><span class="o">.</span><span class="n">Br</span><span class="p">(),</span>
+                                <span class="sa">f</span><span class="s2">"• Anode: </span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="s1">'electrode_capacities'</span><span class="p">][</span><span class="s1">'anode_mah'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> mAh"</span><span class="p">,</span> <span class="n">html</span><span class="o">.</span><span class="n">Br</span><span class="p">(),</span>
+                                <span class="sa">f</span><span class="s2">"• Cathode: </span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="s1">'electrode_capacities'</span><span class="p">][</span><span class="s1">'cathode_mah'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> mAh"</span><span class="p">,</span> <span class="n">html</span><span class="o">.</span><span class="n">Br</span><span class="p">(),</span>
+                                <span class="sa">f</span><span class="s2">"• Optimization Score: </span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="s1">'performance_metrics'</span><span class="p">][</span><span class="s1">'objective_score'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span>
+                            <span class="p">]),</span>
+                            <span class="n">html</span><span class="o">.</span><span class="n">P</span><span class="p">([</span>
+                                <span class="n">html</span><span class="o">.</span><span class="n">Strong</span><span class="p">(</span><span class="s2">"Optimization Details:"</span><span class="p">),</span> <span class="n">html</span><span class="o">.</span><span class="n">Br</span><span class="p">(),</span>
+                                <span class="s2">"• Algorithm: Grid Search (15×15 points)"</span><span class="p">,</span> <span class="n">html</span><span class="o">.</span><span class="n">Br</span><span class="p">(),</span>
+                                <span class="s2">"• Constraints: N/P ∈ [1.02, 1.30], Energy ≥ 150 Wh/kg"</span><span class="p">,</span> <span class="n">html</span><span class="o">.</span><span class="n">Br</span><span class="p">(),</span>
+                                <span class="s2">"• Objective: Multi-criteria (energy, safety, cycle life)"</span>
+                            <span class="p">])</span>
+                        <span class="p">],</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Technical Details"</span><span class="p">,</span> <span class="n">item_id</span><span class="o">=</span><span class="s2">"tech-details"</span><span class="p">)</span>
+                    <span class="p">],</span> <span class="n">start_collapsed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                <span class="p">])</span>
+                
+                <span class="k">return</span> <span class="p">[</span><span class="kc">True</span><span class="p">,</span> <span class="n">modal_content</span><span class="p">]</span>  <span class="c1"># Open modal with content</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">return</span> <span class="p">[</span>
+                    <span class="kc">True</span><span class="p">,</span>  <span class="c1"># Open modal</span>
+                    <span class="n">dbc</span><span class="o">.</span><span class="n">Alert</span><span class="p">([</span>
+                        <span class="n">html</span><span class="o">.</span><span class="n">H5</span><span class="p">(</span><span class="s2">"❌ N/P Optimization Failed"</span><span class="p">,</span> <span class="n">className</span><span class="o">=</span><span class="s2">"alert-heading"</span><span class="p">),</span>
+                        <span class="n">html</span><span class="o">.</span><span class="n">P</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'message'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Unknown error occurred'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                    <span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"danger"</span><span class="p">,</span> <span class="n">dismissable</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                <span class="p">]</span>
+                
+        <span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">[</span>
+                <span class="kc">True</span><span class="p">,</span>  <span class="c1"># Open modal</span>
+                <span class="n">dbc</span><span class="o">.</span><span class="n">Alert</span><span class="p">([</span>
+                    <span class="n">html</span><span class="o">.</span><span class="n">H5</span><span class="p">(</span><span class="s2">"⚠️ N/P Optimization Unavailable"</span><span class="p">,</span> <span class="n">className</span><span class="o">=</span><span class="s2">"alert-heading"</span><span class="p">),</span>
+                    <span class="n">html</span><span class="o">.</span><span class="n">P</span><span class="p">(</span><span class="sa">f</span><span class="s2">"N/P optimization modules not found. Error: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                <span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"warning"</span><span class="p">,</span> <span class="n">dismissable</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="p">]</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">[</span>
+                <span class="kc">True</span><span class="p">,</span>  <span class="c1"># Open modal</span>
+                <span class="n">dbc</span><span class="o">.</span><span class="n">Alert</span><span class="p">([</span>
+                    <span class="n">html</span><span class="o">.</span><span class="n">H5</span><span class="p">(</span><span class="s2">"❌ N/P Optimization Error"</span><span class="p">,</span> <span class="n">className</span><span class="o">=</span><span class="s2">"alert-heading"</span><span class="p">),</span>
+                    <span class="n">html</span><span class="o">.</span><span class="n">P</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unexpected error: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                <span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"danger"</span><span class="p">,</span> <span class="n">dismissable</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="p">]</span>
+
+    <span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span>
+        <span class="n">Output</span><span class="p">(</span><span class="s2">"np_optimizer_modal"</span><span class="p">,</span> <span class="s2">"is_open"</span><span class="p">,</span> <span class="n">allow_duplicate</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">Input</span><span class="p">(</span><span class="s2">"np_optimizer_modal_close"</span><span class="p">,</span> <span class="s2">"n_clicks"</span><span class="p">),</span>
+        <span class="n">prevent_initial_call</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">close_np_optimizer_modal</span><span class="p">(</span><span class="n">n_clicks</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Close the N/P optimizer modal when close button is clicked"""</span>
+        <span class="k">if</span> <span class="n">n_clicks</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="k">raise</span> <span class="n">PreventUpdate</span></div>
+
+
+    <span class="c1"># Reset parameters to defaults callback</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, OpenBSA Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

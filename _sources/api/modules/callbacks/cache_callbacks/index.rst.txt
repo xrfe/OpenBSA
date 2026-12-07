@@ -1,0 +1,40 @@
+modules.callbacks.cache_callbacks
+=================================
+
+.. py:module:: modules.callbacks.cache_callbacks
+
+.. autoapi-nested-parse::
+
+   Cache-related callbacks for OpenBSA App
+   Handles loading and management of cached UI inputs
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.callbacks.cache_callbacks.register_callbacks
+   modules.callbacks.cache_callbacks.get_cache_status
+   modules.callbacks.cache_callbacks.load_inputs_from_cache
+
+
+Module Contents
+---------------
+
+.. py:function:: register_callbacks(app)
+
+   Register cache-related callbacks
+
+
+.. py:function:: get_cache_status() -> dict
+
+   Get current cache status information
+
+
+.. py:function:: load_inputs_from_cache(filepath: str) -> dict
+
+   Load UI inputs from a cached file
+
+

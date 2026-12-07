@@ -1,0 +1,43 @@
+modules.visualizations.parameters.info_views
+============================================
+
+.. py:module:: modules.visualizations.parameters.info_views
+
+.. autoapi-nested-parse::
+
+   Parameter info view components for OpenBSA App
+   Contains HTML-based info views for parameter sections
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.visualizations.parameters.info_views.material_import_button
+   modules.visualizations.parameters.info_views.create_parameters_info_html
+   modules.visualizations.parameters.info_views.create_np_optimizer_modal
+   modules.visualizations.parameters.info_views.create_parameters_dashboard_html
+
+
+Module Contents
+---------------
+
+.. py:function:: material_import_button(error=None)
+
+.. py:function:: create_parameters_info_html(experience_level='newcomer', materials_data=None, recent_changes=None, validation_status=None, parameter_summary=None, degradation_settings=None)
+
+   Create parameters info screen using HTML components - adaptive based on experience
+
+
+.. py:function:: create_np_optimizer_modal()
+
+   Create professional modal dialog for N/P optimization results
+
+
+.. py:function:: create_parameters_dashboard_html(materials_data=None, recent_changes=None, validation_status=None, parameter_summary=None, degradation_settings=None)
+
+   Create professional parameters dashboard for battery engineers
+
+

@@ -1,0 +1,69 @@
+modules.callbacks.log_callbacks
+===============================
+
+.. py:module:: modules.callbacks.log_callbacks
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.callbacks.log_callbacks.log_entries
+   modules.callbacks.log_callbacks.app_start_time
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.callbacks.log_callbacks.SessionLogEntries
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.callbacks.log_callbacks.add_log_entry
+   modules.callbacks.log_callbacks.register_callbacks
+
+
+Module Contents
+---------------
+
+.. py:class:: SessionLogEntries
+
+   Small durable per-session log, shared safely by web workers.
+
+
+   .. py:method:: _db()
+
+
+   .. py:method:: __iter__()
+
+
+   .. py:method:: __len__()
+
+
+   .. py:method:: __getitem__(index)
+
+
+   .. py:method:: insert(index, message)
+
+
+   .. py:method:: append(message)
+
+
+   .. py:method:: clear()
+
+
+.. py:data:: log_entries
+
+.. py:data:: app_start_time
+
+.. py:function:: add_log_entry(message, action_type=None, force=False)
+
+.. py:function:: register_callbacks(app)
+

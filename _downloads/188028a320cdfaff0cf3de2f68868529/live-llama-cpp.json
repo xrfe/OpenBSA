@@ -1,0 +1,12 @@
+{
+  "model": "LFM2.5-8B-A1B-UD-Q4_K_M",
+  "job_status": "completed",
+  "cell_model": "DFN",
+  "wall_s": 123.12,
+  "voltage_final": 4.199999999999999,
+  "charge_capacity_ah": 1.8317563930448089,
+  "history_saved": true,
+  "plot_returned_data": true,
+  "warning_count": 1,
+  "narrative_error": null
+}

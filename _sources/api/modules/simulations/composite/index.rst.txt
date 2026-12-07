@@ -1,0 +1,47 @@
+modules.simulations.composite
+=============================
+
+.. py:module:: modules.simulations.composite
+
+.. autoapi-nested-parse::
+
+   Two negative active phases with independent diffusion and common potential.
+
+   Chen2020_composite supplies graphite and silicon OCPs and kinetics. Dynamic
+   silicon OCP uses its independent lithiation/delithiation branches.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.simulations.composite.is_composite
+   modules.simulations.composite.physical_aliases
+   modules.simulations.composite.finish_physical
+   modules.simulations.composite.initialize
+
+
+Module Contents
+---------------
+
+.. py:function:: is_composite(params)
+
+.. py:function:: physical_aliases(base)
+
+   Reuse common-electrode wiring while targeting graphite phase controls.
+
+
+.. py:function:: finish_physical(params, user, audit)
+
+.. py:function:: initialize(params, soc, branch='average')
+
+   Inventory-conserving equilibrium endpoints and charge-based initial SOC.
+
+   Solve three equations: common negative potential, full-cell voltage, and total
+   particle lithium inventory. SOC interpolates transferred charge between endpoints;
+   the two negative phases redistribute lithium at their shared equilibrium potential.
+   All residuals and bounds are checked; inconsistent UI cells fail explicitly.
+
+

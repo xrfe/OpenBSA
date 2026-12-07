@@ -1,0 +1,78 @@
+modules.simulations.pack_cells
+==============================
+
+.. py:module:: modules.simulations.pack_cells
+
+.. autoapi-nested-parse::
+
+   Checkpointable PyBaMM cells; root trials never advance accepted states.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.simulations.pack_cells.TEMPERATURE
+   modules.simulations.pack_cells.EXTERNAL_HEAT
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.simulations.pack_cells.PackCells
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.simulations.pack_cells.prepare_pack_cell
+
+
+Module Contents
+---------------
+
+.. py:data:: TEMPERATURE
+   :value: 'Volume-averaged cell temperature [K]'
+
+
+.. py:data:: EXTERNAL_HEAT
+   :value: 'External pack heat into cell [W]'
+
+
+.. py:function:: prepare_pack_cell(config, recipe, soc, cooling, count, *, initial_temperature=None, external_heat=False)
+
+.. py:class:: PackCells(config, initial_soc, cooling, thermal_network=None, *, interconnect_heating=False)
+
+   .. py:attribute:: pybamm_version
+
+
+   .. py:attribute:: recipe
+
+
+   .. py:attribute:: thermal_network
+      :value: None
+
+
+
+   .. py:attribute:: audit
+      :value: None
+
+
+
+   .. py:attribute:: initial_temperature_c
+      :value: []
+
+
+
+   .. py:method:: trial_for_interval(dt)
+
+      Reuse exact cell trials within a solve from one accepted checkpoint.
+
+
+

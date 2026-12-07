@@ -1,0 +1,21 @@
+modules.visualizations.results
+==============================
+
+.. py:module:: modules.visualizations.results
+
+.. autoapi-nested-parse::
+
+   Results visualization module for OpenBSA App
+
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /api/modules/visualizations/results/impedance/index
+   /api/modules/visualizations/results/info_views/index
+
+

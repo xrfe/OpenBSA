@@ -1,0 +1,216 @@
+modules.results.export_report
+=============================
+
+.. py:module:: modules.results.export_report
+
+.. autoapi-nested-parse::
+
+   AI-Powered Export Report Generator for OpenBSA App
+   Comprehensive reporting template with AI analysis for simulation engineers and experimentalists
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.results.export_report.ReportSection
+   modules.results.export_report.ReportMetadata
+   modules.results.export_report.AIReportGenerator
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.results.export_report.create_report_generator
+
+
+Module Contents
+---------------
+
+.. py:class:: ReportSection
+
+   Structure for report sections
+
+
+   .. py:attribute:: title
+      :type:  str
+
+
+   .. py:attribute:: content
+      :type:  str
+
+
+   .. py:attribute:: data
+      :type:  Optional[Dict[str, Any]]
+      :value: None
+
+
+
+   .. py:attribute:: charts
+      :type:  Optional[List[str]]
+      :value: None
+
+
+
+   .. py:attribute:: importance
+      :type:  str
+      :value: 'medium'
+
+
+
+.. py:class:: ReportMetadata
+
+   Metadata for the generated report
+
+
+   .. py:attribute:: generated_at
+      :type:  str
+
+
+   .. py:attribute:: simulation_id
+      :type:  str
+
+
+   .. py:attribute:: model_type
+      :type:  str
+
+
+   .. py:attribute:: protocol_type
+      :type:  str
+
+
+   .. py:attribute:: analyst_name
+      :type:  Optional[str]
+      :value: None
+
+
+
+   .. py:attribute:: organization
+      :type:  Optional[str]
+      :value: None
+
+
+
+.. py:class:: AIReportGenerator
+
+   AI-powered comprehensive report generator for battery simulations
+
+   Initialize the report generator
+
+
+   .. py:attribute:: template_sections
+      :value: ['executive_summary', 'simulation_overview', 'key_findings', 'performance_analysis',...
+
+
+
+   .. py:attribute:: performance_thresholds
+
+
+   .. py:method:: generate_comprehensive_report(simulation_results, simulation_metadata)
+
+      Produce a reproducible numerical report without unrequested AI calls.
+
+
+
+   .. py:method:: _analyze_simulation_data(results: Dict[str, Any]) -> Dict[str, Any]
+
+      Analyze measured quantities using the shared units/sign convention.
+
+
+
+   .. py:method:: _generate_section(section_name: str, analysis: Dict[str, Any], metadata: ReportMetadata) -> ReportSection
+
+      Generate AI-powered report section
+
+
+
+   .. py:method:: _create_ai_context(section_name: str, analysis: Dict[str, Any], metadata: ReportMetadata) -> str
+
+      Create context string for AI analysis
+
+
+
+   .. py:method:: _get_ai_analysis(context: str, section_name: str) -> str
+
+      Get AI-powered analysis using Ollama through ai_chat module
+
+
+
+   .. py:method:: _filter_ai_thinking_process(ai_response: str) -> str
+
+      Filter out AI thinking process and return clean professional content
+
+
+
+   .. py:method:: _generate_professional_summary(original_content: str) -> str
+
+      Generate a professional summary when filtering removes too much content
+
+
+
+   .. py:method:: _create_fallback_section(section_name: str, analysis: Dict[str, Any]) -> ReportSection
+
+      Create fallback section when AI is unavailable
+
+
+
+   .. py:method:: _create_fallback_content(section_name: str, context: Any) -> str
+
+      Create fallback content when AI is unavailable
+
+
+
+   .. py:method:: _get_section_title(section_name: str) -> str
+
+      Get formatted section title
+
+
+
+   .. py:method:: _get_section_importance(section_name: str) -> str
+
+      Get section importance level
+
+
+
+   .. py:method:: _extract_section_data(section_name: str, analysis: Dict[str, Any]) -> Dict[str, Any]
+
+      Extract relevant data for each section
+
+
+
+   .. py:method:: _calculate_overall_rating(analysis: Dict[str, Any]) -> Dict[str, Any]
+
+      Calculate overall performance rating
+
+
+
+   .. py:method:: _identify_relevant_charts(analysis: Dict[str, Any]) -> List[str]
+
+      Identify charts relevant for the report
+
+
+
+   .. py:method:: export_report(report_data: Dict[str, Any], format_type: str = 'json') -> str
+
+      Export report in specified format
+
+
+
+   .. py:method:: _generate_html_report(report_data)
+
+
+   .. py:method:: _generate_markdown_report(report_data: Dict[str, Any]) -> str
+
+      Generate Markdown formatted report
+
+
+
+.. py:function:: create_report_generator() -> AIReportGenerator
+
+   Create a new report generator instance
+
+

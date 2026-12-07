@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "model_type": "DFN",
+  "profile_id": "lg-m50-dfn-v2",
+  "ambient_temperature": 25,
+  "measured_capacity_ah": 4.862741038,
+  "measured_step_resistance_ohm": 0.032296755
+}

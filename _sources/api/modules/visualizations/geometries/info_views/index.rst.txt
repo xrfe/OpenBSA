@@ -1,0 +1,52 @@
+modules.visualizations.geometries.info_views
+============================================
+
+.. py:module:: modules.visualizations.geometries.info_views
+
+.. autoapi-nested-parse::
+
+   Geometry info view components for OpenBSA App
+   Contains HTML-based info views for geometry sections
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.visualizations.geometries.info_views.create_geometry_info_html
+   modules.visualizations.geometries.info_views.create_geometry_dashboard_html
+   modules.visualizations.geometries.info_views.create_geometry_optimizer_modal
+   modules.visualizations.geometries.info_views.create_pack_calculator_modal
+   modules.visualizations.geometries.info_views.create_export_cad_modal
+
+
+Module Contents
+---------------
+
+.. py:function:: create_geometry_info_html(experience_level='newcomer', geometry_type='cyl', dimensions=None, pack_config=None)
+
+   Create geometry info screen using HTML components - adaptive based on experience
+
+
+.. py:function:: create_geometry_dashboard_html(geometry_type='cyl', dimensions=None, pack_config=None)
+
+   Create professional geometry dashboard for battery engineers
+
+
+.. py:function:: create_geometry_optimizer_modal()
+
+   Create Geometry Optimizer modal for cell dimension optimization
+
+
+.. py:function:: create_pack_calculator_modal()
+
+   Create Pack Calculator modal for pack-level analysis
+
+
+.. py:function:: create_export_cad_modal()
+
+   Create Export CAD modal for geometry data export
+
+

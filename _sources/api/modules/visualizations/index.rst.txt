@@ -1,0 +1,28 @@
+modules.visualizations
+======================
+
+.. py:module:: modules.visualizations
+
+.. autoapi-nested-parse::
+
+   Visualizations package for OpenBSA App
+   Modular visualization components
+
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /api/modules/visualizations/factory/index
+   /api/modules/visualizations/geometries/index
+   /api/modules/visualizations/models/index
+   /api/modules/visualizations/parameters/index
+   /api/modules/visualizations/protocols/index
+   /api/modules/visualizations/results/index
+   /api/modules/visualizations/utils/index
+   /api/modules/visualizations/visualizations_ui/index
+
+

@@ -1,0 +1,53 @@
+modules.simulations.pybamm_protocols
+====================================
+
+.. py:module:: modules.simulations.pybamm_protocols
+
+.. autoapi-nested-parse::
+
+   OpenBSA PyBaMM Protocol Converter
+   Handles conversion of protocol objects to PyBaMM experiments
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.simulations.pybamm_protocols.PyBaMMProtocolConverter
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.simulations.pybamm_protocols.apply_custom_current_limits
+
+
+Module Contents
+---------------
+
+.. py:function:: apply_custom_current_limits(protocol, lower, upper)
+
+   Give custom current steps the selected cell's directional voltage limits.
+
+
+.. py:class:: PyBaMMProtocolConverter
+
+   Converts protocol objects to PyBaMM experiments
+
+
+   .. py:method:: protocol_to_pybamm_experiment(protocol: modules.protocols.protocols_ui.CyclingProtocol, *, guard_cccv=False) -> pybamm.Experiment
+
+      Convert protocol to PyBaMM Experiment
+
+
+
+   .. py:method:: _convert_step_to_pybamm(step: modules.protocols.protocols_ui.ProtocolStep) -> Optional[str]
+
+      Convert a single protocol step to PyBaMM experiment string
+
+
+

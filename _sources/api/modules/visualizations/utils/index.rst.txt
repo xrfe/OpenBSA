@@ -1,0 +1,64 @@
+modules.visualizations.utils
+============================
+
+.. py:module:: modules.visualizations.utils
+
+.. autoapi-nested-parse::
+
+   Utility functions for OpenBSA App visualizations
+   Shared components and helper functions
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.visualizations.utils.EXPERIENCE_THRESHOLD
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.visualizations.utils.create_feature_card
+   modules.visualizations.utils.get_experience_level
+   modules.visualizations.utils.get_experience_count
+
+
+Module Contents
+---------------
+
+.. py:data:: EXPERIENCE_THRESHOLD
+   :value: 2
+
+
+.. py:function:: create_feature_card(icon, title, description, color, image_placeholder=None)
+
+   Create a compact responsive feature card with optional image placeholder
+
+
+.. py:function:: get_experience_level(accordion_progress_data, category)
+
+   Get experience level for a specific accordion category
+
+   :param accordion_progress_data: Data from accordion_progress_store
+   :param category: One of 'geometry', 'models', 'parameters', 'protocols', 'results'
+
+   :returns: 'newcomer' or 'experienced'
+   :rtype: str
+
+
+.. py:function:: get_experience_count(accordion_progress_data, category)
+
+   Get raw experience count for a specific accordion category
+
+   :param accordion_progress_data: Data from accordion_progress_store
+   :param category: One of 'geometry', 'models', 'parameters', 'protocols', 'results'
+
+   :returns: Number of times this accordion has been opened
+   :rtype: int
+
+

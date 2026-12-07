@@ -1,0 +1,34 @@
+modules.job_events
+==================
+
+.. py:module:: modules.job_events
+
+.. autoapi-nested-parse::
+
+   Structured worker lifecycle records without request or result payloads.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.job_events.logger
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.job_events.record
+
+
+Module Contents
+---------------
+
+.. py:data:: logger
+
+.. py:function:: record(job_id, stage, code, *, duration=None, termination=None)
+

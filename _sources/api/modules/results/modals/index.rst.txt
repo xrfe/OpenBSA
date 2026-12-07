@@ -1,0 +1,40 @@
+modules.results.modals
+======================
+
+.. py:module:: modules.results.modals
+
+.. autoapi-nested-parse::
+
+   Results Analysis Modals for OpenBSA App
+   Modal interfaces for Export Report, Compare Results, and Data Analysis tools
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.results.modals.create_analysis_tools_modals
+   modules.results.modals.create_report_success_interface
+   modules.results.modals.create_comparison_results_display
+
+
+Module Contents
+---------------
+
+.. py:function:: create_analysis_tools_modals()
+
+   Create modals for Analysis Tools (Export Report, Compare Results, Data Analysis)
+
+
+.. py:function:: create_report_success_interface(report_data)
+
+   Create success interface after report generation
+
+
+.. py:function:: create_comparison_results_display(comparison_result)
+
+   Create display for comparison results
+
+

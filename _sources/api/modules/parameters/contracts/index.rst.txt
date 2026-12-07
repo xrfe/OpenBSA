@@ -1,0 +1,411 @@
+modules.parameters.contracts
+============================
+
+.. py:module:: modules.parameters.contracts
+
+.. autoapi-nested-parse::
+
+   Domain contracts/behavior, separate from presentation adapters.
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.parameters.contracts.ElectrodeParams
+   modules.parameters.contracts.SeparatorParams
+   modules.parameters.contracts.ElectrolyteParams
+   modules.parameters.contracts.CurrentCollectorParams
+   modules.parameters.contracts.ECMParams
+   modules.parameters.contracts.OperatingParams
+   modules.parameters.contracts.PackParams
+   modules.parameters.contracts.DegradationParams
+   modules.parameters.contracts.BatteryParameters
+
+
+Module Contents
+---------------
+
+.. py:class:: ElectrodeParams
+
+   Electrode parameter data class
+
+
+   .. py:attribute:: thickness
+      :type:  float
+      :value: 90
+
+
+
+   .. py:attribute:: particle_radius
+      :type:  float
+      :value: 10
+
+
+
+   .. py:attribute:: active_material_vf
+      :type:  float
+      :value: 60
+
+
+
+   .. py:attribute:: porosity
+      :type:  float
+      :value: 35
+
+
+
+   .. py:attribute:: binder_vf
+      :type:  float
+      :value: 5
+
+
+
+   .. py:attribute:: conductivity
+      :type:  float
+      :value: 100
+
+
+
+   .. py:attribute:: tortuosity
+      :type:  float
+      :value: 1.5
+
+
+
+   .. py:attribute:: specific_capacity
+      :type:  float
+      :value: 350
+
+
+
+   .. py:attribute:: material
+      :type:  str
+      :value: 'Graphite'
+
+
+
+   .. py:attribute:: silicon_fraction
+      :type:  Optional[float]
+      :value: None
+
+
+
+   .. py:attribute:: silicon_particle_radius
+      :type:  Optional[float]
+      :value: None
+
+
+
+   .. py:attribute:: solid_diffusivity
+      :type:  Optional[float]
+      :value: None
+
+
+
+   .. py:attribute:: reference_exchange_current
+      :type:  Optional[float]
+      :value: None
+
+
+
+   .. py:attribute:: active_material_density
+      :type:  Optional[float]
+      :value: None
+
+
+
+.. py:class:: SeparatorParams
+
+   Separator parameter data class
+
+
+   .. py:attribute:: thickness
+      :type:  float
+      :value: 20
+
+
+
+   .. py:attribute:: porosity
+      :type:  float
+      :value: 45
+
+
+
+   .. py:attribute:: density
+      :type:  float
+      :value: 1000
+
+
+
+   .. py:attribute:: tortuosity
+      :type:  float
+      :value: 1.5
+
+
+
+.. py:class:: ElectrolyteParams
+
+   Electrolyte parameter data class
+
+
+   .. py:attribute:: concentration
+      :type:  float
+      :value: 1.2
+
+
+
+   .. py:attribute:: conductivity
+      :type:  float
+      :value: 1.1
+
+
+
+   .. py:attribute:: diffusivity
+      :type:  float
+      :value: 2e-10
+
+
+
+   .. py:attribute:: viscosity
+      :type:  float
+      :value: 1.3
+
+
+
+   .. py:attribute:: solvent_ratio
+      :type:  float
+      :value: 30
+
+
+
+.. py:class:: CurrentCollectorParams
+
+   Current collector parameter data class
+
+
+   .. py:attribute:: copper_thickness
+      :type:  float
+      :value: 10
+
+
+
+   .. py:attribute:: aluminum_thickness
+      :type:  float
+      :value: 15
+
+
+
+   .. py:attribute:: heat_transfer_coefficient
+      :type:  Optional[float]
+      :value: None
+
+
+
+   .. py:attribute:: electrode_area_cm2
+      :type:  Optional[float]
+      :value: None
+
+
+
+.. py:class:: ECMParams
+
+   ECM parameter data class
+
+
+   .. py:attribute:: ecm_open_circuit_voltage
+      :type:  float
+      :value: 3.7
+
+
+
+   .. py:attribute:: ecm_internal_resistance_r0
+      :type:  float
+      :value: 0.1
+
+
+
+   .. py:attribute:: ecm_polarization_resistance_r1
+      :type:  float
+      :value: 0.05
+
+
+
+   .. py:attribute:: ecm_polarization_capacitance_c1
+      :type:  float
+      :value: 1000
+
+
+
+   .. py:attribute:: ecm_polarization_resistance_r2
+      :type:  float
+      :value: 0.02
+
+
+
+   .. py:attribute:: ecm_polarization_capacitance_c2
+      :type:  float
+      :value: 5000
+
+
+
+.. py:class:: OperatingParams
+
+   Operating condition parameter data class
+
+
+   .. py:attribute:: max_voltage
+      :type:  float
+      :value: 4.2
+
+
+
+   .. py:attribute:: min_voltage
+      :type:  float
+      :value: 2.5
+
+
+
+   .. py:attribute:: max_current
+      :type:  float
+      :value: 2.5
+
+
+
+   .. py:attribute:: max_time
+      :type:  float
+      :value: 2.0
+
+
+
+.. py:class:: PackParams
+
+   Battery pack parameter data class
+
+
+   .. py:attribute:: enabled
+      :type:  bool
+      :value: False
+
+
+
+   .. py:attribute:: num_series
+      :type:  int
+      :value: 2
+
+
+
+   .. py:attribute:: num_parallel
+      :type:  int
+      :value: 2
+
+
+
+   .. py:attribute:: cooling_coefficient
+      :type:  float
+      :value: 5.0
+
+
+
+   .. py:attribute:: interconnect_resistance
+      :type:  float
+      :value: 1.5
+
+
+
+.. py:class:: DegradationParams
+
+   Degradation parameter data class
+
+
+   .. py:attribute:: sei_enabled
+      :type:  bool
+      :value: False
+
+
+
+   .. py:attribute:: sei_rate
+      :type:  float
+      :value: 2e-13
+
+
+
+   .. py:attribute:: sei_diffusivity
+      :type:  float
+      :value: 1e-14
+
+
+
+   .. py:attribute:: plating_enabled
+      :type:  bool
+      :value: False
+
+
+
+   .. py:attribute:: plating_rate
+      :type:  float
+      :value: 1e-14
+
+
+
+   .. py:attribute:: dead_li_growth
+      :type:  float
+      :value: 1e-08
+
+
+
+   .. py:attribute:: lam_enabled
+      :type:  bool
+      :value: False
+
+
+
+   .. py:attribute:: lam_rate
+      :type:  float
+      :value: 2e-05
+
+
+
+.. py:class:: BatteryParameters
+
+   Complete battery parameter set
+
+
+   .. py:attribute:: anode
+      :type:  ElectrodeParams
+
+
+   .. py:attribute:: cathode
+      :type:  ElectrodeParams
+
+
+   .. py:attribute:: separator
+      :type:  SeparatorParams
+
+
+   .. py:attribute:: electrolyte
+      :type:  ElectrolyteParams
+
+
+   .. py:attribute:: collectors
+      :type:  CurrentCollectorParams
+
+
+   .. py:attribute:: ecm
+      :type:  ECMParams
+
+
+   .. py:attribute:: operating
+      :type:  OperatingParams
+
+
+   .. py:attribute:: pack
+      :type:  PackParams
+
+
+   .. py:attribute:: degradation
+      :type:  DegradationParams
+
+

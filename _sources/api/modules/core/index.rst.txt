@@ -1,0 +1,21 @@
+modules.core
+============
+
+.. py:module:: modules.core
+
+.. autoapi-nested-parse::
+
+   Framework-independent contracts. No UI, solver, storage or provider imports.
+
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /api/modules/core/features/index
+   /api/modules/core/ports/index
+
+

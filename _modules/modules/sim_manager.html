@@ -1,0 +1,993 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>modules.sim_manager &mdash; OpenBSA 2.5 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=38d273f4"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+              <img src="../../_static/OpenLi.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started.html">Getting Started with OpenBSA</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#installation">Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../getting_started.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../getting_started.html#development-setup">Development Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../getting_started.html#ollama-ai-setup-optional">Ollama AI Setup (Optional)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#first-simulation">First Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#directory-structure">Directory Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#configuration">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#next-steps">Next Steps</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../architecture.html">Architecture Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../architecture.html#core-architecture">Core Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../architecture.html#modular-design">Modular Design</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../architecture.html#ui-modules">UI Modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../architecture.html#backend-modules">Backend Modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../architecture.html#callback-system">Callback System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../architecture.html#data-flow">Data Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../architecture.html#caching-strategy">Caching Strategy</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../architecture.html#input-caching">Input Caching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../architecture.html#result-caching">Result Caching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../architecture.html#extensibility">Extensibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../architecture.html#performance-considerations">Performance Considerations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../architecture.html#security">Security</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorials/index.html">OpenBSA tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/index.html#set-up-and-run-a-cell">Set up and run a cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/index.html#set-up-another-simulation">Set up another simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/index.html#use-ai-or-troubleshoot-a-run">Use AI or troubleshoot a run</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Development Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../development.html#development-environment-setup">Development Environment Setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../development.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../development.html#initial-setup">Initial Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../development.html#development-dependencies">Development Dependencies</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../development.html#code-style-and-standards">Code Style and Standards</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../development.html#python-style-guide">Python Style Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../development.html#docstring-standards">Docstring Standards</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../development.html#testing">Testing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../development.html#test-structure">Test Structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../development.html#running-tests">Running Tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../development.html#writing-tests">Writing Tests</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../development.html#architecture-guidelines">Architecture Guidelines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../development.html#module-organization">Module Organization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../development.html#callback-organization">Callback Organization</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../development.html#adding-new-features">Adding New Features</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../development.html#new-geometry-type">1. New Geometry Type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../development.html#new-material">2. New Material</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../development.html#new-protocol">3. New Protocol</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../development.html#performance-optimization">Performance Optimization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../development.html#caching-strategies">Caching Strategies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../development.html#memory-management">Memory Management</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../development.html#documentation-generation">Documentation Generation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../development.html#sphinx-setup">Sphinx Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../development.html#documentation-workflow">Documentation Workflow</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../development.html#debugging">Debugging</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../development.html#logging">Logging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../development.html#cache-debugging">Cache Debugging</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../development.html#release-process">Release Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../development.html#version-management">Version Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../development.html#pre-release-checklist">Pre-release Checklist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../development.html#release-commands">Release Commands</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../development.html#contributing-guidelines">Contributing Guidelines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../development.html#pull-request-template">Pull Request Template</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Simulation guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../SCIENTIFIC_SCOPE.html">Scientific scope and verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../SCIENTIFIC_SCOPE.html#differential-dfn-and-impedance">Differential DFN and impedance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../SCIENTIFIC_SCOPE.html#chemistry-and-initial-state">Chemistry and initial state</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../SCIENTIFIC_SCOPE.html#protocol-units-and-bounds">Protocol units and bounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../SCIENTIFIC_SCOPE.html#independent-circuit-reference">Independent circuit reference</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../P2D_PARAMETER_MAP.html">Physical P2D / DFN parameter audit</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../P2D_PARAMETER_MAP.html#wiring-contract">Wiring contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../P2D_PARAMETER_MAP.html#degradation-controls">Degradation controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../P2D_PARAMETER_MAP.html#numerical-verification">Numerical verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../COIN_HALF_CELL.html">Coin half-cell contract</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../COIN_HALF_CELL.html#physical-dimensions-and-mapping">Physical dimensions and mapping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../COIN_HALF_CELL.html#scientific-limits">Scientific limits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../COIN_HALF_CELL.html#verification">Verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../MODULAR_DEGRADATION.html">Modular composite and degradation implementation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../MODULAR_DEGRADATION.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../MODULAR_DEGRADATION.html#material-and-degradation-matrix">Material and degradation matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../MODULAR_DEGRADATION.html#degradation-controls">Degradation controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../MODULAR_DEGRADATION.html#research-assumptions-and-limits">Research assumptions and limits</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../MODULAR_DEGRADATION.html#equation-coupling">Equation coupling</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../MODULAR_DEGRADATION.html#validation-gate-before-release">Validation gate before release</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../PACK_IMPLEMENTATION.html">Coupled pack demo implementation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../PACK_IMPLEMENTATION.html#run-the-demo-through-the-existing-ui">Run the demo through the existing UI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../PACK_IMPLEMENTATION.html#opt-in-passive-balancing">Opt-in passive balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../PACK_IMPLEMENTATION.html#opt-in-cell-to-cell-heat-transfer">Opt-in cell-to-cell heat transfer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../PACK_IMPLEMENTATION.html#opt-in-interconnect-heating">Opt-in interconnect heating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../PACK_IMPLEMENTATION.html#numerical-formulation">Numerical formulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../PACK_IMPLEMENTATION.html#electrical-and-thermal-input-meaning">Electrical and thermal input meaning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../PACK_IMPLEMENTATION.html#dependency-boundary">Dependency boundary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../PACK_IMPLEMENTATION.html#verification-recorded-2026-10-20">Verification recorded 2026-10-20</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../AI_PROVIDERS_AND_SKILLS.html">AI providers and Markdown simulation skills</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../AI_PROVIDERS_AND_SKILLS.html#connection">Connection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../AI_PROVIDERS_AND_SKILLS.html#skills-tools">Skills &amp; tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../AI_PROVIDERS_AND_SKILLS.html#verification-and-remaining-gates">Verification and remaining gates</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../AI_PROVIDERS_AND_SKILLS.html#p2d-requests-and-simulation-permission">P2D requests and simulation permission</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../SCIENTIFIC_SKILL_ADOPTION.html">Scientific skill methods adopted without architectural changes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../SCIENTIFIC_SKILL_ADOPTION.html#adapted-methods">Adapted methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../SCIENTIFIC_SKILL_ADOPTION.html#environment-compatibility">Environment compatibility</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Workstation and release verification</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../LOCAL_OPERATIONS.html">Local workstation installation and operation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../LOCAL_OPERATIONS.html#health-and-job-diagnostics">Health and job diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../LOCAL_OPERATIONS.html#backup-restore-and-rollback">Backup, restore and rollback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../LOCAL_OPERATIONS.html#local-container">Local container</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../LOCAL_OPERATIONS.html#jobs-and-recovery">Jobs and recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../LOCAL_OPERATIONS.html#orphan-solution-recovery">Orphan solution recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../LOCAL_OPERATIONS.html#verification-and-limitations">Verification and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../WORKSTATION_RELEASE_SCOPE.html">Workstation release qualification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../WORKSTATION_RELEASE_SCOPE.html#stage-0-and-1-verification">Stage 0 and 1 verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../WORKSTATION_RELEASE_SCOPE.html#stage-2-recipe-and-parameter-parity">Stage 2 recipe and parameter parity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../WORKSTATION_RELEASE_SCOPE.html#stage-3-numerical-and-measured-evidence">Stage 3 numerical and measured evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../WORKSTATION_RELEASE_SCOPE.html#stage-4-workstation-verification">Stage 4 workstation verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../PRODUCTION_READINESS_AUDIT.html">OpenBSA PyBaMM workflow audit and production release plan</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../PRODUCTION_READINESS_AUDIT.html#release-decision">Release decision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../PRODUCTION_READINESS_AUDIT.html#how-selections-reach-pybamm">How selections reach PyBaMM</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../PRODUCTION_READINESS_AUDIT.html#what-a-material-selection-means">What a material selection means</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../PRODUCTION_READINESS_AUDIT.html#modularity-assessment">Modularity assessment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../PRODUCTION_READINESS_AUDIT.html#findings">Findings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../PRODUCTION_READINESS_AUDIT.html#task-plan">Task plan</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../PRODUCTION_READINESS_AUDIT.html#fix-distribution-and-agree-on-the-first-supported-scope">0. Fix distribution and agree on the first supported scope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../PRODUCTION_READINESS_AUDIT.html#repair-experimental-evidence-and-analysis-ui">1. Repair experimental evidence and analysis UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../PRODUCTION_READINESS_AUDIT.html#make-recipe-selection-request-preparation-and-overrides-consistent">2. Make recipe selection, request preparation, and overrides consistent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../PRODUCTION_READINESS_AUDIT.html#qualify-numerics-and-measured-accuracy">3. Qualify numerics and measured accuracy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../PRODUCTION_READINESS_AUDIT.html#qualify-workstation-operations-and-ai">4. Qualify workstation operations and AI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../PRODUCTION_READINESS_AUDIT.html#gate-shared-deployment-separately">5. Gate shared deployment separately</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../PRODUCTION_READINESS_AUDIT.html#release-order-and-sign-off">Release order and sign-off</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../PRODUCTION_READINESS_AUDIT.html#verification-performed-for-this-audit">Verification performed for this audit</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../STAGE_4_WORKSTATION_VERIFICATION.html">Stage 4 workstation verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../STAGE_4_WORKSTATION_VERIFICATION.html#clean-install">Clean install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../STAGE_4_WORKSTATION_VERIFICATION.html#job-recovery">Job recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../STAGE_4_WORKSTATION_VERIFICATION.html#ai-triggered-dfn-runs">AI-triggered DFN runs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../STAGE_4_WORKSTATION_VERIFICATION.html#reproduce">Reproduce</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../EXHIBIT_READINESS.html">Exhibit simulation recipes and release checks</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../EXHIBIT_READINESS.html#loading-a-visitor-demonstration">Loading a visitor demonstration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../EXHIBIT_READINESS.html#defects-corrected">Defects corrected</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../EXHIBIT_READINESS.html#verification-coverage">Verification coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../EXHIBIT_READINESS.html#exhibit-operating-limits">Exhibit operating limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../UI_PERFORMANCE.html">UI compatibility and performance</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../UI_PERFORMANCE.html#data-and-update-boundaries">Data and update boundaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../UI_PERFORMANCE.html#recorded-local-benchmark">Recorded local benchmark</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../UI_PERFORMANCE.html#browser-profile">Browser profile</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../UI_PERFORMANCE.html#practical-limits">Practical limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../DEFAULT_CCCV_PERFORMANCE.html">Default CCCV latency and warning investigation — 2026-10-21</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../DEFAULT_CCCV_PERFORMANCE.html#latency">Latency</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../DEFAULT_CCCV_PERFORMANCE.html#why-the-run-completes-with-a-warning">Why the run completes with a warning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../DEFAULT_CCCV_PERFORMANCE.html#recommended-implementation-order">Recommended implementation order</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../DFN_STAGE_3_BENCHMARK.html">Stage 3 DFN benchmark</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../DFN_STAGE_3_BENCHMARK.html#numerical-accuracy">Numerical accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../DFN_STAGE_3_BENCHMARK.html#comparison-with-measured-lg-m50-data">Comparison with measured LG M50 data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../DFN_STAGE_3_BENCHMARK.html#performance">Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../DFN_STAGE_3_BENCHMARK.html#compatibility">Compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../DFN_STAGE_3_BENCHMARK.html#release-decision">Release decision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../DFN_STAGE_3_BENCHMARK.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../LG_M50_DFN_PROFILE.html">LG M50 DFN v1</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../LG_M50_DFN_PROFILE.html#open-the-profile">Open the profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../LG_M50_DFN_PROFILE.html#calibration-and-numerical-accuracy">Calibration and numerical accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../LG_M50_DFN_PROFILE.html#measured-check-on-held-out-chen-cells">Measured check on held-out Chen cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../LG_M50_DFN_PROFILE.html#independent-stanford-check">Independent Stanford check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../LG_M50_DFN_PROFILE.html#runtime-and-compatibility">Runtime and compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../LG_M50_DFN_PROFILE.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../LG_M50_DFN_V2_PROFILE.html">LG M50 DFN v2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../LG_M50_DFN_V2_PROFILE.html#open-a-characterized-cell">Open a characterized cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../LG_M50_DFN_V2_PROFILE.html#stanford-measurements">Stanford measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../LG_M50_DFN_V2_PROFILE.html#numerical-settings-and-result-handling">Numerical settings and result handling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../LG_M50_DFN_V2_PROFILE.html#runtime-and-memory">Runtime and memory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../LG_M50_DFN_V2_PROFILE.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../LG_M50_WINDOWS_RELEASE.html">OpenBSA 0.2.0rc1 Windows engineering qualification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../LG_M50_WINDOWS_RELEASE.html#windows-artifact">Windows artifact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../LG_M50_WINDOWS_RELEASE.html#measured-acceptance">Measured acceptance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../LG_M50_WINDOWS_RELEASE.html#workstation-acceptance">Workstation acceptance</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html">LG M50 v2 CCCV charge assessment at 25 °C</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#wheel-and-measurements">Wheel and measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#results">Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#reproduce-the-assessment">Reproduce the assessment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#rc2-requalification-at-25-c">0.2.0rc2 requalification at 25 C</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../LG_M50_WINDOWS_RELEASE_RC3.html">OpenBSA 0.2.0rc3 Windows workstation verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../LG_M50_WINDOWS_RELEASE_RC3.html#artifact-and-accuracy">Artifact and accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../LG_M50_WINDOWS_RELEASE_RC3.html#performance">Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../LG_M50_WINDOWS_RELEASE_RC3.html#browser-and-recovery">Browser and recovery</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html">OpenBSA 0.2.0 Windows production release</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#install-the-windows-verified-wheel">Install the Windows-verified wheel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#upgrade-and-rollback">Upgrade and rollback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#release-verification">Release verification</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#verified-on-the-final-wheel">Verified on the final wheel</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../README.html">OpenBSA Documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../README.html#documentation-overview">📚 Documentation Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../README.html#quick-generation">🚀 Quick Generation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../README.html#option-1-automated-script-recommended">Option 1: Automated Script (Recommended)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../README.html#option-2-manual-sphinx-build">Option 2: Manual Sphinx Build</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../README.html#current-coverage">📊 Current Coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../README.html#documentation-structure">📖 Documentation Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../README.html#available-formats">🌐 Available Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../README.html#documentation-types">🔧 Documentation Types</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../README.html#sphinx-autoapi-current">1. <strong>Sphinx + AutoAPI</strong> (Current)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../README.html#alternative-options">2. <strong>Alternative Options</strong></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../README.html#deployment-options">🚀 Deployment Options</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../README.html#github-pages-automated">GitHub Pages (Automated)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../README.html#local-development">Local Development</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../README.html#docker-deployment">Docker Deployment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../README.html#writing-documentation">📝 Writing Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../README.html#docstring-style-google-format">Docstring Style (Google Format)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../README.html#markdown-files">Markdown Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../README.html#tutorial-structure">Tutorial Structure</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../README.html#maintenance">🛠️ Maintenance</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../README.html#regular-updates">Regular Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../README.html#quality-checks">Quality Checks</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../README.html#contributing-to-documentation">🤝 Contributing to Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../README.html#documentation-guidelines">Documentation Guidelines</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../README.html#getting-help">📞 Getting Help</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/index.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../api/modules/index.html">modules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/modules/index.html#submodules">Submodules</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../api/modules/ai_chat/index.html">modules.ai_chat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/modules/application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/modules/cache_manager/index.html">modules.cache_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/modules/callbacks/index.html">modules.callbacks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/modules/catalog/index.html">modules.catalog</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/modules/composition/index.html">modules.composition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/modules/core/index.html">modules.core</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/modules/demo_presets/index.html">modules.demo_presets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/modules/geometry/index.html">modules.geometry</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/modules/job_events/index.html">modules.job_events</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/modules/job_manager/index.html">modules.job_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/modules/job_worker/index.html">modules.job_worker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/modules/log/index.html">modules.log</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/modules/models/index.html">modules.models</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/modules/parameters/index.html">modules.parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/modules/persistence_schema/index.html">modules.persistence_schema</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/modules/protocols/index.html">modules.protocols</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/modules/result_contract/index.html">modules.result_contract</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/modules/result_transport/index.html">modules.result_transport</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/modules/results/index.html">modules.results</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/modules/scientific_scope/index.html">modules.scientific_scope</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/modules/session_state/index.html">modules.session_state</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/modules/sim_manager/index.html">modules.sim_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/modules/simulation_button/index.html">modules.simulation_button</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/modules/simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/modules/validation/index.html">modules.validation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/modules/visualizations/index.html">modules.visualizations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/modules/workstation_health/index.html">modules.workstation_health</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">OpenBSA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">modules.sim_manager</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for modules.sim_manager</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/env python3</span>
+<span class="sd">"""</span>
+<span class="sd">Simulation Manager for OpenBSA App</span>
+<span class="sd">Handles simulation execution, caching, and result management</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">asdict</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">List</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timedelta</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">modules.catalog</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_registry</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">modules.simulations.pybamm_simulation</span><span class="w"> </span><span class="kn">import</span> <span class="n">PyBaMMSimulationEngine</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">modules.results</span><span class="w"> </span><span class="kn">import</span> <span class="n">solution_history</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_PARAMS</span><span class="p">,</span> <span class="n">SIMULATION_LIMITS</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">modules.simulations.pybamm_parameters</span><span class="w"> </span><span class="kn">import</span> <span class="n">PyBaMMParametersManager</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">modules.simulations.contracts</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimulationConfig</span>
+
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">modules.simulations.contracts</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimulationResult</span>
+
+
+<div class="viewcode-block" id="SimulationManager">
+<a class="viewcode-back" href="../../api/modules/sim_manager/index.html#modules.sim_manager.SimulationManager">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SimulationManager</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Manages battery simulation execution and caching"""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cache_enabled</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">max_cache_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">100</span><span class="p">):</span>
+<div class="viewcode-block" id="SimulationManager.pybamm_engine">
+<a class="viewcode-back" href="../../api/modules/sim_manager/index.html#modules.sim_manager.SimulationManager.pybamm_engine">[docs]</a>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pybamm_engine</span> <span class="o">=</span> <span class="n">PyBaMMSimulationEngine</span><span class="p">()</span>        </div>
+
+<div class="viewcode-block" id="SimulationManager.cache_enabled">
+<a class="viewcode-back" href="../../api/modules/sim_manager/index.html#modules.sim_manager.SimulationManager.cache_enabled">[docs]</a>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cache_enabled</span> <span class="o">=</span> <span class="n">cache_enabled</span></div>
+
+<div class="viewcode-block" id="SimulationManager.max_cache_size">
+<a class="viewcode-back" href="../../api/modules/sim_manager/index.html#modules.sim_manager.SimulationManager.max_cache_size">[docs]</a>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max_cache_size</span> <span class="o">=</span> <span class="n">max_cache_size</span></div>
+
+<div class="viewcode-block" id="SimulationManager._cache">
+<a class="viewcode-back" href="../../api/modules/sim_manager/index.html#modules.sim_manager.SimulationManager._cache">[docs]</a>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_cache</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">SimulationResult</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span></div>
+
+<div class="viewcode-block" id="SimulationManager._running_simulations">
+<a class="viewcode-back" href="../../api/modules/sim_manager/index.html#modules.sim_manager.SimulationManager._running_simulations">[docs]</a>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_running_simulations</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span></div>
+
+<div class="viewcode-block" id="SimulationManager._simulation_threads">
+<a class="viewcode-back" href="../../api/modules/sim_manager/index.html#modules.sim_manager.SimulationManager._simulation_threads">[docs]</a>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_simulation_threads</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span></div>
+
+<div class="viewcode-block" id="SimulationManager._cancellation_flags">
+<a class="viewcode-back" href="../../api/modules/sim_manager/index.html#modules.sim_manager.SimulationManager._cancellation_flags">[docs]</a>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_cancellation_flags</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">threading</span><span class="o">.</span><span class="n">Event</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span></div>
+
+
+<div class="viewcode-block" id="SimulationManager.run_simulation">
+<a class="viewcode-back" href="../../api/modules/sim_manager/index.html#modules.sim_manager.SimulationManager.run_simulation">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">run_simulation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">SimulationConfig</span><span class="p">,</span> <span class="n">cache_filepath</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SimulationResult</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Run a simulation with the given configuration"""</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">deepcopy</span>
+        <span class="n">config</span> <span class="o">=</span> <span class="n">SimulationConfig</span><span class="p">(</span><span class="o">**</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">asdict</span><span class="p">(</span><span class="n">config</span><span class="p">)))</span>
+        <span class="n">requested_config</span> <span class="o">=</span> <span class="n">asdict</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+        <span class="n">start_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+        <span class="n">sim_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_generate_simulation_id</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+
+        <span class="c1"># Check cache first</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">cache_enabled</span> <span class="ow">and</span> <span class="n">sim_id</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cache</span><span class="p">:</span>
+            <span class="n">cached_result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cache</span><span class="p">[</span><span class="n">sim_id</span><span class="p">]</span>
+            <span class="c1"># Return cached result if it's not too old (24 hours)</span>
+            <span class="k">if</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span> <span class="o">-</span> <span class="n">cached_result</span><span class="o">.</span><span class="n">timestamp</span> <span class="o">&lt;</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">hours</span><span class="o">=</span><span class="mi">24</span><span class="p">):</span>
+                <span class="k">return</span> <span class="n">cached_result</span>
+
+        <span class="c1"># Mark simulation as running</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_running_simulations</span><span class="p">[</span><span class="n">sim_id</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="k">try</span><span class="p">:</span>
+            <span class="c1"># Validate configuration</span>
+            <span class="n">validation_errors</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_validate_config</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">validation_errors</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Configuration validation failed: </span><span class="si">{</span><span class="s1">'; '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">validation_errors</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+            <span class="c1"># Create cancellation flag for this simulation</span>
+            <span class="n">cancellation_flag</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Event</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_cancellation_flags</span><span class="p">[</span><span class="n">sim_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">cancellation_flag</span>
+
+            <span class="c1"># Run the actual simulation with cancellation support</span>
+            <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">model_type</span> <span class="ow">in</span> <span class="n">get_registry</span><span class="p">()</span><span class="o">.</span><span class="n">models</span><span class="p">:</span>
+                <span class="n">result_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pybamm_engine</span><span class="o">.</span><span class="n">run_pybamm_simulation</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">cancellation_flag</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported model: </span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">model_type</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+            <span class="c1"># Check if simulation was cancelled</span>
+            <span class="n">was_cancelled</span> <span class="o">=</span> <span class="n">result_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"cancelled"</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+            <span class="n">simulation_success</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">was_cancelled</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">result_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"error"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">simulation_success</span><span class="p">:</span>
+                <span class="c1"># Keep original submitted inputs alongside the effective</span>
+                <span class="c1"># configuration, including the resolved result capacity.</span>
+                <span class="n">result_data</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"_provenance"</span><span class="p">,</span> <span class="p">{})[</span><span class="s2">"requested_configuration"</span><span class="p">]</span> <span class="o">=</span> <span class="n">requested_config</span>
+
+            <span class="c1"># Create result object</span>
+            <span class="n">duration</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">start_time</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">SimulationResult</span><span class="p">(</span>
+                <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">,</span>
+                <span class="n">data</span><span class="o">=</span><span class="n">result_data</span><span class="p">,</span>
+                <span class="n">metadata</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_generate_metadata</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">duration</span><span class="p">),</span>
+                <span class="n">timestamp</span><span class="o">=</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(),</span>
+                <span class="n">duration</span><span class="o">=</span><span class="n">duration</span><span class="p">,</span>
+                <span class="n">success</span><span class="o">=</span><span class="n">simulation_success</span><span class="p">,</span>
+                <span class="n">error_message</span><span class="o">=</span><span class="n">result_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"error"</span><span class="p">)</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">simulation_success</span> <span class="k">else</span> <span class="kc">None</span>
+            <span class="p">)</span>
+
+            <span class="c1"># Save PyBaMM solution to history if successful and available</span>
+            <span class="k">if</span> <span class="n">simulation_success</span> <span class="ow">and</span> <span class="n">result_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_scope"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"pack"</span><span class="p">:</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="n">solution_id</span> <span class="o">=</span> <span class="n">solution_history</span><span class="o">.</span><span class="n">add_solution</span><span class="p">(</span><span class="n">result_data</span><span class="p">,</span> <span class="n">asdict</span><span class="p">(</span><span class="n">config</span><span class="p">),</span>
+                        <span class="n">cache_filepath</span> <span class="ow">or</span> <span class="sa">f</span><span class="s2">"cache/temp_solution_</span><span class="si">{</span><span class="n">sim_id</span><span class="p">[:</span><span class="mi">8</span><span class="p">]</span><span class="si">}</span><span class="s2">.json"</span><span class="p">,</span>
+                        <span class="n">provenance</span><span class="o">=</span><span class="n">result_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_provenance"</span><span class="p">,</span> <span class="p">{}))</span>
+                    <span class="n">result_data</span><span class="p">[</span><span class="s2">"_solution_id"</span><span class="p">]</span> <span class="o">=</span> <span class="n">solution_id</span>
+                    <span class="n">result_data</span><span class="p">[</span><span class="s2">"_history_saved"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+                    <span class="n">result_data</span><span class="p">[</span><span class="s2">"_history_saved"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+                    <span class="n">result_data</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"_warnings"</span><span class="p">,</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Pack history save failed: </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">simulation_success</span> <span class="ow">and</span> <span class="s2">"_pybamm_solution"</span> <span class="ow">in</span> <span class="n">result_data</span><span class="p">:</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="n">pybamm_solution</span> <span class="o">=</span> <span class="n">result_data</span><span class="p">[</span><span class="s2">"_pybamm_solution"</span><span class="p">]</span>
+                    <span class="c1"># Create config dictionary for history storage</span>
+                    <span class="n">config_dict</span> <span class="o">=</span> <span class="n">asdict</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+                    
+                    <span class="c1"># Use provided cache_filepath or create a fallback</span>
+                    <span class="n">inputs_filepath</span> <span class="o">=</span> <span class="n">cache_filepath</span> <span class="ow">or</span> <span class="sa">f</span><span class="s2">"cache/temp_solution_</span><span class="si">{</span><span class="n">sim_id</span><span class="p">[:</span><span class="mi">8</span><span class="p">]</span><span class="si">}</span><span class="s2">.json"</span>
+                    <span class="n">solution_id</span> <span class="o">=</span> <span class="n">solution_history</span><span class="o">.</span><span class="n">add_solution</span><span class="p">(</span>
+                        <span class="n">pybamm_solution</span><span class="o">=</span><span class="n">pybamm_solution</span><span class="p">,</span>
+                        <span class="n">config</span><span class="o">=</span><span class="n">config_dict</span><span class="p">,</span>
+                        <span class="n">inputs_filepath</span><span class="o">=</span><span class="n">inputs_filepath</span><span class="p">,</span>
+                        <span class="n">provenance</span><span class="o">=</span><span class="n">result_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_provenance"</span><span class="p">,</span> <span class="p">{})</span>
+                    <span class="p">)</span>
+                    
+                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✅ PyBaMM solution saved to history with ID: </span><span class="si">{</span><span class="n">solution_id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                    
+                    <span class="c1"># Remove the solution object from result data to prevent serialization issues</span>
+                    <span class="n">result_data</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">result_data</span><span class="p">)</span>
+                    <span class="n">result_data</span><span class="p">[</span><span class="s2">"_solution_id"</span><span class="p">]</span> <span class="o">=</span> <span class="n">solution_id</span>
+                    <span class="n">result_data</span><span class="p">[</span><span class="s2">"_history_saved"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+                    <span class="k">del</span> <span class="n">result_data</span><span class="p">[</span><span class="s2">"_pybamm_solution"</span><span class="p">]</span>
+                    <span class="n">result</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">result_data</span>
+                    
+                <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Warning: Could not save PyBaMM solution to history: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                    <span class="c1"># Remove the solution object even if saving failed to prevent serialization issues</span>
+                    <span class="k">if</span> <span class="s2">"_pybamm_solution"</span> <span class="ow">in</span> <span class="n">result_data</span><span class="p">:</span>
+                        <span class="n">result_data</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">result_data</span><span class="p">)</span>
+                        <span class="k">del</span> <span class="n">result_data</span><span class="p">[</span><span class="s2">"_pybamm_solution"</span><span class="p">]</span>
+                        <span class="n">result_data</span><span class="p">[</span><span class="s2">"_history_saved"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+                        <span class="n">result_data</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"_warnings"</span><span class="p">,</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                            <span class="s2">"Simulation solved, but saving solution history failed. "</span>
+                            <span class="s2">"Export the current results before closing this session. "</span>
+                            <span class="sa">f</span><span class="s2">"Details: </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                        <span class="n">result</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">result_data</span>
+
+            <span class="c1"># Cache the result</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">cache_enabled</span> <span class="ow">and</span> <span class="n">simulation_success</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_cache_result</span><span class="p">(</span><span class="n">sim_id</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span>
+
+            <span class="k">return</span> <span class="n">result</span>
+
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="n">duration</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">start_time</span>
+            <span class="n">error_result</span> <span class="o">=</span> <span class="n">SimulationResult</span><span class="p">(</span>
+                <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">,</span>
+                <span class="n">data</span><span class="o">=</span><span class="p">{},</span>
+                <span class="n">metadata</span><span class="o">=</span><span class="p">{</span><span class="s2">"error"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)},</span>
+                <span class="n">timestamp</span><span class="o">=</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(),</span>
+                <span class="n">duration</span><span class="o">=</span><span class="n">duration</span><span class="p">,</span>
+                <span class="n">success</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                <span class="n">error_message</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
+            <span class="p">)</span>
+            <span class="k">return</span> <span class="n">error_result</span>
+
+        <span class="k">finally</span><span class="p">:</span>
+            <span class="c1"># Clean up simulation tracking</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_running_simulations</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">sim_id</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_cancellation_flags</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">sim_id</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span></div>
+
+
+
+
+
+<div class="viewcode-block" id="SimulationManager._validate_config">
+<a class="viewcode-back" href="../../api/modules/sim_manager/index.html#modules.sim_manager.SimulationManager._validate_config">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_validate_config</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">SimulationConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Validate simulation configuration"""</span>
+        <span class="n">errors</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">numbers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Real</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">modules.validation</span><span class="w"> </span><span class="kn">import</span> <span class="n">validate_all_parameters</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">modules.scientific_scope</span><span class="w"> </span><span class="kn">import</span> <span class="n">validate_scope</span>
+        <span class="n">errors</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">validate_scope</span><span class="p">(</span><span class="n">config</span><span class="p">))</span>
+        <span class="n">parameters</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">parameters</span>
+        <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">model_type</span> <span class="o">==</span> <span class="s2">"ECM"</span><span class="p">:</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">modules.simulations.ecm_parameters</span><span class="w"> </span><span class="kn">import</span> <span class="n">BINDINGS</span>
+            <span class="n">parameters</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">value</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">parameters</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">BINDINGS</span><span class="p">}</span>
+        <span class="n">errors</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">validate_all_parameters</span><span class="p">(</span>
+            <span class="n">parameters</span><span class="p">,</span> <span class="n">anode_material</span><span class="o">=</span><span class="n">parameters</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"anode_material"</span><span class="p">),</span>
+            <span class="n">cathode_material</span><span class="o">=</span><span class="n">parameters</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"cathode_material"</span><span class="p">),</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">errors</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">config</span><span class="o">.</span><span class="n">protocol_params</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"phases"</span><span class="p">,</span> <span class="s2">"rest_time"</span><span class="p">,</span> <span class="s2">"file_contents"</span><span class="p">,</span> <span class="s2">"filename"</span><span class="p">}:</span>
+                <span class="k">continue</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Real</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">and</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+                <span class="k">continue</span>
+            <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Protocol </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> must be a finite number"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">num_cycles</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">num_cycles</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+            <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Number of cycles must be an integer"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">norminal_capacity</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span>
+                <span class="nb">isinstance</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">norminal_capacity</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">norminal_capacity</span><span class="p">,</span> <span class="n">Real</span><span class="p">)</span>
+                <span class="ow">or</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">norminal_capacity</span><span class="p">)</span> <span class="ow">or</span> <span class="n">config</span><span class="o">.</span><span class="n">norminal_capacity</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">):</span>
+            <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Nominal capacity must be finite and positive"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">errors</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">errors</span>
+
+        <span class="c1"># Check model type</span>
+        <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">model_type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">get_registry</span><span class="p">()</span><span class="o">.</span><span class="n">models</span><span class="p">:</span>
+            <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unknown model type: </span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">model_type</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+        <span class="c1"># Check protocol type</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">modules.protocols.features</span><span class="w"> </span><span class="kn">import</span> <span class="n">PROTOCOL_TYPES</span>
+        <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">protocol_type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">PROTOCOL_TYPES</span><span class="p">:</span>
+            <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unknown protocol type: </span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">protocol_type</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+        <span class="c1"># Check cycles</span>
+        <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">num_cycles</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">config</span><span class="o">.</span><span class="n">num_cycles</span> <span class="o">&gt;</span> <span class="n">SIMULATION_LIMITS</span><span class="p">[</span><span class="s2">"max_cycles"</span><span class="p">]:</span>
+            <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Number of cycles must be between 1 and </span><span class="si">{</span><span class="n">SIMULATION_LIMITS</span><span class="p">[</span><span class="s1">'max_cycles'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+        <span class="c1"># Validate protocol-specific parameters</span>
+        <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">protocol_type</span> <span class="o">==</span> <span class="s2">"cccv"</span><span class="p">:</span>
+            <span class="n">protocol</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">protocol_params</span>
+            <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">profile_id</span><span class="p">:</span>
+                <span class="kn">from</span><span class="w"> </span><span class="nn">modules.parameters.cell_profiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">resolved_protocol</span>
+                <span class="n">protocol</span> <span class="o">=</span> <span class="n">resolved_protocol</span><span class="p">(</span><span class="n">protocol</span><span class="p">)</span>
+            <span class="c1"># CCCV protocol validation</span>
+            <span class="n">i_max</span> <span class="o">=</span> <span class="n">protocol</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"i_max"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+            <span class="n">v_max</span> <span class="o">=</span> <span class="n">protocol</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"v_max"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+            <span class="n">v_min</span> <span class="o">=</span> <span class="n">protocol</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"v_min"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+            <span class="n">current_cutoff</span> <span class="o">=</span> <span class="n">protocol</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"current_cutoff"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+            <span class="n">discharge_current</span> <span class="o">=</span> <span class="n">protocol</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"discharge_current"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+
+            <span class="k">if</span> <span class="n">i_max</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"CCCV charge current must be positive"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">v_max</span> <span class="o">&lt;=</span> <span class="n">v_min</span><span class="p">:</span>
+                <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"CCCV maximum voltage must be greater than minimum voltage"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">v_max</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">v_max</span> <span class="o">&gt;</span> <span class="mf">5.0</span><span class="p">:</span>
+                <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"CCCV maximum voltage must be positive and at most 5.0V"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">v_min</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">v_min</span> <span class="o">&gt;</span> <span class="mf">4.5</span><span class="p">:</span>
+                <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"CCCV minimum voltage must be between 0V and 4.5V"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">current_cutoff</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">current_cutoff</span> <span class="o">&gt;</span> <span class="mf">1.0</span><span class="p">:</span>
+                <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"CCCV current cutoff must be between 0 and 1.0 A"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">discharge_current</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"CCCV discharge current must be positive"</span><span class="p">)</span>
+
+        <span class="k">elif</span> <span class="n">config</span><span class="o">.</span><span class="n">protocol_type</span> <span class="o">==</span> <span class="s2">"pulse"</span><span class="p">:</span>
+            <span class="c1"># Pulse protocol validation</span>
+            <span class="n">pulse_freq</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">protocol_params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"pulse_freq"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+            <span class="n">pulse_duty</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">protocol_params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"pulse_duty"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+            <span class="n">pulse_mean_current</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">protocol_params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"pulse_mean_current"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+            <span class="n">discharge_current</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">protocol_params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"discharge_current"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+            <span class="n">v_min</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">protocol_params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"v_min"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+            <span class="n">v_max</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">protocol_params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"v_max"</span><span class="p">,</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"v_max"</span><span class="p">])</span>
+
+            <span class="k">if</span> <span class="n">pulse_freq</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">pulse_freq</span> <span class="o">&gt;</span> <span class="mi">1000</span><span class="p">:</span>
+                <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Pulse frequency must be between 0 and 1000 Hz"</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="s2">"charging"</span> <span class="ow">in</span> <span class="n">config</span><span class="o">.</span><span class="n">protocol_params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"phases"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"charging"</span><span class="p">]):</span>
+                <span class="kn">from</span><span class="w"> </span><span class="nn">modules.protocols.pulse_engine</span><span class="w"> </span><span class="kn">import</span> <span class="n">charge_pulse_count</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="n">charge_pulse_count</span><span class="p">(</span><span class="n">pulse_freq</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">num_cycles</span><span class="p">)</span>
+                <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+                    <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">exc</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">pulse_duty</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">pulse_duty</span> <span class="o">&gt;</span> <span class="mi">100</span><span class="p">:</span>
+                <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Pulse duty cycle must be between 0 and 100%"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">pulse_mean_current</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Pulse charge current must be positive"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">discharge_current</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Pulse discharge current must be positive"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">v_min</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">v_min</span> <span class="o">&gt;</span> <span class="mf">4.5</span><span class="p">:</span>
+                <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Pulse minimum voltage must be between 0V and 4.5V"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">v_max</span> <span class="o">&lt;=</span> <span class="n">v_min</span> <span class="ow">or</span> <span class="n">v_max</span> <span class="o">&gt;</span> <span class="mf">5.0</span><span class="p">:</span>
+                <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Pulse maximum voltage must be above the minimum and at most 5.0 V"</span><span class="p">)</span>
+
+        <span class="k">elif</span> <span class="n">config</span><span class="o">.</span><span class="n">protocol_type</span> <span class="o">==</span> <span class="s2">"gitt"</span><span class="p">:</span>
+            <span class="c1"># GITT protocol validation</span>
+            <span class="n">step_time</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">protocol_params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"gitt_step_time"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+            <span class="n">relax_time</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">protocol_params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"gitt_relax_time"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+
+            <span class="k">if</span> <span class="n">step_time</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">step_time</span> <span class="o">&gt;</span> <span class="mi">24</span><span class="p">:</span>
+                <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"GITT step time must be between 0 and 24 hours"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">relax_time</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">relax_time</span> <span class="o">&gt;</span> <span class="mi">24</span><span class="p">:</span>
+                <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"GITT relax time must be between 0 and 24 hours"</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">errors</span></div>
+
+
+<div class="viewcode-block" id="SimulationManager._generate_simulation_id">
+<a class="viewcode-back" href="../../api/modules/sim_manager/index.html#modules.sim_manager.SimulationManager._generate_simulation_id">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_generate_simulation_id</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">SimulationConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Generate unique ID for simulation configuration"""</span>
+        <span class="n">config_str</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">asdict</span><span class="p">(</span><span class="n">config</span><span class="p">),</span> <span class="n">sort_keys</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">md5</span><span class="p">(</span><span class="n">config_str</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="SimulationManager._generate_metadata">
+<a class="viewcode-back" href="../../api/modules/sim_manager/index.html#modules.sim_manager.SimulationManager._generate_metadata">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_generate_metadata</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">SimulationConfig</span><span class="p">,</span> <span class="n">duration</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Generate metadata for simulation result"""</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">"model_type"</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">model_type</span><span class="p">,</span>
+            <span class="s2">"norminal_capacity"</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">norminal_capacity</span><span class="p">,</span>
+            <span class="s2">"protocol_type"</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">protocol_type</span><span class="p">,</span>
+            <span class="s2">"num_cycles"</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">num_cycles</span><span class="p">,</span>
+            <span class="s2">"duration_seconds"</span><span class="p">:</span> <span class="n">duration</span><span class="p">,</span>
+            <span class="s2">"degradation_modes"</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">degradation_modes</span><span class="p">,</span>
+            <span class="s2">"software"</span><span class="p">:</span> <span class="s2">"Open Battery Simulation Agent"</span><span class="p">,</span>
+            <span class="s2">"version"</span><span class="p">:</span> <span class="nb">__import__</span><span class="p">(</span><span class="s2">"constants"</span><span class="p">)</span><span class="o">.</span><span class="n">__version__</span>
+        <span class="p">}</span></div>
+
+
+<div class="viewcode-block" id="SimulationManager._cache_result">
+<a class="viewcode-back" href="../../api/modules/sim_manager/index.html#modules.sim_manager.SimulationManager._cache_result">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_cache_result</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sim_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">result</span><span class="p">:</span> <span class="n">SimulationResult</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Cache simulation result"""</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_cache</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_cache_size</span><span class="p">:</span>
+            <span class="c1"># Remove oldest entry</span>
+            <span class="n">oldest_id</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_cache</span><span class="o">.</span><span class="n">keys</span><span class="p">(),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">k</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cache</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">timestamp</span><span class="p">)</span>
+            <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cache</span><span class="p">[</span><span class="n">oldest_id</span><span class="p">]</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_cache</span><span class="p">[</span><span class="n">sim_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">result</span></div>
+
+
+<div class="viewcode-block" id="SimulationManager.get_cache_info">
+<a class="viewcode-back" href="../../api/modules/sim_manager/index.html#modules.sim_manager.SimulationManager.get_cache_info">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_cache_info</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Get information about the simulation cache"""</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">"enabled"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">cache_enabled</span><span class="p">,</span>
+            <span class="s2">"size"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_cache</span><span class="p">),</span>
+            <span class="s2">"max_size"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_cache_size</span><span class="p">,</span>
+            <span class="s2">"entries"</span><span class="p">:</span> <span class="p">[</span>
+                <span class="p">{</span>
+                    <span class="s2">"id"</span><span class="p">:</span> <span class="n">sim_id</span><span class="p">[:</span><span class="mi">8</span><span class="p">],</span>
+                    <span class="s2">"timestamp"</span><span class="p">:</span> <span class="n">result</span><span class="o">.</span><span class="n">timestamp</span><span class="o">.</span><span class="n">isoformat</span><span class="p">(),</span>
+                    <span class="s2">"model"</span><span class="p">:</span> <span class="n">result</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">model_type</span><span class="p">,</span>
+                    <span class="s2">"protocol"</span><span class="p">:</span> <span class="n">result</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">protocol_type</span><span class="p">,</span>
+                    <span class="s2">"duration"</span><span class="p">:</span> <span class="n">result</span><span class="o">.</span><span class="n">duration</span>
+                <span class="p">}</span>
+                <span class="k">for</span> <span class="n">sim_id</span><span class="p">,</span> <span class="n">result</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cache</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+            <span class="p">]</span>
+        <span class="p">}</span></div>
+
+
+<div class="viewcode-block" id="SimulationManager.clear_cache">
+<a class="viewcode-back" href="../../api/modules/sim_manager/index.html#modules.sim_manager.SimulationManager.clear_cache">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">clear_cache</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Clear the simulation cache"""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_cache</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="SimulationManager.is_simulation_running">
+<a class="viewcode-back" href="../../api/modules/sim_manager/index.html#modules.sim_manager.SimulationManager.is_simulation_running">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_simulation_running</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">SimulationConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Check if a simulation with this configuration is currently running"""</span>
+        <span class="n">sim_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_generate_simulation_id</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">sim_id</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_running_simulations</span></div>
+
+
+<div class="viewcode-block" id="SimulationManager.cancel_simulation">
+<a class="viewcode-back" href="../../api/modules/sim_manager/index.html#modules.sim_manager.SimulationManager.cancel_simulation">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">cancel_simulation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">SimulationConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Cancel a running simulation"""</span>
+        <span class="n">sim_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_generate_simulation_id</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+        
+        <span class="c1"># Set the cancellation flag</span>
+        <span class="k">if</span> <span class="n">sim_id</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cancellation_flags</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_cancellation_flags</span><span class="p">[</span><span class="n">sim_id</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">()</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Cancellation signal sent for simulation </span><span class="si">{</span><span class="n">sim_id</span><span class="p">[:</span><span class="mi">8</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">True</span>
+        
+        <span class="k">return</span> <span class="kc">False</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="SimulationQueue">
+<a class="viewcode-back" href="../../api/modules/sim_manager/index.html#modules.sim_manager.SimulationQueue">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SimulationQueue</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Queue manager for simulation jobs (for future async implementation)"""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">max_concurrent</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">):</span>
+<div class="viewcode-block" id="SimulationQueue.max_concurrent">
+<a class="viewcode-back" href="../../api/modules/sim_manager/index.html#modules.sim_manager.SimulationQueue.max_concurrent">[docs]</a>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max_concurrent</span> <span class="o">=</span> <span class="n">max_concurrent</span></div>
+
+<div class="viewcode-block" id="SimulationQueue.queue">
+<a class="viewcode-back" href="../../api/modules/sim_manager/index.html#modules.sim_manager.SimulationQueue.queue">[docs]</a>
+        <span class="bp">self</span><span class="o">.</span><span class="n">queue</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">SimulationConfig</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span></div>
+
+<div class="viewcode-block" id="SimulationQueue.running">
+<a class="viewcode-back" href="../../api/modules/sim_manager/index.html#modules.sim_manager.SimulationQueue.running">[docs]</a>
+        <span class="bp">self</span><span class="o">.</span><span class="n">running</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">SimulationConfig</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span></div>
+
+<div class="viewcode-block" id="SimulationQueue.completed">
+<a class="viewcode-back" href="../../api/modules/sim_manager/index.html#modules.sim_manager.SimulationQueue.completed">[docs]</a>
+        <span class="bp">self</span><span class="o">.</span><span class="n">completed</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">SimulationResult</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span></div>
+
+
+<div class="viewcode-block" id="SimulationQueue.add_simulation">
+<a class="viewcode-back" href="../../api/modules/sim_manager/index.html#modules.sim_manager.SimulationQueue.add_simulation">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_simulation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">SimulationConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Add simulation to queue and return job ID"""</span>
+        <span class="n">job_id</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"sim_</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">())</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">queue</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">queue</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">job_id</span></div>
+
+
+<div class="viewcode-block" id="SimulationQueue.get_queue_status">
+<a class="viewcode-back" href="../../api/modules/sim_manager/index.html#modules.sim_manager.SimulationQueue.get_queue_status">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_queue_status</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Get current queue status"""</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">"queued"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">queue</span><span class="p">),</span>
+            <span class="s2">"running"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">running</span><span class="p">),</span>
+            <span class="s2">"completed"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">completed</span><span class="p">),</span>
+            <span class="s2">"max_concurrent"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_concurrent</span>
+        <span class="p">}</span></div>
+</div>
+
+
+
+<span class="c1"># Utility functions for simulation management</span>
+<span class="c1"># =============================================================================</span>
+<span class="c1"># def create_simulation_config_from_ui(model_type: str, protocol_type: str,</span>
+<span class="c1">#                                    ui_params: Dict[str, Any]) -&gt; SimulationConfig:</span>
+<span class="c1">#     """Create SimulationConfig from UI parameters (legacy flat format)"""</span>
+<span class="c1"># </span>
+<span class="c1">#     # Extract protocol parameters from UI-specific parameter names</span>
+<span class="c1">#     </span>
+<span class="c1">#     protocol_params = {}</span>
+<span class="c1">#     if protocol_type == "cccv":</span>
+<span class="c1">#         # Map CCCV UI parameters to simulation parameters</span>
+<span class="c1">#         protocol_params = {</span>
+<span class="c1">#             "i_max": ui_params.get("cccv_charge_current", DEFAULT_PARAMS["i_max"]),</span>
+<span class="c1">#             "v_max": ui_params.get("cccv_max_voltage", DEFAULT_PARAMS["v_max"]),</span>
+<span class="c1">#             "v_min": ui_params.get("cccv_min_voltage", DEFAULT_PARAMS["v_min"]),</span>
+<span class="c1">#             "t_max": DEFAULT_PARAMS["t_max"],  # Use default for max time</span>
+<span class="c1">#             "current_cutoff": ui_params.get("cccv_current_cutoff", 0.05),</span>
+<span class="c1">#             "discharge_current": ui_params.get("cccv_discharge_current", DEFAULT_PARAMS["i_max"]),</span>
+<span class="c1">#             "rest_time": ui_params.get("cccv_rest_time", "0.5, 0.5"),</span>
+<span class="c1">#         }</span>
+<span class="c1">#     elif protocol_type == "pulse":</span>
+<span class="c1">#         # Map Pulse UI parameters to simulation parameters  </span>
+<span class="c1">#         protocol_params = {</span>
+<span class="c1">#             "pulse_freq": ui_params.get("pulse_frequency", DEFAULT_PARAMS["pulse_freq"]),</span>
+<span class="c1">#             "pulse_duty": ui_params.get("pulse_duty_cycle", DEFAULT_PARAMS["pulse_duty"]),</span>
+<span class="c1">#             "pulse_mean_current": ui_params.get("pulse_charge_current", DEFAULT_PARAMS["pulse_mean_current"]),</span>
+<span class="c1">#             "discharge_current": ui_params.get("pulse_discharge_current", DEFAULT_PARAMS["pulse_mean_current"]),</span>
+<span class="c1">#             "v_min": ui_params.get("pulse_min_voltage", DEFAULT_PARAMS["v_min"]),</span>
+<span class="c1">#             "rest_time": ui_params.get("pulse_rest_time", "0.5, 0.5"),</span>
+<span class="c1">#         }</span>
+<span class="c1">#     elif protocol_type == "gitt":</span>
+<span class="c1">#         # Map GITT UI parameters to simulation parameters</span>
+<span class="c1">#         protocol_params = {</span>
+<span class="c1">#             "gitt_step_time": ui_params.get("gitt_step_time", DEFAULT_PARAMS["gitt_step_time"]),</span>
+<span class="c1">#             "gitt_relax_time": ui_params.get("gitt_relax_time", DEFAULT_PARAMS["gitt_relax_time"]),</span>
+<span class="c1">#         }</span>
+<span class="c1"># </span>
+<span class="c1">#     # Extract degradation modes</span>
+<span class="c1">#     degradation_modes = ui_params.get("degradation_modes", [])</span>
+<span class="c1"># </span>
+<span class="c1">#     # Extract material and geometric parameters</span>
+<span class="c1">#     parameters = {k: v for k, v in ui_params.items()</span>
+<span class="c1">#                  if k in DEFAULT_PARAMS and v is not None}</span>
+<span class="c1"># </span>
+<span class="c1">#     return SimulationConfig(</span>
+<span class="c1">#         model_type=model_type,</span>
+<span class="c1">#         #norminal_capacity=norminal_capacity,</span>
+<span class="c1">#         protocol_type=protocol_type,</span>
+<span class="c1">#         parameters=parameters,</span>
+<span class="c1">#         protocol_params=protocol_params,</span>
+<span class="c1">#         degradation_modes=degradation_modes,</span>
+<span class="c1">#         num_cycles=ui_params.get("num_cycles", 1)</span>
+<span class="c1">#     )</span>
+<span class="c1"># =============================================================================</span>
+
+
+<div class="viewcode-block" id="create_simulation_config_from_structured_data">
+<a class="viewcode-back" href="../../api/modules/sim_manager/index.html#modules.sim_manager.create_simulation_config_from_structured_data">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_simulation_config_from_structured_data</span><span class="p">(</span><span class="n">structured_params</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="n">parameter_manager_factory</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SimulationConfig</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Legacy API with a source-capacity lookup for existing Python callers."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">modules.simulations.configuration</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_simulation_config_from_structured_data</span> <span class="k">as</span> <span class="n">assemble</span>
+    <span class="k">return</span> <span class="n">assemble</span><span class="p">(</span><span class="n">structured_params</span><span class="p">,</span> <span class="n">parameter_manager_factory</span><span class="o">=</span><span class="n">parameter_manager_factory</span> <span class="ow">or</span> <span class="n">PyBaMMParametersManager</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="estimate_simulation_time">
+<a class="viewcode-back" href="../../api/modules/sim_manager/index.html#modules.sim_manager.estimate_simulation_time">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">estimate_simulation_time</span><span class="p">(</span><span class="n">config</span><span class="p">:</span> <span class="n">SimulationConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Estimate simulation time in seconds"""</span>
+
+    <span class="c1"># Base time estimates for different models (seconds per cycle)</span>
+    <span class="n">base_times</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"SPM"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span>
+        <span class="s2">"SPMe"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span>
+        <span class="s2">"DFN"</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">,</span>
+        <span class="s2">"ECM"</span><span class="p">:</span> <span class="mf">0.01</span>
+    <span class="p">}</span>
+
+    <span class="n">base_time</span> <span class="o">=</span> <span class="n">base_times</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">model_type</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">)</span>
+
+    <span class="c1"># Adjust for number of cycles</span>
+    <span class="n">cycle_factor</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">num_cycles</span>
+
+    <span class="c1"># Adjust for degradation modes (each adds complexity)</span>
+    <span class="n">degradation_factor</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">degradation_modes</span><span class="p">)</span>
+
+    <span class="c1"># Adjust for protocol complexity</span>
+    <span class="n">protocol_factor</span> <span class="o">=</span> <span class="mf">1.0</span>
+    <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">protocol_type</span> <span class="o">==</span> <span class="s2">"pulse"</span><span class="p">:</span>
+        <span class="n">freq</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">protocol_params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"pulse_freq"</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">)</span>
+        <span class="n">protocol_factor</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">+</span> <span class="n">freq</span> <span class="o">*</span> <span class="mf">0.1</span>  <span class="c1"># Higher frequency = more time steps</span>
+    <span class="k">elif</span> <span class="n">config</span><span class="o">.</span><span class="n">protocol_type</span> <span class="o">==</span> <span class="s2">"gitt"</span><span class="p">:</span>
+        <span class="n">protocol_factor</span> <span class="o">=</span> <span class="mf">2.0</span>  <span class="c1"># GITT requires many small steps</span>
+
+    <span class="n">estimated_time</span> <span class="o">=</span> <span class="n">base_time</span> <span class="o">*</span> <span class="n">cycle_factor</span> <span class="o">*</span> <span class="n">degradation_factor</span> <span class="o">*</span> <span class="n">protocol_factor</span>
+
+    <span class="c1"># Cap at reasonable maximum</span>
+    <span class="k">return</span> <span class="nb">min</span><span class="p">(</span><span class="n">estimated_time</span><span class="p">,</span> <span class="n">SIMULATION_LIMITS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"max_simulation_time"</span><span class="p">,</span> <span class="mi">600</span><span class="p">))</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, OpenBSA Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

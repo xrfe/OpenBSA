@@ -1,0 +1,24 @@
+modules.results.pack_export
+===========================
+
+.. py:module:: modules.results.pack_export
+
+.. autoapi-nested-parse::
+
+   Full-resolution pack CSV archive through the existing export control.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.results.pack_export.export_pack_results
+
+
+Module Contents
+---------------
+
+.. py:function:: export_pack_results(data, selected_vars)
+

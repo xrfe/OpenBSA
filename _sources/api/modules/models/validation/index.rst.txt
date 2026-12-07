@@ -1,0 +1,382 @@
+modules.models.validation
+=========================
+
+.. py:module:: modules.models.validation
+
+.. autoapi-nested-parse::
+
+   Model Validation & Benchmarking for Battery Models
+   Advanced validation algorithms for comparing model predictions with experimental data
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.models.validation.ValidationMetric
+   modules.models.validation.ValidationTest
+   modules.models.validation.ExperimentalData
+   modules.models.validation.ModelPrediction
+   modules.models.validation.ValidationResult
+   modules.models.validation.ModelValidator
+
+
+Module Contents
+---------------
+
+.. py:class:: ValidationMetric(*args, **kwds)
+
+   Bases: :py:obj:`enum.Enum`
+
+
+   Available validation metrics
+
+
+   .. py:attribute:: RMSE
+      :value: 'rmse'
+
+
+
+   .. py:attribute:: MAE
+      :value: 'mae'
+
+
+
+   .. py:attribute:: MAPE
+      :value: 'mape'
+
+
+
+   .. py:attribute:: R_SQUARED
+      :value: 'r_squared'
+
+
+
+   .. py:attribute:: CORRELATION
+      :value: 'correlation'
+
+
+
+   .. py:attribute:: MAX_ERROR
+      :value: 'max_error'
+
+
+
+.. py:class:: ValidationTest(*args, **kwds)
+
+   Bases: :py:obj:`enum.Enum`
+
+
+   Types of validation tests
+
+
+   .. py:attribute:: VOLTAGE_PROFILE
+      :value: 'voltage_profile'
+
+
+
+   .. py:attribute:: CAPACITY_FADE
+      :value: 'capacity_fade'
+
+
+
+   .. py:attribute:: DISCHARGE_CURVES
+      :value: 'discharge_curves'
+
+
+
+   .. py:attribute:: IMPEDANCE_SPECTRUM
+      :value: 'impedance_spectrum'
+
+
+
+   .. py:attribute:: THERMAL_RESPONSE
+      :value: 'thermal_response'
+
+
+
+   .. py:attribute:: CYCLE_LIFE
+      :value: 'cycle_life'
+
+
+
+.. py:class:: ExperimentalData
+
+   Structure for experimental data
+
+
+   .. py:attribute:: test_type
+      :type:  ValidationTest
+
+
+   .. py:attribute:: time
+      :type:  numpy.ndarray
+
+
+   .. py:attribute:: voltage
+      :type:  Optional[numpy.ndarray]
+      :value: None
+
+
+
+   .. py:attribute:: current
+      :type:  Optional[numpy.ndarray]
+      :value: None
+
+
+
+   .. py:attribute:: capacity
+      :type:  Optional[numpy.ndarray]
+      :value: None
+
+
+
+   .. py:attribute:: temperature
+      :type:  Optional[numpy.ndarray]
+      :value: None
+
+
+
+   .. py:attribute:: impedance_real
+      :type:  Optional[numpy.ndarray]
+      :value: None
+
+
+
+   .. py:attribute:: impedance_imag
+      :type:  Optional[numpy.ndarray]
+      :value: None
+
+
+
+   .. py:attribute:: frequency
+      :type:  Optional[numpy.ndarray]
+      :value: None
+
+
+
+   .. py:attribute:: cycle_number
+      :type:  Optional[numpy.ndarray]
+      :value: None
+
+
+
+   .. py:attribute:: metadata
+      :type:  Dict[str, Any]
+      :value: None
+
+
+
+   .. py:method:: __post_init__()
+
+
+.. py:class:: ModelPrediction
+
+   Structure for model predictions
+
+
+   .. py:attribute:: test_type
+      :type:  ValidationTest
+
+
+   .. py:attribute:: time
+      :type:  numpy.ndarray
+
+
+   .. py:attribute:: voltage
+      :type:  Optional[numpy.ndarray]
+      :value: None
+
+
+
+   .. py:attribute:: current
+      :type:  Optional[numpy.ndarray]
+      :value: None
+
+
+
+   .. py:attribute:: capacity
+      :type:  Optional[numpy.ndarray]
+      :value: None
+
+
+
+   .. py:attribute:: temperature
+      :type:  Optional[numpy.ndarray]
+      :value: None
+
+
+
+   .. py:attribute:: impedance_real
+      :type:  Optional[numpy.ndarray]
+      :value: None
+
+
+
+   .. py:attribute:: impedance_imag
+      :type:  Optional[numpy.ndarray]
+      :value: None
+
+
+
+   .. py:attribute:: frequency
+      :type:  Optional[numpy.ndarray]
+      :value: None
+
+
+
+   .. py:attribute:: cycle_number
+      :type:  Optional[numpy.ndarray]
+      :value: None
+
+
+
+   .. py:attribute:: model_type
+      :type:  str
+      :value: 'Unknown'
+
+
+
+.. py:class:: ValidationResult
+
+   Results from model validation
+
+
+   .. py:attribute:: test_type
+      :type:  ValidationTest
+
+
+   .. py:attribute:: model_type
+      :type:  str
+
+
+   .. py:attribute:: metrics
+      :type:  Dict[ValidationMetric, float]
+
+
+   .. py:attribute:: statistical_tests
+      :type:  Dict[str, Any]
+
+
+   .. py:attribute:: error_analysis
+      :type:  Dict[str, Any]
+
+
+   .. py:attribute:: recommendations
+      :type:  List[str]
+
+
+   .. py:attribute:: goodness_of_fit
+      :type:  float
+
+
+   .. py:attribute:: validation_score
+      :type:  float
+
+
+   .. py:attribute:: plots_data
+      :type:  Dict[str, Any]
+
+
+.. py:class:: ModelValidator
+
+   Advanced model validation and benchmarking system
+
+   Initialize the model validator
+
+
+   .. py:attribute:: error_thresholds
+
+
+   .. py:method:: validate_model(experimental_data: ExperimentalData, model_prediction: ModelPrediction) -> ValidationResult
+
+      Comprehensive model validation against experimental data
+
+
+
+   .. py:method:: benchmark_models(experimental_data: ExperimentalData, model_predictions: List[ModelPrediction]) -> Dict[str, ValidationResult]
+
+      Benchmark multiple models against experimental data
+
+
+
+   .. py:method:: _align_data(exp_data: ExperimentalData, pred_data: ModelPrediction) -> Tuple[Dict[str, numpy.ndarray], Dict[str, numpy.ndarray]]
+
+      Align experimental and prediction data to common time grid
+
+
+
+   .. py:method:: _calculate_validation_metrics(exp_data: Dict[str, numpy.ndarray], pred_data: Dict[str, numpy.ndarray], test_type: ValidationTest) -> Dict[ValidationMetric, float]
+
+      Calculate comprehensive validation metrics
+
+
+
+   .. py:method:: _perform_statistical_tests(exp_data: Dict[str, numpy.ndarray], pred_data: Dict[str, numpy.ndarray]) -> Dict[str, Any]
+
+      Perform statistical significance tests
+
+
+
+   .. py:method:: _analyze_errors(exp_data: Dict[str, numpy.ndarray], pred_data: Dict[str, numpy.ndarray], test_type: ValidationTest) -> Dict[str, Any]
+
+      Analyze error patterns and characteristics
+
+
+
+   .. py:method:: _generate_recommendations(metrics: Dict[ValidationMetric, float], error_analysis: Dict[str, Any], test_type: ValidationTest) -> List[str]
+
+      Generate recommendations based on validation results
+
+
+
+   .. py:method:: _calculate_goodness_of_fit(metrics: Dict[ValidationMetric, float], test_type: ValidationTest) -> float
+
+      Calculate overall goodness of fit score (0-100)
+
+
+
+   .. py:method:: _calculate_validation_score(metrics: Dict[ValidationMetric, float], statistical_tests: Dict[str, Any], test_type: ValidationTest) -> float
+
+      Calculate comprehensive validation score (0-100)
+
+
+
+   .. py:method:: _prepare_plots_data(exp_data: Dict[str, numpy.ndarray], pred_data: Dict[str, numpy.ndarray], error_analysis: Dict[str, Any], test_type: ValidationTest) -> Dict[str, Any]
+
+      Prepare data for validation plots
+
+
+
+   .. py:method:: _create_error_result(model_type: str, test_type: ValidationTest, error_message: str) -> ValidationResult
+
+      Create error result for failed validation
+
+
+
+   .. py:method:: export_validation_report(result: ValidationResult, format: str = 'json') -> str
+
+      Export comprehensive validation report
+
+
+
+   .. py:method:: _get_performance_rating(score: float) -> str
+
+      Get performance rating based on validation score
+
+
+
+   .. py:method:: _extract_strengths(recommendations: List[str]) -> List[str]
+
+      Extract strengths from recommendations
+
+
+
+   .. py:method:: _extract_improvements(recommendations: List[str]) -> List[str]
+
+      Extract improvement areas from recommendations
+
+
+

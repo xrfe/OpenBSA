@@ -1,0 +1,33 @@
+modules.simulations.coin_geometry
+=================================
+
+.. py:module:: modules.simulations.coin_geometry
+
+.. autoapi-nested-parse::
+
+   OpenBSA coin geometry means one planar working electrode versus lithium.
+
+   Disc dimensions determine projected reaction area; casing dimensions determine
+   the external thermal envelope. A casing volume is not a wound electrode area.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.simulations.coin_geometry.normalize_parameters
+   modules.simulations.coin_geometry.configure
+   modules.simulations.coin_geometry.validate_stack
+
+
+Module Contents
+---------------
+
+.. py:function:: normalize_parameters(parameters)
+
+.. py:function:: configure(params, user, audit)
+
+.. py:function:: validate_stack(params, user, audit)
+

@@ -1,0 +1,129 @@
+modules.ai_chat.providers
+=========================
+
+.. py:module:: modules.ai_chat.providers
+
+.. autoapi-nested-parse::
+
+   Small HTTP adapters with native provider tool-call round trips.
+
+   The common conversation is converted at the transport boundary. Gemini's raw
+   model content is preserved so thought signatures survive a tool round trip.
+
+
+
+Exceptions
+----------
+
+.. autoapisummary::
+
+   modules.ai_chat.providers.ProviderError
+   modules.ai_chat.providers.ProviderContextLimit
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.ai_chat.providers.Reply
+   modules.ai_chat.providers.ProviderClient
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.ai_chat.providers._llama_context_limit
+   modules.ai_chat.providers._arguments
+   modules.ai_chat.providers._openai_messages
+   modules.ai_chat.providers._claude_messages
+   modules.ai_chat.providers._gemini_messages
+
+
+Module Contents
+---------------
+
+.. py:exception:: ProviderError
+
+   Bases: :py:obj:`RuntimeError`
+
+
+   Unspecified run-time error.
+
+   Initialize self.  See help(type(self)) for accurate signature.
+
+
+.. py:exception:: ProviderContextLimit
+
+   Bases: :py:obj:`ProviderError`
+
+
+   The server rejected a completion because its prompt exceeded context.
+
+   Initialize self.  See help(type(self)) for accurate signature.
+
+
+.. py:function:: _llama_context_limit(data)
+
+.. py:class:: Reply
+
+   .. py:attribute:: text
+      :type:  str
+      :value: ''
+
+
+
+   .. py:attribute:: calls
+      :type:  list
+      :value: []
+
+
+
+   .. py:attribute:: raw
+      :type:  dict
+
+
+.. py:function:: _arguments(value)
+
+.. py:function:: _openai_messages(messages)
+
+.. py:function:: _claude_messages(messages)
+
+.. py:function:: _gemini_messages(messages)
+
+.. py:class:: ProviderClient(settings, session, http=None)
+
+   .. py:attribute:: settings
+
+
+   .. py:attribute:: session
+
+
+   .. py:attribute:: http
+
+
+   .. py:attribute:: response
+      :value: None
+
+
+
+   .. py:method:: close()
+
+
+   .. py:method:: _headers()
+
+
+   .. py:method:: _request(method, url, **kwargs)
+
+
+   .. py:method:: models()
+
+
+   .. py:method:: complete(messages, tools, on_text=lambda text: None, cancel=None)
+
+
+   .. py:method:: _openai_stream(payload, on_text, cancel)
+
+

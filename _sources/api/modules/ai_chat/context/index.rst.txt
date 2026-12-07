@@ -1,0 +1,39 @@
+modules.ai_chat.context
+=======================
+
+.. py:module:: modules.ai_chat.context
+
+.. autoapi-nested-parse::
+
+   Capture the real UI through the same collector/configuration builder as Run.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.ai_chat.context.EXTRA_FIELDS
+   modules.ai_chat.context.SNAPSHOT_FIELDS
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.ai_chat.context.capture
+
+
+Module Contents
+---------------
+
+.. py:data:: EXTRA_FIELDS
+   :value: ('cell_d', 'cell_h', 'pris_L', 'pris_W', 'pris_T', 'pouch_L', 'pouch_W', 'pouch_T',...
+
+
+.. py:data:: SNAPSHOT_FIELDS
+
+.. py:function:: capture(values, model, geometry, protocol, contents=None, filename=None, *, rendered_defaults=None, imported=None)
+

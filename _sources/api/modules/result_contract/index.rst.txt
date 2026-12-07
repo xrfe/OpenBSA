@@ -1,0 +1,11 @@
+modules.result_contract
+=======================
+
+.. py:module:: modules.result_contract
+
+.. autoapi-nested-parse::
+
+   Compatibility facade; measured result behavior is owned by results.contract.
+
+
+

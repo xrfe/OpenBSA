@@ -1,0 +1,35 @@
+modules.callbacks
+=================
+
+.. py:module:: modules.callbacks
+
+.. autoapi-nested-parse::
+
+   Callbacks module for OpenBSA App
+   Imports all callback modules for easy registration
+
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /api/modules/callbacks/ai_callbacks/index
+   /api/modules/callbacks/ai_settings_callbacks/index
+   /api/modules/callbacks/cache_callbacks/index
+   /api/modules/callbacks/dashboards_callbacks/index
+   /api/modules/callbacks/geometry_callbacks/index
+   /api/modules/callbacks/input_state_callbacks/index
+   /api/modules/callbacks/log_callbacks/index
+   /api/modules/callbacks/model_callbacks/index
+   /api/modules/callbacks/pack_callbacks/index
+   /api/modules/callbacks/parameters_callbacks/index
+   /api/modules/callbacks/plots_callbacks/index
+   /api/modules/callbacks/progress_callbacks/index
+   /api/modules/callbacks/protocols_callbacks/index
+   /api/modules/callbacks/results_callbacks/index
+   /api/modules/callbacks/run_callbacks/index
+
+

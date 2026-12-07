@@ -1,0 +1,40 @@
+modules.callbacks.results_callbacks
+===================================
+
+.. py:module:: modules.callbacks.results_callbacks
+
+.. autoapi-nested-parse::
+
+   Results callbacks for OpenBSA App
+   Handles results selection, plotting, and export functionality
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.callbacks.results_callbacks.get_solution_options
+   modules.callbacks.results_callbacks.extract_solution_data_direct
+   modules.callbacks.results_callbacks.register_callbacks
+
+
+Module Contents
+---------------
+
+.. py:function:: get_solution_options()
+
+   Helper function to get solution options for dropdown
+
+
+.. py:function:: extract_solution_data_direct(solution, config, *, provenance=None)
+
+   Use the same extraction contract for live and historical solutions.
+
+
+.. py:function:: register_callbacks(app)
+
+   Register all results-related callbacks
+
+

@@ -1,0 +1,51 @@
+modules.simulations.pack_interconnect
+=====================================
+
+.. py:module:: modules.simulations.pack_interconnect
+
+.. autoapi-nested-parse::
+
+   Allocate physical resistor losses to the lumped cell heat balances.
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.simulations.pack_interconnect.InterconnectHeating
+
+
+Module Contents
+---------------
+
+.. py:class:: InterconnectHeating
+
+   .. py:attribute:: version
+      :type:  int
+
+
+   .. py:attribute:: connection_fraction
+      :type:  float
+
+
+   .. py:attribute:: busbar_fraction
+      :type:  float
+
+
+   .. py:attribute:: terminal_fraction
+      :type:  float
+
+
+   .. py:method:: from_parameters(parameters)
+      :classmethod:
+
+
+
+   .. py:method:: distribution(sources, connections, internal, external)
+
+      Return a matrix mapping physical resistor power to cell heat.
+
+
+

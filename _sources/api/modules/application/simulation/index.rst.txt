@@ -1,0 +1,58 @@
+modules.application.simulation
+==============================
+
+.. py:module:: modules.application.simulation
+
+.. autoapi-nested-parse::
+
+   Shared simulation use cases for UI, AI and workers; no framework imports.
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.application.simulation.SimulationService
+
+
+Module Contents
+---------------
+
+.. py:class:: SimulationService(*, validate: collections.abc.Callable, preflight: collections.abc.Callable, jobs: modules.core.ports.JobQueue | None = None, runner: modules.core.ports.SimulationRunner | None = None)
+
+   .. py:attribute:: _validate
+
+
+   .. py:attribute:: _preflight
+
+
+   .. py:attribute:: _jobs
+      :value: None
+
+
+
+   .. py:attribute:: _runner
+      :value: None
+
+
+
+   .. py:method:: validate(config: modules.core.ports.SimulationRequest, *, physical=False)
+
+
+   .. py:method:: prepare(config: modules.core.ports.SimulationRequest)
+
+
+   .. py:method:: submit(config: modules.core.ports.SimulationRequest, session: str, inputs_path=None)
+
+
+   .. py:method:: enqueue_validated(config: modules.core.ports.SimulationRequest, session: str, inputs_path=None)
+
+      Internal continuation after preflight; never exposed as an AI tool.
+
+
+
+   .. py:method:: run(config: modules.core.ports.SimulationRequest, inputs_path=None)
+
+

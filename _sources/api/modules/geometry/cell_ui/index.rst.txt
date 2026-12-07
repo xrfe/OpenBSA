@@ -1,0 +1,88 @@
+modules.geometry.cell_ui
+========================
+
+.. py:module:: modules.geometry.cell_ui
+
+.. autoapi-nested-parse::
+
+   Geometry module for OpenBSA App
+   UI components and helper functions for cell geometry configuration
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.geometry.cell_ui.create_geometry_section
+   modules.geometry.cell_ui.create_geometry_button_group
+   modules.geometry.cell_ui.create_geometry_inputs_container
+   modules.geometry.cell_ui.create_cylindrical_inputs
+   modules.geometry.cell_ui.create_prismatic_inputs
+   modules.geometry.cell_ui.create_pouch_inputs
+   modules.geometry.cell_ui.create_pack_checkbox_and_inputs
+   modules.geometry.cell_ui.create_coin_inputs
+   modules.geometry.cell_ui.geometry_inputs
+   modules.geometry.cell_ui.validate_geometry_params
+   modules.geometry.cell_ui.get_cell_type_description
+
+
+Module Contents
+---------------
+
+.. py:function:: create_geometry_section()
+
+   Create the main geometry configuration section
+
+
+.. py:function:: create_geometry_button_group()
+
+   Create the geometry type selection button group
+
+
+.. py:function:: create_geometry_inputs_container()
+
+   Create container for geometry input sections
+
+
+.. py:function:: create_cylindrical_inputs(**kwargs)
+
+   Create input fields for cylindrical cell geometry
+
+
+.. py:function:: create_prismatic_inputs(**kwargs)
+
+   Create input fields for prismatic cell geometry
+
+
+.. py:function:: create_pouch_inputs(**kwargs)
+
+   Create input fields for pouch cell geometry
+
+
+.. py:function:: create_pack_checkbox_and_inputs()
+
+   Create pack checkbox and collapsible inputs directly in geometry section
+
+
+.. py:function:: create_coin_inputs(**kwargs)
+
+   Create input fields for coin cell geometry
+
+
+.. py:function:: geometry_inputs(tab, **kwargs)
+
+   Legacy function for backwards compatibility
+
+
+.. py:function:: validate_geometry_params(geometry_type, **params)
+
+   Enhanced geometry parameter validation
+
+
+.. py:function:: get_cell_type_description(geometry_type, **params)
+
+   Get descriptive name for cell configuration
+
+

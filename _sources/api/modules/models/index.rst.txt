@@ -1,0 +1,25 @@
+modules.models
+==============
+
+.. py:module:: modules.models
+
+.. autoapi-nested-parse::
+
+   Compatibility exports loaded on demand; domain imports stay lightweight.
+
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /api/modules/models/comparison/index
+   /api/modules/models/features/index
+   /api/modules/models/modals/index
+   /api/modules/models/model_ui/index
+   /api/modules/models/sensitivity/index
+   /api/modules/models/validation/index
+
+

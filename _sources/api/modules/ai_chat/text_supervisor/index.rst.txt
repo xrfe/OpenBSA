@@ -1,0 +1,73 @@
+modules.ai_chat.text_supervisor
+===============================
+
+.. py:module:: modules.ai_chat.text_supervisor
+
+.. autoapi-nested-parse::
+
+   AI Chat Input/Output filtering for OpenBSA App
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.ai_chat.text_supervisor.TextSupervisor
+
+
+Module Contents
+---------------
+
+.. py:class:: TextSupervisor(allowed_topics=None, blocked_keywords=None, enforce_domain=True)
+
+   
+   Text Supervisor for both input and output filtering.
+   Ensures prompts and responses stay within the scientific domain
+   (battery, electrochemistry, physics, chemistry).
+
+
+   .. py:attribute:: allowed_topics
+      :value: ['battery', 'batteries', 'cell', 'cells', 'electrochemical', 'electrode', 'electrolyte',...
+
+
+
+   .. py:attribute:: blocked_keywords
+      :value: ['politics', 'political', 'government', 'election', 'vote', 'president', 'military', 'weapon',...
+
+
+
+   .. py:attribute:: enforce_domain
+      :value: True
+
+
+
+   .. py:method:: check_topic_relevance(user_msg)
+
+      Check if user input is allowed and relevant.
+      Returns (is_relevant: bool, message: str).
+
+
+
+   .. py:method:: is_on_topic(text)
+
+      Check if the response contains allowed scientific topics.
+
+
+
+   .. py:method:: contains_blocked(text)
+
+      Check if response contains blocked terms.
+
+
+
+   .. py:method:: supervise_output(raw_response, fallback='⚠️ This response is outside the allowed domain. Please ask me about batteries, electrochemistry, physics, or chemistry.')
+
+      Post-process AI response:
+      - Block unsafe content
+      - Enforce domain relevance
+      - Clean formatting
+
+
+

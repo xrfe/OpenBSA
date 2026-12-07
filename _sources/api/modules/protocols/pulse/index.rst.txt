@@ -1,0 +1,40 @@
+modules.protocols.pulse
+=======================
+
+.. py:module:: modules.protocols.pulse
+
+.. autoapi-nested-parse::
+
+   OpenBSA
+   Pulse Protocol Implementation
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.protocols.pulse.create_pulse_inputs
+   modules.protocols.pulse.create_pulse_phase_inputs
+   modules.protocols.pulse.create_pulse_phase_inputs_with_values
+
+
+Module Contents
+---------------
+
+.. py:function:: create_pulse_inputs(**kwargs)
+
+   Create pulse protocol inputs with phase organization
+
+
+.. py:function:: create_pulse_phase_inputs(selected_phases)
+
+   Create pulse phase input fields - always create all inputs but hide unselected ones
+
+
+.. py:function:: create_pulse_phase_inputs_with_values(selected_phases, **current_values)
+
+   Create pulse phase input fields with preserved current values
+
+

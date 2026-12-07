@@ -1,0 +1,130 @@
+modules.results.results_ui
+==========================
+
+.. py:module:: modules.results.results_ui
+
+.. autoapi-nested-parse::
+
+   Results module for OpenBSA App
+   Results selection, configuration, and export functionality
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.results.results_ui.create_results_section
+   modules.results.results_ui.create_results_accordion
+   modules.results.results_ui.create_electrochemical_results
+   modules.results.results_ui.create_thermal_results
+   modules.results.results_ui.create_degradation_results
+   modules.results.results_ui.create_diagnostics_modal
+   modules.results.results_ui.create_results_buttons
+   modules.results.results_ui.create_history_solutions_list
+   modules.results.results_ui.get_selected_variables
+   modules.results.results_ui.validate_results_selection
+   modules.results.results_ui.format_results_for_export
+   modules.results.results_ui.create_results_summary
+   modules.results.results_ui.export_results_to_csv
+   modules.results.results_ui.export_individual_variable_files
+   modules.results.results_ui.export_multiple_solutions_to_zip
+   modules.results.results_ui.get_result_variable_info
+   modules.results.results_ui.create_results_status_message
+   modules.results.results_ui.create_results_section_legacy
+
+
+Module Contents
+---------------
+
+.. py:function:: create_results_section()
+
+   Create results configuration section
+
+
+.. py:function:: create_results_accordion(geometry_type='cyl', preserved_selections=None)
+
+   Create results selection accordion
+
+
+.. py:function:: create_electrochemical_results(preserved_values=None)
+
+   Create electrochemical results selection
+
+
+.. py:function:: create_thermal_results(preserved_values=None)
+
+   Create thermal results selection
+
+
+.. py:function:: create_degradation_results(preserved_values=None)
+
+   Create degradation results selection
+
+
+.. py:function:: create_diagnostics_modal()
+
+   Create the modal popup for diagnostic variable selection
+
+
+.. py:function:: create_results_buttons()
+
+   Create results action buttons with separate status areas
+
+
+.. py:function:: create_history_solutions_list(solutions=None, selected_solution_ids=None)
+
+   Create compact history solutions list with checkboxes
+
+
+.. py:function:: get_selected_variables(elec_results=None, thermal_results=None, deg_results=None, diag_results=None)
+
+   Get all selected result variables as a single list
+
+
+.. py:function:: validate_results_selection(selected_vars: List[str]) -> Dict[str, Any]
+
+   Validate results selection and return validation info
+
+
+.. py:function:: format_results_for_export(sim_data: Dict[str, Any], selected_vars: List[str]) -> Dict[str, pandas.DataFrame]
+
+   Format simulation results for export based on selected variables - supports multiple solutions
+
+
+.. py:function:: create_results_summary(sim_data: Dict[str, Any], selected_vars: List[str]) -> Dict[str, Any]
+
+   Create summary statistics for selected results - supports multiple solutions
+
+
+.. py:function:: export_results_to_csv(sim_data: Dict[str, Any], selected_vars: List[str], filename: str = 'simulation_results.csv') -> Dict[str, str]
+
+   Export selected results to CSV format - supports multiple solutions and variables
+
+
+.. py:function:: export_individual_variable_files(sim_data: Dict[str, Any], selected_vars: List[str]) -> Dict[str, str]
+
+   Export individual CSV files for each variable with proper naming: solution_[1]_variableName.csv
+
+
+.. py:function:: export_multiple_solutions_to_zip(dataframes_dict: Dict[str, Any], selected_vars: List[str]) -> Dict[str, str]
+
+   Export multiple solutions as separate CSV files in a ZIP archive
+
+
+.. py:function:: get_result_variable_info(variable: str) -> Dict[str, str]
+
+   Get information about a result variable (units, description, etc.)
+
+
+.. py:function:: create_results_status_message(validation: Dict[str, Any], has_data: bool = True) -> dash.html.Div
+
+   Create status message for results section
+
+
+.. py:function:: create_results_section_legacy()
+
+   Legacy function - use create_results_section instead
+
+

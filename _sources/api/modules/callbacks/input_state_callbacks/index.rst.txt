@@ -1,0 +1,28 @@
+modules.callbacks.input_state_callbacks
+=======================================
+
+.. py:module:: modules.callbacks.input_state_callbacks
+
+.. autoapi-nested-parse::
+
+   Input state management callbacks for OpenBSA App
+   Handles closing accordions during simulation runs to prevent input changes
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.callbacks.input_state_callbacks.register_callbacks
+
+
+Module Contents
+---------------
+
+.. py:function:: register_callbacks(app)
+
+   Register callbacks to manage accordion state during simulation
+
+

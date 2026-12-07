@@ -1,0 +1,64 @@
+modules.simulations.cccv_transition
+===================================
+
+.. py:module:: modules.simulations.cccv_transition
+
+.. autoapi-nested-parse::
+
+   Require the CC voltage event before enabling the paired CV step.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.simulations.cccv_transition.CV_PERMISSION
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.simulations.cccv_transition.CCCVTransition
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.simulations.cccv_transition.paired_cv
+   modules.simulations.cccv_transition.cv_permission_event
+
+
+Module Contents
+---------------
+
+.. py:data:: CV_PERMISSION
+   :value: 'OpenBSA CCCV transition permitted'
+
+
+.. py:function:: paired_cv(steps, index)
+
+.. py:function:: cv_permission_event(variables)
+
+.. py:class:: CCCVTransition(protocol)
+
+   Drive a PyBaMM step termination from the preceding step's actual outcome.
+
+
+   .. py:attribute:: steps
+
+
+   .. py:attribute:: enabled
+
+
+   .. py:attribute:: inputs
+
+
+   .. py:method:: before_step(logs)
+
+

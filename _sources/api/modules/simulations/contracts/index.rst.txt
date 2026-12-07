@@ -1,0 +1,123 @@
+modules.simulations.contracts
+=============================
+
+.. py:module:: modules.simulations.contracts
+
+.. autoapi-nested-parse::
+
+   Domain contracts/behavior, separate from presentation adapters.
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.simulations.contracts.SimulationConfig
+   modules.simulations.contracts.SimulationResult
+
+
+Module Contents
+---------------
+
+.. py:class:: SimulationConfig
+
+   Configuration for a simulation run
+
+
+   .. py:attribute:: model_type
+      :type:  str
+      :value: 'DFN'
+
+
+
+   .. py:attribute:: norminal_capacity
+      :type:  Optional[float]
+      :value: 1
+
+
+
+   .. py:attribute:: protocol_type
+      :type:  str
+      :value: 'cccv'
+
+
+
+   .. py:attribute:: parameters
+      :type:  Dict[str, Any]
+      :value: None
+
+
+
+   .. py:attribute:: protocol_params
+      :type:  Dict[str, Any]
+      :value: None
+
+
+
+   .. py:attribute:: degradation_modes
+      :type:  List[str]
+      :value: None
+
+
+
+   .. py:attribute:: num_cycles
+      :type:  int
+      :value: 1
+
+
+
+   .. py:attribute:: schema_version
+      :type:  int
+      :value: 1
+
+
+
+   .. py:attribute:: mesh_points
+      :type:  Dict[str, int]
+      :value: None
+
+
+
+   .. py:method:: __post_init__()
+
+
+   .. py:property:: profile_id
+
+
+.. py:class:: SimulationResult
+
+   Result of a simulation run
+
+
+   .. py:attribute:: config
+      :type:  SimulationConfig
+
+
+   .. py:attribute:: data
+      :type:  Dict[str, List[float]]
+
+
+   .. py:attribute:: metadata
+      :type:  Dict[str, Any]
+
+
+   .. py:attribute:: timestamp
+      :type:  datetime.datetime
+
+
+   .. py:attribute:: duration
+      :type:  float
+
+
+   .. py:attribute:: success
+      :type:  bool
+
+
+   .. py:attribute:: error_message
+      :type:  Optional[str]
+      :value: None
+
+
+

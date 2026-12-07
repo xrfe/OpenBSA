@@ -1,0 +1,29 @@
+modules.ai_chat.feature_access
+==============================
+
+.. py:module:: modules.ai_chat.feature_access
+
+.. autoapi-nested-parse::
+
+   Explicit AI write permission projection, independent of save/capture fields.
+
+   Registering or persisting a new backend control never grants AI permission to
+   change it. Changes to this allowlist require a tool-contract test and review.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.ai_chat.feature_access.AI_PARAMETER_FIELDS
+
+
+Module Contents
+---------------
+
+.. py:data:: AI_PARAMETER_FIELDS
+   :value: ('an_thk', 'an_part', 'an_si_part', 'an_si_frac', 'an_amvf', 'an_por', 'an_bvf', 'an_sigma',...
+
+

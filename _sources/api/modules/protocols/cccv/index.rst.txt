@@ -1,0 +1,40 @@
+modules.protocols.cccv
+======================
+
+.. py:module:: modules.protocols.cccv
+
+.. autoapi-nested-parse::
+
+   OpenBSA
+   CCCV (Constant Current Constant Voltage) Protocol Implementation
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.protocols.cccv.create_cccv_inputs
+   modules.protocols.cccv.create_cccv_phase_inputs
+   modules.protocols.cccv.create_cccv_phase_inputs_with_values
+
+
+Module Contents
+---------------
+
+.. py:function:: create_cccv_inputs(**kwargs)
+
+   Create CCCV (Constant Current Constant Voltage) protocol inputs with phase organization
+
+
+.. py:function:: create_cccv_phase_inputs(selected_phases)
+
+   Create CCCV phase input fields - always create all inputs but hide unselected ones
+
+
+.. py:function:: create_cccv_phase_inputs_with_values(selected_phases, **current_values)
+
+   Create CCCV phase input fields with preserved current values
+
+

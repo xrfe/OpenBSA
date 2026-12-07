@@ -1,0 +1,199 @@
+modules.core.features
+=====================
+
+.. py:module:: modules.core.features
+
+.. autoapi-nested-parse::
+
+   Immutable feature descriptions; implementations remain in their own modules.
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.core.features.ControlSpec
+   modules.core.features.ParameterBinding
+   modules.core.features.ModelSpec
+   modules.core.features.DegradationSpec
+   modules.core.features.ResultSpec
+   modules.core.features.FeatureRegistry
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.core.features.compose_options
+
+
+Module Contents
+---------------
+
+.. py:class:: ControlSpec
+
+   .. py:attribute:: key
+      :type:  str
+
+
+   .. py:attribute:: owner
+      :type:  str
+
+
+   .. py:attribute:: unit
+      :type:  str | None
+      :value: None
+
+
+
+   .. py:attribute:: property
+      :type:  str
+      :value: 'value'
+
+
+
+   .. py:attribute:: default
+      :type:  Any
+      :value: None
+
+
+
+.. py:class:: ParameterBinding
+
+   .. py:attribute:: key
+      :type:  str
+
+
+   .. py:attribute:: parameter
+      :type:  str
+
+
+   .. py:attribute:: scale
+      :type:  float
+
+
+.. py:class:: ModelSpec
+
+   .. py:attribute:: key
+      :type:  str
+
+
+   .. py:attribute:: factory_method
+      :type:  str
+
+
+   .. py:attribute:: thermal
+      :type:  bool
+
+
+   .. py:attribute:: degradation
+      :type:  bool
+
+
+   .. py:attribute:: mechanics
+      :type:  bool
+
+
+   .. py:attribute:: electrolyte
+      :type:  bool
+
+
+   .. py:attribute:: cost
+      :type:  str
+
+
+.. py:class:: DegradationSpec
+
+   .. py:attribute:: key
+      :type:  str
+
+
+   .. py:attribute:: label
+      :type:  str
+
+
+   .. py:attribute:: bindings
+      :type:  tuple[tuple[str, str], ...]
+
+
+   .. py:attribute:: options
+      :type:  tuple[tuple[str, object], ...]
+      :value: ()
+
+
+
+.. py:class:: ResultSpec
+
+   .. py:attribute:: key
+      :type:  str
+
+
+   .. py:attribute:: source
+      :type:  str
+
+
+   .. py:attribute:: model_family
+      :type:  str
+
+
+   .. py:attribute:: transformation
+      :type:  str
+      :value: 'identity'
+
+
+
+.. py:class:: FeatureRegistry
+
+   Validated snapshot assembled once by the composition layer.
+
+   No arbitrary import paths, discovery, mutable global registration or code
+   supplied by model output/settings. Ordering is part of UI compatibility.
+
+
+   .. py:attribute:: revision
+      :type:  str
+
+
+   .. py:attribute:: controls
+      :type:  Mapping[str, ControlSpec]
+
+
+   .. py:attribute:: models
+      :type:  Mapping[str, ModelSpec]
+
+
+   .. py:attribute:: degradations
+      :type:  Mapping[str, DegradationSpec]
+
+
+   .. py:attribute:: groups
+      :type:  Mapping[str, tuple[str, ...]]
+
+
+   .. py:attribute:: results
+      :type:  tuple[ResultSpec, ...]
+
+
+   .. py:attribute:: parameters
+      :type:  tuple[ParameterBinding, ...]
+      :value: ()
+
+
+
+   .. py:method:: __post_init__()
+
+
+   .. py:method:: fields(group: str) -> tuple[str, ...]
+
+
+   .. py:method:: result_sources(family: str, **context) -> dict[str, str]
+
+
+.. py:function:: compose_options(features)
+
+   Reject contradictory options; domain policy resolves intentional coupling.
+
+

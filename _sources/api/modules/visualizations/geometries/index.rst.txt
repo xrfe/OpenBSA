@@ -1,0 +1,26 @@
+modules.visualizations.geometries
+=================================
+
+.. py:module:: modules.visualizations.geometries
+
+.. autoapi-nested-parse::
+
+   Geometry visualization functions for OpenBSA App
+   3D cell geometry plotting and pack arrangements
+
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /api/modules/visualizations/geometries/coin/index
+   /api/modules/visualizations/geometries/cylindrical/index
+   /api/modules/visualizations/geometries/info_views/index
+   /api/modules/visualizations/geometries/pack/index
+   /api/modules/visualizations/geometries/pouch/index
+   /api/modules/visualizations/geometries/prismatic/index
+
+

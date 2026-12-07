@@ -1,0 +1,30 @@
+modules.simulations.equilibrium
+===============================
+
+.. py:module:: modules.simulations.equilibrium
+
+.. autoapi-nested-parse::
+
+   Bounded electrode equilibrium, including depleted/saturated inactive phases.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.simulations.equilibrium.inverse_ocp
+   modules.simulations.equilibrium.bracket_root
+
+
+Module Contents
+---------------
+
+.. py:function:: inverse_ocp(curve, potential)
+
+.. py:function:: bracket_root(function, lower, upper)
+
+   Bracket only within admissible inventory states; never extrapolate lithium.
+
+

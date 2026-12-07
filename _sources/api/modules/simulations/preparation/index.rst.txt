@@ -1,0 +1,114 @@
+modules.simulations.preparation
+===============================
+
+.. py:module:: modules.simulations.preparation
+
+.. autoapi-nested-parse::
+
+   Shared cell preparation for physical preflight and worker execution.
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.simulations.preparation.PreparedCell
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.simulations.preparation.prepare_cell
+   modules.simulations.preparation.complete_parameter_audit
+   modules.simulations.preparation.mesh_for_model
+
+
+Module Contents
+---------------
+
+.. py:class:: PreparedCell
+
+   .. py:attribute:: simulation
+      :type:  Any
+
+
+   .. py:attribute:: model
+      :type:  Any
+
+
+   .. py:attribute:: parameters
+      :type:  Any
+
+
+   .. py:attribute:: protocol
+      :type:  Any
+
+
+   .. py:attribute:: experiment
+      :type:  Any
+
+
+   .. py:attribute:: solver
+      :type:  Any
+
+
+   .. py:attribute:: mesh
+      :type:  dict
+
+
+   .. py:attribute:: recipe
+      :type:  modules.parameters.material_policy.MaterialRecipe
+
+
+   .. py:attribute:: initial_soc
+      :type:  float
+
+
+   .. py:attribute:: capacity_ah
+      :type:  float
+
+
+   .. py:attribute:: requested_capacity_ah
+      :type:  float | None
+
+
+   .. py:attribute:: capacity_source
+      :type:  str
+
+
+   .. py:attribute:: ecm_soc_margin
+      :type:  float | None
+
+
+   .. py:attribute:: parameter_audit
+      :type:  dict
+
+
+   .. py:attribute:: profile
+      :type:  Any
+      :value: None
+
+
+
+   .. py:method:: model_options()
+
+
+   .. py:method:: voltage_limits()
+
+
+   .. py:method:: describe()
+
+
+.. py:function:: prepare_cell(config, model_manager, protocol_manager, converter, *, equilibrium_soc=None, guard_cccv=False)
+
+.. py:function:: complete_parameter_audit(audit, user, model, params)
+
+   Record input origin and check mapped names against the built model.
+
+
+.. py:function:: mesh_for_model(model, overrides)
+

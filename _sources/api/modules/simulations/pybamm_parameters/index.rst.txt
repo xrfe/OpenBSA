@@ -1,0 +1,147 @@
+modules.simulations.pybamm_parameters
+=====================================
+
+.. py:module:: modules.simulations.pybamm_parameters
+
+.. autoapi-nested-parse::
+
+   OpenBSA PyBaMM Parameters Manager
+   Handles PyBaMM parameter sets, mapping, and conversions
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.simulations.pybamm_parameters.PyBaMMParametersManager
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.simulations.pybamm_parameters.create_pybamm_parameter_summary
+   modules.simulations.pybamm_parameters.compare_parameter_sets
+
+
+Module Contents
+---------------
+
+.. py:class:: PyBaMMParametersManager
+
+   Manages PyBaMM parameter sets and conversions
+
+   Initialize parameter manager with mappings and conversions
+
+
+   .. py:attribute:: ecm
+      :value: False
+
+
+
+   .. py:method:: _init_parameter_mappings()
+
+      Direct consumed parameters only; derived closures live in p2d_parameters.
+
+
+
+   .. py:method:: _init_unit_conversions()
+
+      Initialize unit conversion factors
+
+
+
+   .. py:method:: _init_material_parameter_sets()
+
+      Initialize material-specific parameter set mapping
+
+
+
+   .. py:method:: get_parameter_set_for_materials(anode_material: str, cathode_material: str) -> str
+
+      Get appropriate PyBaMM parameter set for given materials
+
+
+
+   .. py:method:: get_model_parameters(model_type: str, materials: Dict[str, str], degradation_modes=None) -> pybamm.ParameterValues
+
+      Get default parameters for a model with specified materials
+
+
+
+   .. py:method:: load_recipe(recipe)
+
+
+   .. py:method:: update_parameters(params: pybamm.ParameterValues, user_params: Dict[str, Any]) -> pybamm.ParameterValues
+
+      Apply and audit model-specific parameter overrides.
+
+
+
+   .. py:method:: _parameter_exists_in_set(params: pybamm.ParameterValues, param_name: str) -> bool
+
+      Check if a parameter exists in the PyBaMM parameter set
+
+
+
+   .. py:method:: _is_valid_parameter_value(value: Any) -> bool
+
+      Validate that a parameter value is reasonable
+
+
+
+   .. py:method:: _convert_parameter_value(ui_name: str, value: Any) -> Any
+
+      Convert parameter value using appropriate conversion factor
+
+
+
+   .. py:method:: get_parameter_info(ui_name: str) -> Dict[str, Any]
+
+      Get parameter information including PyBaMM name and units
+
+
+
+   .. py:method:: get_all_supported_parameters() -> Dict[str, str]
+
+      Get dictionary of all supported parameter mappings
+
+
+
+   .. py:method:: validate_parameter_compatibility(model_type: str, parameter_name: str) -> bool
+
+      Check if a parameter is compatible with a specific model type
+
+
+
+   .. py:method:: get_parameter_ranges(ui_name: str) -> Dict[str, float]
+
+      Get typical parameter ranges for validation
+
+
+
+   .. py:method:: get_available_parameters_in_set(params: pybamm.ParameterValues) -> List[str]
+
+      Get list of available parameters in a PyBaMM parameter set (for debugging)
+
+
+
+   .. py:method:: get_parameter_mapping_summary() -> Dict[str, Any]
+
+      Get summary of parameter mapping for debugging
+
+
+
+.. py:function:: create_pybamm_parameter_summary(params: pybamm.ParameterValues) -> Dict[str, Any]
+
+   Create a summary of PyBaMM parameters for debugging/logging
+
+
+.. py:function:: compare_parameter_sets(params1: pybamm.ParameterValues, params2: pybamm.ParameterValues) -> Dict[str, Any]
+
+   Compare two PyBaMM parameter sets and return differences
+
+

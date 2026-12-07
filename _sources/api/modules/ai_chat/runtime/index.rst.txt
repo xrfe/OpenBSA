@@ -1,0 +1,118 @@
+modules.ai_chat.runtime
+=======================
+
+.. py:module:: modules.ai_chat.runtime
+
+.. autoapi-nested-parse::
+
+   One cancellable AI turn per session; provider work never runs in Dash requests.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.ai_chat.runtime._lock
+   modules.ai_chat.runtime._runs
+   modules.ai_chat.runtime.MAX_TEXT
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.ai_chat.runtime.Turn
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.ai_chat.runtime._key
+   modules.ai_chat.runtime.state
+   modules.ai_chat.runtime.stop
+   modules.ai_chat.runtime.clear
+   modules.ai_chat.runtime.start
+
+
+Module Contents
+---------------
+
+.. py:data:: _lock
+
+.. py:data:: _runs
+
+.. py:data:: MAX_TEXT
+   :value: 200000
+
+
+.. py:class:: Turn
+
+   .. py:attribute:: text
+      :type:  str
+      :value: ''
+
+
+
+   .. py:attribute:: running
+      :type:  bool
+      :value: True
+
+
+
+   .. py:attribute:: worker_active
+      :type:  bool
+      :value: True
+
+
+
+   .. py:attribute:: cancel
+      :type:  threading.Event
+
+
+   .. py:attribute:: client
+      :type:  object
+      :value: None
+
+
+
+   .. py:attribute:: tools
+      :type:  object
+      :value: None
+
+
+
+   .. py:attribute:: error
+      :type:  str
+      :value: ''
+
+
+
+   .. py:attribute:: trace
+      :type:  list
+      :value: []
+
+
+
+   .. py:attribute:: started
+      :type:  float
+
+
+   .. py:attribute:: created
+      :type:  float
+
+
+.. py:function:: _key(session)
+
+.. py:function:: state(session)
+
+.. py:function:: stop(session)
+
+.. py:function:: clear(session)
+
+.. py:function:: start(session, messages, system_prompt, configuration=None, result=None, client_factory=ProviderClient)
+

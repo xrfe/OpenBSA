@@ -1,0 +1,46 @@
+modules.callbacks.ai_callbacks
+==============================
+
+.. py:module:: modules.callbacks.ai_callbacks
+
+.. autoapi-nested-parse::
+
+   Provider-neutral chat built on the original battery prompt and message UI.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.callbacks.ai_callbacks._histories
+   modules.callbacks.ai_callbacks._history_lock
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.callbacks.ai_callbacks._history
+   modules.callbacks.ai_callbacks._public_trace
+   modules.callbacks.ai_callbacks._session_chat_manager
+   modules.callbacks.ai_callbacks.register_callbacks
+
+
+Module Contents
+---------------
+
+.. py:data:: _histories
+
+.. py:data:: _history_lock
+
+.. py:function:: _history(value=None)
+
+.. py:function:: _public_trace(value)
+
+.. py:function:: _session_chat_manager()
+
+.. py:function:: register_callbacks(app)
+

@@ -1,0 +1,28 @@
+modules.models.modals
+=====================
+
+.. py:module:: modules.models.modals
+
+.. autoapi-nested-parse::
+
+   Model Tools Modals for OpenBSA App
+   Modal interfaces for Export Report, Compare Results, and Data Analysis tools
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.models.modals.create_model_tools_modals
+
+
+Module Contents
+---------------
+
+.. py:function:: create_model_tools_modals()
+
+   Create modals for Model Tools
+
+

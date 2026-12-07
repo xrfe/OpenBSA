@@ -1,0 +1,160 @@
+modules.simulations.pack_network
+================================
+
+.. py:module:: modules.simulations.pack_network
+
+.. autoapi-nested-parse::
+
+   Small-pack electrical coupling on liionpack's generated circuit.
+
+   The Ri elements below are numerical preconditioners, not extra cell resistance:
+   the source E = V_cell(I) + Ri*I cancels their voltage drop at convergence.
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.simulations.pack_network.BleedSample
+   modules.simulations.pack_network.CircuitStep
+   modules.simulations.pack_network.CircuitMatrix
+   modules.simulations.pack_network.PackNetwork
+
+
+Module Contents
+---------------
+
+.. py:class:: BleedSample
+
+   Bases: :py:obj:`NamedTuple`
+
+
+   Built-in immutable sequence.
+
+   If no argument is given, the constructor returns an empty tuple.
+   If iterable is specified the tuple is initialized from iterable's items.
+
+   If the argument is a tuple, the return value is the same object.
+
+   Initialize self.  See help(type(self)) for accurate signature.
+
+
+   .. py:attribute:: group_voltage
+      :type:  numpy.ndarray
+
+
+   .. py:attribute:: current
+      :type:  numpy.ndarray
+
+
+   .. py:attribute:: power
+      :type:  numpy.ndarray
+
+
+.. py:class:: CircuitStep
+
+   Bases: :py:obj:`NamedTuple`
+
+
+   Built-in immutable sequence.
+
+   If no argument is given, the constructor returns an empty tuple.
+   If iterable is specified the tuple is initialized from iterable's items.
+
+   If the argument is a tuple, the return value is the same object.
+
+   Initialize self.  See help(type(self)) for accurate signature.
+
+
+   .. py:attribute:: branch_current
+      :type:  numpy.ndarray
+
+
+   .. py:attribute:: terminal_voltage
+      :type:  float
+
+
+   .. py:attribute:: interconnect_loss
+      :type:  float
+
+
+   .. py:attribute:: bleed
+      :type:  BleedSample | None
+
+
+   .. py:attribute:: interconnect_heat
+      :type:  numpy.ndarray | None
+
+
+.. py:class:: CircuitMatrix(netlist)
+
+   Factor the linear MNA system once per fixed resistor topology.
+
+
+   .. py:attribute:: node_count
+
+
+   .. py:attribute:: terminal
+
+
+   .. py:attribute:: factor
+
+
+   .. py:attribute:: injection
+
+
+   .. py:method:: solve(source_voltage, pack_current)
+
+
+.. py:class:: PackNetwork(series, parallel, resistance_mohm, *, bleed_resistance=None, interconnect_heating=None)
+
+   .. py:attribute:: reference_resistance
+      :value: 0.05
+
+
+
+   .. py:attribute:: resistance
+
+
+   .. py:attribute:: netlist
+
+
+   .. py:attribute:: sources
+
+
+   .. py:attribute:: external
+
+
+   .. py:attribute:: heat_distribution
+      :value: None
+
+
+
+   .. py:attribute:: external_nodes
+
+
+   .. py:attribute:: external_resistance
+
+
+   .. py:attribute:: bleed_resistance
+      :value: None
+
+
+
+   .. py:attribute:: _circuits
+
+
+   .. py:method:: _circuit_for(shunts)
+
+
+   .. py:method:: solve(cell_voltage, cell_current, pack_current)
+
+
+   .. py:method:: solve_step(cell_voltage, cell_current, pack_current, shunts=())
+
+
+   .. py:method:: evaluate(cell_voltage, cell_current, pack_current, shunts=())
+
+

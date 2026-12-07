@@ -1,0 +1,58 @@
+modules.result_transport
+========================
+
+.. py:module:: modules.result_transport
+
+.. autoapi-nested-parse::
+
+   Session-owned full-resolution results and a bounded plotting transport.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.result_transport.STORES
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.result_transport._directory
+   modules.result_transport._encode
+   modules.result_transport.store_result
+   modules.result_transport.resolve_result
+   modules.result_transport.display_figure
+   modules.result_transport.install
+
+
+Module Contents
+---------------
+
+.. py:data:: STORES
+
+.. py:function:: _directory()
+
+.. py:function:: _encode(value)
+
+.. py:function:: store_result(data)
+
+.. py:function:: resolve_result(data)
+
+.. py:function:: display_figure(figure, max_points=1600)
+
+   Keep line extrema and endpoints; never alter source/analysis arrays.
+
+
+.. py:function:: install(app)
+
+   Resolve result-store callback inputs before existing scientific/UI logic.
+
+   This boundary preserves existing callback signatures and result dictionaries.
+   Only result-store outputs become references; figure outputs get display sampling.
+
+

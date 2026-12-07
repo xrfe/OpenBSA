@@ -1,0 +1,219 @@
+modules.results.solution_history
+================================
+
+.. py:module:: modules.results.solution_history
+
+.. autoapi-nested-parse::
+
+   Solution History Manager for OpenBSA App
+   Manages recent PyBaMM solutions with automatic saving and linking to cached inputs
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.results.solution_history.HISTORY_SCHEMA_VERSION
+   modules.results.solution_history.solution_history
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.results.solution_history.SolutionHistory
+   modules.results.solution_history.SessionSolutionHistory
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.results.solution_history.history_transaction
+
+
+Module Contents
+---------------
+
+.. py:data:: HISTORY_SCHEMA_VERSION
+   :value: 1
+
+
+.. py:function:: history_transaction(method)
+
+   Serialize read/modify/write across browser requests and worker processes.
+
+
+.. py:class:: SolutionHistory(cache_dir: str = 'cache', max_solutions: int = 3)
+
+   Manages recent simulation solutions with PyBaMM solution objects
+
+   Initialize solution history manager
+
+
+   .. py:attribute:: cache_dir
+
+
+   .. py:attribute:: solutions_dir
+
+
+   .. py:attribute:: inputs_dir
+
+
+   .. py:attribute:: history_file
+
+
+   .. py:attribute:: max_solutions
+      :value: 3
+
+
+
+   .. py:attribute:: solutions
+      :value: []
+
+
+
+   .. py:method:: add_solution(pybamm_solution, config: Dict[str, Any], inputs_filepath: str, summary: str = None, provenance: Dict[str, Any] = None) -> str
+
+      Add new solution to history with automatic cleanup
+
+      :param pybamm_solution: PyBaMM solution object
+      :param config: Simulation configuration dictionary
+      :param inputs_filepath: Path to cached inputs file
+      :param summary: Human-readable summary (auto-generated if None)
+
+      :returns: Solution ID
+      :rtype: str
+
+
+
+   .. py:method:: get_recent_solutions(limit: Optional[int] = None) -> List[Dict[str, Any]]
+
+      Get recent solutions (most recent first)
+
+
+
+   .. py:method:: delete_solutions(solution_ids: List[str]) -> int
+
+      Delete selected solutions
+
+      :param solution_ids: List of solution IDs to delete
+
+      :returns: Number of solutions deleted
+      :rtype: int
+
+
+
+   .. py:method:: clear_all_solutions() -> int
+
+      Clear all solution history
+
+
+
+   .. py:method:: load_solution(solution_id: str)
+
+      Load PyBaMM solution object by ID
+
+      :param solution_id: Solution ID
+
+      :returns: PyBaMM solution object or None if not found
+
+
+
+   .. py:method:: get_solution_config(solution_id: str) -> Optional[Dict[str, Any]]
+
+      Get configuration for a specific solution
+
+
+
+   .. py:method:: get_solution_provenance(solution_id)
+
+
+   .. py:method:: quarantine_orphans(min_age_days=1, *, dry_run=True)
+
+      Preview or quarantine old unreferenced solution files without loading them.
+
+      Legacy index backups remain recovery references. Moves have a durable
+      manifest written first, so interrupted moves retain their original path.
+
+
+
+   .. py:method:: _quarantine_dir()
+
+
+   .. py:method:: restore_quarantined(ticket)
+
+      Restore bytes to the original location; do not unpickle or invent config.
+
+
+
+   .. py:method:: set_max_solutions(max_solutions: int)
+
+      Update maximum number of solutions to keep
+
+
+
+   .. py:method:: _create_summary(config: Dict[str, Any]) -> str
+
+      Create human-readable summary for solution title
+
+
+
+   .. py:method:: _get_next_solution_number() -> int
+
+      Get the next solution number, cycling from 1 to max_solutions
+
+
+
+   .. py:method:: _get_parameter_differences(current_config: Dict[str, Any]) -> str
+
+      Compare current config with most recent solution and return differences
+
+
+
+   .. py:method:: _extract_metrics(pybamm_solution, *, adaptive=False) -> Dict[str, float]
+
+      Extract key metrics from PyBaMM solution
+
+
+
+   .. py:method:: _cleanup_old_solutions()
+
+      Remove old solutions beyond max_solutions limit
+
+
+
+   .. py:method:: _load_history() -> List[Dict[str, Any]]
+
+      Load solution history from file
+
+
+
+   .. py:method:: _validate_limit(value)
+      :staticmethod:
+
+
+
+   .. py:method:: _solution_path(entry)
+
+
+   .. py:method:: _save_history()
+
+      Save solution history to file
+
+
+
+.. py:class:: SessionSolutionHistory
+
+   Resolve history per request/worker rather than sharing global user data.
+
+
+   .. py:method:: __getattr__(name)
+
+
+.. py:data:: solution_history
+

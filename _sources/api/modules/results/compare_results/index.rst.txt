@@ -1,0 +1,275 @@
+modules.results.compare_results
+===============================
+
+.. py:module:: modules.results.compare_results
+
+.. autoapi-nested-parse::
+
+   Compare Results Tool for OpenBSA App
+   Comparison of simulation results with experimental data
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.results.compare_results.ComparisonType
+   modules.results.compare_results.DataFormat
+   modules.results.compare_results.ExperimentalDataset
+   modules.results.compare_results.ComparisonResult
+   modules.results.compare_results.ResultsComparator
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.results.compare_results.create_results_comparator
+
+
+Module Contents
+---------------
+
+.. py:class:: ComparisonType(*args, **kwds)
+
+   Bases: :py:obj:`enum.Enum`
+
+
+   Types of comparison analyses
+
+
+   .. py:attribute:: VOLTAGE_PROFILE
+      :value: 'voltage_profile'
+
+
+
+   .. py:attribute:: TEMPERATURE_PROFILE
+      :value: 'temperature_profile'
+
+
+
+   .. py:attribute:: CURRENT_PROFILE
+      :value: 'current_profile'
+
+
+
+   .. py:attribute:: CAPACITY_FADE
+      :value: 'capacity_fade'
+
+
+
+   .. py:attribute:: POWER_PROFILE
+      :value: 'power_profile'
+
+
+
+   .. py:attribute:: SOC_PROFILE
+      :value: 'soc_profile'
+
+
+
+   .. py:attribute:: IMPEDANCE_SPECTRUM
+      :value: 'impedance_spectrum'
+
+
+
+.. py:class:: DataFormat(*args, **kwds)
+
+   Bases: :py:obj:`enum.Enum`
+
+
+   Supported experimental data formats
+
+
+   .. py:attribute:: TIME_SERIES
+      :value: 'time_series'
+
+
+
+   .. py:attribute:: CYCLE_SERIES
+      :value: 'cycle_series'
+
+
+
+   .. py:attribute:: FREQUENCY_SERIES
+      :value: 'frequency_series'
+
+
+
+.. py:class:: ExperimentalDataset
+
+   Structure for experimental data
+
+
+   .. py:attribute:: name
+      :type:  str
+
+
+   .. py:attribute:: data_type
+      :type:  ComparisonType
+
+
+   .. py:attribute:: format_type
+      :type:  DataFormat
+
+
+   .. py:attribute:: time
+      :type:  numpy.ndarray
+
+
+   .. py:attribute:: values
+      :type:  numpy.ndarray
+
+
+   .. py:attribute:: secondary_values
+      :type:  Optional[numpy.ndarray]
+      :value: None
+
+
+
+   .. py:attribute:: units
+      :type:  str
+      :value: ''
+
+
+
+   .. py:attribute:: metadata
+      :type:  Optional[Dict[str, Any]]
+      :value: None
+
+
+
+   .. py:method:: __post_init__()
+
+
+.. py:class:: ComparisonResult
+
+   Results from comparison analysis
+
+
+   .. py:attribute:: comparison_type
+      :type:  ComparisonType
+
+
+   .. py:attribute:: statistical_metrics
+      :type:  Dict[str, float]
+
+
+   .. py:attribute:: alignment_quality
+      :type:  float
+
+
+   .. py:attribute:: recommendation
+      :type:  str
+
+
+   .. py:attribute:: plot_data
+      :type:  Dict[str, Any]
+
+
+   .. py:attribute:: error_analysis
+      :type:  Dict[str, Any]
+
+
+.. py:class:: ResultsComparator
+
+   Advanced comparison tool for simulation vs experimental results
+
+   Initialize the comparator
+
+
+   .. py:attribute:: significance_thresholds
+
+
+   .. py:method:: create_comparison_interface() -> dash.html.Div
+
+      Create the comparison tool interface
+
+
+
+   .. py:method:: parse_experimental_data(file_contents: str, data_type: ComparisonType) -> Optional[ExperimentalDataset]
+
+      Parse uploaded experimental data
+
+
+
+   .. py:method:: _parse_csv_format(df: pandas.DataFrame, data_type: ComparisonType) -> ExperimentalDataset
+
+      Parse CSV format based on data type
+
+
+
+   .. py:method:: _find_column(df: pandas.DataFrame, possible_names: List[str]) -> Optional[str]
+
+      Find column by possible names
+
+
+
+   .. py:method:: _guess_units(data_type: ComparisonType) -> str
+
+      Guess units based on data type
+
+
+
+   .. py:method:: compare_with_simulation(experimental_data: ExperimentalDataset, simulation_data: Dict[str, Any]) -> ComparisonResult
+
+      Compare experimental data with simulation results
+
+
+
+   .. py:method:: _extract_simulation_data(sim_data: Dict[str, Any], data_type: ComparisonType) -> Tuple[Optional[numpy.ndarray], Optional[numpy.ndarray]]
+
+      Extract relevant data from simulation results
+
+
+
+   .. py:method:: _align_data(exp_time: numpy.ndarray, exp_values: numpy.ndarray, sim_time: numpy.ndarray, sim_values: numpy.ndarray) -> Tuple[numpy.ndarray, numpy.ndarray, numpy.ndarray]
+
+      Align experimental and simulation data to common time grid
+
+
+
+   .. py:method:: _align_data_nearest(exp_time: numpy.ndarray, exp_values: numpy.ndarray, sim_time: numpy.ndarray, sim_values: numpy.ndarray) -> Tuple[numpy.ndarray, numpy.ndarray, numpy.ndarray]
+
+      Fallback alignment using nearest neighbor
+
+
+
+   .. py:method:: _calculate_comparison_metrics(experimental: numpy.ndarray, simulation: numpy.ndarray) -> Dict[str, float]
+
+      Calculate comprehensive comparison metrics
+
+
+
+   .. py:method:: _analyze_errors(experimental: numpy.ndarray, simulation: numpy.ndarray, time: numpy.ndarray) -> Dict[str, Any]
+
+      Analyze error patterns
+
+
+
+   .. py:method:: _generate_recommendation(metrics: Dict[str, float], data_type: ComparisonType) -> str
+
+      Generate recommendation based on comparison results
+
+
+
+   .. py:method:: _calculate_alignment_quality(metrics: Dict[str, float]) -> float
+
+      Calculate overall alignment quality score (0-100)
+
+
+
+   .. py:method:: _create_comparison_plot_data(exp_time: numpy.ndarray, exp_values: numpy.ndarray, sim_time: numpy.ndarray, sim_values: numpy.ndarray, common_time: numpy.ndarray, exp_aligned: numpy.ndarray, sim_aligned: numpy.ndarray, data_type: ComparisonType, units: str) -> Dict[str, Any]
+
+      Create plot data for comparison visualization
+
+
+
+.. py:function:: create_results_comparator() -> ResultsComparator
+
+   Create a new results comparator instance
+
+

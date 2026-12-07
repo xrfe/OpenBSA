@@ -1,0 +1,36 @@
+modules.callbacks.ai_settings_callbacks
+=======================================
+
+.. py:module:: modules.callbacks.ai_settings_callbacks
+
+.. autoapi-nested-parse::
+
+   Settings callbacks never return secrets to stores or persist entered API keys.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.callbacks.ai_settings_callbacks.SETTING_FIELDS
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.callbacks.ai_settings_callbacks.register_callbacks
+
+
+Module Contents
+---------------
+
+.. py:data:: SETTING_FIELDS
+   :value: ('model', 'base_url', 'timeout', 'max_tokens', 'tool_mode', 'max_runs', 'max_rounds', 'wall_seconds')
+
+
+.. py:function:: register_callbacks(app)
+

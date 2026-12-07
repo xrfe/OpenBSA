@@ -1,0 +1,34 @@
+modules.callbacks.progress_callbacks
+====================================
+
+.. py:module:: modules.callbacks.progress_callbacks
+
+.. autoapi-nested-parse::
+
+   Progress callbacks for accordion tracking for OpenBSA App
+   Tracks which accordions have been opened for progress visualization
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.callbacks.progress_callbacks.get_expected_parameter_sub_count
+   modules.callbacks.progress_callbacks.register_callbacks
+
+
+Module Contents
+---------------
+
+.. py:function:: get_expected_parameter_sub_count(model_type, geometry_type)
+
+   Calculate expected parameter sub-accordion count based on model and geometry
+
+
+.. py:function:: register_callbacks(app)
+
+   Register progress tracking callbacks
+
+

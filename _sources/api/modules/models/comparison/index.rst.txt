@@ -1,0 +1,82 @@
+modules.models.comparison
+=========================
+
+.. py:module:: modules.models.comparison
+
+.. autoapi-nested-parse::
+
+   Model Comparison functionality for Battery Models
+   Professional comparison cards and analysis for different battery model types
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.models.comparison.ModelComparator
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.models.comparison.create_model_comparator
+
+
+Module Contents
+---------------
+
+.. py:class:: ModelComparator
+
+   Advanced model comparison system for battery models
+
+   Initialize the model comparator with comprehensive model data
+
+
+   .. py:attribute:: model_specifications
+
+
+   .. py:method:: create_model_comparison_modal_body(selected_models: List[str] = None) -> dash.html.Div
+
+      Create the professional model comparison modal body with 4-column card layout
+
+
+
+   .. py:method:: _create_model_detail_cards(selected_models: List[str]) -> dash.html.Div
+
+      Create 4-column detailed model cards matching the original Details style
+
+
+
+   .. py:method:: _create_single_model_detail_card(model_type: str, colors: Dict[str, str]) -> dash_bootstrap_components.Card
+
+      Create a single detailed model card matching the original Details layout
+
+
+
+   .. py:method:: _create_recommendations_section(selected_models: List[str]) -> dash.html.Div
+
+      Create recommendations based on model comparison
+
+
+
+   .. py:method:: _generate_model_recommendations(selected_models: List[str]) -> List[Dict[str, str]]
+
+      Generate intelligent model selection recommendations
+
+
+
+   .. py:method:: export_comparison_report(selected_models: List[str]) -> str
+
+      Export model comparison report
+
+
+
+.. py:function:: create_model_comparator() -> ModelComparator
+
+   Create a new model comparator instance
+
+

@@ -1,0 +1,152 @@
+modules.parameters.cell_profiles
+================================
+
+.. py:module:: modules.parameters.cell_profiles
+
+.. autoapi-nested-parse::
+
+   Versioned cell profile metadata and admission policy, independent of PyBaMM and Dash.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.parameters.cell_profiles.LG_M50
+   modules.parameters.cell_profiles.LG_M50_CHARACTERIZED
+   modules.parameters.cell_profiles.PROFILES
+   modules.parameters.cell_profiles.CHARACTERIZATION_LIMITS
+   modules.parameters.cell_profiles.CASE_DIMENSIONS
+   modules.parameters.cell_profiles.SUPPORTED_AMBIENT_C
+   modules.parameters.cell_profiles.SUPPORTED_DISCHARGE_A
+   modules.parameters.cell_profiles.MAX_STEP_H
+   modules.parameters.cell_profiles.PROTOCOL_DEFAULTS
+   modules.parameters.cell_profiles.PROTOCOL_CONTROLS
+   modules.parameters.cell_profiles.OPERATING_AND_CASE_KEYS
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.parameters.cell_profiles.CellProfile
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.parameters.cell_profiles.profile_upload
+   modules.parameters.cell_profiles.characterization
+   modules.parameters.cell_profiles.ui_values_for
+   modules.parameters.cell_profiles.get_profile
+   modules.parameters.cell_profiles.profile_for_config
+   modules.parameters.cell_profiles.resolved_protocol
+   modules.parameters.cell_profiles.profile_protocol
+   modules.parameters.cell_profiles.profile_from_import
+   modules.parameters.cell_profiles.valid_ambient
+   modules.parameters.cell_profiles.apply_imported_profile
+
+
+Module Contents
+---------------
+
+.. py:class:: CellProfile
+
+   .. py:attribute:: id
+      :type:  str
+
+
+   .. py:attribute:: label
+      :type:  str
+
+
+   .. py:attribute:: parameter_set
+      :type:  str
+
+
+   .. py:attribute:: ui_parameters
+      :type:  Mapping
+
+
+   .. py:attribute:: calibration_dataset
+      :type:  str
+
+
+   .. py:attribute:: calibration_cell
+      :type:  str
+
+
+   .. py:attribute:: measured_inputs
+      :type:  bool
+      :value: False
+
+
+
+   .. py:method:: describe()
+
+
+.. py:data:: LG_M50
+
+.. py:data:: LG_M50_CHARACTERIZED
+
+.. py:data:: PROFILES
+
+.. py:data:: CHARACTERIZATION_LIMITS
+
+.. py:data:: CASE_DIMENSIONS
+
+.. py:data:: SUPPORTED_AMBIENT_C
+   :value: (24.0, 28.0)
+
+
+.. py:data:: SUPPORTED_DISCHARGE_A
+   :value: (0.5, 7.5)
+
+
+.. py:data:: MAX_STEP_H
+   :value: 14.0
+
+
+.. py:data:: PROTOCOL_DEFAULTS
+
+.. py:data:: PROTOCOL_CONTROLS
+
+.. py:data:: OPERATING_AND_CASE_KEYS
+
+.. py:function:: profile_upload(profile, measurement=None)
+
+.. py:function:: characterization(profile, values)
+
+   Resolve only the two separately measured quantities used by v2.
+
+
+.. py:function:: ui_values_for(profile)
+
+.. py:function:: get_profile(profile_id)
+
+.. py:function:: profile_for_config(config)
+
+   Enforce the measured scope at both job validation and physical preparation.
+
+
+.. py:function:: resolved_protocol(values)
+
+.. py:function:: profile_protocol(values)
+
+   Use the measured order when both charge and discharge are selected.
+
+
+.. py:function:: profile_from_import(imported)
+
+.. py:function:: valid_ambient(value)
+
+.. py:function:: apply_imported_profile(config, ui_values, imported)
+
+   Build the same profile request from Run and AI capture. Fail on physical edits.
+
+

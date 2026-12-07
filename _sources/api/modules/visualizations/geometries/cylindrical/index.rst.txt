@@ -1,0 +1,58 @@
+modules.visualizations.geometries.cylindrical
+=============================================
+
+.. py:module:: modules.visualizations.geometries.cylindrical
+
+.. autoapi-nested-parse::
+
+   OpenBSA Cylindrical cell geometry visualization
+   3D cylindrical battery cell plotting with efficient mesh-based rendering
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.visualizations.geometries.cylindrical.determine_cell_type
+   modules.visualizations.geometries.cylindrical.get_battery_skin
+   modules.visualizations.geometries.cylindrical.create_cylinder_side_mesh
+   modules.visualizations.geometries.cylindrical.create_cylinder_caps_mesh
+   modules.visualizations.geometries.cylindrical.create_terminal_mesh
+   modules.visualizations.geometries.cylindrical.plot_cylindrical_cell
+
+
+Module Contents
+---------------
+
+.. py:function:: determine_cell_type(diameter, height)
+
+   Helper function to determine cell type
+
+
+.. py:function:: get_battery_skin(cell_type, diameter=None, height=None)
+
+   Get realistic battery skin colors based on cell type or dimensions
+
+
+.. py:function:: create_cylinder_side_mesh(radius, height, n_sides=32, position=[0, 0, 0])
+
+   Create only the cylindrical side walls (no caps) for colored wrapper
+
+
+.. py:function:: create_cylinder_caps_mesh(radius, height, n_sides=32, position=[0, 0, 0])
+
+   Create only the top and bottom caps for metallic appearance
+
+
+.. py:function:: create_terminal_mesh(radius, height, position=[0, 0, 0])
+
+   Create raised terminal button mesh with proper 3D shape
+
+
+.. py:function:: plot_cylindrical_cell(diameter=18.6, height=65.0)
+
+   Create 3D cylindrical cell visualization using efficient mesh rendering with realistic skins
+
+

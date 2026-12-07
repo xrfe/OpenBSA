@@ -1,0 +1,28 @@
+modules.visualizations.models.spme
+==================================
+
+.. py:module:: modules.visualizations.models.spme
+
+.. autoapi-nested-parse::
+
+   OpenBSA SPMe (Single Particle Model with Electrolyte) schematic visualization
+   Single particle representation with electrolyte transport
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.visualizations.models.spme.plot_spme_schematic
+
+
+Module Contents
+---------------
+
+.. py:function:: plot_spme_schematic()
+
+   Create SPMe model visualization with single particles and electrolyte transport
+
+

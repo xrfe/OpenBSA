@@ -1,0 +1,11 @@
+modules.simulations.materials
+=============================
+
+.. py:module:: modules.simulations.materials
+
+.. autoapi-nested-parse::
+
+   Backward-compatible material policy imports. Owned by parameters.
+
+
+

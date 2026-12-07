@@ -1,0 +1,70 @@
+modules.geometry.pack_ui
+========================
+
+.. py:module:: modules.geometry.pack_ui
+
+.. autoapi-nested-parse::
+
+   Pack module for OpenBSA App
+   UI components and helper functions for battery pack configuration
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.geometry.pack_ui.create_pack_section
+   modules.geometry.pack_ui.create_pack_inputs
+   modules.geometry.pack_ui.validate_pack_params
+   modules.geometry.pack_ui.calculate_pack_properties
+   modules.geometry.pack_ui.get_pack_type_description
+   modules.geometry.pack_ui.calculate_pack_energy_capacity
+   modules.geometry.pack_ui.get_pack_cooling_recommendations
+   modules.geometry.pack_ui.estimate_pack_weight
+
+
+Module Contents
+---------------
+
+.. py:function:: create_pack_section()
+
+   Create the main pack configuration section (simplified)
+
+
+.. py:function:: create_pack_inputs(show_advanced=False, is_pack_enabled=False, **kwargs)
+
+   Create battery pack configuration inputs (without checkbox - that's now in geometry)
+
+
+.. py:function:: validate_pack_params(**params)
+
+   Enhanced pack parameter validation
+
+
+.. py:function:: calculate_pack_properties(geometry_type, cell_params, pack_params)
+
+   Calculate pack-level properties based on cell geometry and pack configuration
+
+
+.. py:function:: get_pack_type_description(num_series, num_parallel)
+
+   Get descriptive name for pack configuration
+
+
+.. py:function:: calculate_pack_energy_capacity(cell_capacity_ah, cell_voltage, num_series, num_parallel)
+
+   Calculate pack energy and capacity
+
+
+.. py:function:: get_pack_cooling_recommendations(total_cells, pack_volume_m3)
+
+   Provide pack cooling recommendations based on size
+
+
+.. py:function:: estimate_pack_weight(cell_weight_kg, num_series, num_parallel, pack_overhead_factor=1.3)
+
+   Estimate total pack weight including overhead
+
+

@@ -1,0 +1,29 @@
+{
+  "cell": "02",
+  "objective": 5.85572382049146,
+  "coordinates": {
+    "low": -0.0533512920025716,
+    "mid": 0.021501057258857502,
+    "high": 0.043696984878352656,
+    "area": 0.9680414875445815,
+    "dn": 1.530196692049954,
+    "dp": 0.994113873136006,
+    "resistance": 7.883631971699199,
+    "jn": -0.5021310469420388,
+    "jp": -0.8433518576441962
+  },
+  "released_constants": {
+    "ocp_correction_v": [
+      -0.053351292,
+      0.021501057,
+      0.043696985
+    ],
+    "electrode_width_scale": 0.968041488,
+    "negative_diffusivity_scale": 4.619085270074589,
+    "positive_diffusivity_scale": 2.7023286736027536,
+    "contact_resistance_ohm": 0.007883632,
+    "negative_exchange_scale": 0.6052394906294841,
+    "positive_exchange_scale": 0.43026591347366777
+  },
+  "pybamm": "26.10.1.1"
+}

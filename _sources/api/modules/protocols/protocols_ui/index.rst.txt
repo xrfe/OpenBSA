@@ -1,0 +1,64 @@
+modules.protocols.protocols_ui
+==============================
+
+.. py:module:: modules.protocols.protocols_ui
+
+.. autoapi-nested-parse::
+
+   Core protocol functions and classes for OpenBSA App
+   Contains shared classes, main UI components, and utility functions
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.protocols.protocols_ui.create_protocol_section
+   modules.protocols.protocols_ui.create_global_parameters_section
+   modules.protocols.protocols_ui.create_protocol_button_group
+   modules.protocols.protocols_ui.create_protocol_inputs_container
+   modules.protocols.protocols_ui.create_cycle_count_input
+   modules.protocols.protocols_ui.create_ambient_temperature_input
+   modules.protocols.protocols_ui.protocol_inputs
+
+
+Module Contents
+---------------
+
+.. py:function:: create_protocol_section()
+
+   Create the main protocol configuration section with validation tooltips
+
+
+.. py:function:: create_global_parameters_section()
+
+   Create a visually distinct section for global protocol parameters
+
+
+.. py:function:: create_protocol_button_group()
+
+   Create protocol type selection button group
+
+
+.. py:function:: create_protocol_inputs_container()
+
+   Create container for protocol input sections
+
+
+.. py:function:: create_cycle_count_input()
+
+   Create cycle count input with global parameter styling
+
+
+.. py:function:: create_ambient_temperature_input()
+
+   Create ambient temperature input with global parameter styling
+
+
+.. py:function:: protocol_inputs(tab, **kwargs)
+
+   Legacy function for backwards compatibility
+
+

@@ -1,0 +1,44 @@
+modules.models.features
+=======================
+
+.. py:module:: modules.models.features
+
+.. autoapi-nested-parse::
+
+   Model capabilities and degradation declarations; no solver/UI imports.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.models.features.DEFAULT_MODEL
+   modules.models.features.MODELS
+   modules.models.features.DEGRADATIONS
+   modules.models.features.DEGRADATION_FIELDS
+   modules.models.features.DEGRADATION_DEFAULTS
+   modules.models.features.DEGRADATION_CAPTURE_FIELDS
+   modules.models.features.DEGRADATION_CONTROL_KEYS
+
+
+Module Contents
+---------------
+
+.. py:data:: DEFAULT_MODEL
+   :value: 'DFN'
+
+
+.. py:data:: MODELS
+
+.. py:data:: DEGRADATIONS
+
+.. py:data:: DEGRADATION_FIELDS
+
+.. py:data:: DEGRADATION_DEFAULTS
+
+.. py:data:: DEGRADATION_CAPTURE_FIELDS
+
+.. py:data:: DEGRADATION_CONTROL_KEYS
+

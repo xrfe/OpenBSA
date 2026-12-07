@@ -1,0 +1,21 @@
+modules.validation
+==================
+
+.. py:module:: modules.validation
+
+.. autoapi-nested-parse::
+
+   OpenBSA Modules Package
+   Core functionality modules for battery simulation
+
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /api/modules/validation/validate/index
+
+

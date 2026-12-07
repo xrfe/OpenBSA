@@ -1,0 +1,680 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LG M50 DFN v2 &mdash; OpenBSA 2.5 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=38d273f4"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="OpenBSA 0.2.0rc1 Windows engineering qualification" href="LG_M50_WINDOWS_RELEASE.html" />
+    <link rel="prev" title="LG M50 DFN v1" href="LG_M50_DFN_PROFILE.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html">
+            
+              <img src="_static/OpenLi.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting Started with OpenBSA</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#installation">Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="getting_started.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="getting_started.html#development-setup">Development Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="getting_started.html#ollama-ai-setup-optional">Ollama AI Setup (Optional)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#first-simulation">First Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#directory-structure">Directory Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#configuration">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#next-steps">Next Steps</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#core-architecture">Core Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#modular-design">Modular Design</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="architecture.html#ui-modules">UI Modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="architecture.html#backend-modules">Backend Modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="architecture.html#callback-system">Callback System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#data-flow">Data Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#caching-strategy">Caching Strategy</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="architecture.html#input-caching">Input Caching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="architecture.html#result-caching">Result Caching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#extensibility">Extensibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#performance-considerations">Performance Considerations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#security">Security</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">OpenBSA tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/index.html#set-up-and-run-a-cell">Set up and run a cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/index.html#set-up-another-simulation">Set up another simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/index.html#use-ai-or-troubleshoot-a-run">Use AI or troubleshoot a run</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="development.html">Development Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="development.html#development-environment-setup">Development Environment Setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#initial-setup">Initial Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#development-dependencies">Development Dependencies</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="development.html#code-style-and-standards">Code Style and Standards</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development.html#python-style-guide">Python Style Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#docstring-standards">Docstring Standards</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="development.html#testing">Testing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development.html#test-structure">Test Structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#running-tests">Running Tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#writing-tests">Writing Tests</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="development.html#architecture-guidelines">Architecture Guidelines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development.html#module-organization">Module Organization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#callback-organization">Callback Organization</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="development.html#adding-new-features">Adding New Features</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development.html#new-geometry-type">1. New Geometry Type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#new-material">2. New Material</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#new-protocol">3. New Protocol</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="development.html#performance-optimization">Performance Optimization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development.html#caching-strategies">Caching Strategies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#memory-management">Memory Management</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="development.html#documentation-generation">Documentation Generation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development.html#sphinx-setup">Sphinx Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#documentation-workflow">Documentation Workflow</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="development.html#debugging">Debugging</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development.html#logging">Logging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#cache-debugging">Cache Debugging</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="development.html#release-process">Release Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development.html#version-management">Version Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#pre-release-checklist">Pre-release Checklist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#release-commands">Release Commands</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="development.html#contributing-guidelines">Contributing Guidelines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development.html#pull-request-template">Pull Request Template</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Simulation guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="SCIENTIFIC_SCOPE.html">Scientific scope and verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="SCIENTIFIC_SCOPE.html#differential-dfn-and-impedance">Differential DFN and impedance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="SCIENTIFIC_SCOPE.html#chemistry-and-initial-state">Chemistry and initial state</a></li>
+<li class="toctree-l2"><a class="reference internal" href="SCIENTIFIC_SCOPE.html#protocol-units-and-bounds">Protocol units and bounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="SCIENTIFIC_SCOPE.html#independent-circuit-reference">Independent circuit reference</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="P2D_PARAMETER_MAP.html">Physical P2D / DFN parameter audit</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="P2D_PARAMETER_MAP.html#wiring-contract">Wiring contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="P2D_PARAMETER_MAP.html#degradation-controls">Degradation controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="P2D_PARAMETER_MAP.html#numerical-verification">Numerical verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="COIN_HALF_CELL.html">Coin half-cell contract</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="COIN_HALF_CELL.html#physical-dimensions-and-mapping">Physical dimensions and mapping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="COIN_HALF_CELL.html#scientific-limits">Scientific limits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="COIN_HALF_CELL.html#verification">Verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="MODULAR_DEGRADATION.html">Modular composite and degradation implementation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="MODULAR_DEGRADATION.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="MODULAR_DEGRADATION.html#material-and-degradation-matrix">Material and degradation matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="MODULAR_DEGRADATION.html#degradation-controls">Degradation controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="MODULAR_DEGRADATION.html#research-assumptions-and-limits">Research assumptions and limits</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="MODULAR_DEGRADATION.html#equation-coupling">Equation coupling</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="MODULAR_DEGRADATION.html#validation-gate-before-release">Validation gate before release</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="PACK_IMPLEMENTATION.html">Coupled pack demo implementation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="PACK_IMPLEMENTATION.html#run-the-demo-through-the-existing-ui">Run the demo through the existing UI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PACK_IMPLEMENTATION.html#opt-in-passive-balancing">Opt-in passive balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PACK_IMPLEMENTATION.html#opt-in-cell-to-cell-heat-transfer">Opt-in cell-to-cell heat transfer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PACK_IMPLEMENTATION.html#opt-in-interconnect-heating">Opt-in interconnect heating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PACK_IMPLEMENTATION.html#numerical-formulation">Numerical formulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PACK_IMPLEMENTATION.html#electrical-and-thermal-input-meaning">Electrical and thermal input meaning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PACK_IMPLEMENTATION.html#dependency-boundary">Dependency boundary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PACK_IMPLEMENTATION.html#verification-recorded-2026-10-20">Verification recorded 2026-10-20</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="AI_PROVIDERS_AND_SKILLS.html">AI providers and Markdown simulation skills</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="AI_PROVIDERS_AND_SKILLS.html#connection">Connection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="AI_PROVIDERS_AND_SKILLS.html#skills-tools">Skills &amp; tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="AI_PROVIDERS_AND_SKILLS.html#verification-and-remaining-gates">Verification and remaining gates</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="AI_PROVIDERS_AND_SKILLS.html#p2d-requests-and-simulation-permission">P2D requests and simulation permission</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="SCIENTIFIC_SKILL_ADOPTION.html">Scientific skill methods adopted without architectural changes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="SCIENTIFIC_SKILL_ADOPTION.html#adapted-methods">Adapted methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="SCIENTIFIC_SKILL_ADOPTION.html#environment-compatibility">Environment compatibility</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Workstation and release verification</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="LOCAL_OPERATIONS.html">Local workstation installation and operation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="LOCAL_OPERATIONS.html#health-and-job-diagnostics">Health and job diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LOCAL_OPERATIONS.html#backup-restore-and-rollback">Backup, restore and rollback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LOCAL_OPERATIONS.html#local-container">Local container</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LOCAL_OPERATIONS.html#jobs-and-recovery">Jobs and recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LOCAL_OPERATIONS.html#orphan-solution-recovery">Orphan solution recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LOCAL_OPERATIONS.html#verification-and-limitations">Verification and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="WORKSTATION_RELEASE_SCOPE.html">Workstation release qualification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="WORKSTATION_RELEASE_SCOPE.html#stage-0-and-1-verification">Stage 0 and 1 verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="WORKSTATION_RELEASE_SCOPE.html#stage-2-recipe-and-parameter-parity">Stage 2 recipe and parameter parity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="WORKSTATION_RELEASE_SCOPE.html#stage-3-numerical-and-measured-evidence">Stage 3 numerical and measured evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="WORKSTATION_RELEASE_SCOPE.html#stage-4-workstation-verification">Stage 4 workstation verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="PRODUCTION_READINESS_AUDIT.html">OpenBSA PyBaMM workflow audit and production release plan</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="PRODUCTION_READINESS_AUDIT.html#release-decision">Release decision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PRODUCTION_READINESS_AUDIT.html#how-selections-reach-pybamm">How selections reach PyBaMM</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="PRODUCTION_READINESS_AUDIT.html#what-a-material-selection-means">What a material selection means</a></li>
+<li class="toctree-l3"><a class="reference internal" href="PRODUCTION_READINESS_AUDIT.html#modularity-assessment">Modularity assessment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="PRODUCTION_READINESS_AUDIT.html#findings">Findings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PRODUCTION_READINESS_AUDIT.html#task-plan">Task plan</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="PRODUCTION_READINESS_AUDIT.html#fix-distribution-and-agree-on-the-first-supported-scope">0. Fix distribution and agree on the first supported scope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="PRODUCTION_READINESS_AUDIT.html#repair-experimental-evidence-and-analysis-ui">1. Repair experimental evidence and analysis UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="PRODUCTION_READINESS_AUDIT.html#make-recipe-selection-request-preparation-and-overrides-consistent">2. Make recipe selection, request preparation, and overrides consistent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="PRODUCTION_READINESS_AUDIT.html#qualify-numerics-and-measured-accuracy">3. Qualify numerics and measured accuracy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="PRODUCTION_READINESS_AUDIT.html#qualify-workstation-operations-and-ai">4. Qualify workstation operations and AI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="PRODUCTION_READINESS_AUDIT.html#gate-shared-deployment-separately">5. Gate shared deployment separately</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="PRODUCTION_READINESS_AUDIT.html#release-order-and-sign-off">Release order and sign-off</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PRODUCTION_READINESS_AUDIT.html#verification-performed-for-this-audit">Verification performed for this audit</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="STAGE_4_WORKSTATION_VERIFICATION.html">Stage 4 workstation verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="STAGE_4_WORKSTATION_VERIFICATION.html#clean-install">Clean install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="STAGE_4_WORKSTATION_VERIFICATION.html#job-recovery">Job recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="STAGE_4_WORKSTATION_VERIFICATION.html#ai-triggered-dfn-runs">AI-triggered DFN runs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="STAGE_4_WORKSTATION_VERIFICATION.html#reproduce">Reproduce</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="EXHIBIT_READINESS.html">Exhibit simulation recipes and release checks</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="EXHIBIT_READINESS.html#loading-a-visitor-demonstration">Loading a visitor demonstration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="EXHIBIT_READINESS.html#defects-corrected">Defects corrected</a></li>
+<li class="toctree-l2"><a class="reference internal" href="EXHIBIT_READINESS.html#verification-coverage">Verification coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="EXHIBIT_READINESS.html#exhibit-operating-limits">Exhibit operating limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="UI_PERFORMANCE.html">UI compatibility and performance</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="UI_PERFORMANCE.html#data-and-update-boundaries">Data and update boundaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="UI_PERFORMANCE.html#recorded-local-benchmark">Recorded local benchmark</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="UI_PERFORMANCE.html#browser-profile">Browser profile</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="UI_PERFORMANCE.html#practical-limits">Practical limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="DEFAULT_CCCV_PERFORMANCE.html">Default CCCV latency and warning investigation — 2026-10-21</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="DEFAULT_CCCV_PERFORMANCE.html#latency">Latency</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DEFAULT_CCCV_PERFORMANCE.html#why-the-run-completes-with-a-warning">Why the run completes with a warning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DEFAULT_CCCV_PERFORMANCE.html#recommended-implementation-order">Recommended implementation order</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="DFN_STAGE_3_BENCHMARK.html">Stage 3 DFN benchmark</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="DFN_STAGE_3_BENCHMARK.html#numerical-accuracy">Numerical accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DFN_STAGE_3_BENCHMARK.html#comparison-with-measured-lg-m50-data">Comparison with measured LG M50 data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DFN_STAGE_3_BENCHMARK.html#performance">Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DFN_STAGE_3_BENCHMARK.html#compatibility">Compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DFN_STAGE_3_BENCHMARK.html#release-decision">Release decision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DFN_STAGE_3_BENCHMARK.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="LG_M50_DFN_PROFILE.html">LG M50 DFN v1</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_DFN_PROFILE.html#open-the-profile">Open the profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_DFN_PROFILE.html#calibration-and-numerical-accuracy">Calibration and numerical accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_DFN_PROFILE.html#measured-check-on-held-out-chen-cells">Measured check on held-out Chen cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_DFN_PROFILE.html#independent-stanford-check">Independent Stanford check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_DFN_PROFILE.html#runtime-and-compatibility">Runtime and compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_DFN_PROFILE.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">LG M50 DFN v2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#open-a-characterized-cell">Open a characterized cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#stanford-measurements">Stanford measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#numerical-settings-and-result-handling">Numerical settings and result handling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#runtime-and-memory">Runtime and memory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="LG_M50_WINDOWS_RELEASE.html">OpenBSA 0.2.0rc1 Windows engineering qualification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_RELEASE.html#windows-artifact">Windows artifact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_RELEASE.html#measured-acceptance">Measured acceptance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_RELEASE.html#workstation-acceptance">Workstation acceptance</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="LG_M50_WINDOWS_CHARGE_QUALIFICATION.html">LG M50 v2 CCCV charge assessment at 25 °C</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#wheel-and-measurements">Wheel and measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#results">Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#reproduce-the-assessment">Reproduce the assessment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#rc2-requalification-at-25-c">0.2.0rc2 requalification at 25 C</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="LG_M50_WINDOWS_RELEASE_RC3.html">OpenBSA 0.2.0rc3 Windows workstation verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_RELEASE_RC3.html#artifact-and-accuracy">Artifact and accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_RELEASE_RC3.html#performance">Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_RELEASE_RC3.html#browser-and-recovery">Browser and recovery</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="LG_M50_WINDOWS_PRODUCTION_RELEASE.html">OpenBSA 0.2.0 Windows production release</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_PRODUCTION_RELEASE.html#install-the-windows-verified-wheel">Install the Windows-verified wheel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_PRODUCTION_RELEASE.html#upgrade-and-rollback">Upgrade and rollback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_PRODUCTION_RELEASE.html#release-verification">Release verification</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="LG_M50_WINDOWS_PRODUCTION_RELEASE.html#verified-on-the-final-wheel">Verified on the final wheel</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="README.html">OpenBSA Documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="README.html#documentation-overview">📚 Documentation Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="README.html#quick-generation">🚀 Quick Generation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="README.html#option-1-automated-script-recommended">Option 1: Automated Script (Recommended)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="README.html#option-2-manual-sphinx-build">Option 2: Manual Sphinx Build</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="README.html#current-coverage">📊 Current Coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="README.html#documentation-structure">📖 Documentation Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="README.html#available-formats">🌐 Available Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="README.html#documentation-types">🔧 Documentation Types</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="README.html#sphinx-autoapi-current">1. <strong>Sphinx + AutoAPI</strong> (Current)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="README.html#alternative-options">2. <strong>Alternative Options</strong></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="README.html#deployment-options">🚀 Deployment Options</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="README.html#github-pages-automated">GitHub Pages (Automated)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="README.html#local-development">Local Development</a></li>
+<li class="toctree-l3"><a class="reference internal" href="README.html#docker-deployment">Docker Deployment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="README.html#writing-documentation">📝 Writing Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="README.html#docstring-style-google-format">Docstring Style (Google Format)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="README.html#markdown-files">Markdown Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="README.html#tutorial-structure">Tutorial Structure</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="README.html#maintenance">🛠️ Maintenance</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="README.html#regular-updates">Regular Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="README.html#quality-checks">Quality Checks</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="README.html#contributing-to-documentation">🤝 Contributing to Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="README.html#documentation-guidelines">Documentation Guidelines</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="README.html#getting-help">📞 Getting Help</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api/index.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api/modules/index.html">modules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/modules/index.html#submodules">Submodules</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/ai_chat/index.html">modules.ai_chat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/cache_manager/index.html">modules.cache_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/callbacks/index.html">modules.callbacks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/catalog/index.html">modules.catalog</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/composition/index.html">modules.composition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/core/index.html">modules.core</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/demo_presets/index.html">modules.demo_presets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/geometry/index.html">modules.geometry</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/job_events/index.html">modules.job_events</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/job_manager/index.html">modules.job_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/job_worker/index.html">modules.job_worker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/log/index.html">modules.log</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/models/index.html">modules.models</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/parameters/index.html">modules.parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/persistence_schema/index.html">modules.persistence_schema</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/protocols/index.html">modules.protocols</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/result_contract/index.html">modules.result_contract</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/result_transport/index.html">modules.result_transport</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/results/index.html">modules.results</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/scientific_scope/index.html">modules.scientific_scope</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/session_state/index.html">modules.session_state</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/sim_manager/index.html">modules.sim_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/simulation_button/index.html">modules.simulation_button</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/validation/index.html">modules.validation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/visualizations/index.html">modules.visualizations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/workstation_health/index.html">modules.workstation_health</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">OpenBSA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">LG M50 DFN v2</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/LG_M50_DFN_V2_PROFILE.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="lg-m50-dfn-v2">
+<h1>LG M50 DFN v2<a class="headerlink" href="#lg-m50-dfn-v2" title="Link to this heading"></a></h1>
+<p>LG M50 DFN v2 is an opt-in profile for a characterized LG Chem INR21700
+M50. Three held-out Stanford cells met the voltage RMSE, usable capacity
+and cutoff-time screens for a 5 A discharge at 25 °C. The uncharacterized
+factory workflow and the Chen-calibrated v1 preset remain available.</p>
+<section id="open-a-characterized-cell">
+<h2>Open a characterized cell<a class="headerlink" href="#open-a-characterized-cell" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Select <strong>Cylindrical</strong>, <strong>21 × 70 mm</strong>, <strong>DFN</strong> and <strong>CCCV</strong> with
+Pack Simulation off.</p></li>
+<li><p>Use <strong>Open</strong> or <strong>Import Materials</strong> in <strong>Physical Parameters</strong> to load
+<a class="reference download internal" download="" href="_downloads/1966736fc97b7fba00b0dd8d0e3831cf/lg_m50_dfn_v2_stanford_k3.json"><span class="xref download myst">the Stanford k3 example</span></a>.
+For another cell, use that cell’s two independently measured values
+in a copy of the file.</p></li>
+<li><p>For the verified condition, select <strong>Discharging</strong>, clear <strong>Charging</strong>,
+and run at <strong>5 A</strong> and <strong>25 °C</strong>. The simulation begins at equilibrium
+full SOC and ends at <strong>2.5 V</strong>.</p></li>
+</ol>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>JSON field</p></th>
+<th class="head"><p>Measurement</p></th>
+<th class="head text-right"><p>Accepted range</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">measured_capacity_ah</span></code></p></td>
+<td><p>Integrate the separate C/20 (0.25 A) discharge from a full charge to 2.5 V at 25 °C</p></td>
+<td class="text-right"><p>4.8–4.95 Ah</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">measured_step_resistance_ohm</span></code></p></td>
+<td><p>Divide the voltage rise between the end of the initial rest and the first 1.625 A charge sample, about 1 s into charge, by that sample’s measured current</p></td>
+<td class="text-right"><p>0.025–0.065 Ω</p></td>
+</tr>
+</tbody>
+</table>
+<p>The second reading is an apparent resistance for the source test protocol
+and measurement setup. Sample timing, state of charge, and the fixture can
+affect it. Use the documented test conditions for both measurements. Ranges
+are checked on import, AI validation, and worker preparation. The existing
+Save action retains the readings. The AI can use an open profile or
+explicitly pass <code class="docutils literal notranslate"><span class="pre">profile_id:</span> <span class="pre">&quot;lg-m50-dfn-v2&quot;</span></code> with both measurements in
+<code class="docutils literal notranslate"><span class="pre">parameters</span></code>. Preflight and result provenance include the values used.</p>
+<p>The preset opens with 1.5 A CCCV charging selected, consistent with v1.
+The 0.2.0rc2 Windows verification adds measured 25 °C CCCV timing and capacity
+results for beginning-of-life M50T cells. See <a class="reference internal" href="LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#rc2-requalification-at-25-c"><span class="std std-ref">the charge requalification</span></a>.
+Other temperatures and discharge currents remain part of the profile’s
+exploratory range.</p>
+</section>
+<section id="stanford-measurements">
+<h2>Stanford measurements<a class="headerlink" href="#stanford-measurements" title="Link to this heading"></a></h2>
+<p>Catenaro and Onori published the original Arbin workbooks for six LG M50
+cells. Calibration uses the C/20 and 5 A curves for <strong>k1, k2 and k4</strong>. The
+profile uses the separate C/20 workbooks for <strong>k3, k5 and k6</strong> only to obtain
+the two input readings. Their 5 A traces are held out of fitting. The
+characterization and 5 A workbooks are pinned by SHA-256. The benchmark
+uses the recorded discharge time axis and integrates the sampled current
+for measured Ah. It compares predictions at common times, requires at
+least 98% time coverage, and separately checks the capacity, event time and
+2.5 V termination. The 5 A workbooks include a preceding charge and
+one-hour rest. The simulation starts at the full-SOC equilibrium state
+as it does on a discharge-only run in the app.
+<a class="reference external" href="https://data.mendeley.com/datasets/kxsbr4x3j2/2">Stanford dataset v2</a> ·
+<a class="reference external" href="https://pangea.stanford.edu/ERE/pdf/OnoriPDF/Journals/57.pdf">Data article and test procedure</a></p>
+<p>The worker starts from Chen2020 and applies shared effective corrections
+to the cathode OCP, diffusivity, exchange currents and heat transfer.
+The measured Ah sets the per-cell electrode area scale. A shared mapping
+of the measured step resistance sets the per-cell contact resistance.
+Terminal measurements can constrain the electrical prediction without
+uniquely identifying each physical quantity. The fitted heat transfer
+coefficient was used in the electrical calibration. The study’s
+temperature signals were outside the fit and the verification here.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Held-out cell</p></th>
+<th class="head text-right"><p>v1 voltage RMSE</p></th>
+<th class="head text-right"><p>v2 voltage RMSE</p></th>
+<th class="head text-right"><p>v2 usable Ah error</p></th>
+<th class="head text-right"><p>v2 cutoff-time error</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>k3</p></td>
+<td class="text-right"><p>78.1 mV</p></td>
+<td class="text-right"><p>23.7 mV</p></td>
+<td class="text-right"><p>1.25%</p></td>
+<td class="text-right"><p>1.23%</p></td>
+</tr>
+<tr class="row-odd"><td><p>k5</p></td>
+<td class="text-right"><p>53.3 mV</p></td>
+<td class="text-right"><p>10.6 mV</p></td>
+<td class="text-right"><p>0.59%</p></td>
+<td class="text-right"><p>0.57%</p></td>
+</tr>
+<tr class="row-even"><td><p>k6</p></td>
+<td class="text-right"><p>180.4 mV</p></td>
+<td class="text-right"><p>8.9 mV</p></td>
+<td class="text-right"><p>0.50%</p></td>
+<td class="text-right"><p>0.48%</p></td>
+</tr>
+<tr class="row-odd"><td><p>Screen</p></td>
+<td class="text-right"><p>50 mV</p></td>
+<td class="text-right"><p>50 mV</p></td>
+<td class="text-right"><p>2%</p></td>
+<td class="text-right"><p>2%</p></td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Measured and simulated Stanford holdout traces" src="_images/validation1.png" /></p>
+<p>See the <a class="reference download internal" download="" href="_downloads/8d3b50e9c036024eb6c7054f9a6ed58b/validation.json"><span class="xref download myst">per-cell evidence</span></a> for
+the six complete results and numerical settings. The largest pointwise
+voltage difference on a held-out trace was 133 mV. The held-out result is
+specific to this dataset, conditioning and protocol. Cross-laboratory
+transfer, uncharacterized cells, charge timing, thermal accuracy, ageing,
+and pack accuracy remain outside this qualification.</p>
+</section>
+<section id="numerical-settings-and-result-handling">
+<h2>Numerical settings and result handling<a class="headerlink" href="#numerical-settings-and-result-handling" title="Link to this heading"></a></h2>
+<p>The opt-in profiles keep IDAKLU’s accepted time points and exact event
+endpoints. They use 36 points per through-thickness domain, 55 per
+particle radius, and relative and absolute tolerances of <code class="docutils literal notranslate"><span class="pre">1e-6</span></code> and
+<code class="docutils literal notranslate"><span class="pre">1e-8</span></code>. V2 discharge above 5 A uses 72 points per radius for the early
+voltage transient. Spatial fields are available at the reported time points.
+Removing derived observation caches during extraction and history writes
+keeps the full state available for later PyBaMM queries. Factory mesh,
+solver and protocol settings stay as before.</p>
+<p>The numerical checks use an 85-point reference in both directions with
+tolerances of <code class="docutils literal notranslate"><span class="pre">1e-7</span></code> and <code class="docutils literal notranslate"><span class="pre">1e-9</span></code> and a 1-second reporting interval plus
+early samples. They cover v2 CCCV charge, 5 A discharge for medium and high
+resistance, and 7.5 A discharge at 28 °C. The v1 check repeats its five
+original charge and discharge cases with the current settings. Screened
+metrics include voltage, event timing, capacity and energy, final current,
+peak model temperature, and conservation. Every numerical case passed.
+The maximum voltage difference was 1.90 mV for v2 and 1.65 mV for v1
+against the 2 mV screen.</p>
+<p>Replaying the Chen history with the faster v1 settings kept all eight
+held-out discharge traces within the existing limits. The legacy v1 CV
+duration for Chen cell 04 remains about 5.11% high against the 5% screen.
+V1’s calibration coefficients were preserved.
+<a class="reference download internal" download="" href="_downloads/0033caae0c3886f2408f0aac05899e90/validation-v1-recheck.json"><span class="xref download myst">V1 measured replay</span></a></p>
+</section>
+<section id="runtime-and-memory">
+<h2>Runtime and memory<a class="headerlink" href="#runtime-and-memory" title="Link to this heading"></a></h2>
+<p>The benchmarks use fresh workers on the same Windows 11 Ryzen 9 5900X
+workstation as Stage 3. Timing starts at the Dash Run callback and stops
+when the job reaches its terminal state. RSS is the sampled peak across
+the worker process tree. Each new row uses six normal workers plus
+separate profiling and cancellation runs. The nearest-rank p95 is the
+observed maximum at this sample size. The benchmark excludes browser paint.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Run</p></th>
+<th class="head text-right"><p>Median runtime</p></th>
+<th class="head text-right"><p>p95 runtime</p></th>
+<th class="head text-right"><p>p95 peak worker RSS</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Factory DFN CCCV rerun</p></td>
+<td class="text-right"><p>5.16 s</p></td>
+<td class="text-right"><p>6.21 s</p></td>
+<td class="text-right"><p>342 MiB</p></td>
+</tr>
+<tr class="row-odd"><td><p>Original LG M50 v1 CCCV</p></td>
+<td class="text-right"><p>11.50 s</p></td>
+<td class="text-right"><p>14.97 s</p></td>
+<td class="text-right"><p>1,098 MiB</p></td>
+</tr>
+<tr class="row-even"><td><p>Current LG M50 v1 CCCV</p></td>
+<td class="text-right"><p>7.84 s</p></td>
+<td class="text-right"><p>8.87 s</p></td>
+<td class="text-right"><p>457 MiB</p></td>
+</tr>
+<tr class="row-odd"><td><p>LG M50 v2 CCCV</p></td>
+<td class="text-right"><p>8.07 s</p></td>
+<td class="text-right"><p>9.19 s</p></td>
+<td class="text-right"><p>478 MiB</p></td>
+</tr>
+<tr class="row-even"><td><p>LG M50 v2, 5 A discharge</p></td>
+<td class="text-right"><p>6.19 s</p></td>
+<td class="text-right"><p>7.32 s</p></td>
+<td class="text-right"><p>378 MiB</p></td>
+</tr>
+</tbody>
+</table>
+<p>All current runs met the 10 s and 1 GiB budgets. V1 worker-result
+JSON fell from 39.8 MB to 9.1 MB. The saved full-state solution fell from
+284 MB to 116 MB. The existing plots, Capacity definition, diagnostics,
+and saved-history reload continue to use PyBaMM data. Report and history
+averages account for unequal sample spacing in adaptive runs.
+<a class="reference download internal" download="" href="_downloads/5eb364adabd006d345691236a9bc81db/performance.json"><span class="xref download myst">Original samples</span></a> ·
+<a class="reference download internal" download="" href="_downloads/bab2c4ceeedfb291481a4d61d0bed87b/performance-v1-cccv.json"><span class="xref download myst">Current v1 samples</span></a> ·
+<a class="reference download internal" download="" href="_downloads/7500eec054fff92f1d65868de4905863/performance-v2-cccv.json"><span class="xref download myst">V2 CCCV samples</span></a> ·
+<a class="reference download internal" download="" href="_downloads/9c5bba1f68b16ab9aa2c752a6244ff58/performance-v2-discharge.json"><span class="xref download myst">V2 5 A discharge samples</span></a> ·
+<a class="reference download internal" download="" href="_downloads/cea39de8882e7380b754f5aa76089d36/performance-factory.json"><span class="xref download myst">Factory DFN samples</span></a></p>
+</section>
+<section id="reproduce-the-checks">
+<h2>Reproduce the checks<a class="headerlink" href="#reproduce-the-checks" title="Link to this heading"></a></h2>
+<p>Run these commands from the project directory in the activated OpenBSA
+virtual environment. The science scripts download the publisher’s
+workbooks when missing. Cached files allow offline runs. Calibration writes
+an output report. The runtime script drives the existing Open, Run, result
+poll and plot callbacks and samples the new worker’s process-tree RSS.</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">-e</span> <span class="s2">".[dev]"</span> <span class="n">matplotlib</span> <span class="n">psutil</span>
+<span class="n">python</span> <span class="n">scripts</span><span class="p">/</span><span class="n">calibrate_lg_m50_v2</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-evaluate-released</span>
+<span class="n">python</span> <span class="n">scripts</span><span class="p">/</span><span class="n">benchmark_lg_m50_v2</span><span class="p">.</span><span class="n">py</span>
+<span class="n">python</span> <span class="n">scripts</span><span class="p">/</span><span class="n">benchmark_lg_m50</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-skip-numerics</span> <span class="p">-</span><span class="n">-output</span> <span class="n">cache</span><span class="p">/</span><span class="n">lg-m50</span><span class="p">/</span><span class="n">v1-chen-recheck</span>
+<span class="n">python</span> <span class="n">scripts</span><span class="p">/</span><span class="n">benchmark_dfn_performance</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-parameters</span> <span class="n">examples</span><span class="p">/</span><span class="n">cell_profiles</span><span class="p">/</span><span class="n">lg_m50_dfn_v1</span><span class="p">.</span><span class="n">json</span> <span class="p">-</span><span class="n">-output</span> <span class="n">cache</span><span class="p">/</span><span class="n">lg-m50</span><span class="p">/</span><span class="n">v1-after</span> <span class="p">-</span><span class="n">-repeats</span> <span class="n">6</span> <span class="p">-</span><span class="n">-cancel-repeats</span> <span class="n">3</span>
+<span class="n">python</span> <span class="n">scripts</span><span class="p">/</span><span class="n">benchmark_dfn_performance</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-parameters</span> <span class="n">examples</span><span class="p">/</span><span class="n">cell_profiles</span><span class="p">/</span><span class="n">lg_m50_dfn_v2_stanford_k3</span><span class="p">.</span><span class="n">json</span> <span class="p">-</span><span class="n">-output</span> <span class="n">cache</span><span class="p">/</span><span class="n">lg-m50</span><span class="p">/</span><span class="n">v2-after</span> <span class="p">-</span><span class="n">-repeats</span> <span class="n">6</span> <span class="p">-</span><span class="n">-cancel-repeats</span> <span class="n">3</span>
+<span class="n">python</span> <span class="n">scripts</span><span class="p">/</span><span class="n">benchmark_dfn_performance</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-parameters</span> <span class="n">examples</span><span class="p">/</span><span class="n">cell_profiles</span><span class="p">/</span><span class="n">lg_m50_dfn_v2_stanford_k3</span><span class="p">.</span><span class="n">json</span> <span class="p">-</span><span class="n">-discharge-a</span> <span class="n">5</span> <span class="p">-</span><span class="n">-output</span> <span class="n">cache</span><span class="p">/</span><span class="n">lg-m50</span><span class="p">/</span><span class="n">v2-discharge</span> <span class="p">-</span><span class="n">-repeats</span> <span class="n">6</span> <span class="p">-</span><span class="n">-cancel-repeats</span> <span class="n">3</span>
+<span class="n">python</span> <span class="n">scripts</span><span class="p">/</span><span class="n">benchmark_dfn_performance</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-output</span> <span class="n">cache</span><span class="p">/</span><span class="n">lg-m50</span><span class="p">/</span><span class="n">factory-after</span> <span class="p">-</span><span class="n">-repeats</span> <span class="n">6</span> <span class="p">-</span><span class="n">-cancel-repeats</span> <span class="n">3</span>
+<span class="n">python</span> <span class="n">-m</span> <span class="n">pytest</span> <span class="n">tests</span><span class="p">/</span><span class="n">test_lg_m50_profile</span><span class="p">.</span><span class="n">py</span> <span class="n">tests</span><span class="p">/</span><span class="n">test_original_ui_contract</span><span class="p">.</span><span class="n">py</span> <span class="n">tests</span><span class="p">/</span><span class="n">test_ai_job_lifecycle</span><span class="p">.</span><span class="n">py</span>
+</pre></div>
+</div>
+<p><a class="reference download internal" download="" href="_downloads/0c85929130a795e4031d204d149b58d1/cell_profiles.py"><span class="xref download myst">Profile admission</span></a> ·
+<a class="reference download internal" download="" href="_downloads/7706ef72c9cd600e023a42e8f66e44c8/lg_m50.py"><span class="xref download myst">PyBaMM overlay and mesh</span></a> ·
+<a class="reference download internal" download="" href="_downloads/c032201aa386d7e35d2fdd36e426b70e/calibrate_lg_m50_v2.py"><span class="xref download myst">Calibration script</span></a> ·
+<a class="reference download internal" download="" href="_downloads/d744cd19e4bcc91bea52cd17384b27bc/v2-fit.json"><span class="xref download myst">Frozen calibration check</span></a> ·
+<a class="reference download internal" download="" href="_downloads/9e00719f248f0b1505c1a7ecee09ddb3/benchmark_lg_m50_v2.py"><span class="xref download myst">Measured and numerical benchmark</span></a></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="LG_M50_DFN_PROFILE.html" class="btn btn-neutral float-left" title="LG M50 DFN v1" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="LG_M50_WINDOWS_RELEASE.html" class="btn btn-neutral float-right" title="OpenBSA 0.2.0rc1 Windows engineering qualification" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, OpenBSA Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+modules.simulations.profile_results
+===================================
+
+.. py:module:: modules.simulations.profile_results
+
+.. autoapi-nested-parse::
+
+   PyBaMM 26.10 observation-cache adapter for full-state cell profiles.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.simulations.profile_results.ADAPTIVE_REPORTING
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.simulations.profile_results.observed_entries
+   modules.simulations.profile_results.release_observation_cache
+   modules.simulations.profile_results.release_compiled_observers
+
+
+Module Contents
+---------------
+
+.. py:data:: ADAPTIVE_REPORTING
+   :value: 'adaptive IDAKLU steps'
+
+
+.. py:function:: observed_entries(solution, name)
+
+   Free the derived observation while keeping the solver's full state.
+
+
+.. py:function:: release_observation_cache(solution)
+
+.. py:function:: release_compiled_observers(solution)
+
+   Keep full state and model expressions, discard rebuildable CasADi leaves.
+
+

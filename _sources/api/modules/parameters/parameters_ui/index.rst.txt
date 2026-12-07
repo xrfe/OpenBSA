@@ -1,0 +1,184 @@
+modules.parameters.parameters_ui
+================================
+
+.. py:module:: modules.parameters.parameters_ui
+
+.. autoapi-nested-parse::
+
+   Parameters module for OpenBSA App
+   Parameter UI components, dataclasses, validation, and save/load functionality
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.parameters.parameters_ui.create_parameter_section
+   modules.parameters.parameters_ui.create_parameter_accordion
+   modules.parameters.parameters_ui.create_anode_section
+   modules.parameters.parameters_ui.create_anode_inputs
+   modules.parameters.parameters_ui.create_cathode_section
+   modules.parameters.parameters_ui.create_cathode_inputs
+   modules.parameters.parameters_ui.create_separator_section
+   modules.parameters.parameters_ui.create_separator_inputs
+   modules.parameters.parameters_ui.create_electrolyte_section
+   modules.parameters.parameters_ui.create_electrolyte_inputs
+   modules.parameters.parameters_ui.create_collectors_section
+   modules.parameters.parameters_ui.create_collectors_inputs
+   modules.parameters.parameters_ui.create_ecm_section
+   modules.parameters.parameters_ui.create_degradation_section
+   modules.parameters.parameters_ui.create_degradation_inputs
+   modules.parameters.parameters_ui.create_sei_inputs
+   modules.parameters.parameters_ui.create_plating_inputs
+   modules.parameters.parameters_ui.create_lam_inputs
+   modules.parameters.parameters_ui.create_cracking_inputs
+   modules.parameters.parameters_ui.validate_parameters
+   modules.parameters.parameters_ui.validate_parameters_comprehensive
+   modules.parameters.parameters_ui.parameters_to_dict
+   modules.parameters.parameters_ui.dict_to_parameters
+   modules.parameters.parameters_ui.save_parameters_to_json
+   modules.parameters.parameters_ui.load_parameters_from_json
+   modules.parameters.parameters_ui.decode_uploaded_file
+   modules.parameters.parameters_ui.estimate_cell_capacity
+
+
+Module Contents
+---------------
+
+.. py:function:: create_parameter_section()
+
+   Create the main parameter configuration section
+
+
+.. py:function:: create_parameter_accordion(model_type='DFN', geometry_type='cyl', **values)
+
+   Create accordion with all parameter sections
+
+
+.. py:function:: create_anode_section(**values)
+
+   Create anode parameter section with validation tooltips
+
+
+.. py:function:: create_anode_inputs(show_advanced=False, **kwargs)
+
+   Create anode input fields
+
+
+.. py:function:: create_cathode_section(geometry_type='cyl', **values)
+
+   Create cathode parameter section with validation tooltips
+
+
+.. py:function:: create_cathode_inputs(show_advanced=False, **kwargs)
+
+   Create cathode input fields
+
+
+.. py:function:: create_separator_section(**values)
+
+   Create separator parameter section with validation tooltips
+
+
+.. py:function:: create_separator_inputs(show_advanced=False, **kwargs)
+
+   Create separator input fields
+
+
+.. py:function:: create_electrolyte_section(**values)
+
+   Create electrolyte parameter section with validation tooltips
+
+
+.. py:function:: create_electrolyte_inputs(show_advanced=False, **kwargs)
+
+   Create electrolyte input fields
+
+
+.. py:function:: create_collectors_section(**values)
+
+   Create current collectors parameter section with validation tooltips
+
+
+.. py:function:: create_collectors_inputs(**kwargs)
+
+   Create current collector input fields
+
+
+.. py:function:: create_ecm_section(**kwargs)
+
+   Create ECM (Equivalent Circuit Model) parameter section with validation tooltips
+
+
+.. py:function:: create_degradation_section(**values)
+
+   Create degradation parameter section with validation tooltips
+
+
+.. py:function:: create_degradation_inputs(selected_modes, **values)
+
+   Create degradation mode input fields based on selection
+
+
+.. py:function:: create_sei_inputs(**values)
+
+   Create SEI growth parameter inputs with validation tooltips
+
+
+.. py:function:: create_plating_inputs(**values)
+
+   Create Li-plating parameter inputs with validation tooltips
+
+
+.. py:function:: create_lam_inputs(**values)
+
+   Create LAM parameter inputs with validation tooltips
+
+
+.. py:function:: create_cracking_inputs(**values)
+
+   Create particle cracking parameter inputs with validation tooltips
+
+
+.. py:function:: validate_parameters(params: Dict[str, Any], anode_material: str = None, cathode_material: str = None) -> List[str]
+
+   Enhanced parameter validation using comprehensive validator
+
+
+.. py:function:: validate_parameters_comprehensive(params: Dict[str, Any], anode_material: str = None, cathode_material: str = None, geometry_type: str = None)
+
+   Get comprehensive validation results including warnings and suggestions
+
+
+.. py:function:: parameters_to_dict(params: modules.parameters.contracts.BatteryParameters) -> Dict[str, Any]
+
+   Convert BatteryParameters dataclass to dictionary
+
+
+.. py:function:: dict_to_parameters(data: Dict[str, Any]) -> modules.parameters.contracts.BatteryParameters
+
+   Convert dictionary to BatteryParameters dataclass
+
+
+.. py:function:: save_parameters_to_json(params: modules.parameters.contracts.BatteryParameters, filename: str = 'battery_params.json') -> str
+
+   Save parameters to JSON string
+
+
+.. py:function:: load_parameters_from_json(json_content: str) -> modules.parameters.contracts.BatteryParameters
+
+   Load parameters from JSON string
+
+
+.. py:function:: decode_uploaded_file(contents: str) -> Dict[str, Any]
+
+   Decode uploaded file contents
+
+
+.. py:function:: estimate_cell_capacity(anode_params: modules.parameters.contracts.ElectrodeParams, cathode_params: modules.parameters.contracts.ElectrodeParams, geometry_type: str, **geometry_params) -> float
+
+   Estimate theoretical cell capacity in Ah
+
+

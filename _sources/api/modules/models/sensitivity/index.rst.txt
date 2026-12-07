@@ -1,0 +1,276 @@
+modules.models.sensitivity
+==========================
+
+.. py:module:: modules.models.sensitivity
+
+.. autoapi-nested-parse::
+
+   Parameter Sensitivity Analysis for Battery Models
+   Advanced sensitivity analysis algorithms for model validation and optimization
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.models.sensitivity.SensitivityMethod
+   modules.models.sensitivity.ParameterType
+   modules.models.sensitivity.SensitivityConfig
+   modules.models.sensitivity.SensitivityResult
+   modules.models.sensitivity.ParameterSensitivityAnalyzer
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.models.sensitivity.create_sensitivity_analyzer
+
+
+Module Contents
+---------------
+
+.. py:class:: SensitivityMethod(*args, **kwds)
+
+   Bases: :py:obj:`enum.Enum`
+
+
+   Available sensitivity analysis methods
+
+
+   .. py:attribute:: SOBOL
+      :value: 'sobol'
+
+
+
+   .. py:attribute:: MORRIS
+      :value: 'morris'
+
+
+
+   .. py:attribute:: CORRELATION
+      :value: 'correlation'
+
+
+
+.. py:class:: ParameterType(*args, **kwds)
+
+   Bases: :py:obj:`enum.Enum`
+
+
+   Types of parameters that can be analyzed
+
+
+   .. py:attribute:: THICKNESS
+      :value: 'thickness'
+
+
+
+   .. py:attribute:: POROSITY
+      :value: 'porosity'
+
+
+
+   .. py:attribute:: PARTICLE_SIZE
+      :value: 'particle_size'
+
+
+
+   .. py:attribute:: CONDUCTIVITY
+      :value: 'conductivity'
+
+
+
+   .. py:attribute:: DIFFUSIVITY
+      :value: 'diffusivity'
+
+
+
+   .. py:attribute:: EXCHANGE_CURRENT
+      :value: 'exchange_current'
+
+
+
+.. py:class:: SensitivityConfig
+
+   Configuration for sensitivity analysis
+
+
+   .. py:attribute:: parameters
+      :type:  List[ParameterType]
+
+
+   .. py:attribute:: variation_range
+      :type:  float
+
+
+   .. py:attribute:: num_samples
+      :type:  int
+
+
+   .. py:attribute:: method
+      :type:  SensitivityMethod
+
+
+   .. py:attribute:: model_type
+      :type:  str
+      :value: 'DFN'
+
+
+
+   .. py:attribute:: output_metrics
+      :type:  List[str]
+      :value: None
+
+
+
+   .. py:method:: __post_init__()
+
+
+.. py:class:: SensitivityResult
+
+   Results from sensitivity analysis
+
+
+   .. py:attribute:: parameter_effects
+      :type:  Dict[str, float]
+
+
+   .. py:attribute:: interaction_effects
+      :type:  Dict[Tuple[str, str], float]
+
+
+   .. py:attribute:: rankings
+      :type:  List[Tuple[str, float]]
+
+
+   .. py:attribute:: confidence_intervals
+      :type:  Dict[str, Tuple[float, float]]
+
+
+   .. py:attribute:: method_used
+      :type:  str
+
+
+   .. py:attribute:: total_variance_explained
+      :type:  float
+
+
+   .. py:attribute:: recommendations
+      :type:  List[str]
+
+
+.. py:class:: ParameterSensitivityAnalyzer
+
+   Advanced parameter sensitivity analysis for battery models
+
+   Initialize the sensitivity analyzer
+
+
+   .. py:attribute:: parameter_bounds
+
+
+   .. py:method:: run_sensitivity_analysis(config: SensitivityConfig) -> SensitivityResult
+
+      Run comprehensive sensitivity analysis
+
+
+
+   .. py:method:: _sobol_analysis(config: SensitivityConfig) -> SensitivityResult
+
+      Sobol indices sensitivity analysis
+
+
+
+   .. py:method:: _morris_analysis(config: SensitivityConfig) -> SensitivityResult
+
+      Morris method (Elementary Effects) sensitivity analysis
+
+
+
+   .. py:method:: _correlation_analysis(config: SensitivityConfig) -> SensitivityResult
+
+      Correlation-based sensitivity analysis
+
+
+
+   .. py:method:: _generate_sobol_samples(config: SensitivityConfig) -> numpy.ndarray
+
+      Generate Sobol sequence samples for parameters
+
+
+
+   .. py:method:: _generate_morris_trajectories(config: SensitivityConfig) -> List[numpy.ndarray]
+
+      Generate Morris method trajectory samples
+
+
+
+   .. py:method:: _generate_monte_carlo_samples(config: SensitivityConfig) -> numpy.ndarray
+
+      Generate Monte Carlo samples for correlation analysis
+
+
+
+   .. py:method:: _simulate_model_responses(samples: numpy.ndarray, config: SensitivityConfig) -> numpy.ndarray
+
+      Simulate battery model responses (simplified for demo)
+
+
+
+   .. py:method:: _calculate_sobol_indices(samples: numpy.ndarray, responses: numpy.ndarray, parameters: List[ParameterType]) -> Tuple[Dict, Dict, Dict]
+
+      Calculate Sobol sensitivity indices (simplified)
+
+
+
+   .. py:method:: _calculate_morris_measures(trajectories: List[numpy.ndarray], responses: List[numpy.ndarray], parameters: List[ParameterType]) -> Tuple[numpy.ndarray, numpy.ndarray]
+
+      Calculate Morris μ and σ measures
+
+
+
+   .. py:method:: _bootstrap_confidence_intervals(indices: Dict[str, float], n_samples: int) -> Dict[str, Tuple[float, float]]
+
+      Calculate bootstrap confidence intervals for sensitivity indices
+
+
+
+   .. py:method:: _generate_sobol_recommendations(first_order: Dict[str, float], second_order: Dict[Tuple[str, str], float], config: SensitivityConfig) -> List[str]
+
+      Generate recommendations based on Sobol analysis results
+
+
+
+   .. py:method:: _generate_morris_recommendations(mu: numpy.ndarray, sigma: numpy.ndarray, config: SensitivityConfig) -> List[str]
+
+      Generate recommendations based on Morris analysis results
+
+
+
+   .. py:method:: _generate_correlation_recommendations(correlations: Dict[str, float], p_values: Dict[str, float], config: SensitivityConfig) -> List[str]
+
+      Generate recommendations based on correlation analysis
+
+
+
+   .. py:method:: export_results(result: SensitivityResult, format: str = 'json') -> str
+
+      Export sensitivity analysis results
+
+
+
+   .. py:method:: _get_method_description(method: str) -> str
+
+      Get description of the sensitivity analysis method
+
+
+
+.. py:function:: create_sensitivity_analyzer() -> ParameterSensitivityAnalyzer
+
+   Create a new sensitivity analyzer instance
+
+

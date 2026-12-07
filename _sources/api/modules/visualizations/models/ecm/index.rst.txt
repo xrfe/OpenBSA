@@ -1,0 +1,28 @@
+modules.visualizations.models.ecm
+=================================
+
+.. py:module:: modules.visualizations.models.ecm
+
+.. autoapi-nested-parse::
+
+   OpenBSA ECM (Equivalent Circuit Model) schematic visualization
+   Proper circuit representation of battery electrochemical behavior
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.visualizations.models.ecm.plot_ecm_schematic
+
+
+Module Contents
+---------------
+
+.. py:function:: plot_ecm_schematic()
+
+   Create a clean, accurate ECM model visualization
+
+

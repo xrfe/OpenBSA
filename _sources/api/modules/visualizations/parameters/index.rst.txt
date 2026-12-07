@@ -1,0 +1,22 @@
+modules.visualizations.parameters
+=================================
+
+.. py:module:: modules.visualizations.parameters
+
+.. autoapi-nested-parse::
+
+   Parameters visualization components for OpenBSA App
+   Contains HTML-based info views and parameter-related visualizations
+
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /api/modules/visualizations/parameters/info_views/index
+   /api/modules/visualizations/parameters/parameter_plots/index
+
+

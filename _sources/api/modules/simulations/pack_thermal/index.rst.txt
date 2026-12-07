@@ -1,0 +1,102 @@
+modules.simulations.pack_thermal
+================================
+
+.. py:module:: modules.simulations.pack_thermal
+
+.. autoapi-nested-parse::
+
+   Symmetric thermal conductances between explicit pairs of pack cells.
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.simulations.pack_thermal.ThermalLink
+   modules.simulations.pack_thermal.PackHeatTransfer
+   modules.simulations.pack_thermal.ThermalNetwork
+   modules.simulations.pack_thermal.ThermalPower
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.simulations.pack_thermal.initial_temperatures
+
+
+Module Contents
+---------------
+
+.. py:class:: ThermalLink
+
+   .. py:attribute:: cells
+      :type:  tuple[int, int]
+
+
+   .. py:attribute:: conductance_w_per_k
+      :type:  float
+
+
+.. py:class:: PackHeatTransfer
+
+   .. py:attribute:: version
+      :type:  int
+
+
+   .. py:attribute:: links
+      :type:  tuple[ThermalLink, ...]
+
+
+   .. py:method:: from_parameters(parameters, cell_count=MAX_PACK_CELLS)
+      :classmethod:
+
+
+
+   .. py:method:: network(cell_count)
+
+
+.. py:class:: ThermalNetwork
+
+   .. py:attribute:: incidence
+      :type:  numpy.ndarray
+
+
+   .. py:attribute:: conductance
+      :type:  numpy.ndarray
+
+
+   .. py:method:: power(temperature)
+
+      Return per-cell net heat and signed power for each thermal link.
+
+
+
+.. py:class:: ThermalPower
+
+   Bases: :py:obj:`NamedTuple`
+
+
+   Built-in immutable sequence.
+
+   If no argument is given, the constructor returns an empty tuple.
+   If iterable is specified the tuple is initialized from iterable's items.
+
+   If the argument is a tuple, the return value is the same object.
+
+   Initialize self.  See help(type(self)) for accurate signature.
+
+
+   .. py:attribute:: cell
+      :type:  numpy.ndarray
+
+
+   .. py:attribute:: link
+      :type:  numpy.ndarray
+
+
+.. py:function:: initial_temperatures(parameters, cell_count=None)
+

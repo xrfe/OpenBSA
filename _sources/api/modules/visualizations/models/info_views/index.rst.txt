@@ -1,0 +1,34 @@
+modules.visualizations.models.info_views
+========================================
+
+.. py:module:: modules.visualizations.models.info_views
+
+.. autoapi-nested-parse::
+
+   Model info view components for OpenBSA App
+   Contains HTML-based info views for model sections
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.visualizations.models.info_views.create_model_info_html
+   modules.visualizations.models.info_views.create_models_dashboard_html
+
+
+Module Contents
+---------------
+
+.. py:function:: create_model_info_html(experience_level='newcomer', model_type='DFN', parameter_counts=None, model_status=None)
+
+   Create model info screen using HTML components - adaptive based on experience
+
+
+.. py:function:: create_models_dashboard_html(model_type='DFN', parameter_counts=None, model_status=None)
+
+   Create professional models dashboard for battery engineers
+
+

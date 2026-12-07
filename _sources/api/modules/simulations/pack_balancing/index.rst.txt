@@ -1,0 +1,59 @@
+modules.simulations.pack_balancing
+==================================
+
+.. py:module:: modules.simulations.pack_balancing
+
+.. autoapi-nested-parse::
+
+   Versioned passive bleed policy for series-connected parallel groups.
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.simulations.pack_balancing.PassiveBalancing
+
+
+Module Contents
+---------------
+
+.. py:class:: PassiveBalancing
+
+   .. py:attribute:: version
+      :type:  int
+
+
+   .. py:attribute:: resistance_ohm
+      :type:  float
+
+
+   .. py:attribute:: min_group_voltage_v
+      :type:  float
+
+
+   .. py:attribute:: start_delta_v
+      :type:  float
+
+
+   .. py:attribute:: stop_delta_v
+      :type:  float
+
+
+   .. py:attribute:: max_cell_temperature_c
+      :type:  float
+
+
+   .. py:method:: from_parameters(parameters)
+      :classmethod:
+
+
+
+   .. py:method:: temperature_ok(cell_temperature, series)
+
+
+   .. py:method:: select(group_voltage, cell_temperature, previous)
+
+

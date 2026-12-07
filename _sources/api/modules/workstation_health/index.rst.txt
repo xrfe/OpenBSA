@@ -1,0 +1,24 @@
+modules.workstation_health
+==========================
+
+.. py:module:: modules.workstation_health
+
+.. autoapi-nested-parse::
+
+   Minimal public status codes for the workstation process and job store.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.workstation_health.register_health_routes
+
+
+Module Contents
+---------------
+
+.. py:function:: register_health_routes(server, jobs)
+

@@ -1,0 +1,39 @@
+modules.visualizations.results.impedance
+========================================
+
+.. py:module:: modules.visualizations.results.impedance
+
+.. autoapi-nested-parse::
+
+   EIS rendering, independent of PyBaMM and Dash callbacks.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.visualizations.results.impedance.SOC_COLORS
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.visualizations.results.impedance.nyquist_figure
+   modules.visualizations.results.impedance.bode_figure
+
+
+Module Contents
+---------------
+
+.. py:data:: SOC_COLORS
+   :value: ('#0d6efd', '#198754', '#dc3545', '#6f42c1', '#d97706')
+
+
+.. py:function:: nyquist_figure(spectra)
+
+.. py:function:: bode_figure(spectra)
+

@@ -1,0 +1,41 @@
+modules.callbacks.run_callbacks
+===============================
+
+.. py:module:: modules.callbacks.run_callbacks
+
+.. autoapi-nested-parse::
+
+   Simulation run callbacks for OpenBSA App
+   Handles simulation execution, status updates, and result management
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.callbacks.run_callbacks.SIMULATION_EXTRA_FIELDS
+   modules.callbacks.run_callbacks.RESET_EXTRA_FIELDS
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.callbacks.run_callbacks.register_callbacks
+
+
+Module Contents
+---------------
+
+.. py:data:: SIMULATION_EXTRA_FIELDS
+
+.. py:data:: RESET_EXTRA_FIELDS
+
+.. py:function:: register_callbacks(app)
+
+   Register all simulation run-related callbacks
+
+

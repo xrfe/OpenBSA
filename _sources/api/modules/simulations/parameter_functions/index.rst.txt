@@ -1,0 +1,97 @@
+modules.simulations.parameter_functions
+=======================================
+
+.. py:module:: modules.simulations.parameter_functions
+
+.. autoapi-nested-parse::
+
+   Serializable constitutive adapters retained by PyBaMM solution histories.
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.simulations.parameter_functions.ScaledDiffusivity
+   modules.simulations.parameter_functions.ScaledExchangeCurrent
+   modules.simulations.parameter_functions.ConstantDeadLithiumDecay
+   modules.simulations.parameter_functions.ConstantOCV
+   modules.simulations.parameter_functions.TabulatedOCV
+   modules.simulations.parameter_functions.ScaledCrackingRate
+
+
+Module Contents
+---------------
+
+.. py:class:: ScaledDiffusivity
+
+   .. py:attribute:: original
+      :type:  object
+
+
+   .. py:attribute:: scale
+      :type:  float
+
+
+   .. py:method:: __call__(sto, T)
+
+
+.. py:class:: ScaledExchangeCurrent
+
+   .. py:attribute:: original
+      :type:  object
+
+
+   .. py:attribute:: scale
+      :type:  float
+
+
+   .. py:method:: __call__(c_e, c_s_surf, c_s_max, T)
+
+
+.. py:class:: ConstantDeadLithiumDecay
+
+   .. py:attribute:: rate
+      :type:  float
+
+
+   .. py:method:: __call__(L_sei)
+
+
+.. py:class:: ConstantOCV
+
+   .. py:attribute:: voltage
+      :type:  float
+
+
+   .. py:method:: __call__(soc)
+
+
+.. py:class:: TabulatedOCV
+
+   .. py:attribute:: soc
+      :type:  object
+
+
+   .. py:attribute:: voltage
+      :type:  object
+
+
+   .. py:method:: __call__(sto)
+
+
+.. py:class:: ScaledCrackingRate
+
+   .. py:attribute:: original
+      :type:  object
+
+
+   .. py:attribute:: scale
+      :type:  float
+
+
+   .. py:method:: __call__(temperature)
+
+

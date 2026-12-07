@@ -1,0 +1,76 @@
+modules.models.model_ui
+=======================
+
+.. py:module:: modules.models.model_ui
+
+.. autoapi-nested-parse::
+
+   Models module for OpenBSA App
+   Model UI components and battery model selection interface
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.models.model_ui.create_model_section
+   modules.models.model_ui.create_model_selector
+   modules.models.model_ui.create_model_schematic
+   modules.models.model_ui.create_model_schematic_placeholder
+   modules.models.model_ui.get_model_capabilities
+   modules.models.model_ui.get_recommended_model
+   modules.models.model_ui.validate_model_configuration
+   modules.models.model_ui.calculate_estimated_simulation_time
+   modules.models.model_ui.model_schematic
+
+
+Module Contents
+---------------
+
+.. py:function:: create_model_section()
+
+   Create the main model configuration section
+
+
+.. py:function:: create_model_selector()
+
+   Create model selection button group (matching geometry style)
+
+
+.. py:function:: create_model_schematic(model_type: str = 'DFN')
+
+   Create professional model schematic description with enhanced styling and collapsible details
+
+
+.. py:function:: create_model_schematic_placeholder(model_type: str)
+
+   Create placeholder for model schematic visualization
+
+
+.. py:function:: get_model_capabilities(model_type: str) -> Dict[str, bool]
+
+   Get capabilities and limitations of each model type
+
+
+.. py:function:: get_recommended_model(use_case: str) -> str
+
+   Get recommended model type for different use cases
+
+
+.. py:function:: validate_model_configuration(model_type: str, parameters: Dict[str, Any], degradation_modes: list) -> list
+
+   Validate model configuration and return any warnings/errors
+
+
+.. py:function:: calculate_estimated_simulation_time(parameters: Dict[str, Any]) -> float
+
+   Estimate simulation time based on model and parameters (placeholder)
+
+
+.. py:function:: model_schematic(model)
+
+   Legacy function - use create_model_schematic instead
+
+

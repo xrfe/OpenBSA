@@ -1,0 +1,46 @@
+modules.visualizations.geometries.pack
+======================================
+
+.. py:module:: modules.visualizations.geometries.pack
+
+.. autoapi-nested-parse::
+
+   OpenBSA Battery pack arrangement visualization
+   3D cell pack layout and configuration display for different cell types
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.visualizations.geometries.pack.create_cylindrical_cell_mesh
+   modules.visualizations.geometries.pack.create_prismatic_cell_mesh
+   modules.visualizations.geometries.pack.create_pouch_cell_mesh
+   modules.visualizations.geometries.pack.plot_cell_pack
+
+
+Module Contents
+---------------
+
+.. py:function:: create_cylindrical_cell_mesh(diameter, height, position, cell_id)
+
+   Create cylindrical cell using proper box geometry approximation
+
+
+.. py:function:: create_prismatic_cell_mesh(length, width, thickness, position, cell_id)
+
+   Create high-resolution prismatic cell with subdivided faces
+
+
+.. py:function:: create_pouch_cell_mesh(length, width, thickness, position, cell_id)
+
+   Create high-resolution pouch cell with subdivided faces
+
+
+.. py:function:: plot_cell_pack(cell_d=18.6, cell_h=65.0, n_series=8, n_parallel=4, geometry_type='cyl', pris_L=60, pris_W=90, pris_T=10, pouch_L=60, pouch_W=90, pouch_T=8)
+
+   Create 3D cell pack arrangement visualization for different cell types
+
+

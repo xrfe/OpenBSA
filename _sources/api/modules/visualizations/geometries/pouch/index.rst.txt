@@ -1,0 +1,46 @@
+modules.visualizations.geometries.pouch
+=======================================
+
+.. py:module:: modules.visualizations.geometries.pouch
+
+.. autoapi-nested-parse::
+
+   OpenBSA Pouch cell geometry visualization
+   3D pouch battery cell plotting with efficient mesh-based rendering and chamfered corners
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.visualizations.geometries.pouch.create_chamfered_pouch_body_mesh
+   modules.visualizations.geometries.pouch.create_pouch_tab_mesh
+   modules.visualizations.geometries.pouch.get_pouch_skin
+   modules.visualizations.geometries.pouch.plot_pouch_cell
+
+
+Module Contents
+---------------
+
+.. py:function:: create_chamfered_pouch_body_mesh(length, width, thickness)
+
+   Create chamfered pouch cell body mesh (centered coordinates) with simple corner cuts
+
+
+.. py:function:: create_pouch_tab_mesh(tab_x_start, tab_x_end, tab_y_start, tab_y_end, tab_z_start, tab_z_end)
+
+   Create simple rectangular tab mesh matching original implementation
+
+
+.. py:function:: get_pouch_skin(length, width, thickness)
+
+   Get realistic pouch battery skin colors based on size/type
+
+
+.. py:function:: plot_pouch_cell(L=90.0, W=65.0, T=8.0)
+
+   Create 3D pouch cell visualization using efficient mesh rendering with chamfered corners
+
+

@@ -1,0 +1,27 @@
+modules.simulation_button
+=========================
+
+.. py:module:: modules.simulation_button
+
+.. autoapi-nested-parse::
+
+   Original simulation button presentation, backed by the shared worker queue.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.simulation_button.content
+   modules.simulation_button.appearance
+
+
+Module Contents
+---------------
+
+.. py:function:: content(status)
+
+.. py:function:: appearance(label)
+

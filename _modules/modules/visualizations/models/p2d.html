@@ -1,0 +1,1027 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>modules.visualizations.models.p2d &mdash; OpenBSA 2.5 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=38d273f4"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html">
+            
+              <img src="../../../../_static/OpenLi.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../getting_started.html">Getting Started with OpenBSA</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../getting_started.html#installation">Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../getting_started.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../getting_started.html#development-setup">Development Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../getting_started.html#ollama-ai-setup-optional">Ollama AI Setup (Optional)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../getting_started.html#first-simulation">First Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../getting_started.html#directory-structure">Directory Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../getting_started.html#configuration">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../getting_started.html#next-steps">Next Steps</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../architecture.html">Architecture Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../architecture.html#core-architecture">Core Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../architecture.html#modular-design">Modular Design</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../architecture.html#ui-modules">UI Modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../architecture.html#backend-modules">Backend Modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../architecture.html#callback-system">Callback System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../architecture.html#data-flow">Data Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../architecture.html#caching-strategy">Caching Strategy</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../architecture.html#input-caching">Input Caching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../architecture.html#result-caching">Result Caching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../architecture.html#extensibility">Extensibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../architecture.html#performance-considerations">Performance Considerations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../architecture.html#security">Security</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../tutorials/index.html">OpenBSA tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorials/index.html#set-up-and-run-a-cell">Set up and run a cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorials/index.html#set-up-another-simulation">Set up another simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorials/index.html#use-ai-or-troubleshoot-a-run">Use AI or troubleshoot a run</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../development.html">Development Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../development.html#development-environment-setup">Development Environment Setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#initial-setup">Initial Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#development-dependencies">Development Dependencies</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../development.html#code-style-and-standards">Code Style and Standards</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#python-style-guide">Python Style Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#docstring-standards">Docstring Standards</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../development.html#testing">Testing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#test-structure">Test Structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#running-tests">Running Tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#writing-tests">Writing Tests</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../development.html#architecture-guidelines">Architecture Guidelines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#module-organization">Module Organization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#callback-organization">Callback Organization</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../development.html#adding-new-features">Adding New Features</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#new-geometry-type">1. New Geometry Type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#new-material">2. New Material</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#new-protocol">3. New Protocol</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../development.html#performance-optimization">Performance Optimization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#caching-strategies">Caching Strategies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#memory-management">Memory Management</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../development.html#documentation-generation">Documentation Generation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#sphinx-setup">Sphinx Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#documentation-workflow">Documentation Workflow</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../development.html#debugging">Debugging</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#logging">Logging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#cache-debugging">Cache Debugging</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../development.html#release-process">Release Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#version-management">Version Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#pre-release-checklist">Pre-release Checklist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#release-commands">Release Commands</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../development.html#contributing-guidelines">Contributing Guidelines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../development.html#pull-request-template">Pull Request Template</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Simulation guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../SCIENTIFIC_SCOPE.html">Scientific scope and verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../SCIENTIFIC_SCOPE.html#differential-dfn-and-impedance">Differential DFN and impedance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../SCIENTIFIC_SCOPE.html#chemistry-and-initial-state">Chemistry and initial state</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../SCIENTIFIC_SCOPE.html#protocol-units-and-bounds">Protocol units and bounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../SCIENTIFIC_SCOPE.html#independent-circuit-reference">Independent circuit reference</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../P2D_PARAMETER_MAP.html">Physical P2D / DFN parameter audit</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../P2D_PARAMETER_MAP.html#wiring-contract">Wiring contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../P2D_PARAMETER_MAP.html#degradation-controls">Degradation controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../P2D_PARAMETER_MAP.html#numerical-verification">Numerical verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../COIN_HALF_CELL.html">Coin half-cell contract</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../COIN_HALF_CELL.html#physical-dimensions-and-mapping">Physical dimensions and mapping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../COIN_HALF_CELL.html#scientific-limits">Scientific limits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../COIN_HALF_CELL.html#verification">Verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../MODULAR_DEGRADATION.html">Modular composite and degradation implementation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../MODULAR_DEGRADATION.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../MODULAR_DEGRADATION.html#material-and-degradation-matrix">Material and degradation matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../MODULAR_DEGRADATION.html#degradation-controls">Degradation controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../MODULAR_DEGRADATION.html#research-assumptions-and-limits">Research assumptions and limits</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../MODULAR_DEGRADATION.html#equation-coupling">Equation coupling</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../MODULAR_DEGRADATION.html#validation-gate-before-release">Validation gate before release</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../PACK_IMPLEMENTATION.html">Coupled pack demo implementation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PACK_IMPLEMENTATION.html#run-the-demo-through-the-existing-ui">Run the demo through the existing UI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PACK_IMPLEMENTATION.html#opt-in-passive-balancing">Opt-in passive balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PACK_IMPLEMENTATION.html#opt-in-cell-to-cell-heat-transfer">Opt-in cell-to-cell heat transfer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PACK_IMPLEMENTATION.html#opt-in-interconnect-heating">Opt-in interconnect heating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PACK_IMPLEMENTATION.html#numerical-formulation">Numerical formulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PACK_IMPLEMENTATION.html#electrical-and-thermal-input-meaning">Electrical and thermal input meaning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PACK_IMPLEMENTATION.html#dependency-boundary">Dependency boundary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PACK_IMPLEMENTATION.html#verification-recorded-2026-10-20">Verification recorded 2026-10-20</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../AI_PROVIDERS_AND_SKILLS.html">AI providers and Markdown simulation skills</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../AI_PROVIDERS_AND_SKILLS.html#connection">Connection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../AI_PROVIDERS_AND_SKILLS.html#skills-tools">Skills &amp; tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../AI_PROVIDERS_AND_SKILLS.html#verification-and-remaining-gates">Verification and remaining gates</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../AI_PROVIDERS_AND_SKILLS.html#p2d-requests-and-simulation-permission">P2D requests and simulation permission</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../SCIENTIFIC_SKILL_ADOPTION.html">Scientific skill methods adopted without architectural changes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../SCIENTIFIC_SKILL_ADOPTION.html#adapted-methods">Adapted methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../SCIENTIFIC_SKILL_ADOPTION.html#environment-compatibility">Environment compatibility</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Workstation and release verification</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../LOCAL_OPERATIONS.html">Local workstation installation and operation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LOCAL_OPERATIONS.html#health-and-job-diagnostics">Health and job diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LOCAL_OPERATIONS.html#backup-restore-and-rollback">Backup, restore and rollback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LOCAL_OPERATIONS.html#local-container">Local container</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LOCAL_OPERATIONS.html#jobs-and-recovery">Jobs and recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LOCAL_OPERATIONS.html#orphan-solution-recovery">Orphan solution recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LOCAL_OPERATIONS.html#verification-and-limitations">Verification and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../WORKSTATION_RELEASE_SCOPE.html">Workstation release qualification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../WORKSTATION_RELEASE_SCOPE.html#stage-0-and-1-verification">Stage 0 and 1 verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../WORKSTATION_RELEASE_SCOPE.html#stage-2-recipe-and-parameter-parity">Stage 2 recipe and parameter parity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../WORKSTATION_RELEASE_SCOPE.html#stage-3-numerical-and-measured-evidence">Stage 3 numerical and measured evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../WORKSTATION_RELEASE_SCOPE.html#stage-4-workstation-verification">Stage 4 workstation verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html">OpenBSA PyBaMM workflow audit and production release plan</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#release-decision">Release decision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#how-selections-reach-pybamm">How selections reach PyBaMM</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#what-a-material-selection-means">What a material selection means</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#modularity-assessment">Modularity assessment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#findings">Findings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#task-plan">Task plan</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#fix-distribution-and-agree-on-the-first-supported-scope">0. Fix distribution and agree on the first supported scope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#repair-experimental-evidence-and-analysis-ui">1. Repair experimental evidence and analysis UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#make-recipe-selection-request-preparation-and-overrides-consistent">2. Make recipe selection, request preparation, and overrides consistent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#qualify-numerics-and-measured-accuracy">3. Qualify numerics and measured accuracy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#qualify-workstation-operations-and-ai">4. Qualify workstation operations and AI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#gate-shared-deployment-separately">5. Gate shared deployment separately</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#release-order-and-sign-off">Release order and sign-off</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PRODUCTION_READINESS_AUDIT.html#verification-performed-for-this-audit">Verification performed for this audit</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../STAGE_4_WORKSTATION_VERIFICATION.html">Stage 4 workstation verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../STAGE_4_WORKSTATION_VERIFICATION.html#clean-install">Clean install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../STAGE_4_WORKSTATION_VERIFICATION.html#job-recovery">Job recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../STAGE_4_WORKSTATION_VERIFICATION.html#ai-triggered-dfn-runs">AI-triggered DFN runs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../STAGE_4_WORKSTATION_VERIFICATION.html#reproduce">Reproduce</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../EXHIBIT_READINESS.html">Exhibit simulation recipes and release checks</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../EXHIBIT_READINESS.html#loading-a-visitor-demonstration">Loading a visitor demonstration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../EXHIBIT_READINESS.html#defects-corrected">Defects corrected</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../EXHIBIT_READINESS.html#verification-coverage">Verification coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../EXHIBIT_READINESS.html#exhibit-operating-limits">Exhibit operating limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../UI_PERFORMANCE.html">UI compatibility and performance</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../UI_PERFORMANCE.html#data-and-update-boundaries">Data and update boundaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../UI_PERFORMANCE.html#recorded-local-benchmark">Recorded local benchmark</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../UI_PERFORMANCE.html#browser-profile">Browser profile</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../UI_PERFORMANCE.html#practical-limits">Practical limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../DEFAULT_CCCV_PERFORMANCE.html">Default CCCV latency and warning investigation — 2026-10-21</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../DEFAULT_CCCV_PERFORMANCE.html#latency">Latency</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../DEFAULT_CCCV_PERFORMANCE.html#why-the-run-completes-with-a-warning">Why the run completes with a warning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../DEFAULT_CCCV_PERFORMANCE.html#recommended-implementation-order">Recommended implementation order</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../DFN_STAGE_3_BENCHMARK.html">Stage 3 DFN benchmark</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../DFN_STAGE_3_BENCHMARK.html#numerical-accuracy">Numerical accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../DFN_STAGE_3_BENCHMARK.html#comparison-with-measured-lg-m50-data">Comparison with measured LG M50 data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../DFN_STAGE_3_BENCHMARK.html#performance">Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../DFN_STAGE_3_BENCHMARK.html#compatibility">Compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../DFN_STAGE_3_BENCHMARK.html#release-decision">Release decision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../DFN_STAGE_3_BENCHMARK.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../LG_M50_DFN_PROFILE.html">LG M50 DFN v1</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_DFN_PROFILE.html#open-the-profile">Open the profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_DFN_PROFILE.html#calibration-and-numerical-accuracy">Calibration and numerical accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_DFN_PROFILE.html#measured-check-on-held-out-chen-cells">Measured check on held-out Chen cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_DFN_PROFILE.html#independent-stanford-check">Independent Stanford check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_DFN_PROFILE.html#runtime-and-compatibility">Runtime and compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_DFN_PROFILE.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../LG_M50_DFN_V2_PROFILE.html">LG M50 DFN v2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_DFN_V2_PROFILE.html#open-a-characterized-cell">Open a characterized cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_DFN_V2_PROFILE.html#stanford-measurements">Stanford measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_DFN_V2_PROFILE.html#numerical-settings-and-result-handling">Numerical settings and result handling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_DFN_V2_PROFILE.html#runtime-and-memory">Runtime and memory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_DFN_V2_PROFILE.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../LG_M50_WINDOWS_RELEASE.html">OpenBSA 0.2.0rc1 Windows engineering qualification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_RELEASE.html#windows-artifact">Windows artifact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_RELEASE.html#measured-acceptance">Measured acceptance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_RELEASE.html#workstation-acceptance">Workstation acceptance</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html">LG M50 v2 CCCV charge assessment at 25 °C</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#wheel-and-measurements">Wheel and measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#results">Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#reproduce-the-assessment">Reproduce the assessment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#rc2-requalification-at-25-c">0.2.0rc2 requalification at 25 C</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../LG_M50_WINDOWS_RELEASE_RC3.html">OpenBSA 0.2.0rc3 Windows workstation verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_RELEASE_RC3.html#artifact-and-accuracy">Artifact and accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_RELEASE_RC3.html#performance">Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_RELEASE_RC3.html#browser-and-recovery">Browser and recovery</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html">OpenBSA 0.2.0 Windows production release</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#install-the-windows-verified-wheel">Install the Windows-verified wheel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#upgrade-and-rollback">Upgrade and rollback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#release-verification">Release verification</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#verified-on-the-final-wheel">Verified on the final wheel</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../README.html">OpenBSA Documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../README.html#documentation-overview">📚 Documentation Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../README.html#quick-generation">🚀 Quick Generation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#option-1-automated-script-recommended">Option 1: Automated Script (Recommended)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#option-2-manual-sphinx-build">Option 2: Manual Sphinx Build</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../README.html#current-coverage">📊 Current Coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../README.html#documentation-structure">📖 Documentation Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../README.html#available-formats">🌐 Available Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../README.html#documentation-types">🔧 Documentation Types</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#sphinx-autoapi-current">1. <strong>Sphinx + AutoAPI</strong> (Current)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#alternative-options">2. <strong>Alternative Options</strong></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../README.html#deployment-options">🚀 Deployment Options</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#github-pages-automated">GitHub Pages (Automated)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#local-development">Local Development</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#docker-deployment">Docker Deployment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../README.html#writing-documentation">📝 Writing Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#docstring-style-google-format">Docstring Style (Google Format)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#markdown-files">Markdown Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#tutorial-structure">Tutorial Structure</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../README.html#maintenance">🛠️ Maintenance</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#regular-updates">Regular Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#quality-checks">Quality Checks</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../README.html#contributing-to-documentation">🤝 Contributing to Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../README.html#documentation-guidelines">Documentation Guidelines</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../README.html#getting-help">📞 Getting Help</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/index.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../api/modules/index.html">modules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/modules/index.html#submodules">Submodules</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/ai_chat/index.html">modules.ai_chat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/cache_manager/index.html">modules.cache_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/callbacks/index.html">modules.callbacks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/catalog/index.html">modules.catalog</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/composition/index.html">modules.composition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/core/index.html">modules.core</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/demo_presets/index.html">modules.demo_presets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/geometry/index.html">modules.geometry</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/job_events/index.html">modules.job_events</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/job_manager/index.html">modules.job_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/job_worker/index.html">modules.job_worker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/log/index.html">modules.log</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/models/index.html">modules.models</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/parameters/index.html">modules.parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/persistence_schema/index.html">modules.persistence_schema</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/protocols/index.html">modules.protocols</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/result_contract/index.html">modules.result_contract</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/result_transport/index.html">modules.result_transport</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/results/index.html">modules.results</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/scientific_scope/index.html">modules.scientific_scope</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/session_state/index.html">modules.session_state</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/sim_manager/index.html">modules.sim_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/simulation_button/index.html">modules.simulation_button</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/validation/index.html">modules.validation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/visualizations/index.html">modules.visualizations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/workstation_health/index.html">modules.workstation_health</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">OpenBSA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">modules.visualizations.models.p2d</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for modules.visualizations.models.p2d</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/env python3</span>
+<span class="sd">"""</span>
+<span class="sd">OpenBSA P2D (DFN) model schematic visualization</span>
+<span class="sd">Pseudo-2D electrochemical model sandwich structure with high-resolution 2D rendering</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">plotly.graph_objects</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">go</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">lru_cache</span>
+
+
+<div class="viewcode-block" id="create_circle_2d">
+<a class="viewcode-back" href="../../../../api/modules/visualizations/models/p2d/index.html#modules.visualizations.models.p2d.create_circle_2d">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_circle_2d</span><span class="p">(</span><span class="n">center_x</span><span class="p">,</span> <span class="n">center_y</span><span class="p">,</span> <span class="n">radius</span><span class="p">,</span> <span class="n">n_sides</span><span class="o">=</span><span class="mi">40</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Create high-resolution 2D circle for particles"""</span>
+    <span class="n">angles</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="n">n_sides</span><span class="p">,</span> <span class="n">endpoint</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    
+    <span class="c1"># Circle perimeter vertices - pure 2D</span>
+    <span class="n">x_circle</span> <span class="o">=</span> <span class="n">center_x</span> <span class="o">+</span> <span class="n">radius</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">angles</span><span class="p">)</span>
+    <span class="n">y_circle</span> <span class="o">=</span> <span class="n">center_y</span> <span class="o">+</span> <span class="n">radius</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angles</span><span class="p">)</span>
+    
+    <span class="k">return</span> <span class="n">x_circle</span><span class="p">,</span> <span class="n">y_circle</span></div>
+
+
+
+<div class="viewcode-block" id="create_particles_2d_traces">
+<a class="viewcode-back" href="../../../../api/modules/visualizations/models/p2d/index.html#modules.visualizations.models.p2d.create_particles_2d_traces">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_particles_2d_traces</span><span class="p">(</span><span class="n">particle_data</span><span class="p">,</span> <span class="n">electrode_type</span><span class="o">=</span><span class="s2">"anode"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Create optimized 2D traces for all particles in an electrode"""</span>
+    <span class="n">traces</span> <span class="o">=</span> <span class="p">[]</span>
+    
+    <span class="c1"># Group particles by lithiation state for fewer traces</span>
+    <span class="n">high_li_particles</span> <span class="o">=</span> <span class="p">[(</span><span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">li</span><span class="p">)</span> <span class="k">for</span> <span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">li</span> <span class="ow">in</span> <span class="n">particle_data</span> <span class="k">if</span> 
+                        <span class="p">(</span><span class="n">li</span> <span class="o">&gt;</span> <span class="mf">0.7</span> <span class="k">if</span> <span class="n">electrode_type</span> <span class="o">==</span> <span class="s2">"anode"</span> <span class="k">else</span> <span class="n">li</span> <span class="o">&gt;</span> <span class="mf">0.6</span><span class="p">)]</span>
+    <span class="n">med_li_particles</span> <span class="o">=</span> <span class="p">[(</span><span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">li</span><span class="p">)</span> <span class="k">for</span> <span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">li</span> <span class="ow">in</span> <span class="n">particle_data</span> <span class="k">if</span> 
+                       <span class="p">(</span><span class="mf">0.5</span> <span class="o">&lt;=</span> <span class="n">li</span> <span class="o">&lt;=</span> <span class="mf">0.7</span> <span class="k">if</span> <span class="n">electrode_type</span> <span class="o">==</span> <span class="s2">"anode"</span> <span class="k">else</span> <span class="mf">0.4</span> <span class="o">&lt;=</span> <span class="n">li</span> <span class="o">&lt;=</span> <span class="mf">0.6</span><span class="p">)]</span>
+    <span class="n">low_li_particles</span> <span class="o">=</span> <span class="p">[(</span><span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">li</span><span class="p">)</span> <span class="k">for</span> <span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">li</span> <span class="ow">in</span> <span class="n">particle_data</span> <span class="k">if</span> 
+                       <span class="p">(</span><span class="n">li</span> <span class="o">&lt;</span> <span class="mf">0.5</span> <span class="k">if</span> <span class="n">electrode_type</span> <span class="o">==</span> <span class="s2">"anode"</span> <span class="k">else</span> <span class="n">li</span> <span class="o">&lt;</span> <span class="mf">0.4</span><span class="p">)]</span>
+    
+    <span class="c1"># Color schemes</span>
+    <span class="k">if</span> <span class="n">electrode_type</span> <span class="o">==</span> <span class="s2">"anode"</span><span class="p">:</span>
+        <span class="n">colors</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"high"</span><span class="p">:</span> <span class="s2">"#1e40af"</span><span class="p">,</span> <span class="s2">"med"</span><span class="p">:</span> <span class="s2">"#3b82f6"</span><span class="p">,</span> <span class="s2">"low"</span><span class="p">:</span> <span class="s2">"#60a5fa"</span><span class="p">}</span>
+        <span class="n">fill_colors</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"high"</span><span class="p">:</span> <span class="s2">"#3b82f6"</span><span class="p">,</span> <span class="s2">"med"</span><span class="p">:</span> <span class="s2">"#60a5fa"</span><span class="p">,</span> <span class="s2">"low"</span><span class="p">:</span> <span class="s2">"#93c5fd"</span><span class="p">}</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">colors</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"high"</span><span class="p">:</span> <span class="s2">"#f87171"</span><span class="p">,</span> <span class="s2">"med"</span><span class="p">:</span> <span class="s2">"#ef4444"</span><span class="p">,</span> <span class="s2">"low"</span><span class="p">:</span> <span class="s2">"#dc2626"</span><span class="p">}</span>
+        <span class="n">fill_colors</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"high"</span><span class="p">:</span> <span class="s2">"#fca5a5"</span><span class="p">,</span> <span class="s2">"med"</span><span class="p">:</span> <span class="s2">"#f87171"</span><span class="p">,</span> <span class="s2">"low"</span><span class="p">:</span> <span class="s2">"#ef4444"</span><span class="p">}</span>
+    
+    <span class="c1"># Create combined traces for each lithiation level</span>
+    <span class="n">particle_groups</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">(</span><span class="n">high_li_particles</span><span class="p">,</span> <span class="s2">"high"</span><span class="p">,</span> <span class="s2">"High Li Content"</span><span class="p">),</span>
+        <span class="p">(</span><span class="n">med_li_particles</span><span class="p">,</span> <span class="s2">"med"</span><span class="p">,</span> <span class="s2">"Medium Li Content"</span><span class="p">),</span> 
+        <span class="p">(</span><span class="n">low_li_particles</span><span class="p">,</span> <span class="s2">"low"</span><span class="p">,</span> <span class="s2">"Low Li Content"</span><span class="p">)</span>
+    <span class="p">]</span>
+    
+    <span class="k">for</span> <span class="n">particles</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">level_name</span> <span class="ow">in</span> <span class="n">particle_groups</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">particles</span><span class="p">:</span>
+            <span class="k">continue</span>
+            
+        <span class="c1"># Combine all particles of same lithiation into single trace</span>
+        <span class="n">all_x</span><span class="p">,</span> <span class="n">all_y</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+        
+        <span class="k">for</span> <span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">particles</span><span class="p">:</span>
+            <span class="n">x_circle</span><span class="p">,</span> <span class="n">y_circle</span> <span class="o">=</span> <span class="n">create_circle_2d</span><span class="p">(</span><span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">n_sides</span><span class="o">=</span><span class="mi">40</span><span class="p">)</span>
+            
+            <span class="c1"># Add this circle to the combined trace with NaN separator</span>
+            <span class="n">all_x</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">x_circle</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+            <span class="n">all_x</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>  <span class="c1"># None creates break in line</span>
+            <span class="n">all_y</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">y_circle</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span> 
+            <span class="n">all_y</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+        
+        <span class="c1"># Create single trace for all particles of this lithiation level</span>
+        <span class="n">traces</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">go</span><span class="o">.</span><span class="n">Scatter</span><span class="p">(</span>
+            <span class="n">x</span><span class="o">=</span><span class="n">all_x</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">all_y</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"toself"</span><span class="p">,</span>
+            <span class="n">mode</span><span class="o">=</span><span class="s2">"lines"</span><span class="p">,</span> <span class="n">line</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="p">[</span><span class="n">level</span><span class="p">],</span> <span class="n">width</span><span class="o">=</span><span class="mf">1.5</span><span class="p">),</span>
+            <span class="n">fillcolor</span><span class="o">=</span><span class="n">fill_colors</span><span class="p">[</span><span class="n">level</span><span class="p">],</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span>
+            <span class="n">showlegend</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">hoverinfo</span><span class="o">=</span><span class="s2">"text"</span><span class="p">,</span>  <span class="c1"># Force only custom template, no trace names</span>
+            <span class="n">hovertemplate</span><span class="o">=</span><span class="sa">f</span><span class="s1">'&lt;b&gt;</span><span class="si">{</span><span class="n">electrode_type</span><span class="o">.</span><span class="n">title</span><span class="p">()</span><span class="si">}</span><span class="s1"> Particles&lt;/b&gt;&lt;br&gt;</span><span class="si">{</span><span class="n">level_name</span><span class="si">}</span><span class="s1">&lt;extra&gt;&lt;/extra&gt;'</span>
+        <span class="p">))</span>
+    
+    <span class="k">return</span> <span class="n">traces</span></div>
+
+
+
+<div class="viewcode-block" id="create_pores_2d_traces">
+<a class="viewcode-back" href="../../../../api/modules/visualizations/models/p2d/index.html#modules.visualizations.models.p2d.create_pores_2d_traces">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_pores_2d_traces</span><span class="p">(</span><span class="n">electrode_bounds</span><span class="p">,</span> <span class="n">electrode_particles</span><span class="p">,</span> <span class="n">n_pores</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">electrode_type</span><span class="o">=</span><span class="s2">"anode"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Create 2D pore traces for electrodes"""</span>
+    <span class="n">x0</span><span class="p">,</span> <span class="n">x1</span> <span class="o">=</span> <span class="n">electrode_bounds</span>
+    <span class="n">pore_data</span> <span class="o">=</span> <span class="p">[]</span>
+    
+    <span class="c1"># Generate non-overlapping pores</span>
+    <span class="n">pores_added</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">attempts</span> <span class="o">=</span> <span class="mi">0</span>
+    
+    <span class="k">while</span> <span class="n">pores_added</span> <span class="o">&lt;</span> <span class="n">n_pores</span> <span class="ow">and</span> <span class="n">attempts</span> <span class="o">&lt;</span> <span class="mi">100</span><span class="p">:</span>
+        <span class="n">px</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="n">x0</span><span class="o">+</span><span class="mf">0.03</span><span class="p">,</span> <span class="n">x1</span><span class="o">-</span><span class="mf">0.03</span><span class="p">)</span>
+        <span class="n">py</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mf">0.15</span><span class="p">,</span> <span class="mf">0.85</span><span class="p">)</span>
+        <span class="n">pr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mf">0.02</span><span class="p">,</span> <span class="mf">0.04</span><span class="p">)</span>
+        
+        <span class="c1"># Check if pore overlaps with any particle</span>
+        <span class="n">pore_overlaps</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">for</span> <span class="n">pcx</span><span class="p">,</span> <span class="n">pcy</span><span class="p">,</span> <span class="n">pcr</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">electrode_particles</span><span class="p">:</span>
+            <span class="n">distance</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">((</span><span class="n">px</span> <span class="o">-</span> <span class="n">pcx</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="p">(</span><span class="n">py</span> <span class="o">-</span> <span class="n">pcy</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">distance</span> <span class="o">&lt;</span> <span class="p">(</span><span class="n">pr</span> <span class="o">+</span> <span class="n">pcr</span> <span class="o">+</span> <span class="mf">0.01</span><span class="p">):</span>
+                <span class="n">pore_overlaps</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="k">break</span>
+        
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">pore_overlaps</span><span class="p">:</span>
+            <span class="n">pore_data</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">px</span><span class="p">,</span> <span class="n">py</span><span class="p">,</span> <span class="n">pr</span><span class="p">))</span>
+            <span class="n">pores_added</span> <span class="o">+=</span> <span class="mi">1</span>
+        
+        <span class="n">attempts</span> <span class="o">+=</span> <span class="mi">1</span>
+    
+    <span class="c1"># Create single 2D trace for all pores</span>
+    <span class="k">if</span> <span class="n">pore_data</span><span class="p">:</span>
+        <span class="n">all_x</span><span class="p">,</span> <span class="n">all_y</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+        <span class="n">pore_color</span> <span class="o">=</span> <span class="s2">"#e0f2fe"</span> <span class="k">if</span> <span class="n">electrode_type</span> <span class="o">==</span> <span class="s2">"anode"</span> <span class="k">else</span> <span class="s2">"#fef2f2"</span>
+        
+        <span class="k">for</span> <span class="n">px</span><span class="p">,</span> <span class="n">py</span><span class="p">,</span> <span class="n">pr</span> <span class="ow">in</span> <span class="n">pore_data</span><span class="p">:</span>
+            <span class="n">x_circle</span><span class="p">,</span> <span class="n">y_circle</span> <span class="o">=</span> <span class="n">create_circle_2d</span><span class="p">(</span><span class="n">px</span><span class="p">,</span> <span class="n">py</span><span class="p">,</span> <span class="n">pr</span><span class="p">,</span> <span class="n">n_sides</span><span class="o">=</span><span class="mi">24</span><span class="p">)</span>
+            <span class="n">all_x</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">x_circle</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+            <span class="n">all_x</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+            <span class="n">all_y</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">y_circle</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+            <span class="n">all_y</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+        
+        <span class="k">return</span> <span class="n">go</span><span class="o">.</span><span class="n">Scatter</span><span class="p">(</span>
+            <span class="n">x</span><span class="o">=</span><span class="n">all_x</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">all_y</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"toself"</span><span class="p">,</span>
+            <span class="n">mode</span><span class="o">=</span><span class="s2">"lines"</span><span class="p">,</span> <span class="n">line</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="n">pore_color</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+            <span class="n">fillcolor</span><span class="o">=</span><span class="n">pore_color</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span>
+            <span class="n">showlegend</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">hoverinfo</span><span class="o">=</span><span class="s2">"text"</span><span class="p">,</span>  <span class="c1"># Force only custom template, no trace names</span>
+            <span class="n">hovertemplate</span><span class="o">=</span><span class="sa">f</span><span class="s1">'&lt;b&gt;</span><span class="si">{</span><span class="n">electrode_type</span><span class="o">.</span><span class="n">title</span><span class="p">()</span><span class="si">}</span><span class="s1"> Electrode Pores&lt;/b&gt;&lt;extra&gt;&lt;/extra&gt;'</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span></div>
+
+
+
+<div class="viewcode-block" id="check_overlap">
+<a class="viewcode-back" href="../../../../api/modules/visualizations/models/p2d/index.html#modules.visualizations.models.p2d.check_overlap">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">check_overlap</span><span class="p">(</span><span class="n">new_particle</span><span class="p">,</span> <span class="n">existing_particles</span><span class="p">,</span> <span class="n">min_spacing</span><span class="o">=</span><span class="mf">0.01</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Check if a new particle overlaps with existing particles"""</span>
+    <span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">,</span> <span class="n">r</span> <span class="o">=</span> <span class="n">new_particle</span>
+    <span class="k">for</span> <span class="n">ex_cx</span><span class="p">,</span> <span class="n">ex_cy</span><span class="p">,</span> <span class="n">ex_r</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">existing_particles</span><span class="p">:</span>
+        <span class="n">distance</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">((</span><span class="n">cx</span> <span class="o">-</span> <span class="n">ex_cx</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="p">(</span><span class="n">cy</span> <span class="o">-</span> <span class="n">ex_cy</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">distance</span> <span class="o">&lt;</span> <span class="p">(</span><span class="n">r</span> <span class="o">+</span> <span class="n">ex_r</span> <span class="o">+</span> <span class="n">min_spacing</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">return</span> <span class="kc">False</span></div>
+
+
+
+<div class="viewcode-block" id="generate_p2d_particle_row">
+<a class="viewcode-back" href="../../../../api/modules/visualizations/models/p2d/index.html#modules.visualizations.models.p2d.generate_p2d_particle_row">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">generate_p2d_particle_row</span><span class="p">(</span><span class="n">electrode_bounds</span><span class="p">,</span> <span class="n">n_particles</span><span class="p">,</span> <span class="n">r_range</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Generate P2D particles arranged in a horizontal row (1D chain along x-direction)"""</span>
+    <span class="n">x0</span><span class="p">,</span> <span class="n">x1</span> <span class="o">=</span> <span class="n">electrode_bounds</span>
+    <span class="n">particles</span> <span class="o">=</span> <span class="p">[]</span>
+    
+    <span class="c1"># Fixed y-position at center of electrode (P2D assumption)</span>
+    <span class="n">y_center</span> <span class="o">=</span> <span class="mf">0.5</span>
+    
+    <span class="c1"># Calculate spacing for particles along x-direction</span>
+    <span class="n">electrode_width</span> <span class="o">=</span> <span class="n">x1</span> <span class="o">-</span> <span class="n">x0</span>
+    
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_particles</span><span class="p">):</span>
+        <span class="c1"># Uniform spacing along x-direction</span>
+        <span class="n">x_spacing</span> <span class="o">=</span> <span class="n">electrode_width</span> <span class="o">/</span> <span class="p">(</span><span class="n">n_particles</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">cx</span> <span class="o">=</span> <span class="n">x0</span> <span class="o">+</span> <span class="n">x_spacing</span> <span class="o">*</span> <span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">cy</span> <span class="o">=</span> <span class="n">y_center</span>  <span class="c1"># All particles at same y-position (P2D)</span>
+        
+        <span class="c1"># Particle radius (can vary slightly for visual interest)</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="o">*</span><span class="n">r_range</span><span class="p">)</span>
+        
+        <span class="c1"># Lithium content varies per particle</span>
+        <span class="n">li_content</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">)</span>
+        <span class="n">particles</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">li_content</span><span class="p">))</span>
+    
+    <span class="k">return</span> <span class="n">particles</span></div>
+
+
+<span class="nd">@lru_cache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="mi">32</span><span class="p">)</span>
+<div class="viewcode-block" id="plot_p2d_schematic">
+<a class="viewcode-back" href="../../../../api/modules/visualizations/models/p2d/index.html#modules.visualizations.models.p2d.plot_p2d_schematic">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_p2d_schematic</span><span class="p">(</span><span class="n">anode_params</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cathode_params</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">separator_params</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> 
+                       <span class="n">electrolyte_params</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">active_section</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Create P2D (DFN) sandwich structure visualization with high-resolution 2D rendering</span>
+<span class="sd">    </span>
+<span class="sd">    Args:</span>
+<span class="sd">        anode_params: ElectrodeParams for anode</span>
+<span class="sd">        cathode_params: ElectrodeParams for cathode  </span>
+<span class="sd">        separator_params: SeparatorParams for separator</span>
+<span class="sd">        electrolyte_params: ElectrolyteParams for electrolyte</span>
+<span class="sd">        active_section: str - which section to highlight ('anode', 'cathode', 'separator', 'electrolyte')</span>
+<span class="sd">    """</span>
+    <span class="c1"># Layer positions - adjust based on parameters</span>
+    <span class="n">total_thickness</span> <span class="o">=</span> <span class="mf">2.1</span>
+    <span class="k">if</span> <span class="n">separator_params</span><span class="p">:</span>
+        <span class="n">sep_thickness_ratio</span> <span class="o">=</span> <span class="n">separator_params</span><span class="o">.</span><span class="n">thickness</span> <span class="o">/</span> <span class="mf">100.0</span>  <span class="c1"># Convert to relative scale</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">sep_thickness_ratio</span> <span class="o">=</span> <span class="mf">0.3</span>
+    
+    <span class="k">if</span> <span class="n">anode_params</span><span class="p">:</span>
+        <span class="n">anode_thickness_ratio</span> <span class="o">=</span> <span class="n">anode_params</span><span class="o">.</span><span class="n">thickness</span> <span class="o">/</span> <span class="mf">200.0</span>  <span class="c1"># Scale to visual</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">anode_thickness_ratio</span> <span class="o">=</span> <span class="mf">0.7</span>
+    
+    <span class="k">if</span> <span class="n">cathode_params</span><span class="p">:</span>
+        <span class="n">cathode_thickness_ratio</span> <span class="o">=</span> <span class="n">cathode_params</span><span class="o">.</span><span class="n">thickness</span> <span class="o">/</span> <span class="mf">200.0</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">cathode_thickness_ratio</span> <span class="o">=</span> <span class="mf">0.7</span>
+    
+    <span class="n">layers</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"neg_cc"</span><span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">),</span>
+        <span class="s2">"neg_electrode"</span><span class="p">:</span> <span class="p">(</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.2</span> <span class="o">+</span> <span class="n">anode_thickness_ratio</span><span class="p">),</span>
+        <span class="s2">"separator"</span><span class="p">:</span> <span class="p">(</span><span class="mf">0.2</span> <span class="o">+</span> <span class="n">anode_thickness_ratio</span><span class="p">,</span> <span class="mf">0.2</span> <span class="o">+</span> <span class="n">anode_thickness_ratio</span> <span class="o">+</span> <span class="n">sep_thickness_ratio</span><span class="p">),</span>
+        <span class="s2">"pos_electrode"</span><span class="p">:</span> <span class="p">(</span><span class="mf">0.2</span> <span class="o">+</span> <span class="n">anode_thickness_ratio</span> <span class="o">+</span> <span class="n">sep_thickness_ratio</span><span class="p">,</span> 
+                         <span class="mf">0.2</span> <span class="o">+</span> <span class="n">anode_thickness_ratio</span> <span class="o">+</span> <span class="n">sep_thickness_ratio</span> <span class="o">+</span> <span class="n">cathode_thickness_ratio</span><span class="p">),</span>
+        <span class="s2">"pos_cc"</span><span class="p">:</span> <span class="p">(</span><span class="mf">0.2</span> <span class="o">+</span> <span class="n">anode_thickness_ratio</span> <span class="o">+</span> <span class="n">sep_thickness_ratio</span> <span class="o">+</span> <span class="n">cathode_thickness_ratio</span><span class="p">,</span> <span class="n">total_thickness</span><span class="p">)</span>
+    <span class="p">}</span>
+
+    <span class="c1"># Base colors</span>
+    <span class="n">base_colors</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"neg_cc"</span><span class="p">:</span> <span class="s2">"#c97e3d"</span><span class="p">,</span>      <span class="c1"># Copper</span>
+        <span class="s2">"neg_electrode"</span><span class="p">:</span> <span class="s2">"#2255a4"</span><span class="p">,</span> <span class="c1"># Deep blue</span>
+        <span class="s2">"graphite"</span><span class="p">:</span> <span class="s2">"#8fd0fa"</span><span class="p">,</span>    <span class="c1"># Light blue</span>
+        <span class="s2">"separator"</span><span class="p">:</span> <span class="s2">"#f8f9fa"</span><span class="p">,</span>   <span class="c1"># White-ish polymer</span>
+        <span class="s2">"pos_electrode"</span><span class="p">:</span> <span class="s2">"#d8354d"</span><span class="p">,</span> <span class="c1"># Red</span>
+        <span class="s2">"pos_cc"</span><span class="p">:</span> <span class="s2">"#6c7a89"</span>       <span class="c1"># Aluminum</span>
+    <span class="p">}</span>
+    
+    <span class="c1"># Apply graying logic based on active section</span>
+    <span class="n">colors</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="n">base_colors</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">active_section</span><span class="p">:</span>
+            <span class="c1"># Only highlight the active section, gray out others</span>
+            <span class="k">if</span> <span class="p">((</span><span class="n">active_section</span> <span class="o">==</span> <span class="s2">"anode"</span> <span class="ow">and</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"neg_electrode"</span><span class="p">,</span> <span class="s2">"graphite"</span><span class="p">])</span> <span class="ow">or</span>
+                <span class="p">(</span><span class="n">active_section</span> <span class="o">==</span> <span class="s2">"cathode"</span> <span class="ow">and</span> <span class="n">key</span> <span class="o">==</span> <span class="s2">"pos_electrode"</span><span class="p">)</span> <span class="ow">or</span>
+                <span class="p">(</span><span class="n">active_section</span> <span class="o">==</span> <span class="s2">"separator"</span> <span class="ow">and</span> <span class="n">key</span> <span class="o">==</span> <span class="s2">"separator"</span><span class="p">)</span> <span class="ow">or</span>
+                <span class="p">(</span><span class="n">active_section</span> <span class="o">==</span> <span class="s2">"electrolyte"</span><span class="p">)):</span>  <span class="c1"># Electrolyte affects all regions</span>
+                <span class="n">colors</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">color</span>  <span class="c1"># Keep original color</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="c1"># Convert to grayscale</span>
+                <span class="n">gray</span> <span class="o">=</span> <span class="s2">"#cccccc"</span>
+                <span class="n">colors</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">gray</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">colors</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">color</span>
+
+    <span class="n">fig</span> <span class="o">=</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span><span class="p">()</span>
+
+    <span class="c1"># === ELECTROLYTE GRADIENT BACKGROUND ===</span>
+    <span class="c1"># Create realistic electrolyte concentration gradient with smooth color transitions</span>
+    <span class="n">n_gradient</span> <span class="o">=</span> <span class="mi">60</span>  <span class="c1"># More layers for smoother gradient</span>
+    <span class="n">x_grad</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">layers</span><span class="p">[</span><span class="s2">"neg_electrode"</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">layers</span><span class="p">[</span><span class="s2">"pos_electrode"</span><span class="p">][</span><span class="mi">1</span><span class="p">],</span> <span class="n">n_gradient</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">x_grad</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]):</span>
+        <span class="c1"># Complex gradient: varies across electrodes and separator</span>
+        <span class="k">if</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="n">layers</span><span class="p">[</span><span class="s2">"separator"</span><span class="p">][</span><span class="mi">0</span><span class="p">]:</span>  <span class="c1"># Negative electrode</span>
+            <span class="c1"># Strong depletion near current collector, higher towards separator</span>
+            <span class="n">gradient_pos</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">layers</span><span class="p">[</span><span class="s2">"neg_electrode"</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span> <span class="o">/</span> <span class="p">(</span><span class="n">layers</span><span class="p">[</span><span class="s2">"separator"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">layers</span><span class="p">[</span><span class="s2">"neg_electrode"</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>
+            <span class="n">concentration</span> <span class="o">=</span> <span class="mf">0.15</span> <span class="o">+</span> <span class="mf">0.75</span> <span class="o">*</span> <span class="n">gradient_pos</span><span class="o">**</span><span class="mf">0.7</span>  <span class="c1"># Non-linear for more contrast</span>
+        <span class="k">elif</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="n">layers</span><span class="p">[</span><span class="s2">"separator"</span><span class="p">][</span><span class="mi">1</span><span class="p">]:</span>  <span class="c1"># Positive electrode</span>
+            <span class="c1"># Higher near separator, strong depletion towards current collector</span>
+            <span class="n">gradient_pos</span> <span class="o">=</span> <span class="p">(</span><span class="n">layers</span><span class="p">[</span><span class="s2">"pos_electrode"</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">x</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">layers</span><span class="p">[</span><span class="s2">"pos_electrode"</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">layers</span><span class="p">[</span><span class="s2">"separator"</span><span class="p">][</span><span class="mi">1</span><span class="p">])</span>
+            <span class="n">concentration</span> <span class="o">=</span> <span class="mf">0.15</span> <span class="o">+</span> <span class="mf">0.75</span> <span class="o">*</span> <span class="n">gradient_pos</span><span class="o">**</span><span class="mf">0.7</span>  <span class="c1"># Non-linear for more contrast</span>
+        <span class="k">else</span><span class="p">:</span>  <span class="c1"># Separator region</span>
+            <span class="n">concentration</span> <span class="o">=</span> <span class="mf">0.95</span>  <span class="c1"># Highest in separator</span>
+
+        <span class="c1"># Smooth color mapping using RGB interpolation</span>
+        <span class="c1"># Create a color spectrum from dark blue (low) to cyan (high)</span>
+        <span class="k">if</span> <span class="n">concentration</span> <span class="o">&lt;=</span> <span class="mf">0.2</span><span class="p">:</span>
+            <span class="c1"># Very low concentration - dark navy/purple</span>
+            <span class="n">r</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="mi">20</span> <span class="o">+</span> <span class="mi">40</span><span class="o">*</span><span class="n">concentration</span><span class="o">/</span><span class="mf">0.2</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="mi">20</span> <span class="o">+</span> <span class="mi">60</span><span class="o">*</span><span class="n">concentration</span><span class="o">/</span><span class="mf">0.2</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="mi">80</span> <span class="o">+</span> <span class="mi">100</span><span class="o">*</span><span class="n">concentration</span><span class="o">/</span><span class="mf">0.2</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">concentration</span> <span class="o">&lt;=</span> <span class="mf">0.4</span><span class="p">:</span>
+            <span class="c1"># Low concentration - dark blue to blue</span>
+            <span class="n">factor</span> <span class="o">=</span> <span class="p">(</span><span class="n">concentration</span> <span class="o">-</span> <span class="mf">0.2</span><span class="p">)</span> <span class="o">/</span> <span class="mf">0.2</span>
+            <span class="n">r</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="mi">60</span> <span class="o">+</span> <span class="mi">40</span><span class="o">*</span><span class="n">factor</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="mi">80</span> <span class="o">+</span> <span class="mi">70</span><span class="o">*</span><span class="n">factor</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="mi">180</span> <span class="o">+</span> <span class="mi">60</span><span class="o">*</span><span class="n">factor</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">concentration</span> <span class="o">&lt;=</span> <span class="mf">0.6</span><span class="p">:</span>
+            <span class="c1"># Medium concentration - blue to light blue</span>
+            <span class="n">factor</span> <span class="o">=</span> <span class="p">(</span><span class="n">concentration</span> <span class="o">-</span> <span class="mf">0.4</span><span class="p">)</span> <span class="o">/</span> <span class="mf">0.2</span>
+            <span class="n">r</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="mi">100</span> <span class="o">+</span> <span class="mi">50</span><span class="o">*</span><span class="n">factor</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="mi">150</span> <span class="o">+</span> <span class="mi">80</span><span class="o">*</span><span class="n">factor</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="mi">240</span> <span class="o">+</span> <span class="mi">10</span><span class="o">*</span><span class="n">factor</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">concentration</span> <span class="o">&lt;=</span> <span class="mf">0.8</span><span class="p">:</span>
+            <span class="c1"># High concentration - light blue to cyan</span>
+            <span class="n">factor</span> <span class="o">=</span> <span class="p">(</span><span class="n">concentration</span> <span class="o">-</span> <span class="mf">0.6</span><span class="p">)</span> <span class="o">/</span> <span class="mf">0.2</span>
+            <span class="n">r</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="mi">150</span> <span class="o">+</span> <span class="mi">70</span><span class="o">*</span><span class="n">factor</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="mi">230</span> <span class="o">+</span> <span class="mi">20</span><span class="o">*</span><span class="n">factor</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="mi">250</span> <span class="o">+</span> <span class="mi">4</span><span class="o">*</span><span class="n">factor</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># Very high concentration - cyan to almost white</span>
+            <span class="n">factor</span> <span class="o">=</span> <span class="p">(</span><span class="n">concentration</span> <span class="o">-</span> <span class="mf">0.8</span><span class="p">)</span> <span class="o">/</span> <span class="mf">0.2</span>
+            <span class="n">r</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="mi">220</span> <span class="o">+</span> <span class="mi">30</span><span class="o">*</span><span class="n">factor</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="mi">250</span> <span class="o">+</span> <span class="mi">4</span><span class="o">*</span><span class="n">factor</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="mi">254</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">factor</span><span class="p">)</span>
+
+        <span class="n">alpha</span> <span class="o">=</span> <span class="mf">0.4</span> <span class="o">+</span> <span class="mf">0.4</span> <span class="o">*</span> <span class="n">concentration</span>  <span class="c1"># Variable transparency</span>
+
+        <span class="n">fig</span><span class="o">.</span><span class="n">add_shape</span><span class="p">(</span>
+            <span class="nb">type</span><span class="o">=</span><span class="s2">"rect"</span><span class="p">,</span>
+            <span class="n">x0</span><span class="o">=</span><span class="n">x</span><span class="p">,</span> <span class="n">x1</span><span class="o">=</span><span class="n">x_grad</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">],</span> <span class="n">y0</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y1</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+            <span class="n">fillcolor</span><span class="o">=</span><span class="sa">f</span><span class="s2">"rgba(</span><span class="si">{</span><span class="n">r</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">g</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">b</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">alpha</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span>
+            <span class="n">line</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span>
+            <span class="n">layer</span><span class="o">=</span><span class="s2">"below"</span>
+        <span class="p">)</span>
+
+    <span class="c1"># Draw base electrode rectangles (more transparent to show gradients better)</span>
+    <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">x1</span><span class="p">)</span> <span class="ow">in</span> <span class="n">layers</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"neg_cc"</span><span class="p">,</span> <span class="s2">"pos_cc"</span><span class="p">]:</span>
+            <span class="c1"># Current collectors remain opaque</span>
+            <span class="n">alpha</span> <span class="o">=</span> <span class="mf">0.9</span>
+        <span class="k">elif</span> <span class="n">key</span> <span class="o">==</span> <span class="s2">"separator"</span><span class="p">:</span>
+            <span class="c1"># Separator very transparent to show gradient</span>
+            <span class="n">alpha</span> <span class="o">=</span> <span class="mf">0.2</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># Electrodes semi-transparent to show electrolyte gradient</span>
+            <span class="n">alpha</span> <span class="o">=</span> <span class="mf">0.4</span>
+
+        <span class="n">fig</span><span class="o">.</span><span class="n">add_shape</span><span class="p">(</span>
+            <span class="nb">type</span><span class="o">=</span><span class="s2">"rect"</span><span class="p">,</span>
+            <span class="n">x0</span><span class="o">=</span><span class="n">x0</span><span class="p">,</span> <span class="n">x1</span><span class="o">=</span><span class="n">x1</span><span class="p">,</span> <span class="n">y0</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y1</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+            <span class="n">fillcolor</span><span class="o">=</span><span class="n">colors</span><span class="p">[</span><span class="n">key</span><span class="p">],</span>
+            <span class="n">opacity</span><span class="o">=</span><span class="n">alpha</span><span class="p">,</span>
+            <span class="n">line</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#ddd"</span><span class="p">),</span>
+            <span class="n">layer</span><span class="o">=</span><span class="s2">"above"</span>
+        <span class="p">)</span>
+
+    <span class="c1"># === HIGH-RESOLUTION 2D PARTICLES IN NEGATIVE ELECTRODE ===</span>
+    <span class="c1"># Generate non-overlapping graphite particles based on parameters</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+    
+    <span class="c1"># Adjust particle size based on parameters  </span>
+    <span class="k">if</span> <span class="n">anode_params</span><span class="p">:</span>
+        <span class="c1"># Particle size based on radius parameter</span>
+        <span class="n">base_size</span> <span class="o">=</span> <span class="n">anode_params</span><span class="o">.</span><span class="n">particle_radius</span> <span class="o">/</span> <span class="mf">50.0</span>  <span class="c1"># Scale to visual</span>
+        <span class="n">particle_size_range</span> <span class="o">=</span> <span class="p">(</span><span class="n">base_size</span> <span class="o">*</span> <span class="mf">0.7</span><span class="p">,</span> <span class="n">base_size</span> <span class="o">*</span> <span class="mf">1.3</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">particle_size_range</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.03</span><span class="p">,</span> <span class="mf">0.08</span><span class="p">)</span>
+    
+    <span class="n">particle_data_neg</span> <span class="o">=</span> <span class="n">generate_p2d_particle_row</span><span class="p">(</span>
+        <span class="n">layers</span><span class="p">[</span><span class="s2">"neg_electrode"</span><span class="p">],</span> <span class="mi">5</span><span class="p">,</span> <span class="n">particle_size_range</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Create high-resolution 2D traces for anode particles</span>
+    <span class="k">if</span> <span class="n">particle_data_neg</span><span class="p">:</span>
+        <span class="n">anode_traces</span> <span class="o">=</span> <span class="n">create_particles_2d_traces</span><span class="p">(</span><span class="n">particle_data_neg</span><span class="p">,</span> <span class="n">electrode_type</span><span class="o">=</span><span class="s2">"anode"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">trace</span> <span class="ow">in</span> <span class="n">anode_traces</span><span class="p">:</span>
+            <span class="n">fig</span><span class="o">.</span><span class="n">add_trace</span><span class="p">(</span><span class="n">trace</span><span class="p">)</span>
+
+    <span class="c1"># === HIGH-RESOLUTION 2D PARTICLES IN POSITIVE ELECTRODE ===</span>
+    <span class="c1"># Generate cathode particles based on parameters</span>
+    <span class="k">if</span> <span class="n">cathode_params</span><span class="p">:</span>
+        <span class="c1"># Particle size based on radius parameter</span>
+        <span class="n">base_size_pos</span> <span class="o">=</span> <span class="n">cathode_params</span><span class="o">.</span><span class="n">particle_radius</span> <span class="o">/</span> <span class="mf">60.0</span>  <span class="c1"># Scale to visual</span>
+        <span class="n">particle_size_range_pos</span> <span class="o">=</span> <span class="p">(</span><span class="n">base_size_pos</span> <span class="o">*</span> <span class="mf">0.7</span><span class="p">,</span> <span class="n">base_size_pos</span> <span class="o">*</span> <span class="mf">1.3</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">particle_size_range_pos</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.025</span><span class="p">,</span> <span class="mf">0.06</span><span class="p">)</span>
+    
+    <span class="n">particle_data_pos</span> <span class="o">=</span> <span class="n">generate_p2d_particle_row</span><span class="p">(</span>
+        <span class="n">layers</span><span class="p">[</span><span class="s2">"pos_electrode"</span><span class="p">],</span> <span class="mi">5</span><span class="p">,</span> <span class="n">particle_size_range_pos</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Create high-resolution 2D traces for cathode particles</span>
+    <span class="k">if</span> <span class="n">particle_data_pos</span><span class="p">:</span>
+        <span class="n">cathode_traces</span> <span class="o">=</span> <span class="n">create_particles_2d_traces</span><span class="p">(</span><span class="n">particle_data_pos</span><span class="p">,</span> <span class="n">electrode_type</span><span class="o">=</span><span class="s2">"cathode"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">trace</span> <span class="ow">in</span> <span class="n">cathode_traces</span><span class="p">:</span>
+            <span class="n">fig</span><span class="o">.</span><span class="n">add_trace</span><span class="p">(</span><span class="n">trace</span><span class="p">)</span>
+
+    <span class="c1"># === 2D POROUS ELECTRODE STRUCTURE ===</span>
+    <span class="c1"># Add pore space indicators in electrodes using 2D traces</span>
+    <span class="n">all_particles</span> <span class="o">=</span> <span class="n">particle_data_neg</span> <span class="o">+</span> <span class="n">particle_data_pos</span>
+
+    <span class="k">for</span> <span class="n">electrode_key</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"neg_electrode"</span><span class="p">,</span> <span class="s2">"pos_electrode"</span><span class="p">]:</span>
+        <span class="n">electrode_particles</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">all_particles</span> <span class="k">if</span> <span class="n">layers</span><span class="p">[</span><span class="n">electrode_key</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">layers</span><span class="p">[</span><span class="n">electrode_key</span><span class="p">][</span><span class="mi">1</span><span class="p">]]</span>
+        <span class="n">electrode_type</span> <span class="o">=</span> <span class="s2">"anode"</span> <span class="k">if</span> <span class="n">electrode_key</span> <span class="o">==</span> <span class="s2">"neg_electrode"</span> <span class="k">else</span> <span class="s2">"cathode"</span>
+        
+        <span class="c1"># Create pore trace</span>
+        <span class="n">pore_trace</span> <span class="o">=</span> <span class="n">create_pores_2d_traces</span><span class="p">(</span>
+            <span class="n">layers</span><span class="p">[</span><span class="n">electrode_key</span><span class="p">],</span> <span class="n">electrode_particles</span><span class="p">,</span> <span class="n">n_pores</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">electrode_type</span><span class="o">=</span><span class="n">electrode_type</span>
+        <span class="p">)</span>
+        
+        <span class="k">if</span> <span class="n">pore_trace</span><span class="p">:</span>  <span class="c1"># If pores were successfully generated</span>
+            <span class="n">fig</span><span class="o">.</span><span class="n">add_trace</span><span class="p">(</span><span class="n">pore_trace</span><span class="p">)</span>
+
+    <span class="c1"># === SEPARATOR GRID STRUCTURE ===</span>
+    <span class="n">sep_x0</span><span class="p">,</span> <span class="n">sep_x1</span> <span class="o">=</span> <span class="n">layers</span><span class="p">[</span><span class="s2">"separator"</span><span class="p">]</span>
+    <span class="n">n_lines</span> <span class="o">=</span> <span class="mi">10</span>
+    <span class="c1"># Vertical lines</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_lines</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">sep_x0</span> <span class="o">+</span> <span class="p">(</span><span class="n">sep_x1</span> <span class="o">-</span> <span class="n">sep_x0</span><span class="p">)</span> <span class="o">*</span> <span class="n">i</span> <span class="o">/</span> <span class="n">n_lines</span>
+        <span class="n">fig</span><span class="o">.</span><span class="n">add_shape</span><span class="p">(</span>
+            <span class="nb">type</span><span class="o">=</span><span class="s2">"line"</span><span class="p">,</span>
+            <span class="n">x0</span><span class="o">=</span><span class="n">x</span><span class="p">,</span> <span class="n">y0</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">x1</span><span class="o">=</span><span class="n">x</span><span class="p">,</span> <span class="n">y1</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+            <span class="n">line</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s2">"#bbbbbb"</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mf">1.3</span><span class="p">,</span> <span class="n">dash</span><span class="o">=</span><span class="s2">"dot"</span><span class="p">),</span>
+            <span class="n">layer</span><span class="o">=</span><span class="s2">"above"</span>
+        <span class="p">)</span>
+    <span class="c1"># Horizontal lines</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_lines</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">i</span> <span class="o">/</span> <span class="n">n_lines</span>
+        <span class="n">fig</span><span class="o">.</span><span class="n">add_shape</span><span class="p">(</span>
+            <span class="nb">type</span><span class="o">=</span><span class="s2">"line"</span><span class="p">,</span>
+            <span class="n">x0</span><span class="o">=</span><span class="n">sep_x0</span><span class="p">,</span> <span class="n">y0</span><span class="o">=</span><span class="n">y</span><span class="p">,</span> <span class="n">x1</span><span class="o">=</span><span class="n">sep_x1</span><span class="p">,</span> <span class="n">y1</span><span class="o">=</span><span class="n">y</span><span class="p">,</span>
+            <span class="n">line</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s2">"#bbbbbb"</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mf">1.3</span><span class="p">,</span> <span class="n">dash</span><span class="o">=</span><span class="s2">"dot"</span><span class="p">),</span>
+            <span class="n">layer</span><span class="o">=</span><span class="s2">"above"</span>
+        <span class="p">)</span>
+
+    <span class="c1"># === ELECTROLYTE TRANSPORT ARROWS ===</span>
+    <span class="c1"># Multiple horizontal arrows showing electrolyte transport</span>
+    <span class="n">arrow_y_positions</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">]</span>
+
+    <span class="k">for</span> <span class="n">y_pos</span> <span class="ow">in</span> <span class="n">arrow_y_positions</span><span class="p">:</span>
+        <span class="c1"># Arrows across the entire cell</span>
+        <span class="k">for</span> <span class="n">x_arrow</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">1.8</span><span class="p">,</span> <span class="mi">8</span><span class="p">):</span>
+            <span class="c1"># Skip areas with particles</span>
+            <span class="n">skip</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="k">for</span> <span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">all_particles</span><span class="p">:</span>
+                <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">x_arrow</span> <span class="o">-</span> <span class="n">cx</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">r</span> <span class="o">+</span> <span class="mf">0.02</span> <span class="ow">and</span> <span class="nb">abs</span><span class="p">(</span><span class="n">y_pos</span> <span class="o">-</span> <span class="n">cy</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">r</span> <span class="o">+</span> <span class="mf">0.02</span><span class="p">:</span>
+                    <span class="n">skip</span> <span class="o">=</span> <span class="kc">True</span>
+                    <span class="k">break</span>
+
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">skip</span> <span class="ow">and</span> <span class="mf">0.25</span> <span class="o">&lt;=</span> <span class="n">x_arrow</span> <span class="o">&lt;=</span> <span class="mf">1.85</span><span class="p">:</span>
+                <span class="n">fig</span><span class="o">.</span><span class="n">add_annotation</span><span class="p">(</span>
+                    <span class="n">x</span><span class="o">=</span><span class="n">x_arrow</span> <span class="o">+</span> <span class="mf">0.08</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">y_pos</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">x_arrow</span><span class="p">,</span> <span class="n">ay</span><span class="o">=</span><span class="n">y_pos</span><span class="p">,</span>
+                    <span class="n">xref</span><span class="o">=</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">yref</span><span class="o">=</span><span class="s2">"y"</span><span class="p">,</span> <span class="n">axref</span><span class="o">=</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">ayref</span><span class="o">=</span><span class="s2">"y"</span><span class="p">,</span>
+                    <span class="n">text</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">showarrow</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">arrowhead</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">arrowsize</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+                    <span class="n">arrowwidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">arrowcolor</span><span class="o">=</span><span class="s2">"#0891b2"</span>
+                <span class="p">)</span>
+
+    <span class="c1"># === PARTICLE DIFFUSION ARROWS ===</span>
+    <span class="c1"># Add some radial arrows on selected particles to show solid diffusion</span>
+    <span class="n">selected_particles</span> <span class="o">=</span> <span class="n">particle_data_neg</span><span class="p">[:</span><span class="mi">3</span><span class="p">]</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">particle_data_neg</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">3</span> <span class="k">else</span> <span class="n">particle_data_neg</span>
+
+    <span class="k">for</span> <span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">li_content</span> <span class="ow">in</span> <span class="n">selected_particles</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">angle</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="mi">3</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">/</span><span class="mi">2</span><span class="p">]:</span>
+            <span class="n">start_r</span> <span class="o">=</span> <span class="n">r</span> <span class="o">*</span> <span class="mf">0.3</span>
+            <span class="n">end_r</span> <span class="o">=</span> <span class="n">r</span> <span class="o">*</span> <span class="mf">0.8</span>
+            <span class="n">x_start</span> <span class="o">=</span> <span class="n">cx</span> <span class="o">+</span> <span class="n">start_r</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
+            <span class="n">y_start</span> <span class="o">=</span> <span class="n">cy</span> <span class="o">+</span> <span class="n">start_r</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
+            <span class="n">x_end</span> <span class="o">=</span> <span class="n">cx</span> <span class="o">+</span> <span class="n">end_r</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
+            <span class="n">y_end</span> <span class="o">=</span> <span class="n">cy</span> <span class="o">+</span> <span class="n">end_r</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
+
+            <span class="n">fig</span><span class="o">.</span><span class="n">add_annotation</span><span class="p">(</span>
+                <span class="n">x</span><span class="o">=</span><span class="n">x_end</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">y_end</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">x_start</span><span class="p">,</span> <span class="n">ay</span><span class="o">=</span><span class="n">y_start</span><span class="p">,</span>
+                <span class="n">xref</span><span class="o">=</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">yref</span><span class="o">=</span><span class="s2">"y"</span><span class="p">,</span> <span class="n">axref</span><span class="o">=</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">ayref</span><span class="o">=</span><span class="s2">"y"</span><span class="p">,</span>
+                <span class="n">text</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">showarrow</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">arrowhead</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">arrowsize</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span>
+                <span class="n">arrowwidth</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">arrowcolor</span><span class="o">=</span><span class="s2">"#1e40af"</span>
+            <span class="p">)</span>
+
+    <span class="c1"># === PARTICLE INSET WITH INTERNAL DIFFUSION ===</span>
+    <span class="c1"># Create zoomed-in view of first anode particle showing internal diffusion</span>
+    <span class="k">if</span> <span class="n">particle_data_neg</span><span class="p">:</span>
+        <span class="n">inset_particle</span> <span class="o">=</span> <span class="n">particle_data_neg</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>  <span class="c1"># First anode particle</span>
+        <span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">li_content</span> <span class="o">=</span> <span class="n">inset_particle</span>
+        
+        <span class="c1"># Inset position (top-left corner of plot)</span>
+        <span class="n">inset_x_center</span> <span class="o">=</span> <span class="mf">0.35</span>
+        <span class="n">inset_y_center</span> <span class="o">=</span> <span class="mf">0.85</span>
+        <span class="n">inset_radius</span> <span class="o">=</span> <span class="mf">0.12</span>
+        
+        <span class="c1"># Create concentration gradient inside inset particle using concentric circles</span>
+        <span class="n">n_gradient_layers</span> <span class="o">=</span> <span class="mi">8</span>  <span class="c1"># Number of concentric circles for gradient</span>
+        
+        <span class="c1"># Base colors based on lithiation state of original particle</span>
+        <span class="k">if</span> <span class="n">li_content</span> <span class="o">&gt;</span> <span class="mf">0.7</span><span class="p">:</span>
+            <span class="n">base_colors</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"#0f172a"</span><span class="p">,</span> <span class="s2">"#1e293b"</span><span class="p">,</span> <span class="s2">"#334155"</span><span class="p">,</span> <span class="s2">"#475569"</span><span class="p">,</span> <span class="s2">"#64748b"</span><span class="p">,</span> <span class="s2">"#94a3b8"</span><span class="p">,</span> <span class="s2">"#cbd5e1"</span><span class="p">,</span> <span class="s2">"#e2e8f0"</span><span class="p">]</span>  <span class="c1"># Dark to light</span>
+        <span class="k">elif</span> <span class="n">li_content</span> <span class="o">&gt;</span> <span class="mf">0.5</span><span class="p">:</span>
+            <span class="n">base_colors</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"#1e40af"</span><span class="p">,</span> <span class="s2">"#3b82f6"</span><span class="p">,</span> <span class="s2">"#60a5fa"</span><span class="p">,</span> <span class="s2">"#93c5fd"</span><span class="p">,</span> <span class="s2">"#bfdbfe"</span><span class="p">,</span> <span class="s2">"#dbeafe"</span><span class="p">,</span> <span class="s2">"#eff6ff"</span><span class="p">,</span> <span class="s2">"#f8fafc"</span><span class="p">]</span>  <span class="c1"># Blue gradient</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">base_colors</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"#60a5fa"</span><span class="p">,</span> <span class="s2">"#93c5fd"</span><span class="p">,</span> <span class="s2">"#bfdbfe"</span><span class="p">,</span> <span class="s2">"#dbeafe"</span><span class="p">,</span> <span class="s2">"#eff6ff"</span><span class="p">,</span> <span class="s2">"#f8fafc"</span><span class="p">,</span> <span class="s2">"#ffffff"</span><span class="p">,</span> <span class="s2">"#ffffff"</span><span class="p">]</span>  <span class="c1"># Light blue gradient</span>
+        
+        <span class="c1"># Create concentric circles from outside to inside for gradient effect</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_gradient_layers</span><span class="p">):</span>
+            <span class="c1"># Radius decreases from outside to inside</span>
+            <span class="n">layer_radius</span> <span class="o">=</span> <span class="n">inset_radius</span> <span class="o">*</span> <span class="p">(</span><span class="n">n_gradient_layers</span> <span class="o">-</span> <span class="n">i</span><span class="p">)</span> <span class="o">/</span> <span class="n">n_gradient_layers</span>
+            <span class="n">x_gradient_circle</span><span class="p">,</span> <span class="n">y_gradient_circle</span> <span class="o">=</span> <span class="n">create_circle_2d</span><span class="p">(</span><span class="n">inset_x_center</span><span class="p">,</span> <span class="n">inset_y_center</span><span class="p">,</span> <span class="n">layer_radius</span><span class="p">,</span> <span class="n">n_sides</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+            
+            <span class="c1"># Color gets lighter towards center (representing higher concentration at center)</span>
+            <span class="n">fill_color</span> <span class="o">=</span> <span class="n">base_colors</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">base_colors</span><span class="p">)</span> <span class="k">else</span> <span class="n">base_colors</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+            <span class="n">line_color</span> <span class="o">=</span> <span class="n">fill_color</span>
+            
+            <span class="c1"># Add gradient layer trace (disable all hover tooltips for clean appearance)</span>
+            <span class="n">fig</span><span class="o">.</span><span class="n">add_trace</span><span class="p">(</span><span class="n">go</span><span class="o">.</span><span class="n">Scatter</span><span class="p">(</span>
+                <span class="n">x</span><span class="o">=</span><span class="n">x_gradient_circle</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">y_gradient_circle</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"toself"</span><span class="p">,</span>
+                <span class="n">mode</span><span class="o">=</span><span class="s2">"lines"</span><span class="p">,</span> <span class="n">line</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="n">line_color</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mf">0.5</span><span class="p">),</span>
+                <span class="n">fillcolor</span><span class="o">=</span><span class="n">fill_color</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span>
+                <span class="n">showlegend</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                <span class="n">hoverinfo</span><span class="o">=</span><span class="s1">'skip'</span>  <span class="c1"># Completely disable hover for all gradient layers</span>
+            <span class="p">))</span>
+        
+        <span class="c1"># Add invisible hover layer for meaningful tooltip</span>
+        <span class="n">x_hover_circle</span><span class="p">,</span> <span class="n">y_hover_circle</span> <span class="o">=</span> <span class="n">create_circle_2d</span><span class="p">(</span><span class="n">inset_x_center</span><span class="p">,</span> <span class="n">inset_y_center</span><span class="p">,</span> <span class="n">inset_radius</span><span class="p">,</span> <span class="n">n_sides</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+        <span class="n">fig</span><span class="o">.</span><span class="n">add_trace</span><span class="p">(</span><span class="n">go</span><span class="o">.</span><span class="n">Scatter</span><span class="p">(</span>
+            <span class="n">x</span><span class="o">=</span><span class="n">x_hover_circle</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">y_hover_circle</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"toself"</span><span class="p">,</span>
+            <span class="n">mode</span><span class="o">=</span><span class="s2">"lines"</span><span class="p">,</span> <span class="n">line</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s2">"rgba(0,0,0,0)"</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span>  <span class="c1"># Invisible</span>
+            <span class="n">fillcolor</span><span class="o">=</span><span class="s2">"rgba(0,0,0,0)"</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>  <span class="c1"># Completely transparent</span>
+            <span class="n">showlegend</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">hoverinfo</span><span class="o">=</span><span class="s2">"text"</span><span class="p">,</span>  <span class="c1"># Force only custom template, no trace names</span>
+            <span class="n">hovertemplate</span><span class="o">=</span><span class="sa">f</span><span class="s1">'&lt;b&gt;Anode Particle Inset&lt;/b&gt;&lt;br&gt;Li Content: </span><span class="si">{</span><span class="n">li_content</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1">&lt;br&gt;Concentration Gradient Visualization&lt;extra&gt;&lt;/extra&gt;'</span>
+        <span class="p">))</span>
+        
+        <span class="c1"># Add internal diffusion arrows in inset</span>
+        <span class="n">n_arrows</span> <span class="o">=</span> <span class="mi">8</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_arrows</span><span class="p">):</span>
+            <span class="n">angle</span> <span class="o">=</span> <span class="n">i</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="n">n_arrows</span>
+            <span class="c1"># Radial arrows pointing outward (Li diffusion)</span>
+            <span class="n">start_r</span> <span class="o">=</span> <span class="n">inset_radius</span> <span class="o">*</span> <span class="mf">0.2</span>
+            <span class="n">end_r</span> <span class="o">=</span> <span class="n">inset_radius</span> <span class="o">*</span> <span class="mf">0.8</span>
+            <span class="n">x_start</span> <span class="o">=</span> <span class="n">inset_x_center</span> <span class="o">+</span> <span class="n">start_r</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
+            <span class="n">y_start</span> <span class="o">=</span> <span class="n">inset_y_center</span> <span class="o">+</span> <span class="n">start_r</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
+            <span class="n">x_end</span> <span class="o">=</span> <span class="n">inset_x_center</span> <span class="o">+</span> <span class="n">end_r</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
+            <span class="n">y_end</span> <span class="o">=</span> <span class="n">inset_y_center</span> <span class="o">+</span> <span class="n">end_r</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
+            
+            <span class="n">fig</span><span class="o">.</span><span class="n">add_annotation</span><span class="p">(</span>
+                <span class="n">x</span><span class="o">=</span><span class="n">x_end</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">y_end</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">x_start</span><span class="p">,</span> <span class="n">ay</span><span class="o">=</span><span class="n">y_start</span><span class="p">,</span>
+                <span class="n">xref</span><span class="o">=</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">yref</span><span class="o">=</span><span class="s2">"y"</span><span class="p">,</span> <span class="n">axref</span><span class="o">=</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">ayref</span><span class="o">=</span><span class="s2">"y"</span><span class="p">,</span>
+                <span class="n">text</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">showarrow</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">arrowhead</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">arrowsize</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+                <span class="n">arrowwidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">arrowcolor</span><span class="o">=</span><span class="s2">"#1e40af"</span>
+            <span class="p">)</span>
+        
+        <span class="c1"># Add inset border and label</span>
+        <span class="n">fig</span><span class="o">.</span><span class="n">add_shape</span><span class="p">(</span>
+            <span class="nb">type</span><span class="o">=</span><span class="s2">"circle"</span><span class="p">,</span>
+            <span class="n">x0</span><span class="o">=</span><span class="n">inset_x_center</span> <span class="o">-</span> <span class="n">inset_radius</span><span class="p">,</span> <span class="n">x1</span><span class="o">=</span><span class="n">inset_x_center</span> <span class="o">+</span> <span class="n">inset_radius</span><span class="p">,</span>
+            <span class="n">y0</span><span class="o">=</span><span class="n">inset_y_center</span> <span class="o">-</span> <span class="n">inset_radius</span><span class="p">,</span> <span class="n">y1</span><span class="o">=</span><span class="n">inset_y_center</span> <span class="o">+</span> <span class="n">inset_radius</span><span class="p">,</span>
+            <span class="n">line</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s2">"#1e40af"</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">3</span><span class="p">),</span>
+            <span class="n">fillcolor</span><span class="o">=</span><span class="s2">"rgba(255, 255, 255, 0.1)"</span><span class="p">,</span>
+            <span class="n">layer</span><span class="o">=</span><span class="s2">"above"</span>
+        <span class="p">)</span>
+        
+        <span class="c1"># Add arrow pointing from original particle to inset</span>
+        <span class="n">fig</span><span class="o">.</span><span class="n">add_annotation</span><span class="p">(</span>
+            <span class="n">x</span><span class="o">=</span><span class="n">inset_x_center</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">inset_y_center</span> <span class="o">-</span> <span class="n">inset_radius</span> <span class="o">-</span> <span class="mf">0.03</span><span class="p">,</span>
+            <span class="n">ax</span><span class="o">=</span><span class="n">cx</span><span class="p">,</span> <span class="n">ay</span><span class="o">=</span><span class="n">cy</span> <span class="o">+</span> <span class="n">r</span> <span class="o">+</span> <span class="mf">0.02</span><span class="p">,</span>
+            <span class="n">xref</span><span class="o">=</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">yref</span><span class="o">=</span><span class="s2">"y"</span><span class="p">,</span> <span class="n">axref</span><span class="o">=</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">ayref</span><span class="o">=</span><span class="s2">"y"</span><span class="p">,</span>
+            <span class="n">text</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">showarrow</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">arrowhead</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">arrowsize</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span>
+            <span class="n">arrowwidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">arrowcolor</span><span class="o">=</span><span class="s2">"#1e40af"</span><span class="p">,</span> 
+            <span class="n">opacity</span><span class="o">=</span><span class="mf">0.7</span>
+        <span class="p">)</span>
+        
+        <span class="c1"># Add inset label to the right side</span>
+        <span class="n">fig</span><span class="o">.</span><span class="n">add_annotation</span><span class="p">(</span>
+            <span class="n">x</span><span class="o">=</span><span class="n">inset_x_center</span> <span class="o">+</span> <span class="n">inset_radius</span> <span class="o">+</span> <span class="mf">0.05</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">inset_y_center</span><span class="p">,</span>
+            <span class="n">text</span><span class="o">=</span><span class="s2">"Li⁺ Diffusion&lt;br&gt;in Particle"</span><span class="p">,</span> <span class="n">showarrow</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">font</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#1e40af"</span><span class="p">,</span> <span class="n">family</span><span class="o">=</span><span class="s2">"Inter, sans-serif"</span><span class="p">),</span>
+            <span class="n">bgcolor</span><span class="o">=</span><span class="s2">"rgba(255, 255, 255, 0.9)"</span><span class="p">,</span>
+            <span class="n">bordercolor</span><span class="o">=</span><span class="s2">"#1e40af"</span><span class="p">,</span> <span class="n">borderwidth</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">borderpad</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+            <span class="n">xanchor</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">yanchor</span><span class="o">=</span><span class="s2">"middle"</span>
+        <span class="p">)</span>
+
+    <span class="c1"># === COMPONENT LABELS ===</span>
+    <span class="n">mid</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x0</span><span class="p">,</span> <span class="n">x1</span><span class="p">:</span> <span class="mf">0.5</span><span class="o">*</span><span class="p">(</span><span class="n">x0</span><span class="o">+</span><span class="n">x1</span><span class="p">)</span>
+    <span class="n">label_y</span> <span class="o">=</span> <span class="mf">1.04</span>
+    <span class="n">labels</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">(</span><span class="n">mid</span><span class="p">(</span><span class="o">*</span><span class="n">layers</span><span class="p">[</span><span class="s2">"neg_cc"</span><span class="p">]),</span> <span class="s2">"Cu Collector"</span><span class="p">,</span> <span class="n">colors</span><span class="p">[</span><span class="s2">"neg_cc"</span><span class="p">]),</span>
+        <span class="p">(</span><span class="n">mid</span><span class="p">(</span><span class="o">*</span><span class="n">layers</span><span class="p">[</span><span class="s2">"neg_electrode"</span><span class="p">]),</span> <span class="s2">"Anode (Graphite)"</span><span class="p">,</span> <span class="n">colors</span><span class="p">[</span><span class="s2">"neg_electrode"</span><span class="p">]),</span>
+        <span class="p">(</span><span class="n">mid</span><span class="p">(</span><span class="o">*</span><span class="n">layers</span><span class="p">[</span><span class="s2">"separator"</span><span class="p">]),</span> <span class="s2">"Separator"</span><span class="p">,</span> <span class="s2">"#888"</span><span class="p">),</span>
+        <span class="p">(</span><span class="n">mid</span><span class="p">(</span><span class="o">*</span><span class="n">layers</span><span class="p">[</span><span class="s2">"pos_electrode"</span><span class="p">]),</span> <span class="s2">"Cathode"</span><span class="p">,</span> <span class="n">colors</span><span class="p">[</span><span class="s2">"pos_electrode"</span><span class="p">]),</span>
+        <span class="p">(</span><span class="n">mid</span><span class="p">(</span><span class="o">*</span><span class="n">layers</span><span class="p">[</span><span class="s2">"pos_cc"</span><span class="p">]),</span> <span class="s2">"Al Collector"</span><span class="p">,</span> <span class="n">colors</span><span class="p">[</span><span class="s2">"pos_cc"</span><span class="p">]),</span>
+    <span class="p">]</span>
+
+    <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="n">labels</span><span class="p">:</span>
+        <span class="n">fig</span><span class="o">.</span><span class="n">add_annotation</span><span class="p">(</span>
+            <span class="n">x</span><span class="o">=</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">label_y</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="n">text</span><span class="p">,</span> <span class="n">showarrow</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">font</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">)</span>
+        <span class="p">)</span>
+
+    <span class="c1"># === LAYOUT ===</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">update_xaxes</span><span class="p">(</span><span class="n">showticklabels</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="nb">range</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">2.15</span><span class="p">],</span> <span class="n">visible</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">update_yaxes</span><span class="p">(</span><span class="n">showticklabels</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="nb">range</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mf">0.03</span><span class="p">,</span> <span class="mf">1.13</span><span class="p">],</span> <span class="n">visible</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">update_layout</span><span class="p">(</span>
+        <span class="n">uirevision</span><span class="o">=</span><span class="s1">'constant_value_dfn'</span><span class="p">,</span>
+        <span class="n">margin</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">l</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mi">30</span><span class="p">),</span>
+        <span class="n">width</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">plot_bgcolor</span><span class="o">=</span><span class="s2">"#fff"</span><span class="p">,</span>
+        <span class="n">paper_bgcolor</span><span class="o">=</span><span class="s2">"#fff"</span><span class="p">,</span>
+        <span class="n">dragmode</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">autosize</span><span class="o">=</span><span class="kc">True</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">fig</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, OpenBSA Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

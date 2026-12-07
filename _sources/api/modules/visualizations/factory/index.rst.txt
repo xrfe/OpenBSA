@@ -1,0 +1,78 @@
+modules.visualizations.factory
+==============================
+
+.. py:module:: modules.visualizations.factory
+
+.. autoapi-nested-parse::
+
+   Visualization factory functions for OpenBSA App
+   High-level view creation and coordination functions
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.visualizations.factory.create_professional_geometry_view
+   modules.visualizations.factory.create_professional_model_view
+   modules.visualizations.factory.create_professional_parameters_view
+   modules.visualizations.factory.create_professional_protocols_view
+   modules.visualizations.factory.create_quick_sim_results_view
+   modules.visualizations.factory.create_professional_analysis_view
+   modules.visualizations.factory.create_stacked_heatmap_3d
+   modules.visualizations.factory.create_experimental_comparison_plot
+
+
+Module Contents
+---------------
+
+.. py:function:: create_professional_geometry_view(geometry_type, cell_d, cell_h, pris_L, pris_W, pris_T, pouch_L, pouch_W, pouch_T, coin_d, coin_h, enable_pack, num_series, num_parallel, coin_config=None)
+
+   Create professional geometry visualization
+
+
+.. py:function:: create_professional_model_view(model_type, anode_params=None, cathode_params=None, separator_params=None, electrolyte_params=None, current_collector_params=None, active_section=None)
+
+   Create model schematic using actual functions from models/ folder
+
+
+.. py:function:: create_professional_parameters_view(model_type, anode_params=None, cathode_params=None, separator_params=None, electrolyte_params=None, current_collector_params=None, active_section=None, anode_material='Graphite', cathode_material='NMC', ecm_params=None, degradation_modes=None)
+
+   Create professional Physical Parameters visualization with interactive schematic
+
+
+.. py:function:: create_professional_protocols_view(protocol_type, protocol_params=None)
+
+   Create professional protocols visualization
+
+
+.. py:function:: create_quick_sim_results_view(sim_data)
+
+   Create professional results visualization
+
+
+.. py:function:: create_professional_analysis_view(sim_data, elec_results=None, thermal_results=None, deg_results=None, diag_results=None, use_3d_heatmaps=True)
+
+   Create professional analysis dashboard with selected variables
+
+
+.. py:function:: create_stacked_heatmap_3d(solutions, var, var_name, row, col)
+
+   Create pseudo-3D stacked heatmaps for multiple solutions using surface plots
+
+   :param solutions: List of solution data dictionaries
+   :param var: Variable name to plot
+   :param var_name: Display name for the variable
+   :param row: Subplot position
+   :param col: Subplot position
+
+   :returns: List of plotly traces for the stacked heatmaps
+
+
+.. py:function:: create_experimental_comparison_plot(sim_data)
+
+   Create experimental vs simulation comparison plot
+
+

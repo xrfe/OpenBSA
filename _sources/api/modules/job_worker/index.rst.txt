@@ -1,0 +1,27 @@
+modules.job_worker
+==================
+
+.. py:module:: modules.job_worker
+
+.. autoapi-nested-parse::
+
+   Private subprocess entry point. Arguments refer to server-owned job records.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.job_worker.main
+   modules.job_worker.run_job
+
+
+Module Contents
+---------------
+
+.. py:function:: main(database, job_id)
+
+.. py:function:: run_job(database, job_id, tick)
+

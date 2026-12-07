@@ -1,0 +1,39 @@
+modules.geometry.calculations
+=============================
+
+.. py:module:: modules.geometry.calculations
+
+.. autoapi-nested-parse::
+
+   Pure geometry arithmetic; lengths use the units stated by each interface.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.geometry.calculations.envelope_metrics
+   modules.geometry.calculations.disc_overlap_area
+   modules.geometry.calculations.calculate_cell_volume
+
+
+Module Contents
+---------------
+
+.. py:function:: envelope_metrics(dimensions_m)
+
+   Return volume (m3) and external surface area (m2), using SI dimensions.
+
+
+.. py:function:: disc_overlap_area(working_diameter_m, lithium_diameter_m)
+
+   Concentric electrode overlap in m2; callers retain fit validation.
+
+
+.. py:function:: calculate_cell_volume(geometry_type, **params)
+
+   Calculate cell volume based on geometry
+
+

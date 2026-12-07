@@ -1,0 +1,28 @@
+modules.log.log_ui
+==================
+
+.. py:module:: modules.log.log_ui
+
+.. autoapi-nested-parse::
+
+   Log module for OpenBSA App
+   Log UI components and utilities
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.log.log_ui.create_log_section
+
+
+Module Contents
+---------------
+
+.. py:function:: create_log_section()
+
+   Create log section with clear button and log content
+
+

@@ -1,0 +1,743 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>modules.simulations.lg_m50 &mdash; OpenBSA 2.5 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=38d273f4"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html">
+            
+              <img src="../../../_static/OpenLi.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started.html">Getting Started with OpenBSA</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started.html#installation">Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../getting_started.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../getting_started.html#development-setup">Development Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../getting_started.html#ollama-ai-setup-optional">Ollama AI Setup (Optional)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started.html#first-simulation">First Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started.html#directory-structure">Directory Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started.html#configuration">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started.html#next-steps">Next Steps</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../architecture.html">Architecture Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#core-architecture">Core Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#modular-design">Modular Design</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#ui-modules">UI Modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#backend-modules">Backend Modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#callback-system">Callback System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#data-flow">Data Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#caching-strategy">Caching Strategy</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#input-caching">Input Caching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#result-caching">Result Caching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#extensibility">Extensibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#performance-considerations">Performance Considerations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#security">Security</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tutorials/index.html">OpenBSA tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorials/index.html#set-up-and-run-a-cell">Set up and run a cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorials/index.html#set-up-another-simulation">Set up another simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorials/index.html#use-ai-or-troubleshoot-a-run">Use AI or troubleshoot a run</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../development.html">Development Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#development-environment-setup">Development Environment Setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#initial-setup">Initial Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#development-dependencies">Development Dependencies</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#code-style-and-standards">Code Style and Standards</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#python-style-guide">Python Style Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#docstring-standards">Docstring Standards</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#testing">Testing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#test-structure">Test Structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#running-tests">Running Tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#writing-tests">Writing Tests</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#architecture-guidelines">Architecture Guidelines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#module-organization">Module Organization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#callback-organization">Callback Organization</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#adding-new-features">Adding New Features</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#new-geometry-type">1. New Geometry Type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#new-material">2. New Material</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#new-protocol">3. New Protocol</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#performance-optimization">Performance Optimization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#caching-strategies">Caching Strategies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#memory-management">Memory Management</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#documentation-generation">Documentation Generation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#sphinx-setup">Sphinx Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#documentation-workflow">Documentation Workflow</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#debugging">Debugging</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#logging">Logging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#cache-debugging">Cache Debugging</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#release-process">Release Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#version-management">Version Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#pre-release-checklist">Pre-release Checklist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#release-commands">Release Commands</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#contributing-guidelines">Contributing Guidelines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#pull-request-template">Pull Request Template</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Simulation guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../SCIENTIFIC_SCOPE.html">Scientific scope and verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SCOPE.html#differential-dfn-and-impedance">Differential DFN and impedance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SCOPE.html#chemistry-and-initial-state">Chemistry and initial state</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SCOPE.html#protocol-units-and-bounds">Protocol units and bounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SCOPE.html#independent-circuit-reference">Independent circuit reference</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../P2D_PARAMETER_MAP.html">Physical P2D / DFN parameter audit</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../P2D_PARAMETER_MAP.html#wiring-contract">Wiring contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../P2D_PARAMETER_MAP.html#degradation-controls">Degradation controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../P2D_PARAMETER_MAP.html#numerical-verification">Numerical verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../COIN_HALF_CELL.html">Coin half-cell contract</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../COIN_HALF_CELL.html#physical-dimensions-and-mapping">Physical dimensions and mapping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../COIN_HALF_CELL.html#scientific-limits">Scientific limits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../COIN_HALF_CELL.html#verification">Verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html">Modular composite and degradation implementation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#material-and-degradation-matrix">Material and degradation matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#degradation-controls">Degradation controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#research-assumptions-and-limits">Research assumptions and limits</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#equation-coupling">Equation coupling</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#validation-gate-before-release">Validation gate before release</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html">Coupled pack demo implementation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#run-the-demo-through-the-existing-ui">Run the demo through the existing UI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#opt-in-passive-balancing">Opt-in passive balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#opt-in-cell-to-cell-heat-transfer">Opt-in cell-to-cell heat transfer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#opt-in-interconnect-heating">Opt-in interconnect heating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#numerical-formulation">Numerical formulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#electrical-and-thermal-input-meaning">Electrical and thermal input meaning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#dependency-boundary">Dependency boundary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#verification-recorded-2026-10-20">Verification recorded 2026-10-20</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../AI_PROVIDERS_AND_SKILLS.html">AI providers and Markdown simulation skills</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../AI_PROVIDERS_AND_SKILLS.html#connection">Connection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AI_PROVIDERS_AND_SKILLS.html#skills-tools">Skills &amp; tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AI_PROVIDERS_AND_SKILLS.html#verification-and-remaining-gates">Verification and remaining gates</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../AI_PROVIDERS_AND_SKILLS.html#p2d-requests-and-simulation-permission">P2D requests and simulation permission</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../SCIENTIFIC_SKILL_ADOPTION.html">Scientific skill methods adopted without architectural changes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SKILL_ADOPTION.html#adapted-methods">Adapted methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SKILL_ADOPTION.html#environment-compatibility">Environment compatibility</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Workstation and release verification</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html">Local workstation installation and operation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#health-and-job-diagnostics">Health and job diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#backup-restore-and-rollback">Backup, restore and rollback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#local-container">Local container</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#jobs-and-recovery">Jobs and recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#orphan-solution-recovery">Orphan solution recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#verification-and-limitations">Verification and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../WORKSTATION_RELEASE_SCOPE.html">Workstation release qualification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../WORKSTATION_RELEASE_SCOPE.html#stage-0-and-1-verification">Stage 0 and 1 verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../WORKSTATION_RELEASE_SCOPE.html#stage-2-recipe-and-parameter-parity">Stage 2 recipe and parameter parity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../WORKSTATION_RELEASE_SCOPE.html#stage-3-numerical-and-measured-evidence">Stage 3 numerical and measured evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../WORKSTATION_RELEASE_SCOPE.html#stage-4-workstation-verification">Stage 4 workstation verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html">OpenBSA PyBaMM workflow audit and production release plan</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#release-decision">Release decision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#how-selections-reach-pybamm">How selections reach PyBaMM</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#what-a-material-selection-means">What a material selection means</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#modularity-assessment">Modularity assessment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#findings">Findings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#task-plan">Task plan</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#fix-distribution-and-agree-on-the-first-supported-scope">0. Fix distribution and agree on the first supported scope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#repair-experimental-evidence-and-analysis-ui">1. Repair experimental evidence and analysis UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#make-recipe-selection-request-preparation-and-overrides-consistent">2. Make recipe selection, request preparation, and overrides consistent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#qualify-numerics-and-measured-accuracy">3. Qualify numerics and measured accuracy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#qualify-workstation-operations-and-ai">4. Qualify workstation operations and AI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#gate-shared-deployment-separately">5. Gate shared deployment separately</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#release-order-and-sign-off">Release order and sign-off</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#verification-performed-for-this-audit">Verification performed for this audit</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../STAGE_4_WORKSTATION_VERIFICATION.html">Stage 4 workstation verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../STAGE_4_WORKSTATION_VERIFICATION.html#clean-install">Clean install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../STAGE_4_WORKSTATION_VERIFICATION.html#job-recovery">Job recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../STAGE_4_WORKSTATION_VERIFICATION.html#ai-triggered-dfn-runs">AI-triggered DFN runs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../STAGE_4_WORKSTATION_VERIFICATION.html#reproduce">Reproduce</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../EXHIBIT_READINESS.html">Exhibit simulation recipes and release checks</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../EXHIBIT_READINESS.html#loading-a-visitor-demonstration">Loading a visitor demonstration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../EXHIBIT_READINESS.html#defects-corrected">Defects corrected</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../EXHIBIT_READINESS.html#verification-coverage">Verification coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../EXHIBIT_READINESS.html#exhibit-operating-limits">Exhibit operating limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../UI_PERFORMANCE.html">UI compatibility and performance</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../UI_PERFORMANCE.html#data-and-update-boundaries">Data and update boundaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../UI_PERFORMANCE.html#recorded-local-benchmark">Recorded local benchmark</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../UI_PERFORMANCE.html#browser-profile">Browser profile</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../UI_PERFORMANCE.html#practical-limits">Practical limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../DEFAULT_CCCV_PERFORMANCE.html">Default CCCV latency and warning investigation — 2026-10-21</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../DEFAULT_CCCV_PERFORMANCE.html#latency">Latency</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DEFAULT_CCCV_PERFORMANCE.html#why-the-run-completes-with-a-warning">Why the run completes with a warning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DEFAULT_CCCV_PERFORMANCE.html#recommended-implementation-order">Recommended implementation order</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html">Stage 3 DFN benchmark</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#numerical-accuracy">Numerical accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#comparison-with-measured-lg-m50-data">Comparison with measured LG M50 data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#performance">Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#compatibility">Compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#release-decision">Release decision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html">LG M50 DFN v1</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#open-the-profile">Open the profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#calibration-and-numerical-accuracy">Calibration and numerical accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#measured-check-on-held-out-chen-cells">Measured check on held-out Chen cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#independent-stanford-check">Independent Stanford check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#runtime-and-compatibility">Runtime and compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html">LG M50 DFN v2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html#open-a-characterized-cell">Open a characterized cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html#stanford-measurements">Stanford measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html#numerical-settings-and-result-handling">Numerical settings and result handling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html#runtime-and-memory">Runtime and memory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE.html">OpenBSA 0.2.0rc1 Windows engineering qualification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE.html#windows-artifact">Windows artifact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE.html#measured-acceptance">Measured acceptance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE.html#workstation-acceptance">Workstation acceptance</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html">LG M50 v2 CCCV charge assessment at 25 °C</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#wheel-and-measurements">Wheel and measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#results">Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#reproduce-the-assessment">Reproduce the assessment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#rc2-requalification-at-25-c">0.2.0rc2 requalification at 25 C</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE_RC3.html">OpenBSA 0.2.0rc3 Windows workstation verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE_RC3.html#artifact-and-accuracy">Artifact and accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE_RC3.html#performance">Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE_RC3.html#browser-and-recovery">Browser and recovery</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html">OpenBSA 0.2.0 Windows production release</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#install-the-windows-verified-wheel">Install the Windows-verified wheel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#upgrade-and-rollback">Upgrade and rollback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#release-verification">Release verification</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#verified-on-the-final-wheel">Verified on the final wheel</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../README.html">OpenBSA Documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#documentation-overview">📚 Documentation Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#quick-generation">🚀 Quick Generation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#option-1-automated-script-recommended">Option 1: Automated Script (Recommended)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#option-2-manual-sphinx-build">Option 2: Manual Sphinx Build</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#current-coverage">📊 Current Coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#documentation-structure">📖 Documentation Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#available-formats">🌐 Available Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#documentation-types">🔧 Documentation Types</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#sphinx-autoapi-current">1. <strong>Sphinx + AutoAPI</strong> (Current)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#alternative-options">2. <strong>Alternative Options</strong></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#deployment-options">🚀 Deployment Options</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#github-pages-automated">GitHub Pages (Automated)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#local-development">Local Development</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#docker-deployment">Docker Deployment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#writing-documentation">📝 Writing Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#docstring-style-google-format">Docstring Style (Google Format)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#markdown-files">Markdown Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#tutorial-structure">Tutorial Structure</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#maintenance">🛠️ Maintenance</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#regular-updates">Regular Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#quality-checks">Quality Checks</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#contributing-to-documentation">🤝 Contributing to Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#documentation-guidelines">Documentation Guidelines</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#getting-help">📞 Getting Help</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/index.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/modules/index.html">modules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/modules/index.html#submodules">Submodules</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ai_chat/index.html">modules.ai_chat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/cache_manager/index.html">modules.cache_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/callbacks/index.html">modules.callbacks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/catalog/index.html">modules.catalog</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/composition/index.html">modules.composition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/core/index.html">modules.core</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/demo_presets/index.html">modules.demo_presets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/geometry/index.html">modules.geometry</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/job_events/index.html">modules.job_events</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/job_manager/index.html">modules.job_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/job_worker/index.html">modules.job_worker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/log/index.html">modules.log</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/models/index.html">modules.models</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/parameters/index.html">modules.parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/persistence_schema/index.html">modules.persistence_schema</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/protocols/index.html">modules.protocols</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/result_contract/index.html">modules.result_contract</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/result_transport/index.html">modules.result_transport</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/results/index.html">modules.results</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/scientific_scope/index.html">modules.scientific_scope</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/session_state/index.html">modules.session_state</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/sim_manager/index.html">modules.sim_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulation_button/index.html">modules.simulation_button</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/validation/index.html">modules.validation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/visualizations/index.html">modules.visualizations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/workstation_health/index.html">modules.workstation_health</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">OpenBSA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">modules.simulations.lg_m50</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for modules.simulations.lg_m50</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""PyBaMM parameter overlay and numerics for the opt-in LG M50 DFN profile."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pybamm</span>
+
+<span class="c1"># OpenBSA's effective fit to terminal measurements of Chen dataset cell 02.</span>
+<span class="c1"># The OCP correction is referenced to the Chen2020 100%-SOC cathode</span>
+<span class="c1"># stoichiometry. It is an effective full-cell fit from terminal measurements.</span>
+<div class="viewcode-block" id="OCP_REFERENCE">
+<a class="viewcode-back" href="../../../api/modules/simulations/lg_m50/index.html#modules.simulations.lg_m50.OCP_REFERENCE">[docs]</a>
+<span class="n">OCP_REFERENCE</span> <span class="o">=</span> <span class="mf">0.2638452245913301</span></div>
+
+<div class="viewcode-block" id="OCP_BASIS">
+<a class="viewcode-back" href="../../../api/modules/simulations/lg_m50/index.html#modules.simulations.lg_m50.OCP_BASIS">[docs]</a>
+<span class="n">OCP_BASIS</span> <span class="o">=</span> <span class="p">((</span><span class="mf">.42</span><span class="p">,</span> <span class="mf">.08</span><span class="p">),</span> <span class="p">(</span><span class="mf">.65</span><span class="p">,</span> <span class="mf">.10</span><span class="p">),</span> <span class="p">(</span><span class="mf">.81</span><span class="p">,</span> <span class="mf">.042</span><span class="p">))</span></div>
+
+<div class="viewcode-block" id="FIT">
+<a class="viewcode-back" href="../../../api/modules/simulations/lg_m50/index.html#modules.simulations.lg_m50.FIT">[docs]</a>
+<span class="n">FIT</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"ocp_correction_v"</span><span class="p">:</span> <span class="p">(</span><span class="o">-</span><span class="mf">.053351292</span><span class="p">,</span> <span class="mf">.021501057</span><span class="p">,</span> <span class="mf">.043696985</span><span class="p">),</span>
+    <span class="s2">"electrode_width_scale"</span><span class="p">:</span> <span class="mf">.968041488</span><span class="p">,</span>
+    <span class="s2">"negative_diffusivity_scale"</span><span class="p">:</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mf">1.530196692</span><span class="p">),</span>
+    <span class="s2">"positive_diffusivity_scale"</span><span class="p">:</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mf">.994113873</span><span class="p">),</span>
+    <span class="s2">"contact_resistance_ohm"</span><span class="p">:</span> <span class="mf">.007883632</span><span class="p">,</span>
+    <span class="s2">"negative_exchange_scale"</span><span class="p">:</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mf">.502131047</span><span class="p">),</span>
+    <span class="s2">"positive_exchange_scale"</span><span class="p">:</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mf">.843351858</span><span class="p">),</span>
+<span class="p">}</span></div>
+
+<div class="viewcode-block" id="MESH">
+<a class="viewcode-back" href="../../../api/modules/simulations/lg_m50/index.html#modules.simulations.lg_m50.MESH">[docs]</a>
+<span class="n">MESH</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"x_n"</span><span class="p">:</span> <span class="mi">36</span><span class="p">,</span> <span class="s2">"x_s"</span><span class="p">:</span> <span class="mi">36</span><span class="p">,</span> <span class="s2">"x_p"</span><span class="p">:</span> <span class="mi">36</span><span class="p">,</span> <span class="s2">"r_n"</span><span class="p">:</span> <span class="mi">55</span><span class="p">,</span> <span class="s2">"r_p"</span><span class="p">:</span> <span class="mi">55</span><span class="p">}</span></div>
+
+<div class="viewcode-block" id="TOLERANCES">
+<a class="viewcode-back" href="../../../api/modules/simulations/lg_m50/index.html#modules.simulations.lg_m50.TOLERANCES">[docs]</a>
+<span class="n">TOLERANCES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"rtol"</span><span class="p">:</span> <span class="mf">1e-6</span><span class="p">,</span> <span class="s2">"atol"</span><span class="p">:</span> <span class="mf">1e-8</span><span class="p">}</span></div>
+
+<div class="viewcode-block" id="REPORTING_PERIOD_S">
+<a class="viewcode-back" href="../../../api/modules/simulations/lg_m50/index.html#modules.simulations.lg_m50.REPORTING_PERIOD_S">[docs]</a>
+<span class="n">REPORTING_PERIOD_S</span> <span class="o">=</span> <span class="mf">10.</span></div>
+
+<div class="viewcode-block" id="INITIAL_SAMPLE_TIMES_S">
+<a class="viewcode-back" href="../../../api/modules/simulations/lg_m50/index.html#modules.simulations.lg_m50.INITIAL_SAMPLE_TIMES_S">[docs]</a>
+<span class="n">INITIAL_SAMPLE_TIMES_S</span> <span class="o">=</span> <span class="p">(</span><span class="mf">.01</span><span class="p">,</span> <span class="mf">.02</span><span class="p">,</span> <span class="mf">.05</span><span class="p">,</span> <span class="mf">.1</span><span class="p">,</span> <span class="mf">.2</span><span class="p">,</span> <span class="mf">.35</span><span class="p">,</span> <span class="mf">.5</span><span class="p">,</span> <span class="mf">.75</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mf">2.</span><span class="p">,</span> <span class="mf">3.</span><span class="p">,</span> <span class="mf">4.</span><span class="p">,</span> <span class="mf">5.</span><span class="p">,</span> <span class="mf">7.</span><span class="p">,</span> <span class="mf">9.</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="ADAPTIVE_SOLVER_OPTIONS">
+<a class="viewcode-back" href="../../../api/modules/simulations/lg_m50/index.html#modules.simulations.lg_m50.ADAPTIVE_SOLVER_OPTIONS">[docs]</a>
+<span class="n">ADAPTIVE_SOLVER_OPTIONS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"hermite_interpolation"</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span></div>
+
+<div class="viewcode-block" id="STANFORD_FIT">
+<a class="viewcode-back" href="../../../api/modules/simulations/lg_m50/index.html#modules.simulations.lg_m50.STANFORD_FIT">[docs]</a>
+<span class="n">STANFORD_FIT</span> <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="mf">.028304026</span><span class="p">,</span> <span class="o">-</span><span class="mf">.010550445</span><span class="p">,</span> <span class="o">-</span><span class="mf">.031269803</span><span class="p">,</span> <span class="mf">1.458049652</span><span class="p">,</span> <span class="mf">.394056897</span><span class="p">,</span>
+                <span class="mf">.991312143</span><span class="p">,</span> <span class="o">-</span><span class="mf">.020286781</span><span class="p">,</span> <span class="mf">3.923640770</span><span class="p">,</span> <span class="mf">1.942448077</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.346650795</span><span class="p">,</span>
+                <span class="mf">.974396029</span><span class="p">,</span> <span class="o">-</span><span class="mf">.015289138</span><span class="p">)</span></div>
+
+<span class="c1"># Effective charge transport fit on Kirkaldy et al. (Zenodo 10637534),</span>
+<span class="c1"># experiment 5, beginning-of-life cells D and E at 25 °C. These multipliers</span>
+<span class="c1"># apply to the effective Stanford coefficients. They are not material constants.</span>
+<div class="viewcode-block" id="CHARGE_NEGATIVE_DIFFUSIVITY_SCALE">
+<a class="viewcode-back" href="../../../api/modules/simulations/lg_m50/index.html#modules.simulations.lg_m50.CHARGE_NEGATIVE_DIFFUSIVITY_SCALE">[docs]</a>
+<span class="n">CHARGE_NEGATIVE_DIFFUSIVITY_SCALE</span> <span class="o">=</span> <span class="mf">.01380242</span></div>
+
+<div class="viewcode-block" id="CHARGE_POSITIVE_DIFFUSIVITY_SCALES">
+<a class="viewcode-back" href="../../../api/modules/simulations/lg_m50/index.html#modules.simulations.lg_m50.CHARGE_POSITIVE_DIFFUSIVITY_SCALES">[docs]</a>
+<span class="n">CHARGE_POSITIVE_DIFFUSIVITY_SCALES</span> <span class="o">=</span> <span class="p">(</span><span class="mf">.83845958</span><span class="p">,</span> <span class="mf">.55018923</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="CHARGE_POSITIVE_TRANSITION_STO">
+<a class="viewcode-back" href="../../../api/modules/simulations/lg_m50/index.html#modules.simulations.lg_m50.CHARGE_POSITIVE_TRANSITION_STO">[docs]</a>
+<span class="n">CHARGE_POSITIVE_TRANSITION_STO</span> <span class="o">=</span> <span class="mf">.27315558</span></div>
+
+<div class="viewcode-block" id="CHARGE_POSITIVE_TRANSITION_WIDTH">
+<a class="viewcode-back" href="../../../api/modules/simulations/lg_m50/index.html#modules.simulations.lg_m50.CHARGE_POSITIVE_TRANSITION_WIDTH">[docs]</a>
+<span class="n">CHARGE_POSITIVE_TRANSITION_WIDTH</span> <span class="o">=</span> <span class="mf">.02</span></div>
+
+<div class="viewcode-block" id="CHARGE_CATHODE_OCP_DROP_V">
+<a class="viewcode-back" href="../../../api/modules/simulations/lg_m50/index.html#modules.simulations.lg_m50.CHARGE_CATHODE_OCP_DROP_V">[docs]</a>
+<span class="n">CHARGE_CATHODE_OCP_DROP_V</span> <span class="o">=</span> <span class="mf">.00836278</span></div>
+
+<div class="viewcode-block" id="CHARGE_CATHODE_OCP_TRANSITION_STO">
+<a class="viewcode-back" href="../../../api/modules/simulations/lg_m50/index.html#modules.simulations.lg_m50.CHARGE_CATHODE_OCP_TRANSITION_STO">[docs]</a>
+<span class="n">CHARGE_CATHODE_OCP_TRANSITION_STO</span> <span class="o">=</span> <span class="mf">.32</span></div>
+
+<div class="viewcode-block" id="CHARGE_CATHODE_OCP_SHOULDER">
+<a class="viewcode-back" href="../../../api/modules/simulations/lg_m50/index.html#modules.simulations.lg_m50.CHARGE_CATHODE_OCP_SHOULDER">[docs]</a>
+<span class="n">CHARGE_CATHODE_OCP_SHOULDER</span> <span class="o">=</span> <span class="p">(</span><span class="mf">.03</span><span class="p">,</span> <span class="mf">.298</span><span class="p">,</span> <span class="mf">.022</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="profile_mesh">
+<a class="viewcode-back" href="../../../api/modules/simulations/lg_m50/index.html#modules.simulations.lg_m50.profile_mesh">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">profile_mesh</span><span class="p">(</span><span class="n">profile</span><span class="p">,</span> <span class="n">protocol</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">charge_calibration</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="c1"># The characterized high-current discharge needs more radial resolution</span>
+    <span class="c1"># for the early voltage transient. The slower charge-branch anode needs</span>
+    <span class="c1"># more radial resolution for the steep concentration gradient at startup.</span>
+    <span class="n">mesh</span> <span class="o">=</span> <span class="n">MESH</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">profile</span><span class="o">.</span><span class="n">measured_inputs</span> <span class="ow">and</span> <span class="s2">"discharging"</span> <span class="ow">in</span> <span class="n">protocol</span><span class="p">[</span><span class="s2">"phases"</span><span class="p">]</span>
+            <span class="ow">and</span> <span class="n">protocol</span><span class="p">[</span><span class="s2">"discharge_current"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">5</span><span class="p">):</span>
+        <span class="n">mesh</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="n">mesh</span><span class="p">,</span> <span class="s2">"r_n"</span><span class="p">:</span> <span class="mi">72</span><span class="p">,</span> <span class="s2">"r_p"</span><span class="p">:</span> <span class="mi">72</span><span class="p">}</span>
+    <span class="k">if</span> <span class="n">charge_calibration</span><span class="p">:</span>
+        <span class="n">mesh</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="n">mesh</span><span class="p">,</span> <span class="s2">"r_n"</span><span class="p">:</span> <span class="mi">82</span><span class="p">}</span>
+    <span class="k">return</span> <span class="n">mesh</span></div>
+
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="viewcode-block" id="CorrectedCathodeOCP">
+<a class="viewcode-back" href="../../../api/modules/simulations/lg_m50/index.html#modules.simulations.lg_m50.CorrectedCathodeOCP">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">CorrectedCathodeOCP</span><span class="p">:</span>
+<div class="viewcode-block" id="CorrectedCathodeOCP.source">
+<a class="viewcode-back" href="../../../api/modules/simulations/lg_m50/index.html#modules.simulations.lg_m50.CorrectedCathodeOCP.source">[docs]</a>
+    <span class="n">source</span><span class="p">:</span> <span class="nb">object</span></div>
+
+<div class="viewcode-block" id="CorrectedCathodeOCP.coefficients">
+<a class="viewcode-back" href="../../../api/modules/simulations/lg_m50/index.html#modules.simulations.lg_m50.CorrectedCathodeOCP.coefficients">[docs]</a>
+    <span class="n">coefficients</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span></div>
+
+<div class="viewcode-block" id="CorrectedCathodeOCP.offset">
+<a class="viewcode-back" href="../../../api/modules/simulations/lg_m50/index.html#modules.simulations.lg_m50.CorrectedCathodeOCP.offset">[docs]</a>
+    <span class="n">offset</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.</span></div>
+
+
+<div class="viewcode-block" id="CorrectedCathodeOCP.__call__">
+<a class="viewcode-back" href="../../../api/modules/simulations/lg_m50/index.html#modules.simulations.lg_m50.CorrectedCathodeOCP.__call__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sto</span><span class="p">):</span>
+        <span class="n">correction</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">coefficient</span><span class="p">,</span> <span class="p">(</span><span class="n">center</span><span class="p">,</span> <span class="n">width</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coefficients</span><span class="p">,</span> <span class="n">OCP_BASIS</span><span class="p">):</span>
+            <span class="n">baseline</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">tanh</span><span class="p">((</span><span class="n">OCP_REFERENCE</span> <span class="o">-</span> <span class="n">center</span><span class="p">)</span> <span class="o">/</span> <span class="n">width</span><span class="p">)</span>
+            <span class="n">correction</span> <span class="o">+=</span> <span class="n">coefficient</span> <span class="o">*</span> <span class="p">(</span><span class="n">pybamm</span><span class="o">.</span><span class="n">tanh</span><span class="p">((</span><span class="n">sto</span> <span class="o">-</span> <span class="n">center</span><span class="p">)</span> <span class="o">/</span> <span class="n">width</span><span class="p">)</span> <span class="o">-</span> <span class="n">baseline</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">source</span><span class="p">(</span><span class="n">sto</span><span class="p">)</span> <span class="o">+</span> <span class="n">correction</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">offset</span></div>
+</div>
+
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="viewcode-block" id="ChargeCathodeDiffusivity">
+<a class="viewcode-back" href="../../../api/modules/simulations/lg_m50/index.html#modules.simulations.lg_m50.ChargeCathodeDiffusivity">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ChargeCathodeDiffusivity</span><span class="p">:</span>
+<div class="viewcode-block" id="ChargeCathodeDiffusivity.base">
+<a class="viewcode-back" href="../../../api/modules/simulations/lg_m50/index.html#modules.simulations.lg_m50.ChargeCathodeDiffusivity.base">[docs]</a>
+    <span class="n">base</span><span class="p">:</span> <span class="nb">float</span></div>
+
+
+<div class="viewcode-block" id="ChargeCathodeDiffusivity.__call__">
+<a class="viewcode-back" href="../../../api/modules/simulations/lg_m50/index.html#modules.simulations.lg_m50.ChargeCathodeDiffusivity.__call__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sto</span><span class="p">,</span> <span class="n">temperature</span><span class="p">):</span>
+        <span class="n">low</span><span class="p">,</span> <span class="n">high</span> <span class="o">=</span> <span class="n">CHARGE_POSITIVE_DIFFUSIVITY_SCALES</span>
+        <span class="n">fraction</span> <span class="o">=</span> <span class="n">pybamm</span><span class="o">.</span><span class="n">sigmoid</span><span class="p">(</span><span class="n">CHARGE_POSITIVE_TRANSITION_STO</span><span class="p">,</span> <span class="n">sto</span><span class="p">,</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">CHARGE_POSITIVE_TRANSITION_WIDTH</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">base</span> <span class="o">*</span> <span class="p">(</span><span class="n">low</span> <span class="o">+</span> <span class="p">(</span><span class="n">high</span> <span class="o">-</span> <span class="n">low</span><span class="p">)</span> <span class="o">*</span> <span class="n">fraction</span><span class="p">)</span></div>
+</div>
+
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="viewcode-block" id="ChargeCathodeOCP">
+<a class="viewcode-back" href="../../../api/modules/simulations/lg_m50/index.html#modules.simulations.lg_m50.ChargeCathodeOCP">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ChargeCathodeOCP</span><span class="p">:</span>
+<div class="viewcode-block" id="ChargeCathodeOCP.base">
+<a class="viewcode-back" href="../../../api/modules/simulations/lg_m50/index.html#modules.simulations.lg_m50.ChargeCathodeOCP.base">[docs]</a>
+    <span class="n">base</span><span class="p">:</span> <span class="n">CorrectedCathodeOCP</span></div>
+
+
+<div class="viewcode-block" id="ChargeCathodeOCP.__call__">
+<a class="viewcode-back" href="../../../api/modules/simulations/lg_m50/index.html#modules.simulations.lg_m50.ChargeCathodeOCP.__call__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sto</span><span class="p">):</span>
+        <span class="n">fraction</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">pybamm</span><span class="o">.</span><span class="n">sigmoid</span><span class="p">(</span><span class="n">CHARGE_CATHODE_OCP_TRANSITION_STO</span><span class="p">,</span> <span class="n">sto</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
+        <span class="n">height</span><span class="p">,</span> <span class="n">center</span><span class="p">,</span> <span class="n">width</span> <span class="o">=</span> <span class="n">CHARGE_CATHODE_OCP_SHOULDER</span>
+        <span class="n">shoulder</span> <span class="o">=</span> <span class="n">height</span> <span class="o">*</span> <span class="n">pybamm</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="p">((</span><span class="n">sto</span> <span class="o">-</span> <span class="n">center</span><span class="p">)</span> <span class="o">/</span> <span class="n">width</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">(</span><span class="n">sto</span><span class="p">)</span> <span class="o">-</span> <span class="n">CHARGE_CATHODE_OCP_DROP_V</span> <span class="o">*</span> <span class="n">fraction</span> <span class="o">+</span> <span class="n">shoulder</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="apply_parameters">
+<a class="viewcode-back" href="../../../api/modules/simulations/lg_m50/index.html#modules.simulations.lg_m50.apply_parameters">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">apply_parameters</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">measurements</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">charge_calibration</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.parameter_functions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ScaledExchangeCurrent</span>
+
+    <span class="n">fit</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">FIT</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">measurements</span><span class="p">:</span>
+        <span class="n">low</span><span class="p">,</span> <span class="n">mid</span><span class="p">,</span> <span class="n">high</span><span class="p">,</span> <span class="n">dn</span><span class="p">,</span> <span class="n">dp</span><span class="p">,</span> <span class="n">slope</span><span class="p">,</span> <span class="n">intercept</span><span class="p">,</span> <span class="n">log_h</span><span class="p">,</span> <span class="n">jn</span><span class="p">,</span> <span class="n">jp</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">offset</span> <span class="o">=</span> <span class="n">STANFORD_FIT</span>
+        <span class="n">fit</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"ocp_correction_v"</span><span class="p">:</span> <span class="p">(</span><span class="n">low</span><span class="p">,</span> <span class="n">mid</span><span class="p">,</span> <span class="n">high</span><span class="p">),</span> <span class="s2">"ocp_offset_v"</span><span class="p">:</span> <span class="n">offset</span><span class="p">,</span>
+               <span class="s2">"electrode_width_scale"</span><span class="p">:</span> <span class="n">width</span> <span class="o">*</span> <span class="n">measurements</span><span class="p">[</span><span class="s2">"measured_capacity_ah"</span><span class="p">]</span> <span class="o">/</span> <span class="mi">5</span><span class="p">,</span>
+               <span class="s2">"contact_resistance_ohm"</span><span class="p">:</span> <span class="nb">max</span><span class="p">(</span><span class="mf">.0005</span><span class="p">,</span> <span class="n">slope</span> <span class="o">*</span> <span class="n">measurements</span><span class="p">[</span><span class="s2">"measured_step_resistance_ohm"</span><span class="p">]</span> <span class="o">+</span> <span class="n">intercept</span><span class="p">),</span>
+               <span class="s2">"negative_diffusivity_scale"</span><span class="p">:</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">dn</span><span class="p">),</span> <span class="s2">"positive_diffusivity_scale"</span><span class="p">:</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span>
+               <span class="s2">"negative_exchange_scale"</span><span class="p">:</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">jn</span><span class="p">),</span> <span class="s2">"positive_exchange_scale"</span><span class="p">:</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">jp</span><span class="p">),</span>
+               <span class="s2">"effective_heat_transfer_w_m2_k"</span><span class="p">:</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">log_h</span><span class="p">)}</span>
+    <span class="n">updates</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Positive electrode OCP [V]"</span><span class="p">:</span> <span class="n">CorrectedCathodeOCP</span><span class="p">(</span><span class="n">params</span><span class="p">[</span><span class="s2">"Positive electrode OCP [V]"</span><span class="p">],</span>
+                                                                <span class="n">fit</span><span class="p">[</span><span class="s2">"ocp_correction_v"</span><span class="p">],</span> <span class="n">fit</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"ocp_offset_v"</span><span class="p">,</span> <span class="mf">0.</span><span class="p">)),</span>
+               <span class="s2">"Electrode width [m]"</span><span class="p">:</span> <span class="n">params</span><span class="p">[</span><span class="s2">"Electrode width [m]"</span><span class="p">]</span> <span class="o">*</span> <span class="n">fit</span><span class="p">[</span><span class="s2">"electrode_width_scale"</span><span class="p">],</span>
+               <span class="s2">"Contact resistance [Ohm]"</span><span class="p">:</span> <span class="n">fit</span><span class="p">[</span><span class="s2">"contact_resistance_ohm"</span><span class="p">]}</span>
+    <span class="k">if</span> <span class="n">measurements</span><span class="p">:</span>
+        <span class="n">updates</span><span class="p">[</span><span class="s2">"Total heat transfer coefficient [W.m-2.K-1]"</span><span class="p">]</span> <span class="o">=</span> <span class="n">fit</span><span class="p">[</span><span class="s2">"effective_heat_transfer_w_m2_k"</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">side</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"Negative"</span><span class="p">,</span> <span class="s2">"Positive"</span><span class="p">):</span>
+        <span class="n">diffusion</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">side</span><span class="si">}</span><span class="s2"> particle diffusivity [m2.s-1]"</span>
+        <span class="n">exchange</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">side</span><span class="si">}</span><span class="s2"> electrode exchange-current density [A.m-2]"</span>
+        <span class="n">updates</span><span class="p">[</span><span class="n">diffusion</span><span class="p">]</span> <span class="o">=</span> <span class="n">params</span><span class="p">[</span><span class="n">diffusion</span><span class="p">]</span> <span class="o">*</span> <span class="n">fit</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">side</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s2">_diffusivity_scale"</span><span class="p">]</span>
+        <span class="n">updates</span><span class="p">[</span><span class="n">exchange</span><span class="p">]</span> <span class="o">=</span> <span class="n">ScaledExchangeCurrent</span><span class="p">(</span><span class="n">params</span><span class="p">[</span><span class="n">exchange</span><span class="p">],</span> <span class="n">fit</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">side</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s2">_exchange_scale"</span><span class="p">])</span>
+    <span class="k">if</span> <span class="n">charge_calibration</span><span class="p">:</span>
+        <span class="n">negative</span> <span class="o">=</span> <span class="n">updates</span><span class="p">[</span><span class="s2">"Negative particle diffusivity [m2.s-1]"</span><span class="p">]</span>
+        <span class="n">positive</span> <span class="o">=</span> <span class="n">updates</span><span class="p">[</span><span class="s2">"Positive particle diffusivity [m2.s-1]"</span><span class="p">]</span>
+        <span class="n">cathode_ocp</span> <span class="o">=</span> <span class="n">updates</span><span class="p">[</span><span class="s2">"Positive electrode OCP [V]"</span><span class="p">]</span>
+        <span class="c1"># Negative particles lithiate during charge; positive particles delithiate.</span>
+        <span class="c1"># PyBaMM selects the branch continuously from signed current in both CC and CV.</span>
+        <span class="n">updates</span><span class="o">.</span><span class="n">update</span><span class="p">({</span>
+            <span class="s2">"Negative particle lithiation diffusivity [m2.s-1]"</span><span class="p">:</span> <span class="n">negative</span> <span class="o">*</span> <span class="n">CHARGE_NEGATIVE_DIFFUSIVITY_SCALE</span><span class="p">,</span>
+            <span class="s2">"Negative particle delithiation diffusivity [m2.s-1]"</span><span class="p">:</span> <span class="n">negative</span><span class="p">,</span>
+            <span class="s2">"Positive particle lithiation diffusivity [m2.s-1]"</span><span class="p">:</span> <span class="n">positive</span><span class="p">,</span>
+            <span class="s2">"Positive particle delithiation diffusivity [m2.s-1]"</span><span class="p">:</span> <span class="n">ChargeCathodeDiffusivity</span><span class="p">(</span><span class="n">positive</span><span class="p">),</span>
+            <span class="s2">"Positive electrode lithiation OCP [V]"</span><span class="p">:</span> <span class="n">cathode_ocp</span><span class="p">,</span>
+            <span class="s2">"Positive electrode delithiation OCP [V]"</span><span class="p">:</span> <span class="n">ChargeCathodeOCP</span><span class="p">(</span><span class="n">cathode_ocp</span><span class="p">),</span>
+        <span class="p">})</span>
+        <span class="n">fit</span><span class="p">[</span><span class="s2">"charge_transport"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"negative_diffusivity_scale"</span><span class="p">:</span> <span class="n">CHARGE_NEGATIVE_DIFFUSIVITY_SCALE</span><span class="p">,</span>
+            <span class="s2">"positive_diffusivity_scales_low_high"</span><span class="p">:</span> <span class="n">CHARGE_POSITIVE_DIFFUSIVITY_SCALES</span><span class="p">,</span>
+            <span class="s2">"positive_transition_stoichiometry"</span><span class="p">:</span> <span class="n">CHARGE_POSITIVE_TRANSITION_STO</span><span class="p">,</span>
+            <span class="s2">"positive_transition_width"</span><span class="p">:</span> <span class="n">CHARGE_POSITIVE_TRANSITION_WIDTH</span><span class="p">,</span>
+            <span class="s2">"positive_high_soc_ocp_drop_v"</span><span class="p">:</span> <span class="n">CHARGE_CATHODE_OCP_DROP_V</span><span class="p">,</span>
+            <span class="s2">"positive_ocp_transition_stoichiometry"</span><span class="p">:</span> <span class="n">CHARGE_CATHODE_OCP_TRANSITION_STO</span><span class="p">,</span>
+            <span class="s2">"positive_ocp_shoulder_v_stoichiometry_width"</span><span class="p">:</span> <span class="n">CHARGE_CATHODE_OCP_SHOULDER</span><span class="p">,</span>
+            <span class="s2">"calibration_dataset"</span><span class="p">:</span> <span class="s2">"https://doi.org/10.5281/zenodo.10637534"</span><span class="p">,</span>
+            <span class="s2">"calibration_cells"</span><span class="p">:</span> <span class="s2">"Experiment 5, cells D and E, beginning of life at 25 °C"</span><span class="p">,</span>
+        <span class="p">}</span>
+    <span class="n">params</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">updates</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"cell_profile"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"applied"</span><span class="p">,</span> <span class="s2">"parameters"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">updates</span><span class="p">),</span> <span class="s2">"fit"</span><span class="p">:</span> <span class="n">fit</span><span class="p">,</span>
+                             <span class="o">**</span><span class="p">({</span><span class="s2">"characterization"</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="n">measurements</span><span class="p">)}</span> <span class="k">if</span> <span class="n">measurements</span> <span class="k">else</span> <span class="p">{})}}</span></div>
+
+
+
+<div class="viewcode-block" id="EarlySamples">
+<a class="viewcode-back" href="../../../api/modules/simulations/lg_m50/index.html#modules.simulations.lg_m50.EarlySamples">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">EarlySamples</span><span class="p">:</span>
+<div class="viewcode-block" id="EarlySamples.early_samples">
+<a class="viewcode-back" href="../../../api/modules/simulations/lg_m50/index.html#modules.simulations.lg_m50.EarlySamples.early_samples">[docs]</a>
+    <span class="n">early_samples</span> <span class="o">=</span> <span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="EarlySamples.default_time_vector">
+<a class="viewcode-back" href="../../../api/modules/simulations/lg_m50/index.html#modules.simulations.lg_m50.EarlySamples.default_time_vector">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">default_time_vector</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">solver</span><span class="p">,</span> <span class="n">tf</span><span class="p">,</span> <span class="n">t0</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+        <span class="n">regular</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">default_time_vector</span><span class="p">(</span><span class="n">solver</span><span class="p">,</span> <span class="n">tf</span><span class="p">,</span> <span class="n">t0</span><span class="p">)</span>
+        <span class="n">early</span> <span class="o">=</span> <span class="p">[</span><span class="n">t0</span> <span class="o">+</span> <span class="n">offset</span> <span class="k">for</span> <span class="n">offset</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">early_samples</span> <span class="k">if</span> <span class="n">t0</span> <span class="o">+</span> <span class="n">offset</span> <span class="o">&lt;</span> <span class="n">tf</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">regular</span><span class="p">,</span> <span class="n">early</span><span class="p">])</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="Current">
+<a class="viewcode-back" href="../../../api/modules/simulations/lg_m50/index.html#modules.simulations.lg_m50.Current">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Current</span><span class="p">(</span><span class="n">EarlySamples</span><span class="p">,</span> <span class="n">pybamm</span><span class="o">.</span><span class="n">step</span><span class="o">.</span><span class="n">Current</span><span class="p">):</span>
+<div class="viewcode-block" id="Current.early_samples">
+<a class="viewcode-back" href="../../../api/modules/simulations/lg_m50/index.html#modules.simulations.lg_m50.Current.early_samples">[docs]</a>
+    <span class="n">early_samples</span> <span class="o">=</span> <span class="n">INITIAL_SAMPLE_TIMES_S</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="Voltage">
+<a class="viewcode-back" href="../../../api/modules/simulations/lg_m50/index.html#modules.simulations.lg_m50.Voltage">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Voltage</span><span class="p">(</span><span class="n">EarlySamples</span><span class="p">,</span> <span class="n">pybamm</span><span class="o">.</span><span class="n">step</span><span class="o">.</span><span class="n">Voltage</span><span class="p">):</span>
+<div class="viewcode-block" id="Voltage.early_samples">
+<a class="viewcode-back" href="../../../api/modules/simulations/lg_m50/index.html#modules.simulations.lg_m50.Voltage.early_samples">[docs]</a>
+    <span class="n">early_samples</span> <span class="o">=</span> <span class="n">INITIAL_SAMPLE_TIMES_S</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="reporting_experiment">
+<a class="viewcode-back" href="../../../api/modules/simulations/lg_m50/index.html#modules.simulations.lg_m50.reporting_experiment">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">reporting_experiment</span><span class="p">(</span><span class="n">experiment</span><span class="p">,</span> <span class="n">period</span><span class="o">=</span><span class="n">REPORTING_PERIOD_S</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Use PyBaMM's step-specific reporting API for early voltage transients."""</span>
+    <span class="n">steps</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">text</span> <span class="ow">in</span> <span class="n">experiment</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+        <span class="n">step</span> <span class="o">=</span> <span class="n">pybamm</span><span class="o">.</span><span class="n">step</span><span class="o">.</span><span class="n">string</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+        <span class="n">kind</span> <span class="o">=</span> <span class="n">Current</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">step</span><span class="p">,</span> <span class="n">pybamm</span><span class="o">.</span><span class="n">step</span><span class="o">.</span><span class="n">Current</span><span class="p">)</span> <span class="k">else</span> <span class="n">Voltage</span>
+        <span class="n">config</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"duration"</span><span class="p">:</span> <span class="n">step</span><span class="o">.</span><span class="n">duration</span><span class="p">,</span> <span class="s2">"termination"</span><span class="p">:</span> <span class="n">step</span><span class="o">.</span><span class="n">termination</span><span class="p">,</span>
+                  <span class="s2">"period"</span><span class="p">:</span> <span class="n">period</span><span class="p">,</span> <span class="s2">"description"</span><span class="p">:</span> <span class="n">step</span><span class="o">.</span><span class="n">description</span><span class="p">}</span>
+        <span class="c1"># Keep the phase type and its event objects consistent with our</span>
+        <span class="c1"># ordinary converter. Rest is a current step with zero amperes.</span>
+        <span class="n">steps</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">kind</span><span class="p">(</span><span class="n">step</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="o">**</span><span class="n">config</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">pybamm</span><span class="o">.</span><span class="n">Experiment</span><span class="p">(</span><span class="n">steps</span><span class="p">,</span> <span class="n">period</span><span class="o">=</span><span class="n">period</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="adaptive_experiment">
+<a class="viewcode-back" href="../../../api/modules/simulations/lg_m50/index.html#modules.simulations.lg_m50.adaptive_experiment">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">adaptive_experiment</span><span class="p">(</span><span class="n">experiment</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Keep IDAKLU's accepted steps, including native event endpoints."""</span>
+    <span class="k">return</span> <span class="n">pybamm</span><span class="o">.</span><span class="n">Experiment</span><span class="p">(</span><span class="n">experiment</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">period</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, OpenBSA Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

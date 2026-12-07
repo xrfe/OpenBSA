@@ -1,0 +1,150 @@
+modules.parameters.material_policy
+==================================
+
+.. py:module:: modules.parameters.material_policy
+
+.. autoapi-nested-parse::
+
+   Material identity and topology shared by UI, validation and solver.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.parameters.material_policy._HALF_CELL_SOURCES
+   modules.parameters.material_policy._FULL_CELL_SOURCES
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.parameters.material_policy.MaterialRecipe
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.parameters.material_policy.canonical
+   modules.parameters.material_policy.selector_material
+   modules.parameters.material_policy.topology
+   modules.parameters.material_policy.validate_pair
+   modules.parameters.material_policy.voltage_window
+   modules.parameters.material_policy.available_modes
+   modules.parameters.material_policy.degradation_options
+   modules.parameters.material_policy.validate_degradation
+   modules.parameters.material_policy.resolve_recipe
+   modules.parameters.material_policy.recipe_for_config
+   modules.parameters.material_policy.eligible_degradations
+   modules.parameters.material_policy.model_selection_issue
+   modules.parameters.material_policy.selected_model
+   modules.parameters.material_policy.material_options
+
+
+Module Contents
+---------------
+
+.. py:data:: _HALF_CELL_SOURCES
+
+.. py:data:: _FULL_CELL_SOURCES
+
+.. py:class:: MaterialRecipe
+
+   .. py:attribute:: model
+      :type:  str
+
+
+   .. py:attribute:: anode
+      :type:  str
+
+
+   .. py:attribute:: cathode
+      :type:  str
+
+
+   .. py:attribute:: topology
+      :type:  str
+
+
+   .. py:attribute:: base_bundle
+      :type:  str
+
+
+   .. py:attribute:: lithium_interface
+      :type:  str | None
+
+
+   .. py:attribute:: overlays
+      :type:  tuple[str, ...]
+
+
+   .. py:attribute:: thermal
+      :type:  str
+
+
+   .. py:attribute:: default_voltage_window
+      :type:  tuple[float, float]
+
+
+   .. py:attribute:: degradation_modes
+      :type:  tuple[str, ...]
+
+
+   .. py:method:: describe()
+
+
+.. py:function:: canonical(material)
+
+.. py:function:: selector_material(material, options)
+
+   Resolve a saved material identity to the existing selector value.
+
+
+.. py:function:: topology(anode='Graphite', cathode='NMC')
+
+.. py:function:: validate_pair(anode='Graphite', cathode='NMC')
+
+   Reject UI material placeholders without substituting another chemistry.
+
+
+.. py:function:: voltage_window(anode='Graphite', cathode='NMC')
+
+   Shared UI/protocol defaults, including fields hidden in charge-only runs.
+
+
+.. py:function:: available_modes(anode='Graphite', cathode='NMC', model='DFN')
+
+.. py:function:: degradation_options(anode='Graphite', cathode='NMC', model='DFN')
+
+.. py:function:: validate_degradation(modes, anode='Graphite', cathode='NMC', model=DEFAULT_MODEL)
+
+.. py:function:: resolve_recipe(model, anode='Graphite', cathode='NMC', modes=None, *, geometry=None)
+
+   Resolve physical recipe identity without importing PyBaMM or Dash.
+
+
+.. py:function:: recipe_for_config(config)
+
+.. py:function:: eligible_degradations(anode, cathode, model, modes)
+
+.. py:function:: model_selection_issue(model, anode, cathode, geometry)
+
+.. py:function:: selected_model(current, requested, anode, cathode, geometry)
+
+   Preserve selection on invalid clicks and keep the existing Coin transition.
+
+
+.. py:function:: material_options(materials, opposite, model, geometry, *, electrode)
+
+   Project recipe eligibility into the existing selectors.
+
+   Coin recipe eligibility is checked at submission so users can select the
+   working electrode and the lithium counter electrode in either order.
+
+

@@ -1,0 +1,1320 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>modules.ai_chat.ai_chat_ui &mdash; OpenBSA 2.5 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=38d273f4"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html">
+            
+              <img src="../../../_static/OpenLi.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started.html">Getting Started with OpenBSA</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started.html#installation">Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../getting_started.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../getting_started.html#development-setup">Development Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../getting_started.html#ollama-ai-setup-optional">Ollama AI Setup (Optional)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started.html#first-simulation">First Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started.html#directory-structure">Directory Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started.html#configuration">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started.html#next-steps">Next Steps</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../architecture.html">Architecture Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#core-architecture">Core Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#modular-design">Modular Design</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#ui-modules">UI Modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#backend-modules">Backend Modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#callback-system">Callback System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#data-flow">Data Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#caching-strategy">Caching Strategy</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#input-caching">Input Caching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#result-caching">Result Caching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#extensibility">Extensibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#performance-considerations">Performance Considerations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#security">Security</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tutorials/index.html">OpenBSA tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorials/index.html#set-up-and-run-a-cell">Set up and run a cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorials/index.html#set-up-another-simulation">Set up another simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorials/index.html#use-ai-or-troubleshoot-a-run">Use AI or troubleshoot a run</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../development.html">Development Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#development-environment-setup">Development Environment Setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#initial-setup">Initial Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#development-dependencies">Development Dependencies</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#code-style-and-standards">Code Style and Standards</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#python-style-guide">Python Style Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#docstring-standards">Docstring Standards</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#testing">Testing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#test-structure">Test Structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#running-tests">Running Tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#writing-tests">Writing Tests</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#architecture-guidelines">Architecture Guidelines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#module-organization">Module Organization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#callback-organization">Callback Organization</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#adding-new-features">Adding New Features</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#new-geometry-type">1. New Geometry Type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#new-material">2. New Material</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#new-protocol">3. New Protocol</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#performance-optimization">Performance Optimization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#caching-strategies">Caching Strategies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#memory-management">Memory Management</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#documentation-generation">Documentation Generation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#sphinx-setup">Sphinx Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#documentation-workflow">Documentation Workflow</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#debugging">Debugging</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#logging">Logging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#cache-debugging">Cache Debugging</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#release-process">Release Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#version-management">Version Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#pre-release-checklist">Pre-release Checklist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#release-commands">Release Commands</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#contributing-guidelines">Contributing Guidelines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#pull-request-template">Pull Request Template</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Simulation guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../SCIENTIFIC_SCOPE.html">Scientific scope and verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SCOPE.html#differential-dfn-and-impedance">Differential DFN and impedance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SCOPE.html#chemistry-and-initial-state">Chemistry and initial state</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SCOPE.html#protocol-units-and-bounds">Protocol units and bounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SCOPE.html#independent-circuit-reference">Independent circuit reference</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../P2D_PARAMETER_MAP.html">Physical P2D / DFN parameter audit</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../P2D_PARAMETER_MAP.html#wiring-contract">Wiring contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../P2D_PARAMETER_MAP.html#degradation-controls">Degradation controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../P2D_PARAMETER_MAP.html#numerical-verification">Numerical verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../COIN_HALF_CELL.html">Coin half-cell contract</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../COIN_HALF_CELL.html#physical-dimensions-and-mapping">Physical dimensions and mapping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../COIN_HALF_CELL.html#scientific-limits">Scientific limits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../COIN_HALF_CELL.html#verification">Verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html">Modular composite and degradation implementation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#material-and-degradation-matrix">Material and degradation matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#degradation-controls">Degradation controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#research-assumptions-and-limits">Research assumptions and limits</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#equation-coupling">Equation coupling</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#validation-gate-before-release">Validation gate before release</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html">Coupled pack demo implementation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#run-the-demo-through-the-existing-ui">Run the demo through the existing UI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#opt-in-passive-balancing">Opt-in passive balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#opt-in-cell-to-cell-heat-transfer">Opt-in cell-to-cell heat transfer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#opt-in-interconnect-heating">Opt-in interconnect heating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#numerical-formulation">Numerical formulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#electrical-and-thermal-input-meaning">Electrical and thermal input meaning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#dependency-boundary">Dependency boundary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#verification-recorded-2026-10-20">Verification recorded 2026-10-20</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../AI_PROVIDERS_AND_SKILLS.html">AI providers and Markdown simulation skills</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../AI_PROVIDERS_AND_SKILLS.html#connection">Connection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AI_PROVIDERS_AND_SKILLS.html#skills-tools">Skills &amp; tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AI_PROVIDERS_AND_SKILLS.html#verification-and-remaining-gates">Verification and remaining gates</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../AI_PROVIDERS_AND_SKILLS.html#p2d-requests-and-simulation-permission">P2D requests and simulation permission</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../SCIENTIFIC_SKILL_ADOPTION.html">Scientific skill methods adopted without architectural changes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SKILL_ADOPTION.html#adapted-methods">Adapted methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SKILL_ADOPTION.html#environment-compatibility">Environment compatibility</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Workstation and release verification</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html">Local workstation installation and operation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#health-and-job-diagnostics">Health and job diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#backup-restore-and-rollback">Backup, restore and rollback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#local-container">Local container</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#jobs-and-recovery">Jobs and recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#orphan-solution-recovery">Orphan solution recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#verification-and-limitations">Verification and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../WORKSTATION_RELEASE_SCOPE.html">Workstation release qualification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../WORKSTATION_RELEASE_SCOPE.html#stage-0-and-1-verification">Stage 0 and 1 verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../WORKSTATION_RELEASE_SCOPE.html#stage-2-recipe-and-parameter-parity">Stage 2 recipe and parameter parity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../WORKSTATION_RELEASE_SCOPE.html#stage-3-numerical-and-measured-evidence">Stage 3 numerical and measured evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../WORKSTATION_RELEASE_SCOPE.html#stage-4-workstation-verification">Stage 4 workstation verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html">OpenBSA PyBaMM workflow audit and production release plan</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#release-decision">Release decision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#how-selections-reach-pybamm">How selections reach PyBaMM</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#what-a-material-selection-means">What a material selection means</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#modularity-assessment">Modularity assessment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#findings">Findings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#task-plan">Task plan</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#fix-distribution-and-agree-on-the-first-supported-scope">0. Fix distribution and agree on the first supported scope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#repair-experimental-evidence-and-analysis-ui">1. Repair experimental evidence and analysis UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#make-recipe-selection-request-preparation-and-overrides-consistent">2. Make recipe selection, request preparation, and overrides consistent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#qualify-numerics-and-measured-accuracy">3. Qualify numerics and measured accuracy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#qualify-workstation-operations-and-ai">4. Qualify workstation operations and AI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#gate-shared-deployment-separately">5. Gate shared deployment separately</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#release-order-and-sign-off">Release order and sign-off</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#verification-performed-for-this-audit">Verification performed for this audit</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../STAGE_4_WORKSTATION_VERIFICATION.html">Stage 4 workstation verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../STAGE_4_WORKSTATION_VERIFICATION.html#clean-install">Clean install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../STAGE_4_WORKSTATION_VERIFICATION.html#job-recovery">Job recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../STAGE_4_WORKSTATION_VERIFICATION.html#ai-triggered-dfn-runs">AI-triggered DFN runs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../STAGE_4_WORKSTATION_VERIFICATION.html#reproduce">Reproduce</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../EXHIBIT_READINESS.html">Exhibit simulation recipes and release checks</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../EXHIBIT_READINESS.html#loading-a-visitor-demonstration">Loading a visitor demonstration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../EXHIBIT_READINESS.html#defects-corrected">Defects corrected</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../EXHIBIT_READINESS.html#verification-coverage">Verification coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../EXHIBIT_READINESS.html#exhibit-operating-limits">Exhibit operating limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../UI_PERFORMANCE.html">UI compatibility and performance</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../UI_PERFORMANCE.html#data-and-update-boundaries">Data and update boundaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../UI_PERFORMANCE.html#recorded-local-benchmark">Recorded local benchmark</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../UI_PERFORMANCE.html#browser-profile">Browser profile</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../UI_PERFORMANCE.html#practical-limits">Practical limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../DEFAULT_CCCV_PERFORMANCE.html">Default CCCV latency and warning investigation — 2026-10-21</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../DEFAULT_CCCV_PERFORMANCE.html#latency">Latency</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DEFAULT_CCCV_PERFORMANCE.html#why-the-run-completes-with-a-warning">Why the run completes with a warning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DEFAULT_CCCV_PERFORMANCE.html#recommended-implementation-order">Recommended implementation order</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html">Stage 3 DFN benchmark</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#numerical-accuracy">Numerical accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#comparison-with-measured-lg-m50-data">Comparison with measured LG M50 data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#performance">Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#compatibility">Compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#release-decision">Release decision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html">LG M50 DFN v1</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#open-the-profile">Open the profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#calibration-and-numerical-accuracy">Calibration and numerical accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#measured-check-on-held-out-chen-cells">Measured check on held-out Chen cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#independent-stanford-check">Independent Stanford check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#runtime-and-compatibility">Runtime and compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html">LG M50 DFN v2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html#open-a-characterized-cell">Open a characterized cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html#stanford-measurements">Stanford measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html#numerical-settings-and-result-handling">Numerical settings and result handling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html#runtime-and-memory">Runtime and memory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE.html">OpenBSA 0.2.0rc1 Windows engineering qualification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE.html#windows-artifact">Windows artifact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE.html#measured-acceptance">Measured acceptance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE.html#workstation-acceptance">Workstation acceptance</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html">LG M50 v2 CCCV charge assessment at 25 °C</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#wheel-and-measurements">Wheel and measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#results">Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#reproduce-the-assessment">Reproduce the assessment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#rc2-requalification-at-25-c">0.2.0rc2 requalification at 25 C</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE_RC3.html">OpenBSA 0.2.0rc3 Windows workstation verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE_RC3.html#artifact-and-accuracy">Artifact and accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE_RC3.html#performance">Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE_RC3.html#browser-and-recovery">Browser and recovery</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html">OpenBSA 0.2.0 Windows production release</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#install-the-windows-verified-wheel">Install the Windows-verified wheel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#upgrade-and-rollback">Upgrade and rollback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#release-verification">Release verification</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#verified-on-the-final-wheel">Verified on the final wheel</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../README.html">OpenBSA Documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#documentation-overview">📚 Documentation Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#quick-generation">🚀 Quick Generation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#option-1-automated-script-recommended">Option 1: Automated Script (Recommended)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#option-2-manual-sphinx-build">Option 2: Manual Sphinx Build</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#current-coverage">📊 Current Coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#documentation-structure">📖 Documentation Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#available-formats">🌐 Available Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#documentation-types">🔧 Documentation Types</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#sphinx-autoapi-current">1. <strong>Sphinx + AutoAPI</strong> (Current)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#alternative-options">2. <strong>Alternative Options</strong></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#deployment-options">🚀 Deployment Options</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#github-pages-automated">GitHub Pages (Automated)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#local-development">Local Development</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#docker-deployment">Docker Deployment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#writing-documentation">📝 Writing Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#docstring-style-google-format">Docstring Style (Google Format)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#markdown-files">Markdown Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#tutorial-structure">Tutorial Structure</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#maintenance">🛠️ Maintenance</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#regular-updates">Regular Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#quality-checks">Quality Checks</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#contributing-to-documentation">🤝 Contributing to Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#documentation-guidelines">Documentation Guidelines</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#getting-help">📞 Getting Help</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/index.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/modules/index.html">modules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/modules/index.html#submodules">Submodules</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ai_chat/index.html">modules.ai_chat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/cache_manager/index.html">modules.cache_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/callbacks/index.html">modules.callbacks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/catalog/index.html">modules.catalog</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/composition/index.html">modules.composition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/core/index.html">modules.core</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/demo_presets/index.html">modules.demo_presets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/geometry/index.html">modules.geometry</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/job_events/index.html">modules.job_events</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/job_manager/index.html">modules.job_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/job_worker/index.html">modules.job_worker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/log/index.html">modules.log</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/models/index.html">modules.models</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/parameters/index.html">modules.parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/persistence_schema/index.html">modules.persistence_schema</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/protocols/index.html">modules.protocols</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/result_contract/index.html">modules.result_contract</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/result_transport/index.html">modules.result_transport</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/results/index.html">modules.results</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/scientific_scope/index.html">modules.scientific_scope</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/session_state/index.html">modules.session_state</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/sim_manager/index.html">modules.sim_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulation_button/index.html">modules.simulation_button</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/validation/index.html">modules.validation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/visualizations/index.html">modules.visualizations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/workstation_health/index.html">modules.workstation_health</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">OpenBSA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">modules.ai_chat.ai_chat_ui</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for modules.ai_chat.ai_chat_ui</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/env python3</span>
+<span class="sd">"""</span>
+<span class="sd">AI Chat module for OpenBSA App</span>
+<span class="sd">Chat UI layout and API wrapper for Ollama streaming</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Optional</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dash</span><span class="w"> </span><span class="kn">import</span> <span class="n">html</span><span class="p">,</span> <span class="n">dcc</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">dash_bootstrap_components</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dbc</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">config</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_config</span><span class="p">,</span> <span class="n">get_ollama_url</span><span class="p">,</span> <span class="n">get_buffer_file_path</span><span class="p">,</span> <span class="n">get_flag_file_path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.settings_ui</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_ai_settings</span>
+
+
+<div class="viewcode-block" id="create_chat_section">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.create_chat_section">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_chat_section</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Create the main chat section with proper layout"""</span>
+    <span class="k">return</span> <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">([</span>
+        <span class="c1"># Chat header - Sticky at top</span>
+        <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">([</span>
+            <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">([</span>
+                <span class="n">html</span><span class="o">.</span><span class="n">H5</span><span class="p">(</span><span class="s2">"🎓 AI Battery Expert"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span>
+                    <span class="s2">"marginTop"</span><span class="p">:</span> <span class="s2">"0px"</span><span class="p">,</span>
+                    <span class="s2">"marginBottom"</span><span class="p">:</span> <span class="s2">"0px"</span><span class="p">,</span>
+                    <span class="s2">"color"</span><span class="p">:</span> <span class="s2">"#1a202c"</span><span class="p">,</span>
+                    <span class="s2">"fontWeight"</span><span class="p">:</span> <span class="s2">"600"</span><span class="p">,</span>
+                    <span class="s2">"fontSize"</span><span class="p">:</span> <span class="s2">"clamp(16px, 1.3vw, 20px)"</span><span class="p">,</span>  <span class="c1"># Responsive AI title,</span>
+                    <span class="s2">"flex"</span><span class="p">:</span> <span class="s2">"1"</span>
+                <span class="p">}),</span>
+                <span class="n">html</span><span class="o">.</span><span class="n">Span</span><span class="p">(</span><span class="s2">"Local AI"</span><span class="p">,</span><span class="nb">id</span><span class="o">=</span><span class="s2">"ai_provider_badge"</span><span class="p">,</span><span class="n">className</span><span class="o">=</span><span class="s2">"ai-model-badge"</span><span class="p">),</span>
+                <span class="n">html</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span><span class="s2">"⚙"</span><span class="p">,</span><span class="nb">id</span><span class="o">=</span><span class="s2">"ai_settings_btn"</span><span class="p">,</span><span class="n">title</span><span class="o">=</span><span class="s2">"AI provider, skills and tools"</span><span class="p">,</span><span class="n">n_clicks</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+                            <span class="n">className</span><span class="o">=</span><span class="s2">"btn btn-light btn-sm"</span><span class="p">,</span><span class="o">**</span><span class="p">{</span><span class="s2">"aria-label"</span><span class="p">:</span><span class="s2">"AI settings"</span><span class="p">}),</span>
+                <span class="n">dbc</span><span class="o">.</span><span class="n">DropdownMenu</span><span class="p">([</span>
+                    <span class="n">dbc</span><span class="o">.</span><span class="n">DropdownMenuItem</span><span class="p">([</span>
+                        <span class="n">html</span><span class="o">.</span><span class="n">Span</span><span class="p">(</span><span class="s2">"⏰"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"fontSize"</span><span class="p">:</span> <span class="s2">"clamp(8px, 0.8vw, 14px)"</span><span class="p">,</span> <span class="s2">"marginRight"</span><span class="p">:</span> <span class="s2">"clamp(3px, 0.3vw, 6px)"</span><span class="p">}),</span>
+                        <span class="n">html</span><span class="o">.</span><span class="n">Span</span><span class="p">(</span><span class="s2">"Clear Today"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"fontSize"</span><span class="p">:</span> <span class="s2">"clamp(8px, 0.72vw, 14.4px)"</span><span class="p">})</span>
+                    <span class="p">],</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"clear-today-btn"</span><span class="p">,</span> <span class="n">n_clicks</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span>
+                        <span class="s2">"padding"</span><span class="p">:</span> <span class="s2">"clamp(2px, 0.2vw, 4px) clamp(6px, 0.6vw, 12px)"</span><span class="p">,</span>
+                        <span class="s2">"lineHeight"</span><span class="p">:</span> <span class="s2">"1.2"</span><span class="p">,</span>
+                        <span class="s2">"minHeight"</span><span class="p">:</span> <span class="s2">"auto"</span>
+                    <span class="p">}),</span>
+                    <span class="n">dbc</span><span class="o">.</span><span class="n">DropdownMenuItem</span><span class="p">(</span><span class="n">divider</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"margin"</span><span class="p">:</span> <span class="s2">"clamp(2px, 0.2vw, 4px) 0"</span><span class="p">}),</span>
+                    <span class="n">dbc</span><span class="o">.</span><span class="n">DropdownMenuItem</span><span class="p">([</span>
+                        <span class="n">html</span><span class="o">.</span><span class="n">Span</span><span class="p">(</span><span class="s2">"🗓️"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"fontSize"</span><span class="p">:</span> <span class="s2">"clamp(8px, 0.8vw, 14px)"</span><span class="p">,</span> <span class="s2">"marginRight"</span><span class="p">:</span> <span class="s2">"clamp(3px, 0.3vw, 6px)"</span><span class="p">}),</span>
+                        <span class="n">html</span><span class="o">.</span><span class="n">Span</span><span class="p">(</span><span class="s2">"Clear All History"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"fontSize"</span><span class="p">:</span> <span class="s2">"clamp(8px, 0.72vw, 14.4px)"</span><span class="p">})</span>
+                    <span class="p">],</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"clear-all-btn"</span><span class="p">,</span> <span class="n">n_clicks</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span>
+                        <span class="s2">"padding"</span><span class="p">:</span> <span class="s2">"clamp(2px, 0.2vw, 4px) clamp(6px, 0.6vw, 12px)"</span><span class="p">,</span>
+                        <span class="s2">"lineHeight"</span><span class="p">:</span> <span class="s2">"1.2"</span><span class="p">,</span>
+                        <span class="s2">"minHeight"</span><span class="p">:</span> <span class="s2">"auto"</span>
+                    <span class="p">})</span>
+                <span class="p">],</span>
+                    <span class="n">label</span><span class="o">=</span><span class="n">html</span><span class="o">.</span><span class="n">Span</span><span class="p">(</span><span class="s2">"Clear"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"fontSize"</span><span class="p">:</span> <span class="s2">"clamp(10px, 0.8vw, 14px)"</span><span class="p">}),</span>
+                    <span class="n">size</span><span class="o">=</span><span class="s2">"sm"</span><span class="p">,</span>
+                    <span class="n">color</span><span class="o">=</span><span class="s2">"light"</span><span class="p">,</span>
+                    <span class="n">style</span><span class="o">=</span><span class="p">{</span>
+                        <span class="s2">"fontSize"</span><span class="p">:</span> <span class="s2">"clamp(9px, 0.8vw, 16px)"</span><span class="p">,</span>
+                        <span class="s2">"padding"</span><span class="p">:</span> <span class="s2">"0"</span><span class="p">,</span>
+                        <span class="s2">"display"</span><span class="p">:</span> <span class="s2">"flex"</span><span class="p">,</span>
+                        <span class="s2">"alignItems"</span><span class="p">:</span> <span class="s2">"center"</span><span class="p">,</span>
+                        <span class="s2">"lineHeight"</span><span class="p">:</span> <span class="s2">"1.2"</span><span class="p">,</span>
+                        <span class="s2">"border"</span><span class="p">:</span> <span class="s2">"none"</span>
+                    <span class="p">},</span>
+                    <span class="n">toggle_style</span><span class="o">=</span><span class="p">{</span>
+                        <span class="s2">"backgroundColor"</span><span class="p">:</span> <span class="s2">"transparent"</span><span class="p">,</span>
+                        <span class="s2">"border"</span><span class="p">:</span> <span class="s2">"1px solid #dee2e6"</span><span class="p">,</span>
+                        <span class="s2">"color"</span><span class="p">:</span> <span class="s2">"#495057"</span><span class="p">,</span>
+                        <span class="s2">"fontSize"</span><span class="p">:</span> <span class="s2">"clamp(9px, 0.8vw, 16px)"</span><span class="p">,</span>
+                        <span class="s2">"padding"</span><span class="p">:</span> <span class="s2">"clamp(2px, 0.2vw, 4px) clamp(6px, 0.6vw, 12px)"</span><span class="p">,</span>
+                        <span class="s2">"height"</span><span class="p">:</span> <span class="s2">"clamp(32px, 3.2vh, 40px)"</span><span class="p">,</span>
+                        <span class="s2">"borderRadius"</span><span class="p">:</span> <span class="s2">"0.375rem"</span>
+                    <span class="p">},</span>
+                    <span class="n">className</span><span class="o">=</span><span class="s2">"compact-dropdown"</span>
+                <span class="p">)</span>
+            <span class="p">],</span> <span class="n">className</span><span class="o">=</span><span class="s2">"ai-header-row"</span><span class="p">,</span><span class="n">style</span><span class="o">=</span><span class="p">{</span>
+                <span class="s2">"display"</span><span class="p">:</span> <span class="s2">"flex"</span><span class="p">,</span>
+                <span class="s2">"alignItems"</span><span class="p">:</span> <span class="s2">"center"</span><span class="p">,</span>
+                <span class="s2">"justifyContent"</span><span class="p">:</span> <span class="s2">"space-between"</span><span class="p">,</span>
+                <span class="s2">"marginBottom"</span><span class="p">:</span> <span class="s2">"clamp(8px, 0.8vh, 16px)"</span>
+            <span class="p">}),</span>
+        <span class="p">],</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"padding"</span><span class="p">:</span> <span class="s2">"20px 10px 0 20px"</span><span class="p">,</span>  <span class="c1"># Increased right padding to align with chat box border</span>
+            <span class="c1">#"backgroundColor": "#ffffff",</span>
+            <span class="s2">"position"</span><span class="p">:</span> <span class="s2">"sticky"</span><span class="p">,</span>
+            <span class="s2">"top"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s2">"zIndex"</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>
+            <span class="c1">#"borderBottom": "1px solid #e9ecef",</span>
+            <span class="c1">#"borderLeft": "1px solid #dee2e6",</span>
+        <span class="p">}),</span>
+
+        <span class="c1"># Chat messages - Scrollable middle section</span>
+        <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">([</span>
+            <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">"chat_history"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span>
+                <span class="s2">"background"</span><span class="p">:</span> <span class="s2">"linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%)"</span><span class="p">,</span>
+                <span class="s2">"border"</span><span class="p">:</span> <span class="s2">"1px solid #dee2e6"</span><span class="p">,</span>
+                <span class="s2">"borderRadius"</span><span class="p">:</span> <span class="s2">"8px"</span><span class="p">,</span>
+                <span class="s2">"minHeight"</span><span class="p">:</span> <span class="s2">"200px"</span><span class="p">,</span>
+                <span class="s2">"padding"</span><span class="p">:</span> <span class="s2">"16px"</span><span class="p">,</span>
+                <span class="s2">"fontSize"</span><span class="p">:</span> <span class="s2">"14px"</span><span class="p">,</span>
+                <span class="s2">"boxShadow"</span><span class="p">:</span> <span class="s2">"inset 0 2px 4px rgba(0,0,0,0.04)"</span><span class="p">,</span>
+                <span class="c1">#"borderBottom": "1px solid #e5e7eb",</span>
+            <span class="p">}),</span>
+        <span class="p">],</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"padding"</span><span class="p">:</span> <span class="s2">"0 20px"</span><span class="p">,</span>
+            <span class="s2">"flex"</span><span class="p">:</span> <span class="s2">"1"</span><span class="p">,</span>
+            <span class="s2">"overflowY"</span><span class="p">:</span> <span class="s2">"auto"</span><span class="p">,</span>
+            <span class="s2">"overflowX"</span><span class="p">:</span> <span class="s2">"hidden"</span><span class="p">,</span>
+            <span class="s2">"minHeight"</span><span class="p">:</span> <span class="s2">"0"</span><span class="p">,</span>
+            <span class="c1">#"borderLeft": "1px solid #dee2e6",</span>
+            <span class="s2">"borderLeft"</span><span class="p">:</span> <span class="s2">"0"</span><span class="p">,</span>
+        <span class="p">}),</span>
+
+        <span class="c1"># Input area - Sticky at bottom</span>
+        <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">([</span>
+            <span class="n">html</span><span class="o">.</span><span class="n">Label</span><span class="p">(</span><span class="s2">"Message to AI Battery Expert"</span><span class="p">,</span><span class="n">htmlFor</span><span class="o">=</span><span class="s2">"chat_input"</span><span class="p">,</span><span class="n">className</span><span class="o">=</span><span class="s2">"visually-hidden"</span><span class="p">),</span>
+            <span class="n">dbc</span><span class="o">.</span><span class="n">InputGroup</span><span class="p">([</span>
+                <span class="n">dbc</span><span class="o">.</span><span class="n">Input</span><span class="p">(</span>
+                    <span class="nb">id</span><span class="o">=</span><span class="s2">"chat_input"</span><span class="p">,</span>
+                    <span class="n">placeholder</span><span class="o">=</span><span class="s2">"Ask about battery design, materials, performance..."</span><span class="p">,</span>
+                    <span class="nb">type</span><span class="o">=</span><span class="s2">"text"</span><span class="p">,</span>
+                    <span class="n">style</span><span class="o">=</span><span class="p">{</span>
+                        <span class="s2">"borderRadius"</span><span class="p">:</span> <span class="s2">"8px 0 0 8px"</span><span class="p">,</span>
+                        <span class="s2">"border"</span><span class="p">:</span> <span class="s2">"1px solid #dee2e6"</span><span class="p">,</span>
+                        <span class="s2">"fontSize"</span><span class="p">:</span> <span class="s2">"14px"</span><span class="p">,</span>
+                        <span class="s2">"padding"</span><span class="p">:</span> <span class="s2">"12px 16px"</span>
+                    <span class="p">}</span>
+                <span class="p">),</span>
+                <span class="n">dbc</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span>
+                    <span class="s2">"Send"</span><span class="p">,</span>
+                    <span class="nb">id</span><span class="o">=</span><span class="s2">"chat_send_btn"</span><span class="p">,</span>
+                    <span class="n">color</span><span class="o">=</span><span class="s2">"primary"</span><span class="p">,</span>
+                    <span class="n">n_clicks</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+                    <span class="n">style</span><span class="o">=</span><span class="p">{</span>
+                        <span class="s2">"borderRadius"</span><span class="p">:</span> <span class="s2">"0 8px 8px 0"</span><span class="p">,</span>
+                        <span class="s2">"fontWeight"</span><span class="p">:</span> <span class="s2">"600"</span><span class="p">,</span>
+                        <span class="s2">"padding"</span><span class="p">:</span> <span class="s2">"12px 20px"</span><span class="p">,</span>
+                        <span class="s2">"backgroundColor"</span><span class="p">:</span> <span class="s2">"#0d6efd"</span><span class="p">,</span>
+                       <span class="c1"># "border": "1px solid #0d6efd"</span>
+                    <span class="p">}</span>
+                <span class="p">),</span>
+            <span class="p">],</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span>
+                <span class="s2">"boxShadow"</span><span class="p">:</span> <span class="s2">"0 2px 4px rgba(0,0,0,0.06)"</span><span class="p">,</span>
+            <span class="p">}),</span>
+        <span class="p">],</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"padding"</span><span class="p">:</span> <span class="s2">"16px 20px 20px 20px"</span><span class="p">,</span>
+            <span class="c1">#"backgroundColor": "#ffffff",</span>
+            <span class="c1">#"borderTop": "1px solid #e9ecef",</span>
+            <span class="c1">#"borderLeft": "1px solid #dee2e6",</span>
+            <span class="s2">"position"</span><span class="p">:</span> <span class="s2">"sticky"</span><span class="p">,</span>
+            <span class="s2">"bottom"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s2">"zIndex"</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>
+           <span class="c1"># "boxShadow": "0 -2px 4px rgba(0,0,0,0.04)",</span>
+        <span class="p">}),</span>
+
+        <span class="c1"># Provider dialog and action trace share the existing lower-right pane.</span>
+        <span class="n">create_ai_settings</span><span class="p">(),</span>
+        <span class="c1"># Hidden components for chat functionality</span>
+        <span class="n">dcc</span><span class="o">.</span><span class="n">Interval</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">"stream_interval"</span><span class="p">,</span> <span class="n">interval</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">n_intervals</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">disabled</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+    <span class="p">],</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">"height"</span><span class="p">:</span> <span class="s2">"100%"</span><span class="p">,</span>
+        <span class="s2">"display"</span><span class="p">:</span> <span class="s2">"flex"</span><span class="p">,</span>
+        <span class="s2">"flexDirection"</span><span class="p">:</span> <span class="s2">"column"</span><span class="p">,</span>
+    <span class="p">})</span></div>
+
+
+
+<div class="viewcode-block" id="OllamaClient">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.OllamaClient">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">OllamaClient</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Client for communicating with Ollama API"""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">session_id</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
+
+<div class="viewcode-block" id="OllamaClient.config">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.OllamaClient.config">[docs]</a>
+        <span class="bp">self</span><span class="o">.</span><span class="n">config</span> <span class="o">=</span> <span class="n">config</span> <span class="ow">or</span> <span class="n">get_config</span><span class="p">()</span></div>
+
+<div class="viewcode-block" id="OllamaClient.base_url">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.OllamaClient.base_url">[docs]</a>
+        <span class="bp">self</span><span class="o">.</span><span class="n">base_url</span> <span class="o">=</span> <span class="n">get_ollama_url</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">)</span></div>
+
+
+        <span class="c1"># Generate session ID if not provided</span>
+        <span class="k">if</span> <span class="n">session_id</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">timestamp</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y%m</span><span class="si">%d</span><span class="s2">"</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">session_id</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"session_</span><span class="si">{</span><span class="n">timestamp</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">session_id</span> <span class="o">=</span> <span class="n">session_id</span>
+
+<div class="viewcode-block" id="OllamaClient.buffer_file">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.OllamaClient.buffer_file">[docs]</a>
+        <span class="bp">self</span><span class="o">.</span><span class="n">buffer_file</span> <span class="o">=</span> <span class="n">get_buffer_file_path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">session_id</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="OllamaClient.flag_file">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.OllamaClient.flag_file">[docs]</a>
+        <span class="bp">self</span><span class="o">.</span><span class="n">flag_file</span> <span class="o">=</span> <span class="n">get_flag_file_path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">session_id</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="OllamaClient.streaming_cancelled">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.OllamaClient.streaming_cancelled">[docs]</a>
+        <span class="bp">self</span><span class="o">.</span><span class="n">streaming_cancelled</span> <span class="o">=</span> <span class="kc">False</span></div>
+
+
+<div class="viewcode-block" id="OllamaClient.stream_chat">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.OllamaClient.stream_chat">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">stream_chat</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">messages</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]],</span> <span class="n">model</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Stream chat completion from Ollama"""</span>
+        <span class="k">if</span> <span class="n">model</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">model</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">OLLAMA_MODEL</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">streaming_cancelled</span> <span class="o">=</span> <span class="kc">False</span>
+
+        <span class="c1"># Clear buffer and set flag</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_clear_buffer</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_set_streaming_flag</span><span class="p">()</span>
+
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Starting Ollama API request to </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">base_url</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">fetch_stream</span><span class="p">():</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="k">with</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">base_url</span><span class="si">}</span><span class="s2">/api/chat"</span><span class="p">,</span>
+                    <span class="n">json</span><span class="o">=</span><span class="p">{</span><span class="s2">"model"</span><span class="p">:</span> <span class="n">model</span><span class="p">,</span> <span class="s2">"messages"</span><span class="p">:</span> <span class="n">messages</span><span class="p">,</span> <span class="s2">"stream"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+                    <span class="n">timeout</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">OLLAMA_TIMEOUT</span><span class="p">,</span>
+                    <span class="n">stream</span><span class="o">=</span><span class="kc">True</span>
+                <span class="p">)</span> <span class="k">as</span> <span class="n">response</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"API response status: </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                    <span class="n">response</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
+
+                    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">response</span><span class="o">.</span><span class="n">iter_lines</span><span class="p">(</span><span class="n">decode_unicode</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+                        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">streaming_cancelled</span> <span class="ow">or</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">flag_file</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+                            <span class="nb">print</span><span class="p">(</span><span class="s2">"Stream cancelled by user"</span><span class="p">)</span>
+                            <span class="k">break</span>
+
+                        <span class="k">if</span> <span class="n">line</span><span class="p">:</span>
+                            <span class="k">try</span><span class="p">:</span>
+                                <span class="n">obj</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+                                <span class="k">if</span> <span class="n">obj</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"done"</span><span class="p">):</span>
+                                    <span class="nb">print</span><span class="p">(</span><span class="s2">"Stream completed"</span><span class="p">)</span>
+                                    <span class="k">break</span>
+
+                                <span class="k">if</span> <span class="s2">"message"</span> <span class="ow">in</span> <span class="n">obj</span> <span class="ow">and</span> <span class="s2">"content"</span> <span class="ow">in</span> <span class="n">obj</span><span class="p">[</span><span class="s2">"message"</span><span class="p">]:</span>
+                                    <span class="n">chunk</span> <span class="o">=</span> <span class="n">obj</span><span class="p">[</span><span class="s2">"message"</span><span class="p">][</span><span class="s2">"content"</span><span class="p">]</span>
+                                    <span class="bp">self</span><span class="o">.</span><span class="n">_append_to_buffer</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
+
+                            <span class="k">except</span> <span class="n">json</span><span class="o">.</span><span class="n">JSONDecodeError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"JSON decode error: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                                <span class="k">continue</span>
+
+            <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"API request error: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_append_to_buffer</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n\n</span><span class="s2">⚠️ Error: Could not connect to AI service. Please check that Ollama is running."</span><span class="p">)</span>
+            <span class="k">finally</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_clear_streaming_flag</span><span class="p">()</span>
+
+        <span class="c1"># Start streaming in background thread</span>
+        <span class="n">thread</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">fetch_stream</span><span class="p">,</span> <span class="n">daemon</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">thread</span><span class="o">.</span><span class="n">start</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="OllamaClient.cancel_stream">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.OllamaClient.cancel_stream">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">cancel_stream</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Cancel the current streaming request"""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">streaming_cancelled</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_clear_streaming_flag</span><span class="p">()</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Stream cancellation requested"</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="OllamaClient.is_streaming">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.OllamaClient.is_streaming">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_streaming</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Check if currently streaming"""</span>
+        <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">flag_file</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="OllamaClient.get_buffer_content">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.OllamaClient.get_buffer_content">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_buffer_content</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Get current buffer content"""</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">buffer_file</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+        <span class="k">except</span> <span class="ne">FileNotFoundError</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">""</span></div>
+
+
+<div class="viewcode-block" id="OllamaClient._clear_buffer">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.OllamaClient._clear_buffer">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_clear_buffer</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Clear the buffer file"""</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="nb">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">buffer_file</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error clearing buffer: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="OllamaClient._append_to_buffer">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.OllamaClient._append_to_buffer">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_append_to_buffer</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">content</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Append content to buffer file"""</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">buffer_file</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+                <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">content</span><span class="p">)</span>
+                <span class="n">f</span><span class="o">.</span><span class="n">flush</span><span class="p">()</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error writing to buffer: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="OllamaClient._set_streaming_flag">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.OllamaClient._set_streaming_flag">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_set_streaming_flag</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Set flag to indicate streaming is active"""</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="nb">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">flag_file</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error setting flag: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="OllamaClient._clear_streaming_flag">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.OllamaClient._clear_streaming_flag">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_clear_streaming_flag</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Clear streaming flag"""</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">flag_file</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error removing flag: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="OllamaClient.test_connection">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.OllamaClient.test_connection">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_connection</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Test connection to Ollama server"""</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">base_url</span><span class="si">}</span><span class="s2">/api/tags"</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">200</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span></div>
+
+
+<div class="viewcode-block" id="OllamaClient.get_available_models">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.OllamaClient.get_available_models">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_available_models</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Get list of available models"""</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">base_url</span><span class="si">}</span><span class="s2">/api/tags"</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">200</span><span class="p">:</span>
+                <span class="n">data</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+                <span class="k">return</span> <span class="p">[</span><span class="n">model</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span> <span class="k">for</span> <span class="n">model</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"models"</span><span class="p">,</span> <span class="p">[])]</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error getting models: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">[]</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="ChatManager">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.ChatManager">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ChatManager</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Manages chat state and conversation history"""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">session_id</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
+
+<div class="viewcode-block" id="ChatManager.config">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.ChatManager.config">[docs]</a>
+        <span class="bp">self</span><span class="o">.</span><span class="n">config</span> <span class="o">=</span> <span class="n">config</span> <span class="ow">or</span> <span class="n">get_config</span><span class="p">()</span></div>
+
+
+        <span class="c1"># Generate session ID if not provided</span>
+        <span class="k">if</span> <span class="n">session_id</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">timestamp</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y%m</span><span class="si">%d</span><span class="s2">"</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">session_id</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"session_</span><span class="si">{</span><span class="n">timestamp</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">session_id</span> <span class="o">=</span> <span class="n">session_id</span>
+
+<div class="viewcode-block" id="ChatManager.ollama_client">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.ChatManager.ollama_client">[docs]</a>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ollama_client</span> <span class="o">=</span> <span class="n">OllamaClient</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">session_id</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="ChatManager.conversation_history">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.ChatManager.conversation_history">[docs]</a>
+        <span class="bp">self</span><span class="o">.</span><span class="n">conversation_history</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span></div>
+
+<div class="viewcode-block" id="ChatManager.system_prompt">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.ChatManager.system_prompt">[docs]</a>
+        <span class="bp">self</span><span class="o">.</span><span class="n">system_prompt</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_create_system_prompt</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="ChatManager._create_system_prompt">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.ChatManager._create_system_prompt">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_create_system_prompt</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Create system prompt for battery expert"""</span>
+        <span class="k">return</span> <span class="s2">"""You are a knowledgeable battery expert specializing in lithium-ion battery design,</span>
+<span class="s2">        electrochemistry, and PyBaMM (Python Battery Mathematical Modeling) simulations.</span>
+
+<span class="s2">        Your expertise includes:</span>
+<span class="s2">        - Battery cell design and optimization</span>
+<span class="s2">        - Electrochemical modeling (DFN, SPMe, SPM models)</span>
+<span class="s2">        - Material selection (anodes, cathodes, electrolytes, separators)</span>
+<span class="s2">        - Battery testing protocols (CCCV, pulse, GITT)</span>
+<span class="s2">        - Degradation mechanisms (SEI growth, lithium plating, active material loss, particle cracking)</span>
+<span class="s2">        - Thermal management and safety</span>
+<span class="s2">        - Pack design and configuration</span>
+<span class="s2">        - PyBaMM software and simulation best practices</span>
+
+<span class="s2">        Guidelines:</span>
+<span class="s2">        - Provide accurate, technical information</span>
+<span class="s2">        - Use appropriate scientific terminology</span>
+<span class="s2">        - Give practical recommendations when possible</span>
+<span class="s2">        - Explain complex concepts clearly</span>
+<span class="s2">        - Reference relevant equations or principles when helpful</span>
+<span class="s2">        - Keep responses focused and concise</span>
+<span class="s2">        - If uncertain, acknowledge limitations and suggest resources</span>
+
+<span class="s2">        The user is working with a PyBaMM Dash application for battery design and simulation.</span>
+<span class="s2">        Help them understand parameters, interpret results, and optimize their battery designs."""</span></div>
+
+
+<div class="viewcode-block" id="ChatManager.add_user_message">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.ChatManager.add_user_message">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_user_message</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Add user message to conversation history"""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">conversation_history</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">message</span><span class="p">})</span></div>
+
+
+<div class="viewcode-block" id="ChatManager.add_assistant_message">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.ChatManager.add_assistant_message">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_assistant_message</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Add assistant message to conversation history"""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">conversation_history</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"assistant"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">message</span><span class="p">})</span></div>
+
+
+<div class="viewcode-block" id="ChatManager.start_streaming_response">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.ChatManager.start_streaming_response">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">start_streaming_response</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">user_message</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Start streaming response from AI"""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_user_message</span><span class="p">(</span><span class="n">user_message</span><span class="p">)</span>
+
+        <span class="c1"># Prepare messages for API (include system prompt)</span>
+        <span class="n">messages</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="p">{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"system"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">system_prompt</span><span class="p">}</span>
+        <span class="p">]</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">conversation_history</span>
+
+        <span class="c1"># Start streaming</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.runtime</span><span class="w"> </span><span class="kn">import</span> <span class="n">start</span>
+        <span class="n">start</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">session_id</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">conversation_history</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">system_prompt</span><span class="p">,</span>
+              <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="s2">"configuration_context"</span><span class="p">,</span><span class="kc">None</span><span class="p">),</span><span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="s2">"result_context"</span><span class="p">,</span><span class="kc">None</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="ChatManager.get_streaming_content">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.ChatManager.get_streaming_content">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_streaming_content</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Get current streaming content"""</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.runtime</span><span class="w"> </span><span class="kn">import</span> <span class="n">state</span>
+        <span class="k">return</span> <span class="n">state</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">session_id</span><span class="p">)[</span><span class="s2">"text"</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="ChatManager.is_streaming">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.ChatManager.is_streaming">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_streaming</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Check if currently streaming"""</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.runtime</span><span class="w"> </span><span class="kn">import</span> <span class="n">state</span>
+        <span class="k">return</span> <span class="n">state</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">session_id</span><span class="p">)[</span><span class="s2">"running"</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="ChatManager.cancel_streaming">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.ChatManager.cancel_streaming">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">cancel_streaming</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Cancel current streaming"""</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.runtime</span><span class="w"> </span><span class="kn">import</span> <span class="n">stop</span>
+        <span class="n">stop</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">session_id</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ChatManager.finalize_streaming_response">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.ChatManager.finalize_streaming_response">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">finalize_streaming_response</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Finalize streaming response and add to history"""</span>
+        <span class="n">content</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_streaming_content</span><span class="p">()</span>
+        <span class="n">cleaned_content</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_clean_response</span><span class="p">(</span><span class="n">content</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">cleaned_content</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">add_assistant_message</span><span class="p">(</span><span class="n">cleaned_content</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">cleaned_content</span></div>
+
+
+<div class="viewcode-block" id="ChatManager._clean_response">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.ChatManager._clean_response">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_clean_response</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Clean AI response text"""</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+        <span class="c1"># Remove think tags and extra whitespace</span>
+        <span class="n">cleaned</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"&lt;think&gt;.*?&lt;/think&gt;"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">flags</span><span class="o">=</span><span class="n">re</span><span class="o">.</span><span class="n">DOTALL</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">cleaned</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="ChatManager.get_conversation_history">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.ChatManager.get_conversation_history">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_conversation_history</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">"""Get conversation history"""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">conversation_history</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="ChatManager.clear_conversation">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.ChatManager.clear_conversation">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">clear_conversation</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Clear conversation history"""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">conversation_history</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.runtime</span><span class="w"> </span><span class="kn">import</span> <span class="n">clear</span>
+        <span class="n">clear</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">session_id</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ChatManager.export_conversation">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.ChatManager.export_conversation">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">export_conversation</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Export conversation as JSON string"""</span>
+        <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">conversation_history</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ChatManager.import_conversation">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.ChatManager.import_conversation">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">import_conversation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">json_str</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Import conversation from JSON string"""</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">conversation_history</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">json_str</span><span class="p">)</span>
+        <span class="k">except</span> <span class="n">json</span><span class="o">.</span><span class="n">JSONDecodeError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Invalid conversation format: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="BatteryKnowledgeBase">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.BatteryKnowledgeBase">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">BatteryKnowledgeBase</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Knowledge base for battery-related information"""</span>
+
+    <span class="nd">@staticmethod</span>
+<div class="viewcode-block" id="BatteryKnowledgeBase.get_material_info">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.BatteryKnowledgeBase.get_material_info">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_material_info</span><span class="p">(</span><span class="n">material</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Get information about a battery material"""</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">MATERIAL_PROPERTIES</span>
+
+        <span class="n">material_info</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"Graphite"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"Most common anode material for Li-ion batteries"</span><span class="p">,</span>
+                <span class="s2">"pros"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Low cost"</span><span class="p">,</span> <span class="s2">"Good cycle life"</span><span class="p">,</span> <span class="s2">"Well understood"</span><span class="p">],</span>
+                <span class="s2">"cons"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Limited capacity"</span><span class="p">,</span> <span class="s2">"Poor low-temperature performance"</span><span class="p">],</span>
+                <span class="s2">"applications"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Consumer electronics"</span><span class="p">,</span> <span class="s2">"Electric vehicles"</span><span class="p">]</span>
+            <span class="p">},</span>
+            <span class="s2">"LFP"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"Lithium iron phosphate cathode material"</span><span class="p">,</span>
+                <span class="s2">"pros"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Very safe"</span><span class="p">,</span> <span class="s2">"Long cycle life"</span><span class="p">,</span> <span class="s2">"Thermal stability"</span><span class="p">],</span>
+                <span class="s2">"cons"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Lower energy density"</span><span class="p">,</span> <span class="s2">"Poor conductivity"</span><span class="p">],</span>
+                <span class="s2">"applications"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Energy storage"</span><span class="p">,</span> <span class="s2">"Electric buses"</span><span class="p">,</span> <span class="s2">"Power tools"</span><span class="p">]</span>
+            <span class="p">},</span>
+            <span class="s2">"NMC"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"Nickel manganese cobalt oxide cathode"</span><span class="p">,</span>
+                <span class="s2">"pros"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"High energy density"</span><span class="p">,</span> <span class="s2">"Good power capability"</span><span class="p">],</span>
+                <span class="s2">"cons"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Safety concerns at high voltage"</span><span class="p">,</span> <span class="s2">"Cobalt cost"</span><span class="p">],</span>
+                <span class="s2">"applications"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Electric vehicles"</span><span class="p">,</span> <span class="s2">"Grid storage"</span><span class="p">]</span>
+            <span class="p">},</span>
+            <span class="c1"># Add more materials as needed</span>
+        <span class="p">}</span>
+
+        <span class="n">info</span> <span class="o">=</span> <span class="n">material_info</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">material</span><span class="p">,</span> <span class="p">{})</span>
+        <span class="k">if</span> <span class="n">material</span> <span class="ow">in</span> <span class="n">MATERIAL_PROPERTIES</span><span class="p">:</span>
+            <span class="n">info</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">MATERIAL_PROPERTIES</span><span class="p">[</span><span class="n">material</span><span class="p">])</span>
+
+        <span class="k">return</span> <span class="n">info</span></div>
+
+
+    <span class="nd">@staticmethod</span>
+<div class="viewcode-block" id="BatteryKnowledgeBase.get_model_comparison">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.BatteryKnowledgeBase.get_model_comparison">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_model_comparison</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">"""Get comparison of different battery models"""</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">"SPM"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"complexity"</span><span class="p">:</span> <span class="s2">"Low"</span><span class="p">,</span>
+                <span class="s2">"accuracy"</span><span class="p">:</span> <span class="s2">"Moderate"</span><span class="p">,</span>
+                <span class="s2">"speed"</span><span class="p">:</span> <span class="s2">"Very Fast"</span><span class="p">,</span>
+                <span class="s2">"use_cases"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Parameter studies"</span><span class="p">,</span> <span class="s2">"Real-time control"</span><span class="p">,</span> <span class="s2">"Education"</span><span class="p">],</span>
+                <span class="s2">"limitations"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"No spatial gradients"</span><span class="p">,</span> <span class="s2">"Single particle approximation"</span><span class="p">]</span>
+            <span class="p">},</span>
+            <span class="s2">"SPMe"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"complexity"</span><span class="p">:</span> <span class="s2">"Medium"</span><span class="p">,</span>
+                <span class="s2">"accuracy"</span><span class="p">:</span> <span class="s2">"Good"</span><span class="p">,</span>
+                <span class="s2">"speed"</span><span class="p">:</span> <span class="s2">"Fast"</span><span class="p">,</span>
+                <span class="s2">"use_cases"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Design optimization"</span><span class="p">,</span> <span class="s2">"Performance analysis"</span><span class="p">],</span>
+                <span class="s2">"limitations"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Single particle per electrode"</span><span class="p">,</span> <span class="s2">"Simplified kinetics"</span><span class="p">]</span>
+            <span class="p">},</span>
+            <span class="s2">"DFN"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"complexity"</span><span class="p">:</span> <span class="s2">"High"</span><span class="p">,</span>
+                <span class="s2">"accuracy"</span><span class="p">:</span> <span class="s2">"Excellent"</span><span class="p">,</span>
+                <span class="s2">"speed"</span><span class="p">:</span> <span class="s2">"Slow"</span><span class="p">,</span>
+                <span class="s2">"use_cases"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Detailed analysis"</span><span class="p">,</span> <span class="s2">"Research"</span><span class="p">,</span> <span class="s2">"Validation"</span><span class="p">],</span>
+                <span class="s2">"limitations"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Computationally expensive"</span><span class="p">,</span> <span class="s2">"Many parameters"</span><span class="p">]</span>
+            <span class="p">},</span>
+            <span class="s2">"ECM"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"complexity"</span><span class="p">:</span> <span class="s2">"Very Low"</span><span class="p">,</span>
+                <span class="s2">"accuracy"</span><span class="p">:</span> <span class="s2">"Low"</span><span class="p">,</span>
+                <span class="s2">"speed"</span><span class="p">:</span> <span class="s2">"Very Fast"</span><span class="p">,</span>
+                <span class="s2">"use_cases"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"BMS Development"</span><span class="p">,</span> <span class="s2">"SOC/SOH Estimation"</span><span class="p">],</span>
+                <span class="s2">"limitations"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Circuit-based representation"</span><span class="p">,</span> <span class="s2">"Specialized applications"</span><span class="p">]</span>
+            <span class="p">}</span>
+        <span class="p">}</span></div>
+
+
+    <span class="nd">@staticmethod</span>
+<div class="viewcode-block" id="BatteryKnowledgeBase.get_protocol_guidance">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.BatteryKnowledgeBase.get_protocol_guidance">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_protocol_guidance</span><span class="p">(</span><span class="n">protocol_type</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Get guidance for different test protocols"""</span>
+        <span class="n">protocols</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"cccv"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"Constant Current Constant Voltage charging/discharging"</span><span class="p">,</span>
+                <span class="s2">"when_to_use"</span><span class="p">:</span> <span class="s2">"Standard performance testing, capacity measurement"</span><span class="p">,</span>
+                <span class="s2">"key_parameters"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Current rate (C-rate)"</span><span class="p">,</span> <span class="s2">"Voltage limits"</span><span class="p">,</span> <span class="s2">"CV termination current"</span><span class="p">],</span>
+                <span class="s2">"tips"</span><span class="p">:</span> <span class="p">[</span>
+                    <span class="s2">"Use C/10 or C/20 for accurate capacity measurement"</span><span class="p">,</span>
+                    <span class="s2">"CV phase important for full charge"</span><span class="p">,</span>
+                    <span class="s2">"Monitor temperature during high-rate testing"</span>
+                <span class="p">]</span>
+            <span class="p">},</span>
+            <span class="s2">"pulse"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"Intermittent current pulses with rest periods"</span><span class="p">,</span>
+                <span class="s2">"when_to_use"</span><span class="p">:</span> <span class="s2">"Power capability testing, impedance analysis"</span><span class="p">,</span>
+                <span class="s2">"key_parameters"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Pulse amplitude"</span><span class="p">,</span> <span class="s2">"Pulse duration"</span><span class="p">,</span> <span class="s2">"Rest time"</span><span class="p">],</span>
+                <span class="s2">"tips"</span><span class="p">:</span> <span class="p">[</span>
+                    <span class="s2">"Use 10-30 second pulses for power testing"</span><span class="p">,</span>
+                    <span class="s2">"Allow sufficient rest between pulses"</span><span class="p">,</span>
+                    <span class="s2">"Vary SOC for complete characterization"</span>
+                <span class="p">]</span>
+            <span class="p">},</span>
+            <span class="s2">"gitt"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"Galvanostatic Intermittent Titration Technique"</span><span class="p">,</span>
+                <span class="s2">"when_to_use"</span><span class="p">:</span> <span class="s2">"Measuring diffusion coefficients, OCV curves"</span><span class="p">,</span>
+                <span class="s2">"key_parameters"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Step current"</span><span class="p">,</span> <span class="s2">"Step time"</span><span class="p">,</span> <span class="s2">"Relaxation time"</span><span class="p">],</span>
+                <span class="s2">"tips"</span><span class="p">:</span> <span class="p">[</span>
+                    <span class="s2">"Use low currents (C/20 or lower)"</span><span class="p">,</span>
+                    <span class="s2">"Ensure full relaxation between steps"</span><span class="p">,</span>
+                    <span class="s2">"Good for thermodynamic analysis"</span>
+                <span class="p">]</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+
+        <span class="k">return</span> <span class="n">protocols</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">protocol_type</span><span class="p">,</span> <span class="p">{})</span></div>
+
+
+    <span class="nd">@staticmethod</span>
+<div class="viewcode-block" id="BatteryKnowledgeBase.get_degradation_info">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.BatteryKnowledgeBase.get_degradation_info">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_degradation_info</span><span class="p">(</span><span class="n">mode</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Get information about degradation mechanisms"""</span>
+        <span class="n">degradation_info</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"sei"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Solid Electrolyte Interphase Growth"</span><span class="p">,</span>
+                <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"Formation and growth of SEI layer on anode"</span><span class="p">,</span>
+                <span class="s2">"causes"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Electrolyte decomposition"</span><span class="p">,</span> <span class="s2">"High temperature"</span><span class="p">,</span> <span class="s2">"Deep cycling"</span><span class="p">],</span>
+                <span class="s2">"effects"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Capacity loss"</span><span class="p">,</span> <span class="s2">"Increased resistance"</span><span class="p">,</span> <span class="s2">"Lithium inventory loss"</span><span class="p">],</span>
+                <span class="s2">"mitigation"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Optimize electrolyte"</span><span class="p">,</span> <span class="s2">"Control temperature"</span><span class="p">,</span> <span class="s2">"Limit voltage range"</span><span class="p">]</span>
+            <span class="p">},</span>
+            <span class="s2">"plating"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Lithium Plating"</span><span class="p">,</span>
+                <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"Metallic lithium deposition on anode surface"</span><span class="p">,</span>
+                <span class="s2">"causes"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"High charging rates"</span><span class="p">,</span> <span class="s2">"Low temperature"</span><span class="p">,</span> <span class="s2">"Overcharge"</span><span class="p">],</span>
+                <span class="s2">"effects"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Capacity loss"</span><span class="p">,</span> <span class="s2">"Safety hazard"</span><span class="p">,</span> <span class="s2">"Dendrite formation"</span><span class="p">],</span>
+                <span class="s2">"mitigation"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Reduce charging rate"</span><span class="p">,</span> <span class="s2">"Warm battery"</span><span class="p">,</span> <span class="s2">"Improve anode design"</span><span class="p">]</span>
+            <span class="p">},</span>
+            <span class="s2">"lam"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Loss of Active Material"</span><span class="p">,</span>
+                <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"Physical loss of active material from electrodes"</span><span class="p">,</span>
+                <span class="s2">"causes"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Mechanical stress"</span><span class="p">,</span> <span class="s2">"Binder degradation"</span><span class="p">,</span> <span class="s2">"Particle cracking"</span><span class="p">],</span>
+                <span class="s2">"effects"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Capacity fade"</span><span class="p">,</span> <span class="s2">"Power fade"</span><span class="p">,</span> <span class="s2">"Increased resistance"</span><span class="p">],</span>
+                <span class="s2">"mitigation"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Better binders"</span><span class="p">,</span> <span class="s2">"Particle engineering"</span><span class="p">,</span> <span class="s2">"Stress management"</span><span class="p">]</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+
+        <span class="k">return</span> <span class="n">degradation_info</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">mode</span><span class="p">,</span> <span class="p">{})</span></div>
+</div>
+
+
+
+<span class="c1"># Utility functions for chat interface</span>
+<div class="viewcode-block" id="format_chat_message">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.format_chat_message">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">format_chat_message</span><span class="p">(</span><span class="n">role</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">content</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">timestamp</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Format a chat message for display"""</span>
+
+    <span class="k">if</span> <span class="n">role</span> <span class="o">==</span> <span class="s2">"user"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">([</span>
+            <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">(</span><span class="sa">f</span><span class="s2">"🤔 </span><span class="si">{</span><span class="n">content</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span>
+                <span class="s2">"textAlign"</span><span class="p">:</span> <span class="s2">"right"</span><span class="p">,</span>
+                <span class="s2">"margin"</span><span class="p">:</span> <span class="s2">"8px 0"</span><span class="p">,</span>
+                <span class="s2">"padding"</span><span class="p">:</span> <span class="s2">"8px 12px"</span><span class="p">,</span>
+                <span class="s2">"backgroundColor"</span><span class="p">:</span> <span class="s2">"#e3f2fd"</span><span class="p">,</span>
+                <span class="s2">"borderRadius"</span><span class="p">:</span> <span class="s2">"12px 12px 4px 12px"</span><span class="p">,</span>
+                <span class="s2">"maxWidth"</span><span class="p">:</span> <span class="s2">"80%"</span><span class="p">,</span>
+                <span class="s2">"marginLeft"</span><span class="p">:</span> <span class="s2">"auto"</span><span class="p">,</span>
+                <span class="s2">"fontSize"</span><span class="p">:</span> <span class="s2">"14px"</span><span class="p">,</span>
+                <span class="s2">"whiteSpace"</span><span class="p">:</span> <span class="s2">"pre-line"</span><span class="p">,</span>
+            <span class="p">})</span>
+        <span class="p">])</span>
+    <span class="k">else</span><span class="p">:</span>  <span class="c1"># assistant</span>
+        <span class="k">return</span> <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">([</span>
+            <span class="n">dcc</span><span class="o">.</span><span class="n">Markdown</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"👩 </span><span class="si">{</span><span class="n">content</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="n">mathjax</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="n">style</span><span class="o">=</span><span class="p">{</span>
+                    <span class="s2">"textAlign"</span><span class="p">:</span> <span class="s2">"left"</span><span class="p">,</span>
+                    <span class="s2">"margin"</span><span class="p">:</span> <span class="s2">"8px 0"</span><span class="p">,</span>
+                    <span class="s2">"padding"</span><span class="p">:</span> <span class="s2">"8px 12px"</span><span class="p">,</span>
+                    <span class="s2">"backgroundColor"</span><span class="p">:</span> <span class="s2">"#f5f5f5"</span><span class="p">,</span>
+                    <span class="s2">"borderRadius"</span><span class="p">:</span> <span class="s2">"12px 12px 12px 4px"</span><span class="p">,</span>
+                    <span class="s2">"maxWidth"</span><span class="p">:</span> <span class="s2">"80%"</span><span class="p">,</span>
+                    <span class="s2">"marginRight"</span><span class="p">:</span> <span class="s2">"auto"</span><span class="p">,</span>
+                    <span class="s2">"fontSize"</span><span class="p">:</span> <span class="s2">"14px"</span><span class="p">,</span>
+                    <span class="s2">"whiteSpace"</span><span class="p">:</span> <span class="s2">"pre-line"</span><span class="p">,</span>
+                <span class="p">},</span>
+                <span class="n">dangerously_allow_html</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                <span class="n">className</span><span class="o">=</span><span class="s2">"dash-markdown"</span>
+            <span class="p">)</span>
+        <span class="p">])</span></div>
+
+
+
+<div class="viewcode-block" id="format_streaming_message">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.format_streaming_message">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">format_streaming_message</span><span class="p">(</span><span class="n">content</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Format streaming message with typing indicator"""</span>
+    <span class="k">return</span> <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">([</span>
+        <span class="n">dcc</span><span class="o">.</span><span class="n">Markdown</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"🦇 </span><span class="si">{</span><span class="n">content</span><span class="si">}</span><span class="s2">▌"</span><span class="p">,</span>
+            <span class="n">mathjax</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="n">style</span><span class="o">=</span><span class="p">{</span>
+                <span class="s2">"textAlign"</span><span class="p">:</span> <span class="s2">"left"</span><span class="p">,</span>
+                <span class="s2">"margin"</span><span class="p">:</span> <span class="s2">"8px 0"</span><span class="p">,</span>
+                <span class="s2">"padding"</span><span class="p">:</span> <span class="s2">"8px 12px"</span><span class="p">,</span>
+                <span class="s2">"backgroundColor"</span><span class="p">:</span> <span class="s2">"#f0f8ff"</span><span class="p">,</span>
+                <span class="s2">"borderRadius"</span><span class="p">:</span> <span class="s2">"12px 12px 12px 4px"</span><span class="p">,</span>
+                <span class="s2">"maxWidth"</span><span class="p">:</span> <span class="s2">"80%"</span><span class="p">,</span>
+                <span class="s2">"marginRight"</span><span class="p">:</span> <span class="s2">"auto"</span><span class="p">,</span>
+                <span class="s2">"fontSize"</span><span class="p">:</span> <span class="s2">"14px"</span><span class="p">,</span>
+                <span class="s2">"opacity"</span><span class="p">:</span> <span class="s2">"0.9"</span><span class="p">,</span>
+                <span class="s2">"whiteSpace"</span><span class="p">:</span> <span class="s2">"pre-line"</span><span class="p">,</span>
+                <span class="s2">"border"</span><span class="p">:</span> <span class="s2">"1px dashed #ccc"</span>
+            <span class="p">},</span>
+            <span class="n">dangerously_allow_html</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">className</span><span class="o">=</span><span class="s2">"dash-markdown"</span>
+        <span class="p">)</span>
+    <span class="p">])</span></div>
+
+
+
+<div class="viewcode-block" id="get_battery_expert_suggestions">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.get_battery_expert_suggestions">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_battery_expert_suggestions</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Get suggested questions for the battery expert"""</span>
+    <span class="k">return</span> <span class="p">[</span>
+        <span class="s2">"What's the difference between DFN and SPMe models?"</span><span class="p">,</span>
+        <span class="s2">"How do I choose between LFP and NMC cathodes?"</span><span class="p">,</span>
+        <span class="s2">"What causes SEI growth and how can I model it?"</span><span class="p">,</span>
+        <span class="s2">"What C-rate should I use for capacity testing?"</span><span class="p">,</span>
+        <span class="s2">"How does temperature affect battery performance?"</span><span class="p">,</span>
+        <span class="s2">"What are the key parameters for anode design?"</span><span class="p">,</span>
+        <span class="s2">"How do I interpret simulation results?"</span><span class="p">,</span>
+        <span class="s2">"What's the best protocol for cycle life testing?"</span><span class="p">,</span>
+        <span class="s2">"How do I optimize my battery pack configuration?"</span><span class="p">,</span>
+        <span class="s2">"What causes lithium plating and how to prevent it?"</span>
+    <span class="p">]</span></div>
+
+
+
+<span class="c1"># Mock Ollama client for testing when Ollama is not available</span>
+<div class="viewcode-block" id="MockOllamaClient">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.MockOllamaClient">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">MockOllamaClient</span><span class="p">(</span><span class="n">OllamaClient</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Mock client for testing without Ollama"""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">session_id</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">session_id</span><span class="p">)</span>
+<div class="viewcode-block" id="MockOllamaClient.mock_responses">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.MockOllamaClient.mock_responses">[docs]</a>
+        <span class="bp">self</span><span class="o">.</span><span class="n">mock_responses</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="s2">"Hello! I'm your battery expert assistant. I can help you with battery design, electrochemical modeling, and PyBaMM simulations."</span><span class="p">,</span>
+            <span class="s2">"That's a great question about battery materials. Let me explain the key differences and help you make the best choice for your application."</span><span class="p">,</span>
+            <span class="s2">"Based on your simulation parameters, I can see a few areas for optimization. Here are my recommendations..."</span><span class="p">,</span>
+            <span class="s2">"The DFN model is the most comprehensive but also the most computationally expensive. For your use case, I'd recommend..."</span><span class="p">,</span>
+        <span class="p">]</span></div>
+
+<div class="viewcode-block" id="MockOllamaClient.response_index">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.MockOllamaClient.response_index">[docs]</a>
+        <span class="bp">self</span><span class="o">.</span><span class="n">response_index</span> <span class="o">=</span> <span class="mi">0</span></div>
+
+
+<div class="viewcode-block" id="MockOllamaClient.stream_chat">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.MockOllamaClient.stream_chat">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">stream_chat</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">messages</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]],</span> <span class="n">model</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Mock streaming chat"""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_clear_buffer</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_set_streaming_flag</span><span class="p">()</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">mock_stream</span><span class="p">():</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="c1"># Get mock response</span>
+                <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mock_responses</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">response_index</span> <span class="o">%</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mock_responses</span><span class="p">)]</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">response_index</span> <span class="o">+=</span> <span class="mi">1</span>
+
+                <span class="c1"># Simulate streaming by writing chunks</span>
+                <span class="n">words</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+                <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">word</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">words</span><span class="p">):</span>
+                    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">streaming_cancelled</span><span class="p">:</span>
+                        <span class="k">break</span>
+
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_append_to_buffer</span><span class="p">(</span><span class="n">word</span> <span class="o">+</span> <span class="s2">" "</span><span class="p">)</span>
+                    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.1</span><span class="p">)</span>  <span class="c1"># Simulate typing delay</span>
+
+            <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Mock stream error: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">finally</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_clear_streaming_flag</span><span class="p">()</span>
+
+        <span class="n">thread</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">mock_stream</span><span class="p">,</span> <span class="n">daemon</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">thread</span><span class="o">.</span><span class="n">start</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="MockOllamaClient.test_connection">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.MockOllamaClient.test_connection">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_connection</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Mock connection test"""</span>
+        <span class="k">return</span> <span class="kc">True</span></div>
+
+
+<div class="viewcode-block" id="MockOllamaClient.get_available_models">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.MockOllamaClient.get_available_models">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_available_models</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Mock available models"""</span>
+        <span class="k">return</span> <span class="p">[</span><span class="s2">"mock-battery-expert"</span><span class="p">,</span> <span class="s2">"mock-general"</span><span class="p">]</span></div>
+</div>
+
+
+
+<span class="c1"># Factory function to create appropriate client</span>
+<div class="viewcode-block" id="create_ollama_client">
+<a class="viewcode-back" href="../../../api/modules/ai_chat/ai_chat_ui/index.html#modules.ai_chat.ai_chat_ui.create_ollama_client">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_ollama_client</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">session_id</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">OllamaClient</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Create Ollama client, falling back to mock if service unavailable"""</span>
+    <span class="n">config</span> <span class="o">=</span> <span class="n">config</span> <span class="ow">or</span> <span class="n">get_config</span><span class="p">()</span>
+
+    <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">OLLAMA_HOST</span> <span class="o">==</span> <span class="s2">"mock"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">MockOllamaClient</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">session_id</span><span class="p">)</span>
+
+    <span class="n">client</span> <span class="o">=</span> <span class="n">OllamaClient</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">session_id</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">client</span><span class="o">.</span><span class="n">test_connection</span><span class="p">():</span>
+        <span class="k">return</span> <span class="n">client</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Warning: Ollama service not available, using mock client"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">MockOllamaClient</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">session_id</span><span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, OpenBSA Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+modules.demo_presets
+====================
+
+.. py:module:: modules.demo_presets
+
+.. autoapi-nested-parse::
+
+   Reproducible exhibit candidates built through the real UI configuration path.
+
+   Verification evidence is recorded separately: inclusion here alone is not a claim
+   of numerical or experimental validation. No parameter-set calibration is implied.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.demo_presets.RECIPES
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.demo_presets.ui_inputs
+   modules.demo_presets.configuration
+
+
+Module Contents
+---------------
+
+.. py:data:: RECIPES
+
+.. py:function:: ui_inputs(name, *, model='DFN', ageing=False, protocol='cccv')
+
+.. py:function:: configuration(name, **options)
+

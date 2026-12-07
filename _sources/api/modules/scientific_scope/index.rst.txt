@@ -1,0 +1,36 @@
+modules.scientific_scope
+========================
+
+.. py:module:: modules.scientific_scope
+
+.. autoapi-nested-parse::
+
+   Supported execution scope and bounded experiment construction.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.scientific_scope.MAX_EXPERIMENT_STEPS
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.scientific_scope.validate_scope
+
+
+Module Contents
+---------------
+
+.. py:data:: MAX_EXPERIMENT_STEPS
+   :value: 10000
+
+
+.. py:function:: validate_scope(config)
+

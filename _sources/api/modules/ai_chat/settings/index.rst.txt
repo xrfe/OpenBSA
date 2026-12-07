@@ -1,0 +1,61 @@
+modules.ai_chat.settings
+========================
+
+.. py:module:: modules.ai_chat.settings
+
+.. autoapi-nested-parse::
+
+   Local-workstation AI profiles. Secrets live only in server memory or environment.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.ai_chat.settings.PROVIDERS
+   modules.ai_chat.settings.CLOUD
+   modules.ai_chat.settings._lock
+   modules.ai_chat.settings._secrets
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.ai_chat.settings.ai_directory
+   modules.ai_chat.settings.defaults
+   modules.ai_chat.settings.load_settings
+   modules.ai_chat.settings.validate_settings
+   modules.ai_chat.settings.save_settings
+   modules.ai_chat.settings.get_key
+   modules.ai_chat.settings.public_status
+
+
+Module Contents
+---------------
+
+.. py:data:: PROVIDERS
+
+.. py:data:: CLOUD
+
+.. py:data:: _lock
+
+.. py:data:: _secrets
+
+.. py:function:: ai_directory(session)
+
+.. py:function:: defaults(provider='ollama')
+
+.. py:function:: load_settings(session, provider=None)
+
+.. py:function:: validate_settings(settings)
+
+.. py:function:: save_settings(session, settings, api_key='', clear_key=False)
+
+.. py:function:: get_key(session, provider)
+
+.. py:function:: public_status(session)
+

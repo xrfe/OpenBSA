@@ -1,0 +1,51 @@
+modules.protocols.gitt_engine
+=============================
+
+.. py:module:: modules.protocols.gitt_engine
+
+.. autoapi-nested-parse::
+
+   Domain contracts/behavior, separate from presentation adapters.
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.protocols.gitt_engine.GITTProtocol
+
+
+Module Contents
+---------------
+
+.. py:class:: GITTProtocol
+
+   GITT Protocol generation and management
+
+
+   .. py:method:: generate(**params)
+      :staticmethod:
+
+
+      Generate GITT protocol dynamically based on selected phases.
+
+
+
+   .. py:method:: validate_parameters(**params) -> List[str]
+      :staticmethod:
+
+
+      Validate GITT parameters and return list of errors
+
+
+
+   .. py:method:: get_description(**params) -> str
+      :staticmethod:
+
+
+      Get human-readable description of GITT protocol
+
+
+

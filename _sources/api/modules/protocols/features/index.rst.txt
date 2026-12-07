@@ -1,0 +1,32 @@
+modules.protocols.features
+==========================
+
+.. py:module:: modules.protocols.features
+
+.. autoapi-nested-parse::
+
+   Protocol identities and existing UI capture controls.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.protocols.features.GENERATORS
+   modules.protocols.features.PROTOCOL_TYPES
+   modules.protocols.features.CAPTURE_FIELDS
+
+
+Module Contents
+---------------
+
+.. py:data:: GENERATORS
+
+.. py:data:: PROTOCOL_TYPES
+
+.. py:data:: CAPTURE_FIELDS
+   :value: ('cccv_phases', 'pulse_phases', 'gitt_phases', 'cccv_charge_current', 'cccv_max_voltage',...
+
+

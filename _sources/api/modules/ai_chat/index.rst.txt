@@ -1,0 +1,32 @@
+modules.ai_chat
+===============
+
+.. py:module:: modules.ai_chat
+
+.. autoapi-nested-parse::
+
+   AI exports are lazy: provider/runtime/tool imports do not load Dash UI.
+
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /api/modules/ai_chat/ai_chat_ui/index
+   /api/modules/ai_chat/context/index
+   /api/modules/ai_chat/execution_evidence/index
+   /api/modules/ai_chat/feature_access/index
+   /api/modules/ai_chat/job_summary/index
+   /api/modules/ai_chat/model_names/index
+   /api/modules/ai_chat/providers/index
+   /api/modules/ai_chat/runtime/index
+   /api/modules/ai_chat/settings/index
+   /api/modules/ai_chat/settings_ui/index
+   /api/modules/ai_chat/skills/index
+   /api/modules/ai_chat/text_supervisor/index
+   /api/modules/ai_chat/tools/index
+
+

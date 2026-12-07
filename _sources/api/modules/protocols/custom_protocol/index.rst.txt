@@ -1,0 +1,28 @@
+modules.protocols.custom_protocol
+=================================
+
+.. py:module:: modules.protocols.custom_protocol
+
+.. autoapi-nested-parse::
+
+   Custom Protocol Implementation for OpenBSA App
+   Handles file upload and parsing of custom protocols
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.protocols.custom_protocol.create_custom_inputs
+
+
+Module Contents
+---------------
+
+.. py:function:: create_custom_inputs(**kwargs)
+
+   Create custom protocol file upload inputs with format help
+
+

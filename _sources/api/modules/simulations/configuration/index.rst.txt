@@ -1,0 +1,42 @@
+modules.simulations.configuration
+=================================
+
+.. py:module:: modules.simulations.configuration
+
+.. autoapi-nested-parse::
+
+   Structured input-to-request assembly, separate from execution and storage.
+
+   Normal capture records a request without constructing PyBaMM parameters.
+   An explicit factory supports callers that still request source capacity here.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.simulations.configuration.rebase_candidate_defaults
+   modules.simulations.configuration.create_simulation_config_from_structured_data
+   modules.simulations.configuration.capture_profile_inputs
+
+
+Module Contents
+---------------
+
+.. py:function:: rebase_candidate_defaults(candidate, original, changes)
+
+   Apply the same material transitions to AI patches as to the UI.
+
+
+.. py:function:: create_simulation_config_from_structured_data(structured_params: Dict[str, Any], *, parameter_manager_factory=None) -> modules.simulations.contracts.SimulationConfig
+
+   Create SimulationConfig from structured cache data (PREFERRED METHOD)
+
+
+.. py:function:: capture_profile_inputs(structured, ui_values, imported)
+
+   Carry imported simulation options into the existing UI snapshot.
+
+

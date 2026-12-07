@@ -1,0 +1,40 @@
+modules.simulations.ecm_parameters
+==================================
+
+.. py:module:: modules.simulations.ecm_parameters
+
+.. autoapi-nested-parse::
+
+   Explicit override bindings for the Thevenin circuit adapter.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.simulations.ecm_parameters.BINDINGS
+   modules.simulations.ecm_parameters.CONTEXT_FIELDS
+   modules.simulations.ecm_parameters.INACTIVE_FIELDS
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.simulations.ecm_parameters.configure
+
+
+Module Contents
+---------------
+
+.. py:data:: BINDINGS
+
+.. py:data:: CONTEXT_FIELDS
+
+.. py:data:: INACTIVE_FIELDS
+
+.. py:function:: configure(base, user)
+

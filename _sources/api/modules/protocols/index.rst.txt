@@ -1,0 +1,32 @@
+modules.protocols
+=================
+
+.. py:module:: modules.protocols
+
+.. autoapi-nested-parse::
+
+   Compatibility exports loaded on demand; domain imports stay lightweight.
+
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /api/modules/protocols/cccv/index
+   /api/modules/protocols/cccv_engine/index
+   /api/modules/protocols/contracts/index
+   /api/modules/protocols/custom_protocol/index
+   /api/modules/protocols/custom_protocol_engine/index
+   /api/modules/protocols/features/index
+   /api/modules/protocols/gitt/index
+   /api/modules/protocols/gitt_engine/index
+   /api/modules/protocols/manager/index
+   /api/modules/protocols/protocols_ui/index
+   /api/modules/protocols/pulse/index
+   /api/modules/protocols/pulse_engine/index
+   /api/modules/protocols/safety_checker/index
+
+

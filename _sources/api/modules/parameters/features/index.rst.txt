@@ -1,0 +1,35 @@
+modules.parameters.features
+===========================
+
+.. py:module:: modules.parameters.features
+
+.. autoapi-nested-parse::
+
+   Parameter metadata shared by save/load, UI capture, AI and adapters.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.parameters.features.MATERIAL_PARAMETER_SETS
+   modules.parameters.features.MATERIAL_FIELDS
+   modules.parameters.features.PERSISTED_FIELDS
+   modules.parameters.features.DIRECT_PARAMETERS
+
+
+Module Contents
+---------------
+
+.. py:data:: MATERIAL_PARAMETER_SETS
+
+.. py:data:: MATERIAL_FIELDS
+   :value: ('an_si_cmax', 'an_si_D_eff', 'an_si_i_ref', 'an_si_lam_coefficient', 'an_si_critical_stress',...
+
+
+.. py:data:: PERSISTED_FIELDS
+
+.. py:data:: DIRECT_PARAMETERS
+

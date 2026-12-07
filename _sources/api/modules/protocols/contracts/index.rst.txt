@@ -1,0 +1,81 @@
+modules.protocols.contracts
+===========================
+
+.. py:module:: modules.protocols.contracts
+
+.. autoapi-nested-parse::
+
+   Domain contracts/behavior, separate from presentation adapters.
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.protocols.contracts.ProtocolStep
+   modules.protocols.contracts.CyclingProtocol
+
+
+Module Contents
+---------------
+
+.. py:class:: ProtocolStep
+
+   Individual protocol step
+
+
+   .. py:attribute:: step_type
+      :type:  str
+
+
+   .. py:attribute:: duration
+      :type:  Optional[float]
+      :value: None
+
+
+
+   .. py:attribute:: current
+      :type:  Optional[float]
+      :value: None
+
+
+
+   .. py:attribute:: voltage
+      :type:  Optional[float]
+      :value: None
+
+
+
+   .. py:attribute:: termination_condition
+      :type:  Optional[Dict[str, Any]]
+      :value: None
+
+
+
+.. py:class:: CyclingProtocol
+
+   Complete cycling protocol
+
+
+   .. py:attribute:: name
+      :type:  str
+
+
+   .. py:attribute:: steps
+      :type:  List[ProtocolStep]
+
+
+   .. py:attribute:: num_cycles
+      :type:  int
+      :value: 1
+
+
+
+   .. py:attribute:: description
+      :type:  Optional[str]
+      :value: None
+
+
+

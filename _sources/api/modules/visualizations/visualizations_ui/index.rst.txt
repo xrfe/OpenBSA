@@ -1,0 +1,79 @@
+modules.visualizations.visualizations_ui
+========================================
+
+.. py:module:: modules.visualizations.visualizations_ui
+
+.. autoapi-nested-parse::
+
+   Core visualization functions for OpenBSA App
+   Layout, styling, and graph container components
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.visualizations.visualizations_ui.create_main_graph_section
+   modules.visualizations.visualizations_ui.create_custom_toolbar
+   modules.visualizations.visualizations_ui.create_graph_header
+   modules.visualizations.visualizations_ui.create_graph_container
+   modules.visualizations.visualizations_ui.apply_professional_layout
+   modules.visualizations.visualizations_ui.create_welcome_html
+   modules.visualizations.visualizations_ui.create_professional_empty_view
+   modules.visualizations.visualizations_ui.create_professional_error_view
+   modules.visualizations.visualizations_ui.create_info_html_container
+   modules.visualizations.visualizations_ui.create_status_indicator
+
+
+Module Contents
+---------------
+
+.. py:function:: create_main_graph_section()
+
+   Create the main graph section with header and controls
+
+
+.. py:function:: create_custom_toolbar()
+
+   Placeholder for where custom toolbar
+
+
+.. py:function:: create_graph_header()
+
+   Create graph header with title, progress bar, and controls
+
+
+.. py:function:: create_graph_container()
+
+   STABLE SOLUTION: Fixes Plotly disappearing plot issues
+
+
+.. py:function:: apply_professional_layout(fig, title_text, plot_type='default')
+
+   Apply consistent professional styling with preserved aspect ratios
+
+
+.. py:function:: create_welcome_html()
+
+   Create aesthetic and visually appealing HTML welcome screen with modern design
+
+
+.. py:function:: create_professional_empty_view(message='Select configuration and run simulation')
+
+   Create professional empty view with balanced layout
+
+
+.. py:function:: create_professional_error_view(error_msg)
+
+   Create professional error state
+
+
+.. py:function:: create_info_html_container()
+
+   Create HTML-based info view container that overlays the graph area
+
+
+.. py:function:: create_status_indicator(status='ready')
+

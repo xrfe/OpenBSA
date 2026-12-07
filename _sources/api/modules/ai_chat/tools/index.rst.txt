@@ -1,0 +1,104 @@
+modules.ai_chat.tools
+=====================
+
+.. py:module:: modules.ai_chat.tools
+
+.. autoapi-nested-parse::
+
+   Allowlisted simulation actions; Markdown/model output never executes code.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.ai_chat.tools.JOB
+   modules.ai_chat.tools.PATCH
+   modules.ai_chat.tools.TOOL_DEFINITIONS
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.ai_chat.tools.SimulationTools
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.ai_chat.tools._schema
+   modules.ai_chat.tools.configuration_summary
+   modules.ai_chat.tools.default_cccv_charging
+   modules.ai_chat.tools.application_defaults
+   modules.ai_chat.tools.summarize
+
+
+Module Contents
+---------------
+
+.. py:function:: _schema(properties=None, required=())
+
+.. py:data:: JOB
+
+.. py:data:: PATCH
+
+.. py:data:: TOOL_DEFINITIONS
+
+.. py:function:: configuration_summary(config, recorded_recipe=None)
+
+.. py:function:: default_cccv_charging()
+
+   Match the app's charging UI/generator defaults when switching protocols.
+
+
+.. py:function:: application_defaults()
+
+.. py:function:: summarize(result)
+
+.. py:class:: SimulationTools(session, settings, configuration, result=None, jobs=None, cancel=None)
+
+   .. py:attribute:: _jobs
+      :value: None
+
+
+
+   .. py:attribute:: cancel
+      :value: None
+
+
+
+   .. py:attribute:: created
+      :value: []
+
+
+
+   .. py:attribute:: started
+
+
+   .. py:property:: jobs
+
+
+   .. py:method:: definitions()
+
+
+   .. py:method:: submission_access()
+
+      Report the same permission and budget enforced by execute().
+
+
+
+   .. py:method:: candidate(changes)
+
+
+   .. py:method:: execute(name, arguments)
+
+
+   .. py:method:: cancel_created()
+
+

@@ -1,0 +1,100 @@
+modules.simulations.research_materials
+======================================
+
+.. py:module:: modules.simulations.research_materials
+
+.. autoapi-nested-parse::
+
+   Explicitly assumed research constitutive laws; NOT fitted material datasets.
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.simulations.research_materials.PlateauOCP
+   modules.simulations.research_materials.LinearVolumeChange
+   modules.simulations.research_materials.PhasePlatingExchange
+   modules.simulations.research_materials.ConstantCrackingRate
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.simulations.research_materials.configure_lto
+   modules.simulations.research_materials.composite_degradation_parameters
+
+
+Module Contents
+---------------
+
+.. py:class:: PlateauOCP
+
+   .. py:attribute:: voltage
+      :type:  float
+      :value: 1.55
+
+
+
+   .. py:attribute:: slope
+      :type:  float
+      :value: 0.02
+
+
+
+   .. py:method:: __call__(sto)
+
+
+.. py:class:: LinearVolumeChange
+
+   .. py:attribute:: expansion
+      :type:  float
+
+
+   .. py:method:: __call__(sto)
+
+
+.. py:function:: configure_lto(params)
+
+   Ideal lattice plateau + low expansion; transport/ageing remain assumptions.
+
+   175 Ah/kg, 3510 kg/m³ define insertable sites (not inert structural lithium).
+   All other electrode/cell data are carried explicitly from OKane2022 as examples.
+
+
+.. py:function:: composite_degradation_parameters(params)
+
+   Phase-specific EXAMPLE ageing extension, preserving native phase OCPs.
+
+   The silicon elastic/Paris-law extension is a sensitivity model, not a calibrated
+   fracture model; large-strain plasticity and damage/contact percolation are absent.
+
+
+.. py:class:: PhasePlatingExchange
+
+   .. py:attribute:: phase
+      :type:  str
+
+
+   .. py:attribute:: stripping
+      :type:  bool
+      :value: False
+
+
+
+   .. py:method:: __call__(electrolyte, plated, temperature)
+
+
+.. py:class:: ConstantCrackingRate
+
+   .. py:attribute:: coefficient
+      :type:  float
+
+
+   .. py:method:: __call__(temperature)
+
+

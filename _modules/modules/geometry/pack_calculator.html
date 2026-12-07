@@ -1,0 +1,994 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>modules.geometry.pack_calculator &mdash; OpenBSA 2.5 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=38d273f4"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html">
+            
+              <img src="../../../_static/OpenLi.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started.html">Getting Started with OpenBSA</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started.html#installation">Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../getting_started.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../getting_started.html#development-setup">Development Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../getting_started.html#ollama-ai-setup-optional">Ollama AI Setup (Optional)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started.html#first-simulation">First Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started.html#directory-structure">Directory Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started.html#configuration">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting_started.html#next-steps">Next Steps</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../architecture.html">Architecture Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#core-architecture">Core Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#modular-design">Modular Design</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#ui-modules">UI Modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#backend-modules">Backend Modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#callback-system">Callback System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#data-flow">Data Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#caching-strategy">Caching Strategy</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#input-caching">Input Caching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#result-caching">Result Caching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#extensibility">Extensibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#performance-considerations">Performance Considerations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#security">Security</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tutorials/index.html">OpenBSA tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorials/index.html#set-up-and-run-a-cell">Set up and run a cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorials/index.html#set-up-another-simulation">Set up another simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorials/index.html#use-ai-or-troubleshoot-a-run">Use AI or troubleshoot a run</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../development.html">Development Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#development-environment-setup">Development Environment Setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#initial-setup">Initial Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#development-dependencies">Development Dependencies</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#code-style-and-standards">Code Style and Standards</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#python-style-guide">Python Style Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#docstring-standards">Docstring Standards</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#testing">Testing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#test-structure">Test Structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#running-tests">Running Tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#writing-tests">Writing Tests</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#architecture-guidelines">Architecture Guidelines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#module-organization">Module Organization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#callback-organization">Callback Organization</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#adding-new-features">Adding New Features</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#new-geometry-type">1. New Geometry Type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#new-material">2. New Material</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#new-protocol">3. New Protocol</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#performance-optimization">Performance Optimization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#caching-strategies">Caching Strategies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#memory-management">Memory Management</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#documentation-generation">Documentation Generation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#sphinx-setup">Sphinx Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#documentation-workflow">Documentation Workflow</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#debugging">Debugging</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#logging">Logging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#cache-debugging">Cache Debugging</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#release-process">Release Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#version-management">Version Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#pre-release-checklist">Pre-release Checklist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#release-commands">Release Commands</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../development.html#contributing-guidelines">Contributing Guidelines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../development.html#pull-request-template">Pull Request Template</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Simulation guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../SCIENTIFIC_SCOPE.html">Scientific scope and verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SCOPE.html#differential-dfn-and-impedance">Differential DFN and impedance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SCOPE.html#chemistry-and-initial-state">Chemistry and initial state</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SCOPE.html#protocol-units-and-bounds">Protocol units and bounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SCOPE.html#independent-circuit-reference">Independent circuit reference</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../P2D_PARAMETER_MAP.html">Physical P2D / DFN parameter audit</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../P2D_PARAMETER_MAP.html#wiring-contract">Wiring contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../P2D_PARAMETER_MAP.html#degradation-controls">Degradation controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../P2D_PARAMETER_MAP.html#numerical-verification">Numerical verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../COIN_HALF_CELL.html">Coin half-cell contract</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../COIN_HALF_CELL.html#physical-dimensions-and-mapping">Physical dimensions and mapping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../COIN_HALF_CELL.html#scientific-limits">Scientific limits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../COIN_HALF_CELL.html#verification">Verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html">Modular composite and degradation implementation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#material-and-degradation-matrix">Material and degradation matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#degradation-controls">Degradation controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#research-assumptions-and-limits">Research assumptions and limits</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#equation-coupling">Equation coupling</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../MODULAR_DEGRADATION.html#validation-gate-before-release">Validation gate before release</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html">Coupled pack demo implementation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#run-the-demo-through-the-existing-ui">Run the demo through the existing UI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#opt-in-passive-balancing">Opt-in passive balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#opt-in-cell-to-cell-heat-transfer">Opt-in cell-to-cell heat transfer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#opt-in-interconnect-heating">Opt-in interconnect heating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#numerical-formulation">Numerical formulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#electrical-and-thermal-input-meaning">Electrical and thermal input meaning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#dependency-boundary">Dependency boundary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PACK_IMPLEMENTATION.html#verification-recorded-2026-10-20">Verification recorded 2026-10-20</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../AI_PROVIDERS_AND_SKILLS.html">AI providers and Markdown simulation skills</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../AI_PROVIDERS_AND_SKILLS.html#connection">Connection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AI_PROVIDERS_AND_SKILLS.html#skills-tools">Skills &amp; tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AI_PROVIDERS_AND_SKILLS.html#verification-and-remaining-gates">Verification and remaining gates</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../AI_PROVIDERS_AND_SKILLS.html#p2d-requests-and-simulation-permission">P2D requests and simulation permission</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../SCIENTIFIC_SKILL_ADOPTION.html">Scientific skill methods adopted without architectural changes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SKILL_ADOPTION.html#adapted-methods">Adapted methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../SCIENTIFIC_SKILL_ADOPTION.html#environment-compatibility">Environment compatibility</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Workstation and release verification</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html">Local workstation installation and operation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#health-and-job-diagnostics">Health and job diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#backup-restore-and-rollback">Backup, restore and rollback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#local-container">Local container</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#jobs-and-recovery">Jobs and recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#orphan-solution-recovery">Orphan solution recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LOCAL_OPERATIONS.html#verification-and-limitations">Verification and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../WORKSTATION_RELEASE_SCOPE.html">Workstation release qualification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../WORKSTATION_RELEASE_SCOPE.html#stage-0-and-1-verification">Stage 0 and 1 verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../WORKSTATION_RELEASE_SCOPE.html#stage-2-recipe-and-parameter-parity">Stage 2 recipe and parameter parity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../WORKSTATION_RELEASE_SCOPE.html#stage-3-numerical-and-measured-evidence">Stage 3 numerical and measured evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../WORKSTATION_RELEASE_SCOPE.html#stage-4-workstation-verification">Stage 4 workstation verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html">OpenBSA PyBaMM workflow audit and production release plan</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#release-decision">Release decision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#how-selections-reach-pybamm">How selections reach PyBaMM</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#what-a-material-selection-means">What a material selection means</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#modularity-assessment">Modularity assessment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#findings">Findings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#task-plan">Task plan</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#fix-distribution-and-agree-on-the-first-supported-scope">0. Fix distribution and agree on the first supported scope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#repair-experimental-evidence-and-analysis-ui">1. Repair experimental evidence and analysis UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#make-recipe-selection-request-preparation-and-overrides-consistent">2. Make recipe selection, request preparation, and overrides consistent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#qualify-numerics-and-measured-accuracy">3. Qualify numerics and measured accuracy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#qualify-workstation-operations-and-ai">4. Qualify workstation operations and AI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#gate-shared-deployment-separately">5. Gate shared deployment separately</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#release-order-and-sign-off">Release order and sign-off</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PRODUCTION_READINESS_AUDIT.html#verification-performed-for-this-audit">Verification performed for this audit</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../STAGE_4_WORKSTATION_VERIFICATION.html">Stage 4 workstation verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../STAGE_4_WORKSTATION_VERIFICATION.html#clean-install">Clean install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../STAGE_4_WORKSTATION_VERIFICATION.html#job-recovery">Job recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../STAGE_4_WORKSTATION_VERIFICATION.html#ai-triggered-dfn-runs">AI-triggered DFN runs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../STAGE_4_WORKSTATION_VERIFICATION.html#reproduce">Reproduce</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../EXHIBIT_READINESS.html">Exhibit simulation recipes and release checks</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../EXHIBIT_READINESS.html#loading-a-visitor-demonstration">Loading a visitor demonstration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../EXHIBIT_READINESS.html#defects-corrected">Defects corrected</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../EXHIBIT_READINESS.html#verification-coverage">Verification coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../EXHIBIT_READINESS.html#exhibit-operating-limits">Exhibit operating limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../UI_PERFORMANCE.html">UI compatibility and performance</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../UI_PERFORMANCE.html#data-and-update-boundaries">Data and update boundaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../UI_PERFORMANCE.html#recorded-local-benchmark">Recorded local benchmark</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../UI_PERFORMANCE.html#browser-profile">Browser profile</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../UI_PERFORMANCE.html#practical-limits">Practical limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../DEFAULT_CCCV_PERFORMANCE.html">Default CCCV latency and warning investigation — 2026-10-21</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../DEFAULT_CCCV_PERFORMANCE.html#latency">Latency</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DEFAULT_CCCV_PERFORMANCE.html#why-the-run-completes-with-a-warning">Why the run completes with a warning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DEFAULT_CCCV_PERFORMANCE.html#recommended-implementation-order">Recommended implementation order</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html">Stage 3 DFN benchmark</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#numerical-accuracy">Numerical accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#comparison-with-measured-lg-m50-data">Comparison with measured LG M50 data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#performance">Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#compatibility">Compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#release-decision">Release decision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DFN_STAGE_3_BENCHMARK.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html">LG M50 DFN v1</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#open-the-profile">Open the profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#calibration-and-numerical-accuracy">Calibration and numerical accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#measured-check-on-held-out-chen-cells">Measured check on held-out Chen cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#independent-stanford-check">Independent Stanford check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#runtime-and-compatibility">Runtime and compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_PROFILE.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html">LG M50 DFN v2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html#open-a-characterized-cell">Open a characterized cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html#stanford-measurements">Stanford measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html#numerical-settings-and-result-handling">Numerical settings and result handling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html#runtime-and-memory">Runtime and memory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_DFN_V2_PROFILE.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE.html">OpenBSA 0.2.0rc1 Windows engineering qualification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE.html#windows-artifact">Windows artifact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE.html#measured-acceptance">Measured acceptance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE.html#workstation-acceptance">Workstation acceptance</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html">LG M50 v2 CCCV charge assessment at 25 °C</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#wheel-and-measurements">Wheel and measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#results">Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#reproduce-the-assessment">Reproduce the assessment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#rc2-requalification-at-25-c">0.2.0rc2 requalification at 25 C</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE_RC3.html">OpenBSA 0.2.0rc3 Windows workstation verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE_RC3.html#artifact-and-accuracy">Artifact and accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE_RC3.html#performance">Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_RELEASE_RC3.html#browser-and-recovery">Browser and recovery</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html">OpenBSA 0.2.0 Windows production release</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#install-the-windows-verified-wheel">Install the Windows-verified wheel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#upgrade-and-rollback">Upgrade and rollback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#release-verification">Release verification</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../LG_M50_WINDOWS_PRODUCTION_RELEASE.html#verified-on-the-final-wheel">Verified on the final wheel</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../README.html">OpenBSA Documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#documentation-overview">📚 Documentation Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#quick-generation">🚀 Quick Generation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#option-1-automated-script-recommended">Option 1: Automated Script (Recommended)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#option-2-manual-sphinx-build">Option 2: Manual Sphinx Build</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#current-coverage">📊 Current Coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#documentation-structure">📖 Documentation Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#available-formats">🌐 Available Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#documentation-types">🔧 Documentation Types</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#sphinx-autoapi-current">1. <strong>Sphinx + AutoAPI</strong> (Current)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#alternative-options">2. <strong>Alternative Options</strong></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#deployment-options">🚀 Deployment Options</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#github-pages-automated">GitHub Pages (Automated)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#local-development">Local Development</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#docker-deployment">Docker Deployment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#writing-documentation">📝 Writing Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#docstring-style-google-format">Docstring Style (Google Format)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#markdown-files">Markdown Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#tutorial-structure">Tutorial Structure</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#maintenance">🛠️ Maintenance</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#regular-updates">Regular Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#quality-checks">Quality Checks</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#contributing-to-documentation">🤝 Contributing to Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../README.html#documentation-guidelines">Documentation Guidelines</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../README.html#getting-help">📞 Getting Help</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/index.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/modules/index.html">modules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/modules/index.html#submodules">Submodules</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ai_chat/index.html">modules.ai_chat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/cache_manager/index.html">modules.cache_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/callbacks/index.html">modules.callbacks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/catalog/index.html">modules.catalog</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/composition/index.html">modules.composition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/core/index.html">modules.core</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/demo_presets/index.html">modules.demo_presets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/geometry/index.html">modules.geometry</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/job_events/index.html">modules.job_events</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/job_manager/index.html">modules.job_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/job_worker/index.html">modules.job_worker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/log/index.html">modules.log</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/models/index.html">modules.models</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/parameters/index.html">modules.parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/persistence_schema/index.html">modules.persistence_schema</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/protocols/index.html">modules.protocols</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/result_contract/index.html">modules.result_contract</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/result_transport/index.html">modules.result_transport</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/results/index.html">modules.results</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/scientific_scope/index.html">modules.scientific_scope</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/session_state/index.html">modules.session_state</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/sim_manager/index.html">modules.sim_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulation_button/index.html">modules.simulation_button</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/validation/index.html">modules.validation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/visualizations/index.html">modules.visualizations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/workstation_health/index.html">modules.workstation_health</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">OpenBSA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">modules.geometry.pack_calculator</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for modules.geometry.pack_calculator</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/env python3</span>
+<span class="sd">"""</span>
+<span class="sd">Pack Calculator Module for OpenBSA App</span>
+<span class="sd">Calculates pack-level properties and performance characteristics</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Tuple</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+
+<div class="viewcode-block" id="CoolingMethod">
+<a class="viewcode-back" href="../../../api/modules/geometry/pack_calculator/index.html#modules.geometry.pack_calculator.CoolingMethod">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">CoolingMethod</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Cooling method types"""</span>
+<div class="viewcode-block" id="CoolingMethod.NATURAL">
+<a class="viewcode-back" href="../../../api/modules/geometry/pack_calculator/index.html#modules.geometry.pack_calculator.CoolingMethod.NATURAL">[docs]</a>
+    <span class="n">NATURAL</span> <span class="o">=</span> <span class="s2">"natural"</span>      <span class="c1"># Natural convection</span></div>
+
+<div class="viewcode-block" id="CoolingMethod.AIR">
+<a class="viewcode-back" href="../../../api/modules/geometry/pack_calculator/index.html#modules.geometry.pack_calculator.CoolingMethod.AIR">[docs]</a>
+    <span class="n">AIR</span> <span class="o">=</span> <span class="s2">"air"</span>             <span class="c1"># Forced air cooling  </span></div>
+
+<div class="viewcode-block" id="CoolingMethod.LIQUID">
+<a class="viewcode-back" href="../../../api/modules/geometry/pack_calculator/index.html#modules.geometry.pack_calculator.CoolingMethod.LIQUID">[docs]</a>
+    <span class="n">LIQUID</span> <span class="o">=</span> <span class="s2">"liquid"</span>       <span class="c1"># Liquid cooling</span></div>
+</div>
+
+
+
+<span class="nd">@dataclass</span>
+<div class="viewcode-block" id="PackConfiguration">
+<a class="viewcode-back" href="../../../api/modules/geometry/pack_calculator/index.html#modules.geometry.pack_calculator.PackConfiguration">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">PackConfiguration</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Pack configuration parameters"""</span>
+<div class="viewcode-block" id="PackConfiguration.series">
+<a class="viewcode-back" href="../../../api/modules/geometry/pack_calculator/index.html#modules.geometry.pack_calculator.PackConfiguration.series">[docs]</a>
+    <span class="n">series</span><span class="p">:</span> <span class="nb">int</span></div>
+
+<div class="viewcode-block" id="PackConfiguration.parallel">
+<a class="viewcode-back" href="../../../api/modules/geometry/pack_calculator/index.html#modules.geometry.pack_calculator.PackConfiguration.parallel">[docs]</a>
+    <span class="n">parallel</span><span class="p">:</span> <span class="nb">int</span></div>
+
+<div class="viewcode-block" id="PackConfiguration.cell_capacity">
+<a class="viewcode-back" href="../../../api/modules/geometry/pack_calculator/index.html#modules.geometry.pack_calculator.PackConfiguration.cell_capacity">[docs]</a>
+    <span class="n">cell_capacity</span><span class="p">:</span> <span class="nb">float</span>      <span class="c1"># Ah</span></div>
+
+<div class="viewcode-block" id="PackConfiguration.cell_voltage">
+<a class="viewcode-back" href="../../../api/modules/geometry/pack_calculator/index.html#modules.geometry.pack_calculator.PackConfiguration.cell_voltage">[docs]</a>
+    <span class="n">cell_voltage</span><span class="p">:</span> <span class="nb">float</span>       <span class="c1"># V</span></div>
+
+<div class="viewcode-block" id="PackConfiguration.interconnect_resistance">
+<a class="viewcode-back" href="../../../api/modules/geometry/pack_calculator/index.html#modules.geometry.pack_calculator.PackConfiguration.interconnect_resistance">[docs]</a>
+    <span class="n">interconnect_resistance</span><span class="p">:</span> <span class="nb">float</span>  <span class="c1"># mΩ</span></div>
+
+<div class="viewcode-block" id="PackConfiguration.cooling_method">
+<a class="viewcode-back" href="../../../api/modules/geometry/pack_calculator/index.html#modules.geometry.pack_calculator.PackConfiguration.cooling_method">[docs]</a>
+    <span class="n">cooling_method</span><span class="p">:</span> <span class="n">CoolingMethod</span></div>
+</div>
+
+
+
+<span class="nd">@dataclass</span>
+<div class="viewcode-block" id="CellGeometry">
+<a class="viewcode-back" href="../../../api/modules/geometry/pack_calculator/index.html#modules.geometry.pack_calculator.CellGeometry">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">CellGeometry</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Cell geometry data"""</span>
+<div class="viewcode-block" id="CellGeometry.geometry_type">
+<a class="viewcode-back" href="../../../api/modules/geometry/pack_calculator/index.html#modules.geometry.pack_calculator.CellGeometry.geometry_type">[docs]</a>
+    <span class="n">geometry_type</span><span class="p">:</span> <span class="nb">str</span></div>
+
+<div class="viewcode-block" id="CellGeometry.dimensions">
+<a class="viewcode-back" href="../../../api/modules/geometry/pack_calculator/index.html#modules.geometry.pack_calculator.CellGeometry.dimensions">[docs]</a>
+    <span class="n">dimensions</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span></div>
+
+<div class="viewcode-block" id="CellGeometry.volume">
+<a class="viewcode-back" href="../../../api/modules/geometry/pack_calculator/index.html#modules.geometry.pack_calculator.CellGeometry.volume">[docs]</a>
+    <span class="n">volume</span><span class="p">:</span> <span class="nb">float</span>            <span class="c1"># mL</span></div>
+
+<div class="viewcode-block" id="CellGeometry.surface_area">
+<a class="viewcode-back" href="../../../api/modules/geometry/pack_calculator/index.html#modules.geometry.pack_calculator.CellGeometry.surface_area">[docs]</a>
+    <span class="n">surface_area</span><span class="p">:</span> <span class="nb">float</span>      <span class="c1"># mm²</span></div>
+
+<div class="viewcode-block" id="CellGeometry.weight">
+<a class="viewcode-back" href="../../../api/modules/geometry/pack_calculator/index.html#modules.geometry.pack_calculator.CellGeometry.weight">[docs]</a>
+    <span class="n">weight</span><span class="p">:</span> <span class="nb">float</span>           <span class="c1"># g (estimated)</span></div>
+</div>
+
+
+
+<span class="nd">@dataclass</span>
+<div class="viewcode-block" id="PackResults">
+<a class="viewcode-back" href="../../../api/modules/geometry/pack_calculator/index.html#modules.geometry.pack_calculator.PackResults">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">PackResults</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Pack calculation results"""</span>
+<div class="viewcode-block" id="PackResults.electrical_properties">
+<a class="viewcode-back" href="../../../api/modules/geometry/pack_calculator/index.html#modules.geometry.pack_calculator.PackResults.electrical_properties">[docs]</a>
+    <span class="n">electrical_properties</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span></div>
+
+<div class="viewcode-block" id="PackResults.thermal_properties">
+<a class="viewcode-back" href="../../../api/modules/geometry/pack_calculator/index.html#modules.geometry.pack_calculator.PackResults.thermal_properties">[docs]</a>
+    <span class="n">thermal_properties</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span></div>
+
+<div class="viewcode-block" id="PackResults.mechanical_properties">
+<a class="viewcode-back" href="../../../api/modules/geometry/pack_calculator/index.html#modules.geometry.pack_calculator.PackResults.mechanical_properties">[docs]</a>
+    <span class="n">mechanical_properties</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span></div>
+
+<div class="viewcode-block" id="PackResults.performance_metrics">
+<a class="viewcode-back" href="../../../api/modules/geometry/pack_calculator/index.html#modules.geometry.pack_calculator.PackResults.performance_metrics">[docs]</a>
+    <span class="n">performance_metrics</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span></div>
+
+<div class="viewcode-block" id="PackResults.recommendations">
+<a class="viewcode-back" href="../../../api/modules/geometry/pack_calculator/index.html#modules.geometry.pack_calculator.PackResults.recommendations">[docs]</a>
+    <span class="n">recommendations</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span></div>
+
+<div class="viewcode-block" id="PackResults.efficiency_analysis">
+<a class="viewcode-back" href="../../../api/modules/geometry/pack_calculator/index.html#modules.geometry.pack_calculator.PackResults.efficiency_analysis">[docs]</a>
+    <span class="n">efficiency_analysis</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="PackCalculator">
+<a class="viewcode-back" href="../../../api/modules/geometry/pack_calculator/index.html#modules.geometry.pack_calculator.PackCalculator">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">PackCalculator</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Advanced pack-level calculations for battery systems"""</span>
+    
+    <span class="c1"># Material properties for thermal calculations</span>
+<div class="viewcode-block" id="PackCalculator.THERMAL_PROPERTIES">
+<a class="viewcode-back" href="../../../api/modules/geometry/pack_calculator/index.html#modules.geometry.pack_calculator.PackCalculator.THERMAL_PROPERTIES">[docs]</a>
+    <span class="n">THERMAL_PROPERTIES</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"cell_thermal_conductivity"</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">,</span>      <span class="c1"># W/m-K (effective)</span>
+        <span class="s2">"air_thermal_conductivity"</span><span class="p">:</span> <span class="mf">0.025</span><span class="p">,</span>     <span class="c1"># W/m-K</span>
+        <span class="s2">"coolant_thermal_conductivity"</span><span class="p">:</span> <span class="mf">0.6</span><span class="p">,</span>   <span class="c1"># W/m-K (typical coolant)</span>
+        <span class="s2">"cell_specific_heat"</span><span class="p">:</span> <span class="mi">800</span><span class="p">,</span>              <span class="c1"># J/kg-K</span>
+        <span class="s2">"air_specific_heat"</span><span class="p">:</span> <span class="mi">1005</span><span class="p">,</span>              <span class="c1"># J/kg-K</span>
+        <span class="s2">"coolant_specific_heat"</span><span class="p">:</span> <span class="mi">4180</span><span class="p">,</span>          <span class="c1"># J/kg-K</span>
+    <span class="p">}</span></div>
+
+    
+    <span class="c1"># Packing efficiency factors</span>
+<div class="viewcode-block" id="PackCalculator.PACKING_EFFICIENCY">
+<a class="viewcode-back" href="../../../api/modules/geometry/pack_calculator/index.html#modules.geometry.pack_calculator.PackCalculator.PACKING_EFFICIENCY">[docs]</a>
+    <span class="n">PACKING_EFFICIENCY</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"cylindrical"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"natural"</span><span class="p">:</span> <span class="mf">0.64</span><span class="p">,</span> <span class="s2">"air"</span><span class="p">:</span> <span class="mf">0.68</span><span class="p">,</span> <span class="s2">"liquid"</span><span class="p">:</span> <span class="mf">0.72</span><span class="p">},</span>
+        <span class="s2">"prismatic"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"natural"</span><span class="p">:</span> <span class="mf">0.75</span><span class="p">,</span> <span class="s2">"air"</span><span class="p">:</span> <span class="mf">0.78</span><span class="p">,</span> <span class="s2">"liquid"</span><span class="p">:</span> <span class="mf">0.82</span><span class="p">},</span>
+        <span class="s2">"pouch"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"natural"</span><span class="p">:</span> <span class="mf">0.80</span><span class="p">,</span> <span class="s2">"air"</span><span class="p">:</span> <span class="mf">0.83</span><span class="p">,</span> <span class="s2">"liquid"</span><span class="p">:</span> <span class="mf">0.85</span><span class="p">},</span>
+        <span class="s2">"coin"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"natural"</span><span class="p">:</span> <span class="mf">0.60</span><span class="p">,</span> <span class="s2">"air"</span><span class="p">:</span> <span class="mf">0.65</span><span class="p">,</span> <span class="s2">"liquid"</span><span class="p">:</span> <span class="mf">0.70</span><span class="p">}</span>
+    <span class="p">}</span></div>
+
+    
+    <span class="nd">@classmethod</span>
+<div class="viewcode-block" id="PackCalculator.calculate_pack_properties">
+<a class="viewcode-back" href="../../../api/modules/geometry/pack_calculator/index.html#modules.geometry.pack_calculator.PackCalculator.calculate_pack_properties">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">calculate_pack_properties</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">pack_config</span><span class="p">:</span> <span class="n">PackConfiguration</span><span class="p">,</span> 
+                                <span class="n">cell_geometry</span><span class="p">:</span> <span class="n">CellGeometry</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PackResults</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Calculate comprehensive pack properties</span>
+<span class="sd">        </span>
+<span class="sd">        Args:</span>
+<span class="sd">            pack_config: Pack configuration parameters</span>
+<span class="sd">            cell_geometry: Individual cell geometry data</span>
+<span class="sd">            </span>
+<span class="sd">        Returns:</span>
+<span class="sd">            PackResults with complete pack analysis</span>
+<span class="sd">        """</span>
+        
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"series"</span><span class="p">,</span> <span class="s2">"parallel"</span><span class="p">):</span>
+            <span class="n">value</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">pack_config</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="n">value</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> must be a positive integer"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"cell_capacity"</span><span class="p">,</span> <span class="s2">"cell_voltage"</span><span class="p">):</span>
+            <span class="n">value</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">pack_config</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="ow">or</span> <span class="n">value</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> must be finite and positive"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">pack_config</span><span class="o">.</span><span class="n">interconnect_resistance</span><span class="p">)</span> <span class="ow">or</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">interconnect_resistance</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Interconnect resistance must be finite and nonnegative"</span><span class="p">)</span>
+        <span class="c1"># Calculate electrical properties</span>
+        <span class="n">electrical</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_calculate_electrical_properties</span><span class="p">(</span><span class="n">pack_config</span><span class="p">)</span>
+        
+        <span class="c1"># Calculate thermal properties  </span>
+        <span class="n">thermal</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_calculate_thermal_properties</span><span class="p">(</span><span class="n">pack_config</span><span class="p">,</span> <span class="n">cell_geometry</span><span class="p">)</span>
+        
+        <span class="c1"># Calculate mechanical properties</span>
+        <span class="n">mechanical</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_calculate_mechanical_properties</span><span class="p">(</span><span class="n">pack_config</span><span class="p">,</span> <span class="n">cell_geometry</span><span class="p">)</span>
+        
+        <span class="c1"># Calculate performance metrics</span>
+        <span class="n">performance</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_calculate_performance_metrics</span><span class="p">(</span><span class="n">pack_config</span><span class="p">,</span> <span class="n">cell_geometry</span><span class="p">,</span> <span class="n">thermal</span><span class="p">)</span>
+        
+        <span class="c1"># Calculate efficiency analysis</span>
+        <span class="n">efficiency</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_calculate_efficiency_analysis</span><span class="p">(</span><span class="n">pack_config</span><span class="p">,</span> <span class="n">electrical</span><span class="p">,</span> <span class="n">thermal</span><span class="p">)</span>
+        
+        <span class="c1"># Generate recommendations</span>
+        <span class="n">recommendations</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_generate_pack_recommendations</span><span class="p">(</span><span class="n">pack_config</span><span class="p">,</span> <span class="n">cell_geometry</span><span class="p">,</span> 
+                                                           <span class="n">thermal</span><span class="p">,</span> <span class="n">performance</span><span class="p">)</span>
+        
+        <span class="k">return</span> <span class="n">PackResults</span><span class="p">(</span>
+            <span class="n">electrical_properties</span><span class="o">=</span><span class="n">electrical</span><span class="p">,</span>
+            <span class="n">thermal_properties</span><span class="o">=</span><span class="n">thermal</span><span class="p">,</span>
+            <span class="n">mechanical_properties</span><span class="o">=</span><span class="n">mechanical</span><span class="p">,</span>
+            <span class="n">performance_metrics</span><span class="o">=</span><span class="n">performance</span><span class="p">,</span>
+            <span class="n">recommendations</span><span class="o">=</span><span class="n">recommendations</span><span class="p">,</span>
+            <span class="n">efficiency_analysis</span><span class="o">=</span><span class="n">efficiency</span>
+        <span class="p">)</span></div>
+
+    
+    <span class="nd">@classmethod</span>
+<div class="viewcode-block" id="PackCalculator._calculate_electrical_properties">
+<a class="viewcode-back" href="../../../api/modules/geometry/pack_calculator/index.html#modules.geometry.pack_calculator.PackCalculator._calculate_electrical_properties">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_calculate_electrical_properties</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">pack_config</span><span class="p">:</span> <span class="n">PackConfiguration</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Calculate pack electrical properties"""</span>
+        
+        <span class="n">total_cells</span> <span class="o">=</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">series</span> <span class="o">*</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">parallel</span>
+        
+        <span class="c1"># Basic electrical properties</span>
+        <span class="n">pack_voltage</span> <span class="o">=</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">series</span> <span class="o">*</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">cell_voltage</span>
+        <span class="n">pack_capacity</span> <span class="o">=</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">parallel</span> <span class="o">*</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">cell_capacity</span>
+        <span class="n">pack_energy</span> <span class="o">=</span> <span class="n">pack_voltage</span> <span class="o">*</span> <span class="n">pack_capacity</span>  <span class="c1"># Wh</span>
+        
+        <span class="c1"># Resistance analysis</span>
+        <span class="n">series_resistance</span> <span class="o">=</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">series</span> <span class="o">*</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">interconnect_resistance</span>  <span class="c1"># mΩ</span>
+        <span class="n">parallel_resistance</span> <span class="o">=</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">interconnect_resistance</span> <span class="o">/</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">parallel</span>  <span class="c1"># mΩ</span>
+        <span class="n">total_resistance</span> <span class="o">=</span> <span class="n">series_resistance</span> <span class="o">+</span> <span class="n">parallel_resistance</span>  <span class="c1"># mΩ</span>
+        
+        <span class="c1"># Power calculations (at different discharge rates)</span>
+        <span class="n">max_continuous_current</span> <span class="o">=</span> <span class="n">pack_capacity</span> <span class="o">*</span> <span class="mf">1.0</span>  <span class="c1"># 1C discharge</span>
+        <span class="n">max_peak_current</span> <span class="o">=</span> <span class="n">pack_capacity</span> <span class="o">*</span> <span class="mf">3.0</span>        <span class="c1"># 3C discharge (short term)</span>
+        
+        <span class="c1"># Power at different rates</span>
+        <span class="n">continuous_power</span> <span class="o">=</span> <span class="p">(</span><span class="n">pack_voltage</span> <span class="o">-</span> <span class="p">(</span><span class="n">max_continuous_current</span> <span class="o">*</span> <span class="n">total_resistance</span> <span class="o">/</span> <span class="mi">1000</span><span class="p">))</span> <span class="o">*</span> <span class="n">max_continuous_current</span>
+        <span class="n">peak_power</span> <span class="o">=</span> <span class="p">(</span><span class="n">pack_voltage</span> <span class="o">-</span> <span class="p">(</span><span class="n">max_peak_current</span> <span class="o">*</span> <span class="n">total_resistance</span> <span class="o">/</span> <span class="mi">1000</span><span class="p">))</span> <span class="o">*</span> <span class="n">max_peak_current</span>
+        
+        <span class="c1"># Efficiency at different loads</span>
+        <span class="n">efficiency_1c</span> <span class="o">=</span> <span class="p">((</span><span class="n">pack_voltage</span> <span class="o">-</span> <span class="p">(</span><span class="n">max_continuous_current</span> <span class="o">*</span> <span class="n">total_resistance</span> <span class="o">/</span> <span class="mi">1000</span><span class="p">))</span> <span class="o">/</span> <span class="n">pack_voltage</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span>
+        <span class="n">efficiency_3c</span> <span class="o">=</span> <span class="p">((</span><span class="n">pack_voltage</span> <span class="o">-</span> <span class="p">(</span><span class="n">max_peak_current</span> <span class="o">*</span> <span class="n">total_resistance</span> <span class="o">/</span> <span class="mi">1000</span><span class="p">))</span> <span class="o">/</span> <span class="n">pack_voltage</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span>
+        
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">"total_cells"</span><span class="p">:</span> <span class="n">total_cells</span><span class="p">,</span>
+            <span class="s2">"pack_voltage"</span><span class="p">:</span> <span class="n">pack_voltage</span><span class="p">,</span>
+            <span class="s2">"pack_capacity"</span><span class="p">:</span> <span class="n">pack_capacity</span><span class="p">,</span>
+            <span class="s2">"pack_energy"</span><span class="p">:</span> <span class="n">pack_energy</span><span class="p">,</span>
+            <span class="s2">"total_resistance"</span><span class="p">:</span> <span class="n">total_resistance</span><span class="p">,</span>
+            <span class="s2">"series_resistance"</span><span class="p">:</span> <span class="n">series_resistance</span><span class="p">,</span>
+            <span class="s2">"parallel_resistance"</span><span class="p">:</span> <span class="n">parallel_resistance</span><span class="p">,</span>
+            <span class="s2">"max_continuous_current"</span><span class="p">:</span> <span class="n">max_continuous_current</span><span class="p">,</span>
+            <span class="s2">"max_peak_current"</span><span class="p">:</span> <span class="n">max_peak_current</span><span class="p">,</span>
+            <span class="s2">"continuous_power"</span><span class="p">:</span> <span class="n">continuous_power</span><span class="p">,</span>
+            <span class="s2">"peak_power"</span><span class="p">:</span> <span class="n">peak_power</span><span class="p">,</span>
+            <span class="s2">"efficiency_1c"</span><span class="p">:</span> <span class="n">efficiency_1c</span><span class="p">,</span>
+            <span class="s2">"efficiency_3c"</span><span class="p">:</span> <span class="n">efficiency_3c</span><span class="p">,</span>
+            <span class="s2">"energy_density_gravimetric"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>  <span class="c1"># Will be calculated in mechanical properties</span>
+            <span class="s2">"energy_density_volumetric"</span><span class="p">:</span> <span class="mi">0</span>    <span class="c1"># Will be calculated in mechanical properties</span>
+        <span class="p">}</span></div>
+
+    
+    <span class="nd">@classmethod</span>
+<div class="viewcode-block" id="PackCalculator._calculate_thermal_properties">
+<a class="viewcode-back" href="../../../api/modules/geometry/pack_calculator/index.html#modules.geometry.pack_calculator.PackCalculator._calculate_thermal_properties">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_calculate_thermal_properties</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">pack_config</span><span class="p">:</span> <span class="n">PackConfiguration</span><span class="p">,</span> 
+                                    <span class="n">cell_geometry</span><span class="p">:</span> <span class="n">CellGeometry</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Calculate pack thermal properties"""</span>
+        
+        <span class="n">total_cells</span> <span class="o">=</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">series</span> <span class="o">*</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">parallel</span>
+        <span class="n">cell_volume</span> <span class="o">=</span> <span class="n">cell_geometry</span><span class="o">.</span><span class="n">volume</span>  <span class="c1"># mL</span>
+        <span class="n">cell_surface_area</span> <span class="o">=</span> <span class="n">cell_geometry</span><span class="o">.</span><span class="n">surface_area</span>  <span class="c1"># mm²</span>
+        
+        <span class="c1"># Pack geometry estimation</span>
+        <span class="n">packing_eff</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">PACKING_EFFICIENCY</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">cell_geometry</span><span class="o">.</span><span class="n">geometry_type</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+            <span class="n">pack_config</span><span class="o">.</span><span class="n">cooling_method</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">)</span>
+        
+        <span class="n">total_cell_volume</span> <span class="o">=</span> <span class="n">total_cells</span> <span class="o">*</span> <span class="n">cell_volume</span>  <span class="c1"># mL</span>
+        <span class="n">pack_volume</span> <span class="o">=</span> <span class="n">total_cell_volume</span> <span class="o">/</span> <span class="n">packing_eff</span>  <span class="c1"># mL</span>
+        
+        <span class="c1"># Surface area calculations</span>
+        <span class="n">total_cell_surface</span> <span class="o">=</span> <span class="n">total_cells</span> <span class="o">*</span> <span class="n">cell_surface_area</span>  <span class="c1"># mm²</span>
+        
+        <span class="c1"># Heat generation estimation (simplified)</span>
+        <span class="c1"># Heat = I²R losses + electrochemical heat</span>
+        <span class="n">current_1c</span> <span class="o">=</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">parallel</span> <span class="o">*</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">cell_capacity</span>
+        <span class="n">resistance_per_cell</span> <span class="o">=</span> <span class="mi">50</span>  <span class="c1"># mΩ typical internal resistance</span>
+        
+        <span class="c1"># Heat generation at 1C discharge</span>
+        <span class="n">heat_generation_1c</span> <span class="o">=</span> <span class="p">(</span><span class="n">current_1c</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">resistance_per_cell</span> <span class="o">/</span> <span class="mi">1000</span><span class="p">)</span> <span class="o">*</span> <span class="n">total_cells</span>  <span class="c1"># W</span>
+        <span class="n">heat_generation_3c</span> <span class="o">=</span> <span class="p">(</span><span class="n">current_1c</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="mi">9</span> <span class="o">*</span> <span class="n">resistance_per_cell</span> <span class="o">/</span> <span class="mi">1000</span><span class="p">)</span> <span class="o">*</span> <span class="n">total_cells</span>  <span class="c1"># W (3C)</span>
+        
+        <span class="c1"># Thermal resistance estimation (simplified)</span>
+        <span class="k">if</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">cooling_method</span> <span class="o">==</span> <span class="n">CoolingMethod</span><span class="o">.</span><span class="n">NATURAL</span><span class="p">:</span>
+            <span class="n">thermal_resistance</span> <span class="o">=</span> <span class="mf">5.0</span>  <span class="c1"># K/W (natural convection)</span>
+        <span class="k">elif</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">cooling_method</span> <span class="o">==</span> <span class="n">CoolingMethod</span><span class="o">.</span><span class="n">AIR</span><span class="p">:</span>
+            <span class="n">thermal_resistance</span> <span class="o">=</span> <span class="mf">2.0</span>  <span class="c1"># K/W (forced air)</span>
+        <span class="k">else</span><span class="p">:</span>  <span class="c1"># LIQUID</span>
+            <span class="n">thermal_resistance</span> <span class="o">=</span> <span class="mf">0.5</span>  <span class="c1"># K/W (liquid cooling)</span>
+        
+        <span class="c1"># Temperature rise estimation</span>
+        <span class="n">temp_rise_1c</span> <span class="o">=</span> <span class="n">heat_generation_1c</span> <span class="o">*</span> <span class="n">thermal_resistance</span>  <span class="c1"># K</span>
+        <span class="n">temp_rise_3c</span> <span class="o">=</span> <span class="n">heat_generation_3c</span> <span class="o">*</span> <span class="n">thermal_resistance</span>  <span class="c1"># K</span>
+        
+        <span class="c1"># Thermal time constant (simplified)</span>
+        <span class="n">thermal_mass</span> <span class="o">=</span> <span class="n">total_cells</span> <span class="o">*</span> <span class="n">cell_geometry</span><span class="o">.</span><span class="n">weight</span> <span class="o">*</span> <span class="bp">cls</span><span class="o">.</span><span class="n">THERMAL_PROPERTIES</span><span class="p">[</span><span class="s2">"cell_specific_heat"</span><span class="p">]</span>  <span class="c1"># J/K</span>
+        <span class="n">thermal_time_constant</span> <span class="o">=</span> <span class="n">thermal_mass</span> <span class="o">*</span> <span class="n">thermal_resistance</span>  <span class="c1"># seconds</span>
+        
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">"pack_volume"</span><span class="p">:</span> <span class="n">pack_volume</span><span class="p">,</span>
+            <span class="s2">"packing_efficiency"</span><span class="p">:</span> <span class="n">packing_eff</span><span class="p">,</span>
+            <span class="s2">"total_cell_surface"</span><span class="p">:</span> <span class="n">total_cell_surface</span><span class="p">,</span>
+            <span class="s2">"heat_generation_1c"</span><span class="p">:</span> <span class="n">heat_generation_1c</span><span class="p">,</span>
+            <span class="s2">"heat_generation_3c"</span><span class="p">:</span> <span class="n">heat_generation_3c</span><span class="p">,</span>
+            <span class="s2">"thermal_resistance"</span><span class="p">:</span> <span class="n">thermal_resistance</span><span class="p">,</span>
+            <span class="s2">"temp_rise_1c"</span><span class="p">:</span> <span class="n">temp_rise_1c</span><span class="p">,</span>
+            <span class="s2">"temp_rise_3c"</span><span class="p">:</span> <span class="n">temp_rise_3c</span><span class="p">,</span>
+            <span class="s2">"thermal_time_constant"</span><span class="p">:</span> <span class="n">thermal_time_constant</span><span class="p">,</span>
+            <span class="s2">"cooling_requirement_1c"</span><span class="p">:</span> <span class="n">heat_generation_1c</span><span class="p">,</span>  <span class="c1"># W</span>
+            <span class="s2">"cooling_requirement_3c"</span><span class="p">:</span> <span class="n">heat_generation_3c</span><span class="p">,</span>  <span class="c1"># W</span>
+        <span class="p">}</span></div>
+
+    
+    <span class="nd">@classmethod</span>
+<div class="viewcode-block" id="PackCalculator._calculate_mechanical_properties">
+<a class="viewcode-back" href="../../../api/modules/geometry/pack_calculator/index.html#modules.geometry.pack_calculator.PackCalculator._calculate_mechanical_properties">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_calculate_mechanical_properties</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">pack_config</span><span class="p">:</span> <span class="n">PackConfiguration</span><span class="p">,</span>
+                                       <span class="n">cell_geometry</span><span class="p">:</span> <span class="n">CellGeometry</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Calculate pack mechanical properties"""</span>
+        
+        <span class="n">total_cells</span> <span class="o">=</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">series</span> <span class="o">*</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">parallel</span>
+        
+        <span class="c1"># Weight estimation</span>
+        <span class="n">cell_weight</span> <span class="o">=</span> <span class="n">cell_geometry</span><span class="o">.</span><span class="n">weight</span>  <span class="c1"># g</span>
+        <span class="n">total_cell_weight</span> <span class="o">=</span> <span class="n">total_cells</span> <span class="o">*</span> <span class="n">cell_weight</span>  <span class="c1"># g</span>
+        
+        <span class="c1"># Estimate additional pack weight (BMS, cooling, structure, etc.)</span>
+        <span class="k">if</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">cooling_method</span> <span class="o">==</span> <span class="n">CoolingMethod</span><span class="o">.</span><span class="n">NATURAL</span><span class="p">:</span>
+            <span class="n">pack_overhead</span> <span class="o">=</span> <span class="mf">0.15</span>  <span class="c1"># 15% overhead</span>
+        <span class="k">elif</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">cooling_method</span> <span class="o">==</span> <span class="n">CoolingMethod</span><span class="o">.</span><span class="n">AIR</span><span class="p">:</span>
+            <span class="n">pack_overhead</span> <span class="o">=</span> <span class="mf">0.25</span>  <span class="c1"># 25% overhead (fans, ducts)</span>
+        <span class="k">else</span><span class="p">:</span>  <span class="c1"># LIQUID</span>
+            <span class="n">pack_overhead</span> <span class="o">=</span> <span class="mf">0.40</span>  <span class="c1"># 40% overhead (pumps, heat exchangers, coolant)</span>
+        
+        <span class="n">total_pack_weight</span> <span class="o">=</span> <span class="n">total_cell_weight</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">pack_overhead</span><span class="p">)</span>  <span class="c1"># g</span>
+        
+        <span class="c1"># Volume calculations (from thermal properties needed here)</span>
+        <span class="n">cell_volume</span> <span class="o">=</span> <span class="n">cell_geometry</span><span class="o">.</span><span class="n">volume</span>  <span class="c1"># mL</span>
+        <span class="n">total_cell_volume</span> <span class="o">=</span> <span class="n">total_cells</span> <span class="o">*</span> <span class="n">cell_volume</span>  <span class="c1"># mL</span>
+        <span class="n">packing_eff</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">PACKING_EFFICIENCY</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">cell_geometry</span><span class="o">.</span><span class="n">geometry_type</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+            <span class="n">pack_config</span><span class="o">.</span><span class="n">cooling_method</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">)</span>
+        <span class="n">pack_volume</span> <span class="o">=</span> <span class="n">total_cell_volume</span> <span class="o">/</span> <span class="n">packing_eff</span>  <span class="c1"># mL</span>
+        
+        <span class="c1"># Energy densities</span>
+        <span class="n">pack_energy</span> <span class="o">=</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">series</span> <span class="o">*</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">cell_voltage</span> <span class="o">*</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">parallel</span> <span class="o">*</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">cell_capacity</span>  <span class="c1"># Wh</span>
+        <span class="n">energy_density_gravimetric</span> <span class="o">=</span> <span class="n">pack_energy</span> <span class="o">/</span> <span class="p">(</span><span class="n">total_pack_weight</span> <span class="o">/</span> <span class="mi">1000</span><span class="p">)</span>  <span class="c1"># Wh/kg</span>
+        <span class="n">energy_density_volumetric</span> <span class="o">=</span> <span class="n">pack_energy</span> <span class="o">/</span> <span class="p">(</span><span class="n">pack_volume</span> <span class="o">/</span> <span class="mi">1000</span><span class="p">)</span>  <span class="c1"># Wh/L</span>
+        
+        <span class="c1"># Structural considerations</span>
+        <span class="k">if</span> <span class="n">cell_geometry</span><span class="o">.</span><span class="n">geometry_type</span> <span class="o">==</span> <span class="s2">"cylindrical"</span><span class="p">:</span>
+            <span class="n">structural_integrity</span> <span class="o">=</span> <span class="s2">"Excellent"</span>
+            <span class="n">vibration_resistance</span> <span class="o">=</span> <span class="s2">"High"</span>
+        <span class="k">elif</span> <span class="n">cell_geometry</span><span class="o">.</span><span class="n">geometry_type</span> <span class="o">==</span> <span class="s2">"prismatic"</span><span class="p">:</span>
+            <span class="n">structural_integrity</span> <span class="o">=</span> <span class="s2">"Good"</span>
+            <span class="n">vibration_resistance</span> <span class="o">=</span> <span class="s2">"Medium-High"</span>
+        <span class="k">elif</span> <span class="n">cell_geometry</span><span class="o">.</span><span class="n">geometry_type</span> <span class="o">==</span> <span class="s2">"pouch"</span><span class="p">:</span>
+            <span class="n">structural_integrity</span> <span class="o">=</span> <span class="s2">"Moderate"</span>
+            <span class="n">vibration_resistance</span> <span class="o">=</span> <span class="s2">"Medium"</span>
+        <span class="k">else</span><span class="p">:</span>  <span class="c1"># coin</span>
+            <span class="n">structural_integrity</span> <span class="o">=</span> <span class="s2">"Limited"</span>
+            <span class="n">vibration_resistance</span> <span class="o">=</span> <span class="s2">"Low"</span>
+        
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">"total_cell_weight"</span><span class="p">:</span> <span class="n">total_cell_weight</span><span class="p">,</span>
+            <span class="s2">"pack_overhead_weight"</span><span class="p">:</span> <span class="n">total_pack_weight</span> <span class="o">-</span> <span class="n">total_cell_weight</span><span class="p">,</span>
+            <span class="s2">"total_pack_weight"</span><span class="p">:</span> <span class="n">total_pack_weight</span><span class="p">,</span>
+            <span class="s2">"pack_volume"</span><span class="p">:</span> <span class="n">pack_volume</span><span class="p">,</span>
+            <span class="s2">"energy_density_gravimetric"</span><span class="p">:</span> <span class="n">energy_density_gravimetric</span><span class="p">,</span>
+            <span class="s2">"energy_density_volumetric"</span><span class="p">:</span> <span class="n">energy_density_volumetric</span><span class="p">,</span>
+            <span class="s2">"packing_efficiency"</span><span class="p">:</span> <span class="n">packing_eff</span><span class="p">,</span>
+            <span class="s2">"structural_integrity"</span><span class="p">:</span> <span class="n">structural_integrity</span><span class="p">,</span>
+            <span class="s2">"vibration_resistance"</span><span class="p">:</span> <span class="n">vibration_resistance</span><span class="p">,</span>
+        <span class="p">}</span></div>
+
+    
+    <span class="nd">@classmethod</span>
+<div class="viewcode-block" id="PackCalculator._calculate_performance_metrics">
+<a class="viewcode-back" href="../../../api/modules/geometry/pack_calculator/index.html#modules.geometry.pack_calculator.PackCalculator._calculate_performance_metrics">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_calculate_performance_metrics</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">pack_config</span><span class="p">:</span> <span class="n">PackConfiguration</span><span class="p">,</span>
+                                     <span class="n">cell_geometry</span><span class="p">:</span> <span class="n">CellGeometry</span><span class="p">,</span> 
+                                     <span class="n">thermal_props</span><span class="p">:</span> <span class="n">Dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Calculate pack performance metrics"""</span>
+        
+        <span class="c1"># Power density calculations</span>
+        <span class="n">pack_energy</span> <span class="o">=</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">series</span> <span class="o">*</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">cell_voltage</span> <span class="o">*</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">parallel</span> <span class="o">*</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">cell_capacity</span>  <span class="c1"># Wh</span>
+        <span class="n">pack_weight</span> <span class="o">=</span> <span class="n">cell_geometry</span><span class="o">.</span><span class="n">weight</span> <span class="o">*</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">series</span> <span class="o">*</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">parallel</span> <span class="o">*</span> <span class="mf">1.25</span> <span class="o">/</span> <span class="mi">1000</span>  <span class="c1"># kg (with overhead)</span>
+        
+        <span class="n">continuous_power</span> <span class="o">=</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">parallel</span> <span class="o">*</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">cell_capacity</span> <span class="o">*</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">series</span> <span class="o">*</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">cell_voltage</span> <span class="o">*</span> <span class="mf">0.8</span>  <span class="c1"># W (estimate)</span>
+        <span class="n">peak_power</span> <span class="o">=</span> <span class="n">continuous_power</span> <span class="o">*</span> <span class="mi">3</span>  <span class="c1"># W</span>
+        
+        <span class="n">power_density_continuous</span> <span class="o">=</span> <span class="n">continuous_power</span> <span class="o">/</span> <span class="n">pack_weight</span>  <span class="c1"># W/kg</span>
+        <span class="n">power_density_peak</span> <span class="o">=</span> <span class="n">peak_power</span> <span class="o">/</span> <span class="n">pack_weight</span>  <span class="c1"># W/kg</span>
+        
+        <span class="c1"># Thermal performance rating</span>
+        <span class="n">temp_rise_1c</span> <span class="o">=</span> <span class="n">thermal_props</span><span class="p">[</span><span class="s2">"temp_rise_1c"</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">temp_rise_1c</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">:</span>
+            <span class="n">thermal_rating</span> <span class="o">=</span> <span class="s2">"Excellent"</span>
+        <span class="k">elif</span> <span class="n">temp_rise_1c</span> <span class="o">&lt;</span> <span class="mi">20</span><span class="p">:</span>
+            <span class="n">thermal_rating</span> <span class="o">=</span> <span class="s2">"Good"</span>
+        <span class="k">elif</span> <span class="n">temp_rise_1c</span> <span class="o">&lt;</span> <span class="mi">30</span><span class="p">:</span>
+            <span class="n">thermal_rating</span> <span class="o">=</span> <span class="s2">"Acceptable"</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">thermal_rating</span> <span class="o">=</span> <span class="s2">"Poor"</span>
+        
+        <span class="c1"># Efficiency metrics</span>
+        <span class="n">total_resistance</span> <span class="o">=</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">series</span> <span class="o">*</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">interconnect_resistance</span>  <span class="c1"># mΩ</span>
+        <span class="n">pack_voltage</span> <span class="o">=</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">series</span> <span class="o">*</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">cell_voltage</span>
+        
+        <span class="c1"># Estimate efficiency at different loads</span>
+        <span class="n">load_current_1c</span> <span class="o">=</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">parallel</span> <span class="o">*</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">cell_capacity</span>
+        <span class="n">voltage_drop_1c</span> <span class="o">=</span> <span class="n">load_current_1c</span> <span class="o">*</span> <span class="n">total_resistance</span> <span class="o">/</span> <span class="mi">1000</span>
+        <span class="n">efficiency_1c</span> <span class="o">=</span> <span class="p">((</span><span class="n">pack_voltage</span> <span class="o">-</span> <span class="n">voltage_drop_1c</span><span class="p">)</span> <span class="o">/</span> <span class="n">pack_voltage</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span>
+        
+        <span class="c1"># Safety and reliability metrics</span>
+        <span class="n">current_density</span> <span class="o">=</span> <span class="n">load_current_1c</span> <span class="o">/</span> <span class="p">(</span><span class="n">pack_config</span><span class="o">.</span><span class="n">parallel</span> <span class="o">*</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">cell_capacity</span><span class="p">)</span>  <span class="c1"># Should be ~1 for 1C</span>
+        
+        <span class="c1"># Balance and redundancy</span>
+        <span class="n">series_redundancy</span> <span class="o">=</span> <span class="s2">"None"</span> <span class="k">if</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">series</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="s2">"Limited"</span> <span class="k">if</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">series</span> <span class="o">&lt;</span> <span class="mi">4</span> <span class="k">else</span> <span class="s2">"Good"</span>
+        <span class="n">parallel_redundancy</span> <span class="o">=</span> <span class="s2">"None"</span> <span class="k">if</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">parallel</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="s2">"Limited"</span> <span class="k">if</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">parallel</span> <span class="o">&lt;</span> <span class="mi">4</span> <span class="k">else</span> <span class="s2">"Good"</span>
+        
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">"power_density_continuous"</span><span class="p">:</span> <span class="n">power_density_continuous</span><span class="p">,</span>
+            <span class="s2">"power_density_peak"</span><span class="p">:</span> <span class="n">power_density_peak</span><span class="p">,</span>
+            <span class="s2">"thermal_rating"</span><span class="p">:</span> <span class="n">thermal_rating</span><span class="p">,</span>
+            <span class="s2">"efficiency_1c"</span><span class="p">:</span> <span class="n">efficiency_1c</span><span class="p">,</span>
+            <span class="s2">"current_density"</span><span class="p">:</span> <span class="n">current_density</span><span class="p">,</span>
+            <span class="s2">"series_redundancy"</span><span class="p">:</span> <span class="n">series_redundancy</span><span class="p">,</span>
+            <span class="s2">"parallel_redundancy"</span><span class="p">:</span> <span class="n">parallel_redundancy</span><span class="p">,</span>
+            <span class="s2">"total_resistance"</span><span class="p">:</span> <span class="n">total_resistance</span><span class="p">,</span>
+            <span class="s2">"voltage_regulation"</span><span class="p">:</span> <span class="p">(</span><span class="n">pack_voltage</span> <span class="o">-</span> <span class="n">voltage_drop_1c</span><span class="p">)</span> <span class="o">/</span> <span class="n">pack_voltage</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span>
+        <span class="p">}</span></div>
+
+    
+    <span class="nd">@classmethod</span>
+<div class="viewcode-block" id="PackCalculator._calculate_efficiency_analysis">
+<a class="viewcode-back" href="../../../api/modules/geometry/pack_calculator/index.html#modules.geometry.pack_calculator.PackCalculator._calculate_efficiency_analysis">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_calculate_efficiency_analysis</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">pack_config</span><span class="p">:</span> <span class="n">PackConfiguration</span><span class="p">,</span>
+                                     <span class="n">electrical</span><span class="p">:</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">thermal</span><span class="p">:</span> <span class="n">Dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Calculate efficiency analysis"""</span>
+        
+        <span class="c1"># Round-trip efficiency (charge/discharge)</span>
+        <span class="c1"># Simplified model - actual would depend on chemistry and BMS</span>
+        <span class="n">base_efficiency</span> <span class="o">=</span> <span class="mf">95.0</span>  <span class="c1"># % (cell level)</span>
+        
+        <span class="c1"># Resistance losses</span>
+        <span class="n">resistance_loss_1c</span> <span class="o">=</span> <span class="n">electrical</span><span class="p">[</span><span class="s2">"efficiency_1c"</span><span class="p">]</span>
+        <span class="n">resistance_loss_3c</span> <span class="o">=</span> <span class="n">electrical</span><span class="p">[</span><span class="s2">"efficiency_3c"</span><span class="p">]</span> 
+        
+        <span class="c1"># Thermal losses (heat generation reduces efficiency)</span>
+        <span class="n">thermal_loss_1c</span> <span class="o">=</span> <span class="p">(</span><span class="n">thermal</span><span class="p">[</span><span class="s2">"heat_generation_1c"</span><span class="p">]</span> <span class="o">/</span> <span class="p">(</span><span class="n">electrical</span><span class="p">[</span><span class="s2">"pack_energy"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">1000</span><span class="p">))</span> <span class="o">*</span> <span class="mi">100</span>  <span class="c1"># %</span>
+        <span class="n">thermal_loss_3c</span> <span class="o">=</span> <span class="p">(</span><span class="n">thermal</span><span class="p">[</span><span class="s2">"heat_generation_3c"</span><span class="p">]</span> <span class="o">/</span> <span class="p">(</span><span class="n">electrical</span><span class="p">[</span><span class="s2">"pack_energy"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">1000</span><span class="p">))</span> <span class="o">*</span> <span class="mi">100</span>  <span class="c1"># %</span>
+        
+        <span class="c1"># System efficiency (including BMS, cooling, etc.)</span>
+        <span class="k">if</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">cooling_method</span> <span class="o">==</span> <span class="n">CoolingMethod</span><span class="o">.</span><span class="n">NATURAL</span><span class="p">:</span>
+            <span class="n">system_overhead</span> <span class="o">=</span> <span class="mf">2.0</span>  <span class="c1"># 2% for BMS only</span>
+        <span class="k">elif</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">cooling_method</span> <span class="o">==</span> <span class="n">CoolingMethod</span><span class="o">.</span><span class="n">AIR</span><span class="p">:</span>
+            <span class="n">system_overhead</span> <span class="o">=</span> <span class="mf">5.0</span>  <span class="c1"># 5% for BMS + fans</span>
+        <span class="k">else</span><span class="p">:</span>  <span class="c1"># LIQUID</span>
+            <span class="n">system_overhead</span> <span class="o">=</span> <span class="mf">8.0</span>  <span class="c1"># 8% for BMS + pumps + controls</span>
+        
+        <span class="c1"># Overall efficiency calculation</span>
+        <span class="n">overall_efficiency_1c</span> <span class="o">=</span> <span class="n">base_efficiency</span> <span class="o">-</span> <span class="p">(</span><span class="mi">100</span> <span class="o">-</span> <span class="n">resistance_loss_1c</span><span class="p">)</span> <span class="o">-</span> <span class="n">thermal_loss_1c</span> <span class="o">-</span> <span class="n">system_overhead</span>
+        <span class="n">overall_efficiency_3c</span> <span class="o">=</span> <span class="n">base_efficiency</span> <span class="o">-</span> <span class="p">(</span><span class="mi">100</span> <span class="o">-</span> <span class="n">resistance_loss_3c</span><span class="p">)</span> <span class="o">-</span> <span class="n">thermal_loss_3c</span> <span class="o">-</span> <span class="n">system_overhead</span>
+        
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">"base_cell_efficiency"</span><span class="p">:</span> <span class="n">base_efficiency</span><span class="p">,</span>
+            <span class="s2">"resistance_loss_1c"</span><span class="p">:</span> <span class="mi">100</span> <span class="o">-</span> <span class="n">resistance_loss_1c</span><span class="p">,</span>
+            <span class="s2">"resistance_loss_3c"</span><span class="p">:</span> <span class="mi">100</span> <span class="o">-</span> <span class="n">resistance_loss_3c</span><span class="p">,</span>
+            <span class="s2">"thermal_loss_1c"</span><span class="p">:</span> <span class="n">thermal_loss_1c</span><span class="p">,</span>
+            <span class="s2">"thermal_loss_3c"</span><span class="p">:</span> <span class="n">thermal_loss_3c</span><span class="p">,</span>
+            <span class="s2">"system_overhead"</span><span class="p">:</span> <span class="n">system_overhead</span><span class="p">,</span>
+            <span class="s2">"overall_efficiency_1c"</span><span class="p">:</span> <span class="nb">max</span><span class="p">(</span><span class="n">overall_efficiency_1c</span><span class="p">,</span> <span class="mi">70</span><span class="p">),</span>  <span class="c1"># Minimum bound</span>
+            <span class="s2">"overall_efficiency_3c"</span><span class="p">:</span> <span class="nb">max</span><span class="p">(</span><span class="n">overall_efficiency_3c</span><span class="p">,</span> <span class="mi">60</span><span class="p">),</span>  <span class="c1"># Minimum bound</span>
+        <span class="p">}</span></div>
+
+    
+    <span class="nd">@classmethod</span>
+<div class="viewcode-block" id="PackCalculator._generate_pack_recommendations">
+<a class="viewcode-back" href="../../../api/modules/geometry/pack_calculator/index.html#modules.geometry.pack_calculator.PackCalculator._generate_pack_recommendations">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_generate_pack_recommendations</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">pack_config</span><span class="p">:</span> <span class="n">PackConfiguration</span><span class="p">,</span>
+                                     <span class="n">cell_geometry</span><span class="p">:</span> <span class="n">CellGeometry</span><span class="p">,</span> <span class="n">thermal</span><span class="p">:</span> <span class="n">Dict</span><span class="p">,</span>
+                                     <span class="n">performance</span><span class="p">:</span> <span class="n">Dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Generate pack design recommendations"""</span>
+        
+        <span class="n">recommendations</span> <span class="o">=</span> <span class="p">[]</span>
+        
+        <span class="c1"># Configuration recommendations</span>
+        <span class="k">if</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">series</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">recommendations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Consider series configuration for higher voltage and efficiency"</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">series</span> <span class="o">&gt;</span> <span class="mi">20</span><span class="p">:</span>
+            <span class="n">recommendations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"High series count increases voltage management complexity"</span><span class="p">)</span>
+        
+        <span class="k">if</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">parallel</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">recommendations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Consider parallel configuration for redundancy and capacity"</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">parallel</span> <span class="o">&gt;</span> <span class="mi">10</span><span class="p">:</span>
+            <span class="n">recommendations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"High parallel count may cause current balancing issues"</span><span class="p">)</span>
+        
+        <span class="c1"># Thermal recommendations</span>
+        <span class="n">temp_rise</span> <span class="o">=</span> <span class="n">thermal</span><span class="p">[</span><span class="s2">"temp_rise_1c"</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">temp_rise</span> <span class="o">&gt;</span> <span class="mi">25</span><span class="p">:</span>
+            <span class="n">recommendations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"High temperature rise - consider improved cooling solution"</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">temp_rise</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">:</span>
+            <span class="n">recommendations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Excellent thermal performance - current cooling is adequate"</span><span class="p">)</span>
+        
+        <span class="k">if</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">cooling_method</span> <span class="o">==</span> <span class="n">CoolingMethod</span><span class="o">.</span><span class="n">NATURAL</span> <span class="ow">and</span> <span class="n">thermal</span><span class="p">[</span><span class="s2">"heat_generation_1c"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">50</span><span class="p">:</span>
+            <span class="n">recommendations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Consider active cooling for high power applications"</span><span class="p">)</span>
+        
+        <span class="c1"># Performance recommendations</span>
+        <span class="n">power_density</span> <span class="o">=</span> <span class="n">performance</span><span class="p">[</span><span class="s2">"power_density_continuous"</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">power_density</span> <span class="o">&gt;</span> <span class="mi">300</span><span class="p">:</span>
+            <span class="n">recommendations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"High power density achieved - suitable for high-performance applications"</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">power_density</span> <span class="o">&lt;</span> <span class="mi">100</span><span class="p">:</span>
+            <span class="n">recommendations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Low power density - consider optimizing configuration or cooling"</span><span class="p">)</span>
+        
+        <span class="c1"># Efficiency recommendations</span>
+        <span class="k">if</span> <span class="n">performance</span><span class="p">[</span><span class="s2">"efficiency_1c"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">85</span><span class="p">:</span>
+            <span class="n">recommendations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Low efficiency - check interconnect resistance and thermal design"</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">performance</span><span class="p">[</span><span class="s2">"efficiency_1c"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">95</span><span class="p">:</span>
+            <span class="n">recommendations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Excellent efficiency - optimized electrical design"</span><span class="p">)</span>
+        
+        <span class="c1"># Configuration-specific recommendations</span>
+        <span class="n">total_cells</span> <span class="o">=</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">series</span> <span class="o">*</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">parallel</span>
+        <span class="k">if</span> <span class="n">total_cells</span> <span class="o">&gt;</span> <span class="mi">100</span><span class="p">:</span>
+            <span class="n">recommendations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Large pack - ensure robust BMS and monitoring systems"</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">total_cells</span> <span class="o">&lt;</span> <span class="mi">4</span><span class="p">:</span>
+            <span class="n">recommendations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Small pack - consider single large cells for simplicity"</span><span class="p">)</span>
+        
+        <span class="c1"># Cell geometry recommendations</span>
+        <span class="k">if</span> <span class="n">cell_geometry</span><span class="o">.</span><span class="n">geometry_type</span> <span class="o">==</span> <span class="s2">"pouch"</span> <span class="ow">and</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">cooling_method</span> <span class="o">==</span> <span class="n">CoolingMethod</span><span class="o">.</span><span class="n">NATURAL</span><span class="p">:</span>
+            <span class="n">recommendations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Pouch cells benefit from active cooling for optimal performance"</span><span class="p">)</span>
+        
+        <span class="k">if</span> <span class="n">cell_geometry</span><span class="o">.</span><span class="n">geometry_type</span> <span class="o">==</span> <span class="s2">"cylindrical"</span> <span class="ow">and</span> <span class="n">pack_config</span><span class="o">.</span><span class="n">parallel</span> <span class="o">&gt;</span> <span class="mi">6</span><span class="p">:</span>
+            <span class="n">recommendations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Cylindrical cells in large parallel groups need careful current balancing"</span><span class="p">)</span>
+        
+        <span class="k">return</span> <span class="n">recommendations</span></div>
+</div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, OpenBSA Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

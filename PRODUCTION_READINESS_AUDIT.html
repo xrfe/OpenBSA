@@ -1,0 +1,718 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenBSA PyBaMM workflow audit and production release plan &mdash; OpenBSA 2.5 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=38d273f4"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Stage 4 workstation verification" href="STAGE_4_WORKSTATION_VERIFICATION.html" />
+    <link rel="prev" title="Workstation release qualification" href="WORKSTATION_RELEASE_SCOPE.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html">
+            
+              <img src="_static/OpenLi.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting Started with OpenBSA</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#installation">Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="getting_started.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="getting_started.html#development-setup">Development Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="getting_started.html#ollama-ai-setup-optional">Ollama AI Setup (Optional)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#first-simulation">First Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#directory-structure">Directory Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#configuration">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#next-steps">Next Steps</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#core-architecture">Core Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#modular-design">Modular Design</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="architecture.html#ui-modules">UI Modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="architecture.html#backend-modules">Backend Modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="architecture.html#callback-system">Callback System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#data-flow">Data Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#caching-strategy">Caching Strategy</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="architecture.html#input-caching">Input Caching</a></li>
+<li class="toctree-l3"><a class="reference internal" href="architecture.html#result-caching">Result Caching</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#extensibility">Extensibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#performance-considerations">Performance Considerations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#security">Security</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">OpenBSA tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/index.html#set-up-and-run-a-cell">Set up and run a cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/index.html#set-up-another-simulation">Set up another simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/index.html#use-ai-or-troubleshoot-a-run">Use AI or troubleshoot a run</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="development.html">Development Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="development.html#development-environment-setup">Development Environment Setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#initial-setup">Initial Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#development-dependencies">Development Dependencies</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="development.html#code-style-and-standards">Code Style and Standards</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development.html#python-style-guide">Python Style Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#docstring-standards">Docstring Standards</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="development.html#testing">Testing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development.html#test-structure">Test Structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#running-tests">Running Tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#writing-tests">Writing Tests</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="development.html#architecture-guidelines">Architecture Guidelines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development.html#module-organization">Module Organization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#callback-organization">Callback Organization</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="development.html#adding-new-features">Adding New Features</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development.html#new-geometry-type">1. New Geometry Type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#new-material">2. New Material</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#new-protocol">3. New Protocol</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="development.html#performance-optimization">Performance Optimization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development.html#caching-strategies">Caching Strategies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#memory-management">Memory Management</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="development.html#documentation-generation">Documentation Generation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development.html#sphinx-setup">Sphinx Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#documentation-workflow">Documentation Workflow</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="development.html#debugging">Debugging</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development.html#logging">Logging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#cache-debugging">Cache Debugging</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="development.html#release-process">Release Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development.html#version-management">Version Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#pre-release-checklist">Pre-release Checklist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development.html#release-commands">Release Commands</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="development.html#contributing-guidelines">Contributing Guidelines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development.html#pull-request-template">Pull Request Template</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Simulation guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="SCIENTIFIC_SCOPE.html">Scientific scope and verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="SCIENTIFIC_SCOPE.html#differential-dfn-and-impedance">Differential DFN and impedance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="SCIENTIFIC_SCOPE.html#chemistry-and-initial-state">Chemistry and initial state</a></li>
+<li class="toctree-l2"><a class="reference internal" href="SCIENTIFIC_SCOPE.html#protocol-units-and-bounds">Protocol units and bounds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="SCIENTIFIC_SCOPE.html#independent-circuit-reference">Independent circuit reference</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="P2D_PARAMETER_MAP.html">Physical P2D / DFN parameter audit</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="P2D_PARAMETER_MAP.html#wiring-contract">Wiring contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="P2D_PARAMETER_MAP.html#degradation-controls">Degradation controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="P2D_PARAMETER_MAP.html#numerical-verification">Numerical verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="COIN_HALF_CELL.html">Coin half-cell contract</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="COIN_HALF_CELL.html#physical-dimensions-and-mapping">Physical dimensions and mapping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="COIN_HALF_CELL.html#scientific-limits">Scientific limits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="COIN_HALF_CELL.html#verification">Verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="MODULAR_DEGRADATION.html">Modular composite and degradation implementation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="MODULAR_DEGRADATION.html#modules">Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="MODULAR_DEGRADATION.html#material-and-degradation-matrix">Material and degradation matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="MODULAR_DEGRADATION.html#degradation-controls">Degradation controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="MODULAR_DEGRADATION.html#research-assumptions-and-limits">Research assumptions and limits</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="MODULAR_DEGRADATION.html#equation-coupling">Equation coupling</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="MODULAR_DEGRADATION.html#validation-gate-before-release">Validation gate before release</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="PACK_IMPLEMENTATION.html">Coupled pack demo implementation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="PACK_IMPLEMENTATION.html#run-the-demo-through-the-existing-ui">Run the demo through the existing UI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PACK_IMPLEMENTATION.html#opt-in-passive-balancing">Opt-in passive balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PACK_IMPLEMENTATION.html#opt-in-cell-to-cell-heat-transfer">Opt-in cell-to-cell heat transfer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PACK_IMPLEMENTATION.html#opt-in-interconnect-heating">Opt-in interconnect heating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PACK_IMPLEMENTATION.html#numerical-formulation">Numerical formulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PACK_IMPLEMENTATION.html#electrical-and-thermal-input-meaning">Electrical and thermal input meaning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PACK_IMPLEMENTATION.html#dependency-boundary">Dependency boundary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PACK_IMPLEMENTATION.html#verification-recorded-2026-10-20">Verification recorded 2026-10-20</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="AI_PROVIDERS_AND_SKILLS.html">AI providers and Markdown simulation skills</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="AI_PROVIDERS_AND_SKILLS.html#connection">Connection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="AI_PROVIDERS_AND_SKILLS.html#skills-tools">Skills &amp; tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="AI_PROVIDERS_AND_SKILLS.html#verification-and-remaining-gates">Verification and remaining gates</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="AI_PROVIDERS_AND_SKILLS.html#p2d-requests-and-simulation-permission">P2D requests and simulation permission</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="SCIENTIFIC_SKILL_ADOPTION.html">Scientific skill methods adopted without architectural changes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="SCIENTIFIC_SKILL_ADOPTION.html#adapted-methods">Adapted methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="SCIENTIFIC_SKILL_ADOPTION.html#environment-compatibility">Environment compatibility</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Workstation and release verification</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="LOCAL_OPERATIONS.html">Local workstation installation and operation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="LOCAL_OPERATIONS.html#health-and-job-diagnostics">Health and job diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LOCAL_OPERATIONS.html#backup-restore-and-rollback">Backup, restore and rollback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LOCAL_OPERATIONS.html#local-container">Local container</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LOCAL_OPERATIONS.html#jobs-and-recovery">Jobs and recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LOCAL_OPERATIONS.html#orphan-solution-recovery">Orphan solution recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LOCAL_OPERATIONS.html#verification-and-limitations">Verification and limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="WORKSTATION_RELEASE_SCOPE.html">Workstation release qualification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="WORKSTATION_RELEASE_SCOPE.html#stage-0-and-1-verification">Stage 0 and 1 verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="WORKSTATION_RELEASE_SCOPE.html#stage-2-recipe-and-parameter-parity">Stage 2 recipe and parameter parity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="WORKSTATION_RELEASE_SCOPE.html#stage-3-numerical-and-measured-evidence">Stage 3 numerical and measured evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="WORKSTATION_RELEASE_SCOPE.html#stage-4-workstation-verification">Stage 4 workstation verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">OpenBSA PyBaMM workflow audit and production release plan</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#release-decision">Release decision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#how-selections-reach-pybamm">How selections reach PyBaMM</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#what-a-material-selection-means">What a material selection means</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#modularity-assessment">Modularity assessment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#findings">Findings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#task-plan">Task plan</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#fix-distribution-and-agree-on-the-first-supported-scope">0. Fix distribution and agree on the first supported scope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#repair-experimental-evidence-and-analysis-ui">1. Repair experimental evidence and analysis UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#make-recipe-selection-request-preparation-and-overrides-consistent">2. Make recipe selection, request preparation, and overrides consistent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#qualify-numerics-and-measured-accuracy">3. Qualify numerics and measured accuracy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#qualify-workstation-operations-and-ai">4. Qualify workstation operations and AI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gate-shared-deployment-separately">5. Gate shared deployment separately</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#release-order-and-sign-off">Release order and sign-off</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#verification-performed-for-this-audit">Verification performed for this audit</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="STAGE_4_WORKSTATION_VERIFICATION.html">Stage 4 workstation verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="STAGE_4_WORKSTATION_VERIFICATION.html#clean-install">Clean install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="STAGE_4_WORKSTATION_VERIFICATION.html#job-recovery">Job recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="STAGE_4_WORKSTATION_VERIFICATION.html#ai-triggered-dfn-runs">AI-triggered DFN runs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="STAGE_4_WORKSTATION_VERIFICATION.html#reproduce">Reproduce</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="EXHIBIT_READINESS.html">Exhibit simulation recipes and release checks</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="EXHIBIT_READINESS.html#loading-a-visitor-demonstration">Loading a visitor demonstration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="EXHIBIT_READINESS.html#defects-corrected">Defects corrected</a></li>
+<li class="toctree-l2"><a class="reference internal" href="EXHIBIT_READINESS.html#verification-coverage">Verification coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="EXHIBIT_READINESS.html#exhibit-operating-limits">Exhibit operating limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="UI_PERFORMANCE.html">UI compatibility and performance</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="UI_PERFORMANCE.html#data-and-update-boundaries">Data and update boundaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="UI_PERFORMANCE.html#recorded-local-benchmark">Recorded local benchmark</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="UI_PERFORMANCE.html#browser-profile">Browser profile</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="UI_PERFORMANCE.html#practical-limits">Practical limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="DEFAULT_CCCV_PERFORMANCE.html">Default CCCV latency and warning investigation — 2026-10-21</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="DEFAULT_CCCV_PERFORMANCE.html#latency">Latency</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DEFAULT_CCCV_PERFORMANCE.html#why-the-run-completes-with-a-warning">Why the run completes with a warning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DEFAULT_CCCV_PERFORMANCE.html#recommended-implementation-order">Recommended implementation order</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="DFN_STAGE_3_BENCHMARK.html">Stage 3 DFN benchmark</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="DFN_STAGE_3_BENCHMARK.html#numerical-accuracy">Numerical accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DFN_STAGE_3_BENCHMARK.html#comparison-with-measured-lg-m50-data">Comparison with measured LG M50 data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DFN_STAGE_3_BENCHMARK.html#performance">Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DFN_STAGE_3_BENCHMARK.html#compatibility">Compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DFN_STAGE_3_BENCHMARK.html#release-decision">Release decision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DFN_STAGE_3_BENCHMARK.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="LG_M50_DFN_PROFILE.html">LG M50 DFN v1</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_DFN_PROFILE.html#open-the-profile">Open the profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_DFN_PROFILE.html#calibration-and-numerical-accuracy">Calibration and numerical accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_DFN_PROFILE.html#measured-check-on-held-out-chen-cells">Measured check on held-out Chen cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_DFN_PROFILE.html#independent-stanford-check">Independent Stanford check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_DFN_PROFILE.html#runtime-and-compatibility">Runtime and compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_DFN_PROFILE.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="LG_M50_DFN_V2_PROFILE.html">LG M50 DFN v2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_DFN_V2_PROFILE.html#open-a-characterized-cell">Open a characterized cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_DFN_V2_PROFILE.html#stanford-measurements">Stanford measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_DFN_V2_PROFILE.html#numerical-settings-and-result-handling">Numerical settings and result handling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_DFN_V2_PROFILE.html#runtime-and-memory">Runtime and memory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_DFN_V2_PROFILE.html#reproduce-the-checks">Reproduce the checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="LG_M50_WINDOWS_RELEASE.html">OpenBSA 0.2.0rc1 Windows engineering qualification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_RELEASE.html#windows-artifact">Windows artifact</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_RELEASE.html#measured-acceptance">Measured acceptance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_RELEASE.html#workstation-acceptance">Workstation acceptance</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="LG_M50_WINDOWS_CHARGE_QUALIFICATION.html">LG M50 v2 CCCV charge assessment at 25 °C</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#wheel-and-measurements">Wheel and measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#results">Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#reproduce-the-assessment">Reproduce the assessment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_CHARGE_QUALIFICATION.html#rc2-requalification-at-25-c">0.2.0rc2 requalification at 25 C</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="LG_M50_WINDOWS_RELEASE_RC3.html">OpenBSA 0.2.0rc3 Windows workstation verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_RELEASE_RC3.html#artifact-and-accuracy">Artifact and accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_RELEASE_RC3.html#performance">Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_RELEASE_RC3.html#browser-and-recovery">Browser and recovery</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="LG_M50_WINDOWS_PRODUCTION_RELEASE.html">OpenBSA 0.2.0 Windows production release</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_PRODUCTION_RELEASE.html#install-the-windows-verified-wheel">Install the Windows-verified wheel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_PRODUCTION_RELEASE.html#upgrade-and-rollback">Upgrade and rollback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LG_M50_WINDOWS_PRODUCTION_RELEASE.html#release-verification">Release verification</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="LG_M50_WINDOWS_PRODUCTION_RELEASE.html#verified-on-the-final-wheel">Verified on the final wheel</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="README.html">OpenBSA Documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="README.html#documentation-overview">📚 Documentation Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="README.html#quick-generation">🚀 Quick Generation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="README.html#option-1-automated-script-recommended">Option 1: Automated Script (Recommended)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="README.html#option-2-manual-sphinx-build">Option 2: Manual Sphinx Build</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="README.html#current-coverage">📊 Current Coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="README.html#documentation-structure">📖 Documentation Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="README.html#available-formats">🌐 Available Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="README.html#documentation-types">🔧 Documentation Types</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="README.html#sphinx-autoapi-current">1. <strong>Sphinx + AutoAPI</strong> (Current)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="README.html#alternative-options">2. <strong>Alternative Options</strong></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="README.html#deployment-options">🚀 Deployment Options</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="README.html#github-pages-automated">GitHub Pages (Automated)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="README.html#local-development">Local Development</a></li>
+<li class="toctree-l3"><a class="reference internal" href="README.html#docker-deployment">Docker Deployment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="README.html#writing-documentation">📝 Writing Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="README.html#docstring-style-google-format">Docstring Style (Google Format)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="README.html#markdown-files">Markdown Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="README.html#tutorial-structure">Tutorial Structure</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="README.html#maintenance">🛠️ Maintenance</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="README.html#regular-updates">Regular Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="README.html#quality-checks">Quality Checks</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="README.html#contributing-to-documentation">🤝 Contributing to Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="README.html#documentation-guidelines">Documentation Guidelines</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="README.html#getting-help">📞 Getting Help</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api/index.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api/modules/index.html">modules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/modules/index.html#submodules">Submodules</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/ai_chat/index.html">modules.ai_chat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/cache_manager/index.html">modules.cache_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/callbacks/index.html">modules.callbacks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/catalog/index.html">modules.catalog</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/composition/index.html">modules.composition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/core/index.html">modules.core</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/demo_presets/index.html">modules.demo_presets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/geometry/index.html">modules.geometry</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/job_events/index.html">modules.job_events</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/job_manager/index.html">modules.job_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/job_worker/index.html">modules.job_worker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/log/index.html">modules.log</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/models/index.html">modules.models</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/parameters/index.html">modules.parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/persistence_schema/index.html">modules.persistence_schema</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/protocols/index.html">modules.protocols</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/result_contract/index.html">modules.result_contract</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/result_transport/index.html">modules.result_transport</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/results/index.html">modules.results</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/scientific_scope/index.html">modules.scientific_scope</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/session_state/index.html">modules.session_state</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/sim_manager/index.html">modules.sim_manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/simulation_button/index.html">modules.simulation_button</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/validation/index.html">modules.validation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/visualizations/index.html">modules.visualizations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/workstation_health/index.html">modules.workstation_health</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">OpenBSA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">OpenBSA PyBaMM workflow audit and production release plan</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/PRODUCTION_READINESS_AUDIT.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="openbsa-pybamm-workflow-audit-and-production-release-plan">
+<h1>OpenBSA PyBaMM workflow audit and production release plan<a class="headerlink" href="#openbsa-pybamm-workflow-audit-and-production-release-plan" title="Link to this heading"></a></h1>
+<p><strong>Reviewed December 5, 2026.</strong> Scope includes model selection, material recipes, UI state, parameter processing, numerical verification, and the path from submission through results. Deployment, storage, and AI are included where they affect release readiness. This is a source audit with focused local verification.</p>
+<p>The <a class="reference internal" href="WORKSTATION_RELEASE_SCOPE.html"><span class="std std-doc">workstation qualification scope</span></a> records the
+Stage 0–2 implementation. Findings below describe the baseline observed
+before those fixes.</p>
+<section id="release-decision">
+<h2>Release decision<a class="headerlink" href="#release-decision" title="Link to this heading"></a></h2>
+<p><strong>OpenBSA is a working research and demonstration application for a trusted local workstation. It is not ready for a production engineering release.</strong> The core path runs real PyBaMM models, rejects unsupported chemistry, isolates jobs in worker processes, and records useful provenance. The release blockers are a broken documented install, incorrect phase reporting after skipped steps, unverified accuracy within an advertised operating range, and analysis UI that can report completion without performing the stated analysis.</p>
+<p>The recommended first release is a <strong>single-user workstation release with a published scientific scope</strong>. Start qualification with one cell-specific Graphite/NMC DFN recipe and bounded CCCV charge and discharge. Qualify an ECM recipe separately against the analytical circuit reference and appropriate measured data if it ships under the same support claim. Keep other current capabilities available under a clearly labeled research or demo scope until individually qualified. Shared hosting needs its own release decision.</p>
+</section>
+<section id="how-selections-reach-pybamm">
+<h2>How selections reach PyBaMM<a class="headerlink" href="#how-selections-reach-pybamm" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>User action or stage</p></th>
+<th class="head"><p>Exact entry points</p></th>
+<th class="head"><p>What actually happens</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Choose a geometry</p></td>
+<td><p><a class="reference download internal" download="" href="_downloads/f6123abd6873869a3a597a22bbc6c957/geometry_callbacks.py"><span class="xref download myst">Geometry callback</span></a>, <a class="reference download internal" download="" href="_downloads/37a31c7847a6241114b3d193c6df0864/callbacks.js"><span class="xref download myst">browser callback</span></a>, <a class="reference download internal" download="" href="_downloads/cae7c34fd25210188ab356fbb211ae1b/cell_ui.py"><span class="xref download myst">geometry inputs</span></a></p></td>
+<td><p>The browser shows the corresponding dimension controls and sets <code class="docutils literal notranslate"><span class="pre">geometry_type_store</span></code>. For cylindrical, prismatic, and pouch electrochemical cases, the selected dimensions set the thermal envelope and a minimum stack-fit check. They do not change DFN into a 3D model or infer wound electrode area. The bundle supplies electrode area unless the user overrides it.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Choose a model</p></td>
+<td><p><a class="reference download internal" download="" href="_downloads/68f97becb5da5fa9feb85646e7f6a616/model_ui.py"><span class="xref download myst">Model buttons</span></a>, <a class="reference download internal" download="" href="_downloads/852cebb3ca8ba44a7c755afd336740d4/model_callbacks.py"><span class="xref download myst">model callback</span></a>, <a class="reference download internal" download="" href="_downloads/37a31c7847a6241114b3d193c6df0864/callbacks.js"><span class="xref download myst">browser selection</span></a>, <a class="reference download internal" download="" href="_downloads/d3d4febc78bc21ec72f3b6f3b831a1fe/features.py"><span class="xref download myst">model registry</span></a></p></td>
+<td><p>The browser sets <code class="docutils literal notranslate"><span class="pre">model_type_store</span></code>. DFN is the initial default. SPM, SPMe, and DFN are distinct constructors. The ECM button is disabled for Coin and switching from ECM to Coin selects DFN. The model store updates the schematic and parameter accordion.</p></td>
+</tr>
+<tr class="row-even"><td><p>Choose materials and edit parameters</p></td>
+<td><p><a class="reference download internal" download="" href="_downloads/00bdc49dd7a667af850ccc111185f519/parameters_ui.py"><span class="xref download myst">Accordion</span></a>, <a class="reference download internal" download="" href="_downloads/1f504965e50ef28e62c34c4d19da096c/parameters_callbacks.py"><span class="xref download myst">material callbacks</span></a>, <a class="reference download internal" download="" href="_downloads/fb1e3da918fe9a79f7f8ba2289931588/material_defaults.py"><span class="xref download myst">UI material defaults</span></a>, <a class="reference download internal" download="" href="_downloads/f541574c3d4548394ad7caf7b8d78d4d/material_policy.py"><span class="xref download myst">material policy</span></a></p></td>
+<td><p>The selectors and advanced controls are rendered in the existing accordion. Material changes rebuild the relevant inputs, partially retain previous values, update some protocol voltages, and filter degradation choices. ECM displays Circuit Parameters and retains hidden electrochemical components for callback compatibility.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Select Coin</p></td>
+<td><p><a class="reference download internal" download="" href="_downloads/06dfab5bc1d200ef9d9f2c56122c733b/coin_geometry.py"><span class="xref download myst">Coin normalization and disk mapping</span></a>, <a class="reference download internal" download="" href="_downloads/9e638f4fa5ffb3feeeea9d658b8d24e6/half_cell.py"><span class="xref download myst">half-cell adapter</span></a></p></td>
+<td><p>Coin requires exactly one Li-metal material selection. The working electrode is represented on PyBaMM’s positive domain even if the UI material normally serves as the anode. Projected disk overlap sets reaction area. The casing sets the external envelope. The separator and stack checks use separate dimensions.</p></td>
+</tr>
+<tr class="row-even"><td><p>Choose degradation modes</p></td>
+<td><p><a class="reference download internal" download="" href="_downloads/d3d4febc78bc21ec72f3b6f3b831a1fe/features.py"><span class="xref download myst">Control and option declarations</span></a>, <a class="reference download internal" download="" href="_downloads/1f504965e50ef28e62c34c4d19da096c/parameters_callbacks.py"><span class="xref download myst">checkbox compatibility callback</span></a>, <a class="reference download internal" download="" href="_downloads/69c8fd4d5a349e3f693d9ac81e8a3fc7/degradation.py"><span class="xref download myst">physical implementation</span></a></p></td>
+<td><p>The mode list selects native SEI, plating, stress-driven loss of active material, and/or cracking submodels where supported. Coupling rules and parameter overrides are explicit. The selected recipe can change as well as the model options.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Submit from the UI</p></td>
+<td><p><a class="reference download internal" download="" href="_downloads/977e191184cd1b555d695cc3b0c78f9c/run_callbacks.py"><span class="xref download myst">Run callback</span></a>, <a class="reference download internal" download="" href="_downloads/ccce94f1cfbba0575deeebe5e4580550/cache_manager.py"><span class="xref download myst">snapshot collector</span></a>, <a class="reference download internal" download="" href="_downloads/5ba6d2a9e10784be3a34f9f7a81d2303/configuration.py"><span class="xref download myst">request builder</span></a>, <a class="reference download internal" download="" href="_downloads/85f654ec21a6b40106f07c8926e5e5cb/simulation.py"><span class="xref download myst">application service</span></a></p></td>
+<td><p>Dash reads browser values and builds a structured snapshot, then a <code class="docutils literal notranslate"><span class="pre">SimulationConfig</span></code>. The builder looks up a source nominal capacity via the DFN parameter path, regardless of the selected model. UI submission runs admission validation and enqueues a session-owned job. The worker repeats final validation.</p></td>
+</tr>
+<tr class="row-even"><td><p>Submit from AI</p></td>
+<td><p><a class="reference download internal" download="" href="_downloads/9558e675622fab44cd95511460705f53/context.py"><span class="xref download myst">AI snapshot</span></a>, <a class="reference download internal" download="" href="_downloads/c818d74e4c5d43627d5264cdf0d286a4/tools.py"><span class="xref download myst">candidate and tool methods</span></a>, <a class="reference download internal" download="" href="_downloads/7c8bd52854aa3949c23cdfced8707aaa/preflight.py"><span class="xref download myst">preflight</span></a>, <a class="reference download internal" download="" href="_downloads/5acf4a372acee383b061f8f6ae293cdd/composition.py"><span class="xref download myst">composition root</span></a></p></td>
+<td><p>AI captures the UI through the same collector and builder, then merges allowed edits into a copy. It runs admission and physical preflight before enqueue. Physical preflight currently loads and overrides parameters and generates the protocol. Model construction, initialized state, experiment conversion, and mesh checks still occur in the worker. AI candidates do not replace the visible controls.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Build, initialize, and solve</p></td>
+<td><p><a class="reference download internal" download="" href="_downloads/aa03ae3d9df45a9669f542c87c487127/job_worker.py"><span class="xref download myst">Worker entry</span></a>, <a class="reference download internal" download="" href="_downloads/aa85fa971f9e3f3ea6e50732d3e3f6d1/sim_manager.py"><span class="xref download myst">manager and admission</span></a>, <a class="reference download internal" download="" href="_downloads/62fe1f10f26d63e532753c250782dbc7/pybamm_models.py"><span class="xref download myst">PyBaMM factories</span></a>, <a class="reference download internal" download="" href="_downloads/6109aca036ce060957a57b7a097d9aa2/pybamm_parameters.py"><span class="xref download myst">parameter manager</span></a>, <a class="reference download internal" download="" href="_downloads/d703959c8862635369b589431ad6a21c/pybamm_simulation.py"><span class="xref download myst">solver engine</span></a></p></td>
+<td><p>The worker picks the constructor and options, loads the material bundle, applies overrides, sets electrochemical cutoffs from the preset where present, derives the initial state and usable capacity, converts the protocol to a PyBaMM experiment, and solves. ECM uses configured capacity for its SOC dynamics. DFN currently uses PyBaMM’s default mesh and IDAKLU tolerances unless a supported mesh override is provided. Pack jobs take a separate, restricted solver path.</p></td>
+</tr>
+<tr class="row-even"><td><p>Return data to the UI</p></td>
+<td><p><a class="reference download internal" download="" href="_downloads/d703959c8862635369b589431ad6a21c/pybamm_simulation.py"><span class="xref download myst">Extraction</span></a>, <a class="reference download internal" download="" href="_downloads/35e6fbefb2746518407d151cfc63c097/features.py"><span class="xref download myst">result sources</span></a>, <a class="reference download internal" download="" href="_downloads/8c00ee4a335994204aabe4e9efee3d90/contract.py"><span class="xref download myst">result contract</span></a>, <a class="reference download internal" download="" href="_downloads/977e191184cd1b555d695cc3b0c78f9c/run_callbacks.py"><span class="xref download myst">button and result synchronization</span></a></p></td>
+<td><p>The extractor reads named PyBaMM variables and attaches model, parameter, mesh, solver, and event provenance. The result contract handles units, validity, and directional throughput. The electrochemical Capacity plot uses the absolute value of PyBaMM’s signed discharge capacity. The same polling path displays manual and AI jobs and their warnings.</p></td>
+</tr>
+</tbody>
+</table>
+<section id="what-a-material-selection-means">
+<h3>What a material selection means<a class="headerlink" href="#what-a-material-selection-means" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Combination</p></th>
+<th class="head"><p>Base source and scope</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Graphite/NMC</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Chen2020</span></code> for the undegraded path. Selecting supported degradation switches the base to <code class="docutils literal notranslate"><span class="pre">OKane2022</span></code>; that switch can affect other bundle properties as well.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Graphite/LCO</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Marquis2019</span></code>; the current policy offers no complete ageing bundle for this pair.</p></td>
+</tr>
+<tr class="row-even"><td><p>Graphite/Silicon with NMC</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Chen2020_composite</span></code>; separate graphite and silicon phases and current-direction-dependent silicon OCP. Ageing adds an app-specific research extension.</p></td>
+</tr>
+<tr class="row-odd"><td><p>LTO/NMC</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OKane2022</span></code> infrastructure plus an OpenBSA ideal-plateau LTO research recipe.</p></td>
+</tr>
+<tr class="row-even"><td><p>Li-metal half-cells</p></td>
+<td><p>Working material assembled from its source recipe, with the <code class="docutils literal notranslate"><span class="pre">Xu2019</span></code> lithium interface. The composite half-cell is explicitly isothermal.</p></td>
+</tr>
+<tr class="row-odd"><td><p>ECM</p></td>
+<td><p>Thevenin model with one or two RC branches. The app starts with <code class="docutils literal notranslate"><span class="pre">ECM_Example</span></code>, derives a chemistry OCV curve and nominal capacity, then applies circuit overrides. A supplied OCV replaces that curve with a constant.</p></td>
+</tr>
+</tbody>
+</table>
+<p><a class="reference download internal" download="" href="_downloads/9195f242ce01f2a07965b445a91ef6c6/features.py"><span class="xref download myst">Native bundle declarations</span></a>, <a class="reference download internal" download="" href="_downloads/6109aca036ce060957a57b7a097d9aa2/pybamm_parameters.py"><span class="xref download myst">recipe resolution and ECM conversion</span></a>, <a class="reference download internal" download="" href="_downloads/f2aaa7c65cf7e941c693088f0f4a4f3f/research_materials.py"><span class="xref download myst">research recipes</span></a>, <a class="reference external" href="https://docs.pybamm.org/en/pybamm-v26.10.0.0/source/api/parameters/parameter_sets.html">PyBaMM parameter set documentation</a>.</p>
+<p>Material names select <strong>recipes</strong>. Values presented in the UI are separate defaults and overrides. For example, a UI thickness in µm becomes metres, a porosity percentage becomes a fraction, and the specific capacity and active density determine maximum solid concentration. Diffusivity and exchange-current controls scale bundle functions at declared reference conditions. Binder fraction constrains volume closure. Electrolyte viscosity and solvent ratio are characterization fields. The adapter’s <code class="docutils literal notranslate"><span class="pre">applied</span></code> status shows that a parameter update happened. Proving that each active model actually consumes it requires processed-model and numerical checks. <a class="reference download internal" download="" href="_downloads/771e727fe045256dea2c2a563969e414/p2d_parameters.py"><span class="xref download myst">Physical adapter</span></a>, <a class="reference download internal" download="" href="_downloads/9195f242ce01f2a07965b445a91ef6c6/features.py"><span class="xref download myst">direct bindings</span></a>, <a class="reference download internal" download="" href="_downloads/49719d05b736b72ba3b7227269e39a10/test_p2d_wiring.py"><span class="xref download myst">wiring tests</span></a>.</p>
+</section>
+<section id="modularity-assessment">
+<h3>Modularity assessment<a class="headerlink" href="#modularity-assessment" title="Link to this heading"></a></h3>
+<p>The current registry, application service, and injected interfaces are worth keeping. Model declarations, SI bindings, result sources, and some shared capture lists already have clear owners. A material or physics feature still spans recipe and topology policy, UI defaults, Dash and JavaScript rules, parameter assembly, and engine hooks. The registry describes part of that contract. It does not currently guarantee that selectable combinations, persisted fields, AI candidates, preflight, and effective solver inputs agree. Close those specific seams before introducing more architecture. <a class="reference internal" href="architecture.html"><span class="std std-doc">Architecture and module ownership</span></a>.</p>
+</section>
+</section>
+<section id="findings">
+<h2>Findings<a class="headerlink" href="#findings" title="Link to this heading"></a></h2>
+<p>Priority <strong>P0</strong> blocks the proposed release scope. <strong>P1</strong> needs resolution or explicit exclusion from that scope. Priorities reflect the recommended workstation release. Shared deployment has additional blockers.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>ID</p></th>
+<th class="head"><p>Priority</p></th>
+<th class="head"><p>Finding and effect</p></th>
+<th class="head"><p>Evidence</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>F1</p></td>
+<td><p>P0</p></td>
+<td><p><strong>The documented clean install cannot resolve.</strong> The README and local operations commands pass constraints that pin PyBaMM 25.8.0 and NumPy 1.26.4. Package metadata requires PyBaMM 26.10.1.1 and NumPy 2.x. The legacy PyBaMM and mesh guidance in other docs also conflicts with the current implementation.</p></td>
+<td><p><a class="reference internal" href="getting_started.html#installation"><span class="std std-ref">installation guide</span></a>, <a class="reference download internal" download="" href="_downloads/abcc722e2fbf7017e1ca6cfd2440d6da/constraints-tested.txt"><span class="xref download myst">constraints</span></a>, <a class="reference download internal" download="" href="_downloads/079962c730e6e61f3f9971f670e9cf70/pyproject.toml"><span class="xref download myst">metadata</span></a>, <a class="reference internal" href="P2D_PARAMETER_MAP.html#numerical-verification"><span class="std std-ref">older parameter audit</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>F2</p></td>
+<td><p>P0</p></td>
+<td><p><strong>Protocol phase attribution is wrong after a skipped PyBaMM cycle.</strong> The converter makes each step a PyBaMM cycle. Skipped single-step cycles can be omitted from <code class="docutils literal notranslate"><span class="pre">solution.cycles</span></code>, but the app pairs retained cycles with requested steps by index. In a live Rest → infeasible CC → Rest reproduction, PyBaMM returned the two rests (10 s, 20 s). OpenBSA reported the 20 s Rest as an executed CC and the final Rest as skipped. Consequently, warnings and AI summaries based on those records can cite the wrong phase. The code also emits a current-cutoff warning for every time-terminated CV, even a custom timed hold with no cutoff.</p></td>
+<td><p><a class="reference download internal" download="" href="_downloads/e4fd4798d4af2dad5e65ad146ecffe47/pybamm_protocols.py"><span class="xref download myst">Converter</span></a>, <a class="reference download internal" download="" href="_downloads/00deb09bf5ea8c78f7fd27ba69c6a5b4/protocol_execution.py"><span class="xref download myst">phase attribution</span></a>, <a class="reference download internal" download="" href="_downloads/babf1814ee3223243f0a47c728fa6839/custom_protocol_engine.py"><span class="xref download myst">custom step parser</span></a>. Reproduced using installed PyBaMM 26.10.1.1.</p></td>
+</tr>
+<tr class="row-even"><td><p>F3</p></td>
+<td><p>P0</p></td>
+<td><p><strong>Current DFN defaults lack a qualified numerical envelope.</strong> The default-mesh regression confirms the settings used. The separate 2 mV accuracy regression opts into a finer mesh. On the same 2 A, 180 s discharge case with the same solver tolerances, the default 20/20 spatial/radial mesh differed from the explicit 80/100 comparison by <strong>9.85 mV</strong>. The 40/80 mesh differed by <strong>0.51 mV</strong>. This fails the existing case’s 2 mV comparison criterion for the default profile. It does not establish error for all cases, and the refined solve is a numerical comparison, not an experimental reference.</p></td>
+<td><p><a class="reference download internal" download="" href="_downloads/d703959c8862635369b589431ad6a21c/pybamm_simulation.py"><span class="xref download myst">Current solver setup</span></a>, <a class="reference download internal" download="" href="_downloads/49719d05b736b72ba3b7227269e39a10/test_p2d_wiring.py"><span class="xref download myst">existing regression</span></a>. Compared on 100 equally spaced time samples, IDAKLU rtol 1e-4 and atol 1e-6.</p></td>
+</tr>
+<tr class="row-odd"><td><p>F4</p></td>
+<td><p>P0</p></td>
+<td><p><strong>Model Validation and Parameter Sensitivity do not support their release claims.</strong> Model Validation shows a labeled synthetic table without a file. With a CSV it shows “Validation Analysis Complete” and enables download after parsing the file and showing its head. That path does not run a prediction or compute residuals. Parameter Sensitivity ranks simplified synthetic responses without simulating the selected cell.</p></td>
+<td><p><a class="reference download internal" download="" href="_downloads/1e1b116cc36651f0f217451a05ab349d/info_views.py"><span class="xref download myst">Analysis buttons</span></a>, <a class="reference download internal" download="" href="_downloads/852cebb3ca8ba44a7c755afd336740d4/model_callbacks.py"><span class="xref download myst">validation callback</span></a>, <a class="reference download internal" download="" href="_downloads/852cebb3ca8ba44a7c755afd336740d4/model_callbacks.py"><span class="xref download myst">sensitivity callback</span></a>, <a class="reference download internal" download="" href="_downloads/d14d5230d31b3028ce8afef1f0b054be/sensitivity.py"><span class="xref download myst">synthetic responses</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>F5</p></td>
+<td><p>P0</p></td>
+<td><p><strong>Material selectors and solve eligibility disagree.</strong> LFP, LMO, LNMO, and NCA appear as cathode choices but have no accepted pair in the physical recipe policy. ECM can also inherit hidden material state that rules out the selected model. Model changes can remove selected degradation options, and material changes overwrite several protocol voltages, with no distinction between generated defaults and user edits. Old positive field values generally survive material changes while selected anode fields and conductivity are replaced. This can create hybrid inputs that are hard to interpret.</p></td>
+<td><p><a class="reference download internal" download="" href="_downloads/feb7643e1864a7b770fc40bd00cda737/constants.py"><span class="xref download myst">Listed materials</span></a>, <a class="reference download internal" download="" href="_downloads/1f504965e50ef28e62c34c4d19da096c/parameters_callbacks.py"><span class="xref download myst">dropdown filtering and defaults</span></a>, <a class="reference download internal" download="" href="_downloads/f541574c3d4548394ad7caf7b8d78d4d/material_policy.py"><span class="xref download myst">compatibility rules</span></a>, <a class="reference download internal" download="" href="_downloads/d78607b92f8aa7a59cde7a0dcfb171cd/scientific_scope.py"><span class="xref download myst">ECM scope</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>F6</p></td>
+<td><p>P1</p></td>
+<td><p><strong>Request assembly, preflight, and execution disagree on what is resolved.</strong> UI queues after admission checks. AI preflight goes further but skips model/experiment construction, final initialization, and mesh validation. UI capture also invokes the DFN parameter path just to read source capacity and can initialize stoichiometries synchronously. AI material overrides reuse the captured nominal capacity; electrochemical runs recalculate it, while ECM writes that copied capacity into its SOC equations. This creates a source mismatch if an authorized AI ECM candidate changes chemistry.</p></td>
+<td><p><a class="reference download internal" download="" href="_downloads/5ba6d2a9e10784be3a34f9f7a81d2303/configuration.py"><span class="xref download myst">Builder</span></a>, <a class="reference download internal" download="" href="_downloads/7c8bd52854aa3949c23cdfced8707aaa/preflight.py"><span class="xref download myst">partial preflight</span></a>, <a class="reference download internal" download="" href="_downloads/c818d74e4c5d43627d5264cdf0d286a4/tools.py"><span class="xref download myst">candidate merge</span></a>, <a class="reference download internal" download="" href="_downloads/d703959c8862635369b589431ad6a21c/pybamm_simulation.py"><span class="xref download myst">capacity handling</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>F7</p></td>
+<td><p>P1</p></td>
+<td><p><strong>ECM lacks the strict override audit used by electrochemical models.</strong> Its generic mapping loop skips unknown fields, allows addition of nonexistent PyBaMM keys, and prints some conversion/update errors before continuing. Worker standard output/error are discarded. Geometry and porous-electrode fields can appear in a request without being consumed by the circuit. Keep the intended distinction between inactive and applied fields visible.</p></td>
+<td><p><a class="reference download internal" download="" href="_downloads/6109aca036ce060957a57b7a097d9aa2/pybamm_parameters.py"><span class="xref download myst">ECM update loop</span></a>, <a class="reference download internal" download="" href="_downloads/0eab93316d3d713df4c7ce89a711d10c/job_manager.py"><span class="xref download myst">worker launch</span></a>, <a class="reference download internal" download="" href="_downloads/d703959c8862635369b589431ad6a21c/pybamm_simulation.py"><span class="xref download myst">parameter audit export</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>F8</p></td>
+<td><p>P1</p></td>
+<td><p><strong>Scientifically calibrated support is narrower than execution support.</strong> There is an independent ECM transient check, plus real electrochemical tests, but the repository does not establish held-out experimental error over a named operating envelope for OpenBSA’s effective recipes. LTO, composite ageing, and pack are research paths. The installed-version run also reports deprecation of <code class="docutils literal notranslate"><span class="pre">set_initial_stoichiometries</span></code>. Custom compatibility hooks for cracking, SEI, and ECM initialization need an explicit upgrade gate.</p></td>
+<td><p><a class="reference internal" href="SCIENTIFIC_SCOPE.html"><span class="std std-doc">Scientific scope</span></a>, <a class="reference internal" href="PACK_IMPLEMENTATION.html"><span class="std std-doc">pack scope</span></a>, <a class="reference download internal" download="" href="_downloads/d703959c8862635369b589431ad6a21c/pybamm_simulation.py"><span class="xref download myst">initialization</span></a>, <a class="reference download internal" download="" href="_downloads/c34102fb2f53151ae9990d3cc68b20f6/pybamm_compat.py"><span class="xref download myst">compatibility hooks</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>F9</p></td>
+<td><p>P1</p></td>
+<td><p><strong>The deployment example needs a production boundary.</strong> Compose publishes the app, Ollama, and Redis ports, mounts logs but no persistent app cache volume, and includes Nginx with a config absent from this checkout. The Docker build copies the entire context and the workspace has no <code class="docutils literal notranslate"><span class="pre">.dockerignore</span></code>, so a build from the working tree can include local cache, logs, model artifacts, or credentials if present. The health check proves only that the homepage responds. For a shared release, sessions, local-provider endpoints, and pickle history also need different trust boundaries.</p></td>
+<td><p><a class="reference download internal" download="" href="_downloads/f0f45a183f8765773a1d775882cc3b53/docker-compose.yml"><span class="xref download myst">Compose</span></a>, <a class="reference download internal" download="" href="_downloads/3b5f97e605b211f9c2e63ce431149877/Dockerfile"><span class="xref download myst">Dockerfile</span></a>, <a class="reference internal" href="LOCAL_OPERATIONS.html"><span class="std std-doc">local operations</span></a>, <a class="reference download internal" download="" href="_downloads/7fcd1ea035395fef5dcf4e8b1d85ef34/settings.py"><span class="xref download myst">provider settings</span></a>, <a class="reference download internal" download="" href="_downloads/d6138c72ed12d0bfa3676eff03c94ccf/solution_history.py"><span class="xref download myst">history loading</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="task-plan">
+<h2>Task plan<a class="headerlink" href="#task-plan" title="Link to this heading"></a></h2>
+<section id="fix-distribution-and-agree-on-the-first-supported-scope">
+<span id="0-fix-distribution-and-agree-on-the-first-supported-scope"></span><h3>0. Fix distribution and agree on the first supported scope<a class="headerlink" href="#fix-distribution-and-agree-on-the-first-supported-scope" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>R0.1 · Build and release.</strong> Replace stale dependency constraints with a resolved, versioned set for each supported platform or narrow the advertised matrix to what is actually exercised. Make the README, workstation guide, CI, and wheel/container install follow the same dependency policy. Resolve the optional pack extra separately. Validate clean environments with dependency resolution, <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">check</span></code>, installed-wheel startup, asset and model-data loading, and one real result through the worker. Record package versions, platform, checksums, and release ID.</p></li>
+<li><p><strong>R0.2 · Scientific lead and product.</strong> Define one named DFN recipe, its temperature, C-rate, SOC, cutoff, and protocol envelope, quantities the release claims to predict, and whether measured validation exists for each. Publish distinct supported, research/demo, and unavailable states. Require separate approval for every additional recipe or model, including ECM, coin, composite, ageing, and pack.</p></li>
+<li><p><strong>Acceptance.</strong> A new user can install from the release instructions on every advertised platform and complete the qualified example. The docs list precisely which combinations and outputs the release supports. Unsupported installation combinations fail clearly.</p></li>
+</ul>
+</section>
+<section id="repair-experimental-evidence-and-analysis-ui">
+<span id="1-repair-experimental-evidence-and-analysis-ui"></span><h3>1. Repair experimental evidence and analysis UI<a class="headerlink" href="#repair-experimental-evidence-and-analysis-ui" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>R1.1 · Solver and results.</strong> Give each requested cycle/step a stable identifier. Retain start, skip, event, finish, and duration evidence by identifier. Evaluate callbacks or explicit skip policy against the pinned PyBaMM version. An intentionally skipped phase must remain in its original position. Use typed outcomes for target reached, time limit, model event, skipped, not reached, and failure. Do not infer a current cutoff from a custom time-only hold. For CCCV, distinguish a valid CC-to-CV transition from a time-limited CC or an infeasible transition. Preserve available numerical data with the appropriate warning status when full protocol coverage is absent.</p></li>
+<li><p><strong>R1.2 · UI and results.</strong> Keep the existing Analysis controls and show an explicit unavailable state pending implementation. For released validation, compare a selected run against a measured dataset with explicit time/current/voltage units, an alignment rule, and a common coverage window. Show residual plots, RMSE, MAE, maximum error, and available sample counts. Produce no numerical score when required channels, compatible phase coverage, or a prediction are absent. Use bounded worker jobs with recorded recipe, sampled values, failed cases, and methods for real sensitivity results.</p></li>
+<li><p><strong>R1.3 · QA.</strong> Reproduce skip in the middle and at the end, early events, a successful CCCV cutoff, a CV timeout with a cutoff, a custom timed CV without cutoff, repeated cycles, and solver failure. Verify the same outcomes in the button, log, dashboard, history, and AI summary. Verify an imported measurement CSV alone cannot yield a completed validation.</p></li>
+<li><p><strong>Acceptance.</strong> The live skipped-CC case reports both rests as executed and the middle CC as skipped. A timed custom hold produces no invented current-cutoff warning. Every released analysis number is traceable to actual run data and, where needed, measurements.</p></li>
+</ul>
+</section>
+<section id="make-recipe-selection-request-preparation-and-overrides-consistent">
+<span id="2-make-recipe-selection-request-preparation-and-overrides-consistent"></span><h3>2. Make recipe selection, request preparation, and overrides consistent<a class="headerlink" href="#make-recipe-selection-request-preparation-and-overrides-consistent" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>R2.1 · Physics and application.</strong> Build a versioned recipe resolver on the existing metadata and material policy. Resolve recipe ID/revision, supported model, canonical pair, topology, base bundle, explicit overlays, thermal/ageing applicability, default window, and valid controls from one compatibility decision. Keep expensive PyBaMM operations in the adapter. Keep stable IDs and the existing snapshot reader for historical files.</p></li>
+<li><p><strong>R2.2 · UI and QA.</strong> Feed the same compatibility decision to the existing selectors and tooltips. Explain why unsupported options cannot run. Document deliberate transitions such as ECM → Coin → DFN. Track whether an editable value came from a recipe or from the user. Refresh recipe defaults predictably, preserve deliberate edits, and report when an edit needs to be reconciled with the new material or voltage window. Preserve the current controls, theme, and layout. Test model/material/geometry transitions, switching back, imported presets, and rapid selection followed by Run or AI Send.</p></li>
+<li><p><strong>R2.3 · Application and engine.</strong> Split cheap normalization and validation from worker-side parameterization. Remove eager physical initialization from Dash capture. Have the shared preparation path resolve the requested geometry/model/material/degradation/initial SOC and protocol together. Reuse it for job execution and any deep preflight. Label cheap validation and physical feasibility as distinct states. Either resolve source capacity from the proposed ECM recipe or require an explicit user capacity with provenance. Compare normalized UI and AI requests for the same intended configuration.</p></li>
+<li><p><strong>R2.4 · Parameter audit.</strong> Give every supplied field an explicit outcome per model and topology: consumed, derived, constraint, inactive, or rejected, with unit and source. Replace the permissive ECM update path with strict circuit bindings. Check actual processed symbols and behavioral sensitivity for claimed controls. Record requested and effective configuration separately, including bundle version, overrides, initial state, resolved options, voltage/current limits, mesh, solver, and the result schema. Keep the explicit AI write allowlist independent of registry membership.</p></li>
+<li><p><strong>Acceptance.</strong> A compatibility matrix covers valid and invalid combinations. The browser and engine agree on eligibility. Hidden or stale fields cannot silently redirect a run. On matching UI and AI requests, the effective recipe, parameters, and result agree within the declared numerical tolerance. Existing snapshots and History Solutions still open.</p></li>
+</ul>
+</section>
+<section id="qualify-numerics-and-measured-accuracy">
+<span id="3-qualify-numerics-and-measured-accuracy"></span><h3>3. Qualify numerics and measured accuracy<a class="headerlink" href="#qualify-numerics-and-measured-accuracy" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>R3.1 · Scientific verification.</strong> Build a repeatable matrix across the proposed operating envelope, including long CC/CV transitions, higher rates, and limiting temperatures. Refine through-thickness and radial meshes independently, including each phase where applicable, followed by a separate tolerance and output-cadence study. Compare voltage, event time, current cutoff, Ah/Wh balance, temperatures for supported thermal outputs, and conservation. Include analytical ECM and independent direct-PyBaMM replay cases. The current 2 mV regression is a case-specific threshold. Set release limits before running the acceptance set.</p></li>
+<li><p><strong>R3.2 · Experimental validation.</strong> Record dataset version/license, cell identity, fixture, ambient conditions, protocol, channel units, instrumentation, and split between fitting and held-out validation. Chen and colleagues’ LG M50 measurements can anchor a cell-specific benchmark. Reconstruct the experiment and the matching effective parameters, since a recipe with arbitrary edited geometry or material properties does not inherit that dataset’s accuracy. Start with discharge voltage and usable Ah; add CC-to-CV transition, cutoff time, and thermal metrics only when the dataset supports them. Ageing and pack require their own datasets and acceptance windows. <a class="reference external" href="https://research.birmingham.ac.uk/en/publications/development-of-experimental-techniques-for-parameterization-of-mu/">Chen et al. parameterization paper</a>, <a class="reference external" href="https://zenodo.org/records/4032561">companion dataset</a>.</p></li>
+<li><p><strong>R3.3 · Performance and compatibility.</strong> Benchmark the qualified profile instead of silently changing model or accuracy. Measure cold startup, preparation, solve, extraction, history save, and result display separately at p50/p95, plus peak memory, payload volume, and cancel latency. Optimize extraction or storage first where profiling supports it. Replace the deprecated PyBaMM initialization call only after equivalence checks. Version and test custom PyBaMM hooks on dependency upgrades.</p></li>
+<li><p><strong>Acceptance.</strong> A versioned benchmark report gives measured and numerical errors, thresholds, hardware, and unsupported regimes, with raw inputs and reproduction instructions. The default profile offered for the qualified use case meets those limits and a documented runtime/memory budget. If it cannot, restrict the supported envelope or use a qualified profile with explicit provenance.</p></li>
+</ul>
+<p>The <a class="reference internal" href="DFN_STAGE_3_BENCHMARK.html"><span class="std std-doc">Stage 3 benchmark</span></a> records the results. The
+default DFN remains within the research scope pending an accuracy profile
+and independent cell validation.</p>
+<p>The opt-in <a class="reference internal" href="LG_M50_DFN_V2_PROFILE.html"><span class="std std-doc">LG M50 DFN v2 profile</span></a> met the
+5 A discharge screens on three held-out Stanford cells using separate
+low-rate characterization measurements. The current LG M50 profiles
+meet the workstation time and memory budgets for the checked CCCV cases.
+The <a class="reference internal" href="LG_M50_DFN_PROFILE.html"><span class="std std-doc">v1 Chen results</span></a> remain available. Qualification
+for other protocols, thermal predictions and further laboratories remains open.</p>
+</section>
+<section id="qualify-workstation-operations-and-ai">
+<span id="4-qualify-workstation-operations-and-ai"></span><h3>4. Qualify workstation operations and AI<a class="headerlink" href="#qualify-workstation-operations-and-ai" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>R4.1 · Operations.</strong> Establish a documented data directory, backup and tested restore procedure, retention policy, and durable job/result records. Separate liveness from readiness for the supervisor and writable store. Add structured job logs for stage, duration, termination, code, and release ID. Exercise cancel, timeout, restart, orphan recovery, disk-full, corrupt/missing data, and restart during a job. Use safe, versioned data exports for portable results; keep historic PyBaMM pickle loading inside the trusted local storage boundary.</p></li>
+<li><p><strong>R4.2 · Packaging.</strong> Add a restrictive Docker build context, a durable cache volume, loopback-only publication for local deployments, and an explicit optional proxy profile if a proxy is shipped. Confirm clean install and clean removal/reinstall against saved history. Exercise Windows and Linux release artifacts, plus macOS only if advertised. Include dependency inventory and update/rollback instructions.</p></li>
+<li><p><strong>R4.3 · AI.</strong> Preserve opt-in simulation permissions, session ownership, bounded runs, optional sharing, and app-verified job evidence. Test each supported provider/model pairing with default DFN CCCV from the actual UI, candidate override/reject, cancel/timeout, warnings, actual result delivery, and tool failure. Model discovery and text chat alone certify only connectivity. Permit users to run the same scenario manually when AI is unavailable.</p></li>
+<li><p><strong>R4.4 · UI regression.</strong> Run browser checks for the existing single Run control, double-click cancel, terminal states, refresh behavior, history and settings retention, four-column dashboard, and Capacity curve. Extend them with material transitions and real AI result synchronization. <a class="reference download internal" download="" href="_downloads/60259ddee36869c454f44cfbaf6913b9/test_original_ui_contract.py"><span class="xref download myst">UI contract</span></a>, <a class="reference download internal" download="" href="_downloads/a1bd6171d47e7512746134aaea857bcc/test_fresh_workspace.py"><span class="xref download myst">fresh workspace</span></a>, <a class="reference download internal" download="" href="_downloads/35f178ebe680c5ca2416a9ac6355c312/test_ai_job_lifecycle.py"><span class="xref download myst">AI lifecycle</span></a>, <a class="reference download internal" download="" href="_downloads/b24fb1ebea8041d296fc4cf02759b2ec/test_charge_capacity_plots.py"><span class="xref download myst">capacity contract</span></a>.</p></li>
+<li><p><strong>Acceptance.</strong> Release candidates pass end-to-end and failure recovery checks from a clean artifact. Rollback and restore are demonstrated against persisted test data. Operators can identify a failed job stage without exposing provider credentials, chat bodies, or full configurations in routine logs.</p></li>
+</ul>
+<p>The <a class="reference internal" href="STAGE_4_WORKSTATION_VERIFICATION.html"><span class="std std-doc">Stage 4 verification report</span></a>
+records the workstation evidence and the remaining release checks.</p>
+</section>
+<section id="gate-shared-deployment-separately">
+<span id="5-gate-shared-deployment-separately"></span><h3>5. Gate shared deployment separately<a class="headerlink" href="#gate-shared-deployment-separately" title="Link to this heading"></a></h3>
+<p>Require authenticated users and authorized access to jobs, results, history, and provider configuration. Separate secrets from browser sessions. Restrict server-side provider destinations through an administrator-managed policy. Establish tenant-level compute limits, storage quotas, controlled artifact handling, HTTPS, and load/failure checks. Move to a deployment topology with clear worker ownership and shared job/storage coordination before scaling web processes. For a workstation-only release, leave the shared profile outside the advertised scope.</p>
+</section>
+</section>
+<section id="release-order-and-sign-off">
+<h2>Release order and sign-off<a class="headerlink" href="#release-order-and-sign-off" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Milestone</p></th>
+<th class="head"><p>Dependencies</p></th>
+<th class="head"><p>Exit evidence</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Internal release candidate</p></td>
+<td><p>Stage 0 and stage 1</p></td>
+<td><p>Clean install from published instructions, truthful protocol records and Analysis UI, published scope</p></td>
+</tr>
+<tr class="row-odd"><td><p>Scientific candidate</p></td>
+<td><p>Stages 1–3, with dataset selection starting in parallel</p></td>
+<td><p>UI/AI/worker parity, resolved recipe provenance, numerical and measured acceptance reports</p></td>
+</tr>
+<tr class="row-even"><td><p>Supported workstation release</p></td>
+<td><p>Scientific candidate and stage 4</p></td>
+<td><p>Signed-off artifact and rollback, browser and provider matrix, recovery report, runtime/resource budgets</p></td>
+</tr>
+<tr class="row-odd"><td><p>Shared service</p></td>
+<td><p>Workstation release and stage 5</p></td>
+<td><p>Deployable authenticated service with verified isolation, load, recovery, and support procedures</p></td>
+</tr>
+</tbody>
+</table>
+<p>Assign separate review owners for physics/calibration and software/release readiness. Block sign-off when any P0 item affects the declared release envelope, a benchmark misses its criterion, or a support claim lacks evidence. A research label is appropriate for existing functionality outside that envelope.</p>
+</section>
+<section id="verification-performed-for-this-audit">
+<h2>Verification performed for this audit<a class="headerlink" href="#verification-performed-for-this-audit" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Read current source and repo documentation, plus the installed PyBaMM 26.10.1.1 implementation for skipped cycles.</p></li>
+<li><p><strong>38 existing checks passed in 26.95 s, with 13 warnings</strong> on Windows. Coverage included architecture, parameter save/load, a real default DFN AI job through the button and plot path, default mesh/tolerances, explicit refined-mesh stability, and independent ECM RC reference cases. The warnings included deprecated PyBaMM initialization calls.</p></li>
+<li><p>Reproduced the skipped-cycle attribution defect with a standalone PyBaMM SPM case. Compared the app’s default and refined meshes with the engine on the existing DFN test case.</p></li>
+<li><p>Install conflict and deployment findings are from source and metadata. No full-suite, live-provider, cross-platform packaging, browser, container, or laboratory validation was performed during this audit.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="WORKSTATION_RELEASE_SCOPE.html" class="btn btn-neutral float-left" title="Workstation release qualification" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="STAGE_4_WORKSTATION_VERIFICATION.html" class="btn btn-neutral float-right" title="Stage 4 workstation verification" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, OpenBSA Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

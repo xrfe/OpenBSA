@@ -1,0 +1,24 @@
+modules.composition
+===================
+
+.. py:module:: modules.composition
+
+.. autoapi-nested-parse::
+
+   Infrastructure composition root. Core/application never import this module.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.composition.simulation_service
+
+
+Module Contents
+---------------
+
+.. py:function:: simulation_service(*, jobs=None, manager_factory=None)
+

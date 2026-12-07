@@ -1,0 +1,187 @@
+modules.protocols.safety_checker
+================================
+
+.. py:module:: modules.protocols.safety_checker
+
+.. autoapi-nested-parse::
+
+   Protocol Safety Checker for OpenBSA App
+   Implements comprehensive safety validation algorithms for battery protocols
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.protocols.safety_checker.SafetyLevel
+   modules.protocols.safety_checker.SafetyCheck
+   modules.protocols.safety_checker.ProtocolSafetyChecker
+
+
+Module Contents
+---------------
+
+.. py:class:: SafetyLevel(*args, **kwds)
+
+   Bases: :py:obj:`enum.Enum`
+
+
+   Safety levels for protocol validation
+
+
+   .. py:attribute:: CRITICAL
+      :value: 'critical'
+
+
+
+   .. py:attribute:: WARNING
+      :value: 'warning'
+
+
+
+   .. py:attribute:: CAUTION
+      :value: 'caution'
+
+
+
+   .. py:attribute:: GOOD
+      :value: 'good'
+
+
+
+   .. py:attribute:: OPTIMAL
+      :value: 'optimal'
+
+
+
+.. py:class:: SafetyCheck
+
+   Individual safety check result
+
+
+   .. py:attribute:: parameter
+      :type:  str
+
+
+   .. py:attribute:: level
+      :type:  SafetyLevel
+
+
+   .. py:attribute:: message
+      :type:  str
+
+
+   .. py:attribute:: value
+      :type:  Any
+
+
+   .. py:attribute:: limit
+      :type:  Any
+
+
+   .. py:attribute:: recommendation
+      :type:  Optional[str]
+      :value: None
+
+
+
+.. py:class:: ProtocolSafetyChecker
+
+   Comprehensive protocol safety validation
+
+
+   .. py:attribute:: TEMPERATURE_LIMITS
+
+
+   .. py:attribute:: VOLTAGE_LIMITS
+
+
+   .. py:attribute:: CURRENT_LIMITS
+
+
+   .. py:method:: check_protocol_safety(**parameters) -> List[SafetyCheck]
+      :classmethod:
+
+
+      Perform comprehensive safety check on protocol parameters
+
+      :param \*\*parameters: Protocol parameters (temperature, voltage, current, etc.)
+
+      :returns: List of SafetyCheck results
+
+
+
+   .. py:method:: _check_temperature_safety(temperature: float) -> List[SafetyCheck]
+      :classmethod:
+
+
+      Check temperature safety
+
+
+
+   .. py:method:: _check_charge_voltage_safety(voltage: float) -> List[SafetyCheck]
+      :classmethod:
+
+
+      Check charge voltage safety
+
+
+
+   .. py:method:: _check_discharge_voltage_safety(voltage: float) -> List[SafetyCheck]
+      :classmethod:
+
+
+      Check discharge voltage safety
+
+
+
+   .. py:method:: _check_voltage_window_safety(charge_v: float, discharge_v: float) -> List[SafetyCheck]
+      :classmethod:
+
+
+      Check voltage window safety
+
+
+
+   .. py:method:: _check_charge_current_safety(current_str: str) -> List[SafetyCheck]
+      :classmethod:
+
+
+      Check charge current safety
+
+
+
+   .. py:method:: _check_discharge_current_safety(current_str: str) -> List[SafetyCheck]
+      :classmethod:
+
+
+      Check discharge current safety
+
+
+
+   .. py:method:: _check_cycling_safety(num_cycles: int) -> List[SafetyCheck]
+      :classmethod:
+
+
+      Check cycling protocol safety
+
+
+
+   .. py:method:: _check_combined_safety(temp: Optional[float], charge_v: Optional[float], charge_i: Optional[str]) -> List[SafetyCheck]
+      :classmethod:
+
+
+      Check combined parameter safety interactions
+
+
+
+   .. py:method:: get_safety_summary(checks: List[SafetyCheck]) -> Dict[str, Any]
+      :classmethod:
+
+
+      Generate overall safety summary
+
+
+

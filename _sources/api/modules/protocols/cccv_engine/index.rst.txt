@@ -1,0 +1,52 @@
+modules.protocols.cccv_engine
+=============================
+
+.. py:module:: modules.protocols.cccv_engine
+
+.. autoapi-nested-parse::
+
+   Domain contracts/behavior, separate from presentation adapters.
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.protocols.cccv_engine.CCCVProtocol
+
+
+Module Contents
+---------------
+
+.. py:class:: CCCVProtocol
+
+   CCCV Protocol generation and management
+
+
+   .. py:method:: generate(**params)
+      :staticmethod:
+
+
+      Generate CCCV protocol by safely extracting parameters from the provided dictionary
+      based on the selected phases.
+
+
+
+   .. py:method:: validate_parameters(**params) -> List[str]
+      :staticmethod:
+
+
+      Validate CCCV parameters and return list of errors
+
+
+
+   .. py:method:: get_description(**params) -> str
+      :staticmethod:
+
+
+      Get human-readable description of CCCV protocol
+
+
+

@@ -1,0 +1,48 @@
+modules.persistence_schema
+==========================
+
+.. py:module:: modules.persistence_schema
+
+.. autoapi-nested-parse::
+
+   Explicit schema boundaries for persisted inputs and simulation configuration.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.persistence_schema.SCHEMA_VERSION
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.persistence_schema.normalize_inputs
+   modules.persistence_schema.normalize_config
+
+
+Module Contents
+---------------
+
+.. py:data:: SCHEMA_VERSION
+   :value: 1
+
+
+.. py:function:: normalize_inputs(document)
+
+   Read legacy/current snapshots without modifying the source file.
+
+   Legacy snapshots already contain structured UI values; no numerical unit
+   conversion is inferred. Unknown versions must be handled by a future reader.
+
+
+.. py:function:: normalize_config(document)
+
+   Migrate the known legacy capacity spelling; reject ambiguous values.
+
+

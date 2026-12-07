@@ -1,0 +1,25 @@
+modules.geometry
+================
+
+.. py:module:: modules.geometry
+
+.. autoapi-nested-parse::
+
+   Compatibility exports loaded on demand; domain imports stay lightweight.
+
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /api/modules/geometry/calculations/index
+   /api/modules/geometry/cell_ui/index
+   /api/modules/geometry/features/index
+   /api/modules/geometry/optimization/index
+   /api/modules/geometry/pack_calculator/index
+   /api/modules/geometry/pack_ui/index
+
+
