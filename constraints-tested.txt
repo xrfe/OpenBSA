@@ -1,0 +1,17 @@
+# Workstation release constraints for direct dependencies and the solver stack.
+# Remaining transitive dependencies are resolved by pip. See the CI matrix.
+dash==3.2.0
+dash-bootstrap-components==2.0.4
+dash-split-pane==1.0.0
+plotly==6.0.0
+pandas==2.2.3
+numpy==2.2.6; python_version == "3.10"
+numpy==2.4.6; python_version >= "3.11"
+scipy==1.15.2
+pybamm==26.10.1.1
+pybammsolvers==0.11.1
+casadi==3.8.1
+requests==2.32.3
+python-dotenv==1.1.1
+waitress==3.0.2
+pytest==8.4.2

@@ -1,0 +1,26 @@
+services:
+  openbsa-app:
+    build: .
+    ports:
+      - "127.0.0.1:8050:8050"
+    environment:
+      OLLAMA_HOST: ollama
+      OLLAMA_PORT: "11434"
+    volumes:
+      - openbsa_cache:/app/cache
+      - openbsa_logs:/app/logs
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["local-ai"]
+    environment:
+      OLLAMA_HOST: 0.0.0.0
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  openbsa_cache:
+  openbsa_logs:
+  ollama_data:

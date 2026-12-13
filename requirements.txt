@@ -1,0 +1,4 @@
+# Runtime dependencies are declared in pyproject.toml.
+# Install this project and its supported development tools.
+-c constraints-tested.txt
+-e .[dev]

@@ -1,0 +1,83 @@
+{
+  "scope": "Local server callbacks and solver processes, not browser paint latency",
+  "python": "3.12.10",
+  "rss_before_bytes": 181698560,
+  "dense_display_stress": {
+    "points": 50000,
+    "full_json_bytes": 810922,
+    "reference_bytes": 108,
+    "baseline_json_encode_ms": 15.096099930815399,
+    "cold_store_ms": 18.829100066795945,
+    "resolve_median_ms": 11.723199975676835,
+    "display_points": 1600,
+    "display_json_bytes": 22752,
+    "display_sampling_ms": 9.600199991837144,
+    "spike_preserved": true,
+    "full_resolution_equal": true
+  },
+  "runs": [
+    {
+      "model": "SPM",
+      "wall_seconds": 6.642669999971986,
+      "status": "completed",
+      "points": 1021,
+      "full_result_json_bytes": 10463431,
+      "callback_response_bytes": 687,
+      "callback_median_ms": 344.76100001484156,
+      "callback_max_ms": 353.1259000301361,
+      "parent_peak_rss_bytes": 294608896,
+      "children_peak_rss_bytes": 315498496,
+      "observed_running_jobs": 1
+    },
+    {
+      "model": "SPMe",
+      "wall_seconds": 8.118999600061215,
+      "status": "completed",
+      "points": 1055,
+      "full_result_json_bytes": 12026550,
+      "callback_response_bytes": 687,
+      "callback_median_ms": 404.91219994146377,
+      "callback_max_ms": 425.1076999353245,
+      "parent_peak_rss_bytes": 327659520,
+      "children_peak_rss_bytes": 375136256,
+      "observed_running_jobs": 1
+    },
+    {
+      "model": "DFN",
+      "wall_seconds": 16.502770700026304,
+      "status": "completed",
+      "points": 1061,
+      "full_result_json_bytes": 25337177,
+      "callback_response_bytes": 687,
+      "callback_median_ms": 874.2790999822319,
+      "callback_max_ms": 909.9923999747261,
+      "parent_peak_rss_bytes": 353153024,
+      "children_peak_rss_bytes": 828633088,
+      "observed_running_jobs": 1
+    },
+    {
+      "model": "ECM",
+      "wall_seconds": 3.9984807999571785,
+      "status": "completed",
+      "points": 732,
+      "full_result_json_bytes": 158292,
+      "callback_response_bytes": 687,
+      "callback_median_ms": 6.801099982112646,
+      "callback_max_ms": 36.70050005894154,
+      "parent_peak_rss_bytes": 337444864,
+      "children_peak_rss_bytes": 274866176,
+      "observed_running_jobs": 1
+    }
+  ],
+  "concurrency": {
+    "wall_seconds": 12.853528200066648,
+    "statuses": [
+      "completed",
+      "completed"
+    ],
+    "parent_peak_rss_bytes": 382574592,
+    "children_peak_rss_bytes": 810926080,
+    "observed_running_jobs": 2
+  },
+  "rss_after_bytes": 382550016
+}

@@ -1,0 +1,1114 @@
+{
+  "profile": {
+    "id": "lg-m50-dfn-v1",
+    "label": "LG M50 DFN v1",
+    "parameter_set": "Chen2020",
+    "scope": "Single cylindrical DFN cell. Electrical characterization near room temperature.",
+    "qualification": "Research profile. Independent discharge limits were missed.",
+    "supported_ambient_c": [
+      24.0,
+      28.0
+    ],
+    "supported_discharge_a": [
+      0.5,
+      7.5
+    ],
+    "charge_current_a": 1.5,
+    "calibration_dataset": "https://doi.org/10.5281/zenodo.4032561",
+    "calibration_cell": "02"
+  },
+  "fit": {
+    "ocp_correction_v": [
+      -0.053351292,
+      0.021501057,
+      0.043696985
+    ],
+    "electrode_width_scale": 0.968041488,
+    "negative_diffusivity_scale": 4.619085270074589,
+    "positive_diffusivity_scale": 2.7023286736027536,
+    "contact_resistance_ohm": 0.007883632,
+    "negative_exchange_scale": 0.6052394906294841,
+    "positive_exchange_scale": 0.43026591347366777
+  },
+  "mesh": {
+    "x_n": 36,
+    "x_s": 36,
+    "x_p": 36,
+    "r_n": 55,
+    "r_p": 55
+  },
+  "tolerances": {
+    "rtol": 1e-06,
+    "atol": 1e-08
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.10",
+  "pybamm": "26.10.1.1",
+  "numpy": "2.4.6",
+  "thresholds": {
+    "numerical": {
+      "voltage_max_v": 0.002,
+      "event_time_pct": 1,
+      "capacity_pct": 1,
+      "energy_pct": 1,
+      "peak_temperature_c": 0.2,
+      "final_current_a": 0.005,
+      "lithium_drift_pct": 0.001,
+      "capacity_balance_pct": 0.05
+    },
+    "discharge": {
+      "voltage_rmse_v": 0.05,
+      "capacity_pct": 2,
+      "event_time_pct": 2,
+      "uncovered_time_pct": 2
+    },
+    "charge": {
+      "cc_time_pct": 2,
+      "cv_time_pct": 5,
+      "capacity_pct": 2
+    }
+  },
+  "chen_md5": {
+    "02": "0bbf959cbfc367296ec69d7a74d2f5c1",
+    "03": "a09cbd8eff0af55dfe9bc8728fa89908",
+    "04": "f17615476283d2e15087165697ff9d7c"
+  },
+  "stanford_source": "https://data.mendeley.com/datasets/kxsbr4x3j2/2",
+  "stanford_sha256": [
+    "b42a2ad343be13d6baba84ebf149ef79876ef719a067b8dcc8d4f7da9de124f6",
+    "20ec90e107e228515a95346dc3159d08df62e78bb0f371d10161e62de49e8086",
+    "7cf8168771c033405f6cf343240762c47322de4c7773e231c35d0d13b714515d",
+    "f03e1bf2cc25ab8bfb631666768abc85947e47a21473041e92bb622067686a86",
+    "43088a9b15950868fd505cdb9281e02750d0765f7cf1bdfc9b50260c397228b5",
+    "8d1042224f8ba2e96da341dfd15e6d7542039c36c937d777d550c378e66c1fe1"
+  ],
+  "chen": {
+    "02": {
+      "role": "calibration",
+      "stock_discharge": [
+        {
+          "nominal_current_a": 0.5,
+          "average_measured_current_a": 0.49997244929925805,
+          "ambient_c": 26.717232893652103,
+          "measured_initial_surface_c": 26.8656,
+          "measured_peak_surface_c": 28.5502,
+          "simulated_peak_bulk_c": 27.01456783641879,
+          "measured_cutoff_s": 35985.27,
+          "simulated_cutoff_s": 36969.986372161955,
+          "measured_capacity_ah": 4.99776,
+          "simulated_capacity_ah": 5.134720329466935,
+          "measured_energy_wh": 18.2762,
+          "simulated_energy_wh": 18.981110997429287,
+          "measured_final_voltage_v": 2.5,
+          "simulated_final_voltage_v": 2.4999999999997335,
+          "termination": "event: Voltage < 2.5 [V] [experiment]",
+          "metrics": {
+            "voltage_rmse_v": 0.08068446593983676,
+            "voltage_mae_v": 0.06596519529348192,
+            "voltage_max_v": 0.42001860614951925,
+            "uncovered_time_pct": 0.00011121217098342129,
+            "capacity_pct": 2.7404343039068464,
+            "event_time_pct": 2.736442917232407
+          },
+          "limits_exceeded": [
+            "voltage_rmse_v",
+            "capacity_pct",
+            "event_time_pct"
+          ]
+        },
+        {
+          "nominal_current_a": 2.5,
+          "average_measured_current_a": 2.499993908450704,
+          "ambient_c": 26.902597183098592,
+          "measured_initial_surface_c": 26.8489,
+          "measured_peak_surface_c": 34.4126,
+          "simulated_peak_bulk_c": 31.37638040966897,
+          "measured_cutoff_s": 7090.57002,
+          "simulated_cutoff_s": 7304.394577567193,
+          "measured_capacity_ah": 4.92397,
+          "simulated_capacity_ah": 5.072496234421653,
+          "measured_energy_wh": 17.5527,
+          "simulated_energy_wh": 18.318982425392626,
+          "measured_final_voltage_v": 2.4999,
+          "simulated_final_voltage_v": 2.499999999999999,
+          "termination": "event: Voltage < 2.5 [V] [experiment]",
+          "metrics": {
+            "voltage_rmse_v": 0.08702576809721552,
+            "voltage_mae_v": 0.07359641316932224,
+            "voltage_max_v": 0.385793272226405,
+            "uncovered_time_pct": 0.0005644116042535785,
+            "capacity_pct": 3.0163919443386766,
+            "event_time_pct": 3.0156187297222776
+          },
+          "limits_exceeded": [
+            "voltage_rmse_v",
+            "capacity_pct",
+            "event_time_pct"
+          ]
+        },
+        {
+          "nominal_current_a": 5.0,
+          "average_measured_current_a": 5.000015738636364,
+          "ambient_c": 27.316642045454547,
+          "measured_initial_surface_c": 26.8489,
+          "measured_peak_surface_c": 43.5895,
+          "simulated_peak_bulk_c": 40.79111186066535,
+          "measured_cutoff_s": 3549.40002,
+          "simulated_cutoff_s": 3601.7132763023856,
+          "measured_capacity_ah": 4.92974,
+          "simulated_capacity_ah": 5.002379550419969,
+          "measured_energy_wh": 17.0744,
+          "simulated_energy_wh": 17.648369751801074,
+          "measured_final_voltage_v": 2.5,
+          "simulated_final_voltage_v": 2.499999999999999,
+          "termination": "event: Voltage < 2.5 [V] [experiment]",
+          "metrics": {
+            "voltage_rmse_v": 0.08232281444587473,
+            "voltage_mae_v": 0.07806300673387986,
+            "voltage_max_v": 0.20293861972053273,
+            "uncovered_time_pct": 0.0008452132707281734,
+            "capacity_pct": 1.4734965823749089,
+            "event_time_pct": 1.4738619487128286
+          },
+          "limits_exceeded": [
+            "voltage_rmse_v"
+          ]
+        },
+        {
+          "nominal_current_a": 7.5,
+          "average_measured_current_a": 7.4999371917808215,
+          "ambient_c": 27.778568493150686,
+          "measured_initial_surface_c": 26.8322,
+          "measured_peak_surface_c": 54.7436,
+          "simulated_peak_bulk_c": 53.95738503671447,
+          "measured_cutoff_s": 2362.87998,
+          "simulated_cutoff_s": 2366.2699764710123,
+          "measured_capacity_ah": 4.9226,
+          "simulated_capacity_ah": 4.929729117647941,
+          "measured_energy_wh": 16.6231,
+          "simulated_energy_wh": 17.01195487019638,
+          "measured_final_voltage_v": 2.4999,
+          "simulated_final_voltage_v": 2.4999999999997664,
+          "termination": "event: Voltage < 2.5 [V] [experiment]",
+          "metrics": {
+            "voltage_rmse_v": 0.07773525932290379,
+            "voltage_mae_v": 0.07543968769042936,
+            "voltage_max_v": 0.1048604814862113,
+            "uncovered_time_pct": 0.0016936958431523763,
+            "capacity_pct": 0.14482423207128567,
+            "event_time_pct": 0.14346883886214915
+          },
+          "limits_exceeded": [
+            "voltage_rmse_v"
+          ]
+        }
+      ],
+      "profile_discharge": [
+        {
+          "ambient_c": 26.717232893652103,
+          "current_a": 0.5,
+          "measured_seconds": 35985.27,
+          "measured_ah": 4.99776,
+          "measured_wh": 18.2762,
+          "predicted_seconds": 35821.97028808614,
+          "predicted_ah": 4.97527365112307,
+          "predicted_wh": 18.211471012708305,
+          "predicted_bulk_peak_c": 27.208576118387555,
+          "termination": "event: Voltage < 2.5 [V] [experiment]",
+          "metrics": {
+            "voltage_rmse_v": 0.017570108488803002,
+            "voltage_max_v": 0.12802517235003075,
+            "event_time_pct": 0.45379598906402524,
+            "capacity_pct": 0.4499285455270097,
+            "uncovered_time_pct": 0.46710779160472615
+          },
+          "limits_exceeded": []
+        },
+        {
+          "ambient_c": 26.902597183098592,
+          "current_a": 2.5,
+          "measured_seconds": 7090.57002,
+          "measured_ah": 4.92397,
+          "measured_wh": 17.5527,
+          "predicted_seconds": 7112.402893376047,
+          "predicted_ah": 4.939168675955602,
+          "predicted_wh": 17.583925311992726,
+          "predicted_bulk_peak_c": 33.69863851572029,
+          "termination": "event: Voltage < 2.5 [V] [experiment]",
+          "metrics": {
+            "voltage_rmse_v": 0.01463314616844851,
+            "voltage_max_v": 0.056811793951876854,
+            "event_time_pct": 0.3079142200763042,
+            "capacity_pct": 0.30866711120503226,
+            "uncovered_time_pct": 0.0005644116042535785
+          },
+          "limits_exceeded": []
+        },
+        {
+          "ambient_c": 27.316642045454547,
+          "current_a": 5.0,
+          "measured_seconds": 3549.40002,
+          "measured_ah": 4.92974,
+          "measured_wh": 17.0744,
+          "predicted_seconds": 3531.4549617766693,
+          "predicted_ah": 4.904798558023161,
+          "predicted_wh": 17.02751542390507,
+          "predicted_bulk_peak_c": 47.35023518490033,
+          "termination": "event: Voltage < 2.5 [V] [experiment]",
+          "metrics": {
+            "voltage_rmse_v": 0.01541316994059069,
+            "voltage_max_v": 0.08261917171356536,
+            "event_time_pct": 0.5055800451404393,
+            "capacity_pct": 0.5059382843078789,
+            "uncovered_time_pct": 0.579253391676049
+          },
+          "limits_exceeded": []
+        },
+        {
+          "ambient_c": 27.778568493150686,
+          "current_a": 7.5,
+          "measured_seconds": 2362.87998,
+          "measured_ah": 4.9226,
+          "measured_wh": 16.6231,
+          "predicted_seconds": 2337.1029082913537,
+          "predicted_ah": 4.86896439227365,
+          "predicted_wh": 16.49905148720741,
+          "predicted_bulk_peak_c": 66.08223646821722,
+          "termination": "event: Voltage < 2.5 [V] [experiment]",
+          "metrics": {
+            "voltage_rmse_v": 0.017505413019237782,
+            "voltage_max_v": 0.12021394676550212,
+            "event_time_pct": 1.0909175212803832,
+            "capacity_pct": 1.0895788348911146,
+            "uncovered_time_pct": 1.2023462994510514
+          },
+          "limits_exceeded": []
+        }
+      ],
+      "stock_charge": {
+        "ambient_c": 26.830683333333333,
+        "measured_cc_s": 10696.17,
+        "simulated_cc_s": 11255.694842605606,
+        "measured_cv_s": 3434.20998,
+        "simulated_cv_s": 3438.4296282805008,
+        "measured_end_current_a_magnitude": 0.0500496,
+        "simulated_end_current_a_magnitude": 0.049999999999999926,
+        "measured_ah": 4.93479,
+        "simulated_ah": 5.057265907994928,
+        "simulated_prior_discharge_s": 7304.338103985295,
+        "simulated_rest_s": 7199.999999999998,
+        "cc_termination": "event: Voltage > 4.2 [V] [experiment]",
+        "cv_termination": "event: abs(Current [A]) < 0.05 [A] [experiment]",
+        "metrics": {
+          "cc_time_pct": 5.231076568581146,
+          "cv_time_pct": 0.12287100395942237,
+          "capacity_pct": 2.4818869292295864
+        },
+        "limits_exceeded": [
+          "cc_time_pct",
+          "capacity_pct"
+        ]
+      },
+      "profile_charge": {
+        "measured_cc_s": 10696.17,
+        "measured_cv_s": 3434.20998,
+        "measured_ah": 4.93479,
+        "predicted_cc_s": 10808.395652268113,
+        "predicted_cv_s": 3444.6363098285146,
+        "predicted_ah": 4.924594743019746,
+        "predicted_cc_termination": "event: Voltage > 4.2 [V] [experiment]",
+        "predicted_cv_termination": "event: abs(Current [A]) < 0.05 [A] [experiment]",
+        "predicted_discharge_s": 7112.349275445114,
+        "predicted_rest_s": 7200.0,
+        "metrics": {
+          "cc_time_pct": 1.0492134312385906,
+          "cv_time_pct": 0.30360198966385143,
+          "capacity_pct": 0.20659961174140087
+        },
+        "limits_exceeded": []
+      }
+    },
+    "03": {
+      "role": "held out",
+      "stock_discharge": [
+        {
+          "nominal_current_a": 0.5,
+          "average_measured_current_a": 0.4999831663920922,
+          "ambient_c": 26.717407248764413,
+          "measured_initial_surface_c": 26.4046,
+          "measured_peak_surface_c": 27.9533,
+          "simulated_peak_bulk_c": 27.014740618380984,
+          "measured_cutoff_s": 36014.4,
+          "simulated_cutoff_s": 36969.98668190088,
+          "measured_capacity_ah": 5.00181,
+          "simulated_capacity_ah": 5.13472037248624,
+          "measured_energy_wh": 18.2895,
+          "simulated_energy_wh": 18.981111584188813,
+          "measured_final_voltage_v": 2.5,
+          "simulated_final_voltage_v": 2.4999999999997344,
+          "termination": "event: Voltage < 2.5 [V] [experiment]",
+          "metrics": {
+            "voltage_rmse_v": 0.07999848100389474,
+            "voltage_mae_v": 0.06561170957075735,
+            "voltage_max_v": 0.41214010007991186,
+            "uncovered_time_pct": 0.00011112221778297737,
+            "capacity_pct": 2.6572455268440813,
+            "event_time_pct": 2.653346111280156
+          },
+          "limits_exceeded": [
+            "voltage_rmse_v",
+            "capacity_pct",
+            "event_time_pct"
+          ]
+        },
+        {
+          "nominal_current_a": 2.5,
+          "average_measured_current_a": 2.4999746830985914,
+          "ambient_c": 26.902129577464788,
+          "measured_initial_surface_c": 26.4046,
+          "measured_peak_surface_c": 33.2194,
+          "simulated_peak_bulk_c": 31.375948106189014,
+          "measured_cutoff_s": 7090.33998,
+          "simulated_cutoff_s": 7304.394257923397,
+          "measured_capacity_ah": 4.92381,
+          "simulated_capacity_ah": 5.072496012446798,
+          "measured_energy_wh": 17.5672,
+          "simulated_energy_wh": 18.318978446185152,
+          "measured_final_voltage_v": 2.5,
+          "simulated_final_voltage_v": 2.4999999999999996,
+          "termination": "event: Voltage < 2.5 [V] [experiment]",
+          "metrics": {
+            "voltage_rmse_v": 0.08494260655024631,
+            "voltage_mae_v": 0.07073064161351031,
+            "voltage_max_v": 0.38595047881667455,
+            "uncovered_time_pct": 0.00042311088163105026,
+            "capacity_pct": 3.0197349704151626,
+            "event_time_pct": 3.018956474967191
+          },
+          "limits_exceeded": [
+            "voltage_rmse_v",
+            "capacity_pct",
+            "event_time_pct"
+          ]
+        },
+        {
+          "nominal_current_a": 5.0,
+          "average_measured_current_a": 5.000038977272727,
+          "ambient_c": 27.312586363636363,
+          "measured_initial_surface_c": 26.338,
+          "measured_peak_surface_c": 41.8621,
+          "simulated_peak_bulk_c": 40.787469887921304,
+          "measured_cutoff_s": 3552.97998,
+          "simulated_cutoff_s": 3601.710860302652,
+          "measured_capacity_ah": 4.93471,
+          "simulated_capacity_ah": 5.0023761948648025,
+          "measured_energy_wh": 17.1211,
+          "simulated_energy_wh": 17.6483305897845,
+          "measured_final_voltage_v": 2.5,
+          "simulated_final_voltage_v": 2.499999999999999,
+          "termination": "event: Voltage < 2.5 [V] [experiment]",
+          "metrics": {
+            "voltage_rmse_v": 0.07600352634191337,
+            "voltage_mae_v": 0.07121984451908954,
+            "voltage_max_v": 0.19161257701044665,
+            "uncovered_time_pct": 0.0008443616392184161,
+            "capacity_pct": 1.3712294109441592,
+            "event_time_pct": 1.3715495324195919
+          },
+          "limits_exceeded": [
+            "voltage_rmse_v"
+          ]
+        },
+        {
+          "nominal_current_a": 7.5,
+          "average_measured_current_a": 7.499922972972974,
+          "ambient_c": 27.765964189189187,
+          "measured_initial_surface_c": 26.3547,
+          "measured_peak_surface_c": 52.2635,
+          "simulated_peak_bulk_c": 53.94777278087042,
+          "measured_cutoff_s": 2367.31002,
+          "simulated_cutoff_s": 2366.2671063304842,
+          "measured_capacity_ah": 4.93183,
+          "simulated_capacity_ah": 4.92972313818851,
+          "measured_energy_wh": 16.7029,
+          "simulated_energy_wh": 17.011849563420565,
+          "measured_final_voltage_v": 2.5,
+          "simulated_final_voltage_v": 2.4999999999997877,
+          "termination": "event: Voltage < 2.5 [V] [experiment]",
+          "metrics": {
+            "voltage_rmse_v": 0.06688727550750324,
+            "voltage_mae_v": 0.06394173696681385,
+            "voltage_max_v": 0.09381903505381439,
+            "uncovered_time_pct": 0.08617375767285829,
+            "capacity_pct": 0.042719676296427755,
+            "event_time_pct": 0.04405479893654384
+          },
+          "limits_exceeded": [
+            "voltage_rmse_v"
+          ]
+        }
+      ],
+      "profile_discharge": [
+        {
+          "ambient_c": 26.717407248764413,
+          "current_a": 0.5,
+          "measured_seconds": 36014.4,
+          "measured_ah": 5.00181,
+          "measured_wh": 18.2895,
+          "predicted_seconds": 35821.96996769933,
+          "predicted_ah": 4.975273606624914,
+          "predicted_wh": 18.21143085193045,
+          "predicted_bulk_peak_c": 27.208749053418558,
+          "termination": "event: Voltage < 2.5 [V] [experiment]",
+          "metrics": {
+            "voltage_rmse_v": 0.01867047307438887,
+            "voltage_max_v": 0.14490200364564298,
+            "event_time_pct": 0.5343141418451182,
+            "capacity_pct": 0.5305358135372097,
+            "uncovered_time_pct": 0.54944688791152
+          },
+          "limits_exceeded": []
+        },
+        {
+          "ambient_c": 26.902129577464788,
+          "current_a": 2.5,
+          "measured_seconds": 7090.33998,
+          "measured_ah": 4.92381,
+          "measured_wh": 17.5672,
+          "predicted_seconds": 7112.40254559348,
+          "predicted_ah": 4.939168434439933,
+          "predicted_wh": 17.58392048876287,
+          "predicted_bulk_peak_c": 33.69821268091454,
+          "termination": "event: Voltage < 2.5 [V] [experiment]",
+          "metrics": {
+            "voltage_rmse_v": 0.015833689358288904,
+            "voltage_max_v": 0.05728375774678529,
+            "event_time_pct": 0.31116371930983244,
+            "capacity_pct": 0.31192175246270243,
+            "uncovered_time_pct": 0.00042311088163105026
+          },
+          "limits_exceeded": []
+        },
+        {
+          "ambient_c": 27.312586363636363,
+          "current_a": 5.0,
+          "measured_seconds": 3552.97998,
+          "measured_ah": 4.93471,
+          "measured_wh": 17.1211,
+          "predicted_seconds": 3531.4533339743734,
+          "predicted_ah": 4.904796297186653,
+          "predicted_wh": 17.02747593239181,
+          "predicted_bulk_peak_c": 47.3468251317787,
+          "termination": "event: Voltage < 2.5 [V] [experiment]",
+          "metrics": {
+            "voltage_rmse_v": 0.015987901472434726,
+            "voltage_max_v": 0.09542243847331555,
+            "event_time_pct": 0.6058758041644421,
+            "capacity_pct": 0.6061896811230388,
+            "uncovered_time_pct": 0.652409530323339
+          },
+          "limits_exceeded": []
+        },
+        {
+          "ambient_c": 27.765964189189187,
+          "current_a": 7.5,
+          "measured_seconds": 2367.31002,
+          "measured_ah": 4.93183,
+          "measured_wh": 16.7029,
+          "predicted_seconds": 2337.099421933187,
+          "predicted_ah": 4.868957129027474,
+          "predicted_wh": 16.498942336656032,
+          "predicted_bulk_peak_c": 66.07200060044988,
+          "termination": "event: Voltage < 2.5 [V] [experiment]",
+          "metrics": {
+            "voltage_rmse_v": 0.02015755773270625,
+            "voltage_max_v": 0.14177105167110726,
+            "event_time_pct": 1.2761572338046778,
+            "capacity_pct": 1.2748385684933523,
+            "uncovered_time_pct": 1.338651031435245
+          },
+          "limits_exceeded": []
+        }
+      ],
+      "stock_charge": {
+        "ambient_c": 26.83048571428571,
+        "measured_cc_s": 10730.56998,
+        "simulated_cc_s": 11255.692177603227,
+        "measured_cv_s": 3369.37998,
+        "simulated_cv_s": 3438.4379406660446,
+        "measured_end_current_a_magnitude": 0.049897,
+        "simulated_end_current_a_magnitude": 0.04999999999999997,
+        "measured_ah": 4.93217,
+        "simulated_ah": 5.0572657739167,
+        "simulated_prior_discharge_s": 7304.337965420621,
+        "simulated_rest_s": 7200.0,
+        "cc_termination": "event: Voltage > 4.2 [V] [experiment]",
+        "cv_termination": "event: abs(Current [A]) < 0.05 [A] [experiment]",
+        "metrics": {
+          "cc_time_pct": 4.89370274442054,
+          "cv_time_pct": 2.0495747311362735,
+          "capacity_pct": 2.5363232393996875
+        },
+        "limits_exceeded": [
+          "cc_time_pct",
+          "capacity_pct"
+        ]
+      },
+      "profile_charge": {
+        "measured_cc_s": 10730.56998,
+        "measured_cv_s": 3369.37998,
+        "measured_ah": 4.93217,
+        "predicted_cc_s": 10808.390668905698,
+        "predicted_cv_s": 3444.6585815195103,
+        "predicted_ah": 4.9245945731639615,
+        "predicted_cc_termination": "event: Voltage > 4.2 [V] [experiment]",
+        "predicted_cv_termination": "event: abs(Current [A]) < 0.05 [A] [experiment]",
+        "predicted_discharge_s": 7112.349128041823,
+        "predicted_rest_s": 7200.0,
+        "metrics": {
+          "cc_time_pct": 0.725224187072477,
+          "cv_time_pct": 2.2341974477900877,
+          "capacity_pct": 0.15359216807284873
+        },
+        "limits_exceeded": []
+      }
+    },
+    "04": {
+      "role": "held out",
+      "stock_discharge": [
+        {
+          "nominal_current_a": 0.5,
+          "average_measured_current_a": 0.4999790544554456,
+          "ambient_c": 26.71701716171617,
+          "measured_initial_surface_c": 26.4372,
+          "measured_peak_surface_c": 28.4282,
+          "simulated_peak_bulk_c": 27.01435405293347,
+          "measured_cutoff_s": 35953.11,
+          "simulated_cutoff_s": 36969.98598856754,
+          "measured_capacity_ah": 4.9933,
+          "simulated_capacity_ah": 5.134720276189923,
+          "measured_energy_wh": 18.2595,
+          "simulated_energy_wh": 18.981110271214536,
+          "measured_final_voltage_v": 2.5,
+          "simulated_final_voltage_v": 2.4999999999999987,
+          "termination": "event: Voltage < 2.5 [V] [experiment]",
+          "metrics": {
+            "voltage_rmse_v": 0.08193628448928393,
+            "voltage_mae_v": 0.06674966824150505,
+            "voltage_max_v": 0.42849343877169765,
+            "uncovered_time_pct": 0.00011131165009725663,
+            "capacity_pct": 2.8322006726998876,
+            "event_time_pct": 2.8283394359139975
+          },
+          "limits_exceeded": [
+            "voltage_rmse_v",
+            "capacity_pct",
+            "event_time_pct"
+          ]
+        },
+        {
+          "nominal_current_a": 2.5,
+          "average_measured_current_a": 2.4999832394366197,
+          "ambient_c": 26.897161267605632,
+          "measured_initial_surface_c": 26.4205,
+          "measured_peak_surface_c": 35.1774,
+          "simulated_peak_bulk_c": 31.371354889298004,
+          "measured_cutoff_s": 7096.35,
+          "simulated_cutoff_s": 7304.39086119511,
+          "measured_capacity_ah": 4.92798,
+          "simulated_capacity_ah": 5.072493653607716,
+          "measured_energy_wh": 17.5817,
+          "simulated_energy_wh": 18.318936168750827,
+          "measured_final_voltage_v": 2.5,
+          "simulated_final_voltage_v": 2.5,
+          "termination": "event: Voltage < 2.5 [V] [experiment]",
+          "metrics": {
+            "voltage_rmse_v": 0.08368134514346165,
+            "voltage_mae_v": 0.07014892954232962,
+            "voltage_max_v": 0.37919955459562305,
+            "uncovered_time_pct": 0.0005639518907640806,
+            "capacity_pct": 2.9325129892515047,
+            "event_time_pct": 2.9316600956140797
+          },
+          "limits_exceeded": [
+            "voltage_rmse_v",
+            "capacity_pct",
+            "event_time_pct"
+          ]
+        },
+        {
+          "nominal_current_a": 5.0,
+          "average_measured_current_a": 5.000039830508475,
+          "ambient_c": 27.27853163841808,
+          "measured_initial_surface_c": 26.4205,
+          "measured_peak_surface_c": 45.586,
+          "simulated_peak_bulk_c": 40.75867961318232,
+          "measured_cutoff_s": 3550.45998,
+          "simulated_cutoff_s": 3601.698258597104,
+          "measured_capacity_ah": 4.93121,
+          "simulated_capacity_ah": 5.002358692495974,
+          "measured_energy_wh": 17.1192,
+          "simulated_energy_wh": 17.648029416019735,
+          "measured_final_voltage_v": 2.5,
+          "simulated_final_voltage_v": 2.5,
+          "termination": "event: Voltage < 2.5 [V] [experiment]",
+          "metrics": {
+            "voltage_rmse_v": 0.0743116469827115,
+            "voltage_mae_v": 0.06967777741407163,
+            "voltage_max_v": 0.19962610574693107,
+            "uncovered_time_pct": 0.001127177893156528,
+            "capacity_pct": 1.4428242256155046,
+            "event_time_pct": 1.4431448005535328
+          },
+          "limits_exceeded": [
+            "voltage_rmse_v"
+          ]
+        },
+        {
+          "nominal_current_a": 7.5,
+          "average_measured_current_a": 7.499936554054053,
+          "ambient_c": 27.698327702702702,
+          "measured_initial_surface_c": 26.4372,
+          "measured_peak_surface_c": 58.1373,
+          "simulated_peak_bulk_c": 53.89140471147999,
+          "measured_cutoff_s": 2363.07,
+          "simulated_cutoff_s": 2366.2491382053654,
+          "measured_capacity_ah": 4.923,
+          "simulated_capacity_ah": 4.929685704594523,
+          "measured_energy_wh": 16.6867,
+          "simulated_energy_wh": 17.011268984503385,
+          "measured_final_voltage_v": 2.5,
+          "simulated_final_voltage_v": 2.4999999999997886,
+          "termination": "event: Voltage < 2.5 [V] [experiment]",
+          "metrics": {
+            "voltage_rmse_v": 0.06518408343411668,
+            "voltage_mae_v": 0.06258430384454908,
+            "voltage_max_v": 0.09135508576524876,
+            "uncovered_time_pct": 0.0016935596490963434,
+            "capacity_pct": 0.13580549653713636,
+            "event_time_pct": 0.13453423746927656
+          },
+          "limits_exceeded": [
+            "voltage_rmse_v"
+          ]
+        }
+      ],
+      "profile_discharge": [
+        {
+          "ambient_c": 26.71701716171617,
+          "current_a": 0.5,
+          "measured_seconds": 35953.11,
+          "measured_ah": 4.9933,
+          "measured_wh": 18.2595,
+          "predicted_seconds": 35821.97002354531,
+          "predicted_ah": 4.975273614381297,
+          "predicted_wh": 18.21148727505057,
+          "predicted_bulk_peak_c": 27.208362919939248,
+          "termination": "event: Voltage < 2.5 [V] [experiment]",
+          "metrics": {
+            "voltage_rmse_v": 0.016053373445124225,
+            "voltage_max_v": 0.10818654474157263,
+            "event_time_pct": 0.36475280289990963,
+            "capacity_pct": 0.3610114677408341,
+            "uncovered_time_pct": 0.38463999359165113
+          },
+          "limits_exceeded": []
+        },
+        {
+          "ambient_c": 26.897161267605632,
+          "current_a": 2.5,
+          "measured_seconds": 7096.35,
+          "measured_ah": 4.92798,
+          "measured_wh": 17.5817,
+          "predicted_seconds": 7112.398845945693,
+          "predicted_ah": 4.939165865240065,
+          "predicted_wh": 17.58386900549224,
+          "predicted_bulk_peak_c": 33.693693699346056,
+          "termination": "event: Voltage < 2.5 [V] [experiment]",
+          "metrics": {
+            "voltage_rmse_v": 0.014655955484102229,
+            "voltage_max_v": 0.05327686118979358,
+            "event_time_pct": 0.226156347216426,
+            "capacity_pct": 0.22698682299980105,
+            "uncovered_time_pct": 0.0005639518907640806
+          },
+          "limits_exceeded": []
+        },
+        {
+          "ambient_c": 27.27853163841808,
+          "current_a": 5.0,
+          "measured_seconds": 3550.45998,
+          "measured_ah": 4.93121,
+          "measured_wh": 17.1192,
+          "predicted_seconds": 3531.4395617989658,
+          "predicted_ah": 4.904777169165205,
+          "predicted_wh": 17.027124300390025,
+          "predicted_bulk_peak_c": 47.318170250947844,
+          "termination": "event: Voltage < 2.5 [V] [experiment]",
+          "metrics": {
+            "voltage_rmse_v": 0.015836399556751413,
+            "voltage_max_v": 0.09275865215238577,
+            "event_time_pct": 0.5357170143637083,
+            "capacity_pct": 0.5360313358140378,
+            "uncovered_time_pct": 0.544437061926828
+          },
+          "limits_exceeded": []
+        },
+        {
+          "ambient_c": 27.698327702702702,
+          "current_a": 7.5,
+          "measured_seconds": 2363.07,
+          "measured_ah": 4.923,
+          "measured_wh": 16.6867,
+          "predicted_seconds": 2337.0806813222152,
+          "predicted_ah": 4.868918086087943,
+          "predicted_wh": 16.498296175487173,
+          "predicted_bulk_peak_c": 66.01705976419231,
+          "termination": "event: Voltage < 2.5 [V] [experiment]",
+          "metrics": {
+            "voltage_rmse_v": 0.01980965093033943,
+            "voltage_max_v": 0.13214602928659414,
+            "event_time_pct": 1.0998116296929386,
+            "capacity_pct": 1.0985560412768065,
+            "uncovered_time_pct": 1.1472381266741993
+          },
+          "limits_exceeded": []
+        }
+      ],
+      "stock_charge": {
+        "ambient_c": 26.830688979591837,
+        "measured_cc_s": 10772.25,
+        "simulated_cc_s": 11255.694915440059,
+        "measured_cv_s": 3277.18998,
+        "simulated_cv_s": 3438.429394791663,
+        "measured_end_current_a_magnitude": 0.0500496,
+        "simulated_end_current_a_magnitude": 0.04999999999997556,
+        "measured_ah": 4.93888,
+        "simulated_ah": 5.057265911865014,
+        "simulated_prior_discharge_s": 7304.338107969949,
+        "simulated_rest_s": 7200.0,
+        "cc_termination": "event: Voltage > 4.2 [V] [experiment]",
+        "cv_termination": "event: abs(Current [A]) < 0.05 [A] [experiment]",
+        "metrics": {
+          "cc_time_pct": 4.48787315036375,
+          "cv_time_pct": 4.920050890417496,
+          "capacity_pct": 2.397019402476142
+        },
+        "limits_exceeded": [
+          "cc_time_pct",
+          "capacity_pct"
+        ]
+      },
+      "profile_charge": {
+        "measured_cc_s": 10772.25,
+        "measured_cv_s": 3277.18998,
+        "measured_ah": 4.93888,
+        "predicted_cc_s": 10808.395889062387,
+        "predicted_cv_s": 3444.6571789789414,
+        "predicted_ah": 4.924594755115895,
+        "predicted_cc_termination": "event: Voltage > 4.2 [V] [experiment]",
+        "predicted_cv_termination": "event: abs(Current [A]) < 0.05 [A] [experiment]",
+        "predicted_discharge_s": 7112.349279603439,
+        "predicted_rest_s": 7199.999999999999,
+        "metrics": {
+          "cc_time_pct": 0.33554632562730297,
+          "cv_time_pct": 5.110085164453642,
+          "capacity_pct": 0.2892405744643542
+        },
+        "limits_exceeded": [
+          "cv_time_pct"
+        ]
+      }
+    }
+  },
+  "stanford": {
+    "k1": {
+      "ambient_c": 25.0,
+      "current_a": 5.0,
+      "measured_seconds": 3390.3968,
+      "measured_ah": 4.707800975704511,
+      "measured_wh": null,
+      "predicted_seconds": 3530.509760592248,
+      "predicted_ah": 4.903485778600372,
+      "predicted_wh": 17.00351250165106,
+      "predicted_bulk_peak_c": 45.40568113673231,
+      "termination": "event: Voltage < 2.5 [V] [experiment]",
+      "metrics": {
+        "voltage_rmse_v": 0.19193865029521892,
+        "voltage_max_v": 0.3707317942099344,
+        "event_time_pct": 4.132641954836905,
+        "capacity_pct": 4.156607382209422,
+        "uncovered_time_pct": 0.0295127697147346
+      },
+      "limits_exceeded": [
+        "voltage_rmse_v",
+        "capacity_pct",
+        "event_time_pct"
+      ],
+      "conditioned_replay": {
+        "ambient_c": 25.0,
+        "current_a": 5.0,
+        "measured_seconds": 3390.3968,
+        "measured_ah": 4.707800975704511,
+        "measured_wh": null,
+        "predicted_seconds": 3519.454902875568,
+        "predicted_ah": 4.888131809549281,
+        "predicted_wh": 16.949052408650257,
+        "predicted_bulk_peak_c": 45.27338934165772,
+        "termination": "event: Voltage < 2.5 [V] [experiment]",
+        "metrics": {
+          "voltage_rmse_v": 0.189542148503238,
+          "voltage_max_v": 0.35450223481291454,
+          "event_time_pct": 3.806578123114328,
+          "capacity_pct": 3.8304685090852764,
+          "uncovered_time_pct": 0.0295127697147346
+        },
+        "limits_exceeded": [
+          "voltage_rmse_v",
+          "capacity_pct",
+          "event_time_pct"
+        ]
+      }
+    },
+    "k2": {
+      "ambient_c": 25.0,
+      "current_a": 5.0,
+      "measured_seconds": 3435.7713,
+      "measured_ah": 4.770869297629635,
+      "measured_wh": null,
+      "predicted_seconds": 3530.509760592248,
+      "predicted_ah": 4.903485778600372,
+      "predicted_wh": 17.00351250165106,
+      "predicted_bulk_peak_c": 45.40568113673231,
+      "termination": "event: Voltage < 2.5 [V] [experiment]",
+      "metrics": {
+        "voltage_rmse_v": 0.06952046011044186,
+        "voltage_max_v": 0.29460627141063656,
+        "event_time_pct": 2.757414633280393,
+        "capacity_pct": 2.779713144449922,
+        "uncovered_time_pct": 0.02911427777513298
+      },
+      "limits_exceeded": [
+        "voltage_rmse_v",
+        "capacity_pct",
+        "event_time_pct"
+      ],
+      "conditioned_replay": {
+        "ambient_c": 25.0,
+        "current_a": 5.0,
+        "measured_seconds": 3435.7713,
+        "measured_ah": 4.770869297629635,
+        "measured_wh": null,
+        "predicted_seconds": 3519.4549281155996,
+        "predicted_ah": 4.888131844604809,
+        "predicted_wh": 16.94905263909353,
+        "predicted_bulk_peak_c": 45.2733899172884,
+        "termination": "event: Voltage < 2.5 [V] [experiment]",
+        "metrics": {
+          "voltage_rmse_v": 0.06670548785901866,
+          "voltage_max_v": 0.2712695088633108,
+          "event_time_pct": 2.4356576968787107,
+          "capacity_pct": 2.4578863863119174,
+          "uncovered_time_pct": 0.02911427777513298
+        },
+        "limits_exceeded": [
+          "voltage_rmse_v",
+          "capacity_pct",
+          "event_time_pct"
+        ]
+      }
+    },
+    "k3": {
+      "ambient_c": 25.0,
+      "current_a": 5.0,
+      "measured_seconds": 3418.7892,
+      "measured_ah": 4.747288957688743,
+      "measured_wh": null,
+      "predicted_seconds": 3530.509760592248,
+      "predicted_ah": 4.903485778600372,
+      "predicted_wh": 17.00351250165106,
+      "predicted_bulk_peak_c": 45.40568113673231,
+      "termination": "event: Voltage < 2.5 [V] [experiment]",
+      "metrics": {
+        "voltage_rmse_v": 0.07813952838241144,
+        "voltage_max_v": 0.3261358146841138,
+        "event_time_pct": 3.267839988269756,
+        "capacity_pct": 3.290232010390929,
+        "uncovered_time_pct": 0.029264746712087675
+      },
+      "limits_exceeded": [
+        "voltage_rmse_v",
+        "capacity_pct",
+        "event_time_pct"
+      ],
+      "conditioned_replay": {
+        "ambient_c": 25.0,
+        "current_a": 5.0,
+        "measured_seconds": 3418.7892,
+        "measured_ah": 4.747288957688743,
+        "measured_wh": null,
+        "predicted_seconds": 3519.4549032707764,
+        "predicted_ah": 4.888131810098601,
+        "predicted_wh": 16.949052527547536,
+        "predicted_bulk_peak_c": 45.27338480231896,
+        "termination": "event: Voltage < 2.5 [V] [experiment]",
+        "metrics": {
+          "voltage_rmse_v": 0.07543504956458955,
+          "voltage_max_v": 0.30606530384149355,
+          "event_time_pct": 2.944484066779439,
+          "capacity_pct": 2.9668059742128885,
+          "uncovered_time_pct": 0.029264746712087675
+        },
+        "limits_exceeded": [
+          "voltage_rmse_v",
+          "capacity_pct",
+          "event_time_pct"
+        ]
+      }
+    },
+    "k4": {
+      "ambient_c": 25.0,
+      "current_a": 5.0,
+      "measured_seconds": 3446.3861,
+      "measured_ah": 4.78546050044287,
+      "measured_wh": null,
+      "predicted_seconds": 3530.509760592248,
+      "predicted_ah": 4.903485778600372,
+      "predicted_wh": 17.00351250165106,
+      "predicted_bulk_peak_c": 45.40568113673231,
+      "termination": "event: Voltage < 2.5 [V] [experiment]",
+      "metrics": {
+        "voltage_rmse_v": 0.05594172531201271,
+        "voltage_max_v": 0.27212606860813704,
+        "event_time_pct": 2.4409238591186195,
+        "capacity_pct": 2.466330631014071,
+        "uncovered_time_pct": 0.029044917515197444
+      },
+      "limits_exceeded": [
+        "voltage_rmse_v",
+        "capacity_pct",
+        "event_time_pct"
+      ],
+      "conditioned_replay": {
+        "ambient_c": 25.0,
+        "current_a": 5.0,
+        "measured_seconds": 3446.3861,
+        "measured_ah": 4.78546050044287,
+        "measured_wh": null,
+        "predicted_seconds": 3519.4549110193693,
+        "predicted_ah": 4.888131820860085,
+        "predicted_wh": 16.94905250327147,
+        "predicted_bulk_peak_c": 45.27338538628436,
+        "termination": "event: Voltage < 2.5 [V] [experiment]",
+        "metrics": {
+          "voltage_rmse_v": 0.053181830288347935,
+          "voltage_max_v": 0.24693132104109194,
+          "event_time_pct": 2.12015743155908,
+          "capacity_pct": 2.1454846489217427,
+          "uncovered_time_pct": 0.029044917515197444
+        },
+        "limits_exceeded": [
+          "voltage_rmse_v",
+          "capacity_pct",
+          "event_time_pct"
+        ]
+      }
+    },
+    "k5": {
+      "ambient_c": 25.0,
+      "current_a": 5.0,
+      "measured_seconds": 3448.335,
+      "measured_ah": 4.788106388718558,
+      "measured_wh": null,
+      "predicted_seconds": 3530.509760592248,
+      "predicted_ah": 4.903485778600372,
+      "predicted_wh": 17.00351250165106,
+      "predicted_bulk_peak_c": 45.40568113673231,
+      "termination": "event: Voltage < 2.5 [V] [experiment]",
+      "metrics": {
+        "voltage_rmse_v": 0.05331017241135952,
+        "voltage_max_v": 0.26795964860766164,
+        "event_time_pct": 2.3830271882589082,
+        "capacity_pct": 2.4097081500457818,
+        "uncovered_time_pct": 0.029008202509328562
+      },
+      "limits_exceeded": [
+        "voltage_rmse_v",
+        "capacity_pct",
+        "event_time_pct"
+      ],
+      "conditioned_replay": {
+        "ambient_c": 25.0,
+        "current_a": 5.0,
+        "measured_seconds": 3448.335,
+        "measured_ah": 4.788106388718558,
+        "measured_wh": null,
+        "predicted_seconds": 3519.454914785754,
+        "predicted_ah": 4.888131826091657,
+        "predicted_wh": 16.949052492720845,
+        "predicted_bulk_peak_c": 45.27339276772693,
+        "termination": "event: Voltage < 2.5 [V] [experiment]",
+        "metrics": {
+          "voltage_rmse_v": 0.05061515051615445,
+          "voltage_max_v": 0.24233502501768855,
+          "event_time_pct": 2.0624421579038636,
+          "capacity_pct": 2.089039575410707,
+          "uncovered_time_pct": 0.029008202509328562
+        },
+        "limits_exceeded": [
+          "voltage_rmse_v",
+          "capacity_pct",
+          "event_time_pct"
+        ]
+      }
+    },
+    "k6": {
+      "ambient_c": 25.0,
+      "current_a": 5.0,
+      "measured_seconds": 3407.8272,
+      "measured_ah": 4.732040198333343,
+      "measured_wh": null,
+      "predicted_seconds": 3530.509760592248,
+      "predicted_ah": 4.903485778600372,
+      "predicted_wh": 17.00351250165106,
+      "predicted_bulk_peak_c": 45.40568113673231,
+      "termination": "event: Voltage < 2.5 [V] [experiment]",
+      "metrics": {
+        "voltage_rmse_v": 0.18041555809928983,
+        "voltage_max_v": 0.3447297452831384,
+        "event_time_pct": 3.600022929338896,
+        "capacity_pct": 3.6230795403515974,
+        "uncovered_time_pct": 0.0293500797223456
+      },
+      "limits_exceeded": [
+        "voltage_rmse_v",
+        "capacity_pct",
+        "event_time_pct"
+      ],
+      "conditioned_replay": {
+        "ambient_c": 25.0,
+        "current_a": 5.0,
+        "measured_seconds": 3407.8272,
+        "measured_ah": 4.732040198333343,
+        "measured_wh": null,
+        "predicted_seconds": 3519.4549161549585,
+        "predicted_ah": 4.888131827993321,
+        "predicted_wh": 16.94905250941519,
+        "predicted_bulk_peak_c": 45.27338866536718,
+        "termination": "event: Voltage < 2.5 [V] [experiment]",
+        "metrics": {
+          "voltage_rmse_v": 0.17790049737379637,
+          "voltage_max_v": 0.32604120122365243,
+          "event_time_pct": 3.275627242923535,
+          "capacity_pct": 3.298611658348845,
+          "uncovered_time_pct": 0.0293500797223456
+        },
+        "limits_exceeded": [
+          "voltage_rmse_v",
+          "capacity_pct",
+          "event_time_pct"
+        ]
+      }
+    }
+  }
+}

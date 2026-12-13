@@ -1,0 +1,5 @@
+field,lower,upper,method,objective,start,max_nfev
+ca_i_ref,0.1,50,default,taper,0.5,30
+ca_D_eff,1e-16,1e-13,default,taper,8e-15,30
+an_i_ref,0.1,10,default,taper,0.4,30
+an_D_eff,1e-15,3e-13,default,taper,2e-14,30

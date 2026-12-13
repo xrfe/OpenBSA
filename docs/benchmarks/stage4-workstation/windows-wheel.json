@@ -1,0 +1,26 @@
+{
+  "health": "liveness, readiness and write-contention recovery passed",
+  "fixture_http_ai": {
+    "model": "openbsa-stage4-fixture",
+    "job_status": "completed",
+    "cell_model": "DFN",
+    "wall_s": 8.95,
+    "voltage_final": 4.199999999999999,
+    "charge_capacity_ah": 1.8317563930448089,
+    "history_saved": true,
+    "plot_returned_data": true,
+    "warning_count": 1,
+    "narrative_error": null
+  },
+  "abrupt_recovery": {
+    "interrupted_job": "failed",
+    "queued_job_after_restart": "completed",
+    "recovered_job_has_history": true,
+    "watchdog_reported": true
+  },
+  "package_recovery": {
+    "offline_restore": true,
+    "reinstall": true,
+    "pre_stage4_wheel_rollback": true
+  }
+}

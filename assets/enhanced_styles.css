@@ -1,0 +1,747 @@
+/* Enhanced Professional Battery Designer Styles*/
+
+* {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ========== COMPACT DROPDOWN STYLES ========== */
+.compact-dropdown .dropdown-menu {
+    padding: 0.2rem 0 !important;
+    min-width: auto !important;
+    border-radius: 0.375rem !important;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075) !important;
+}
+
+.compact-dropdown .dropdown-item {
+    padding: 0.25rem 0.75rem !important;
+    font-size: 0.75rem !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+}
+
+.compact-dropdown .dropdown-divider {
+    margin: 0.125rem 0 !important;
+}
+
+
+/* ========== TOOLTIP VALIDATION STYLES ========== */
+.validation-tooltip .tooltip-inner {
+    text-align: left !important;
+    max-width: 300px !important;
+    padding: 0.75rem !important;
+    background-color: #fff !important;
+    color: #333 !important;
+    border: 1px solid #dee2e6 !important;
+    border-radius: 0.375rem !important;
+    box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1) !important;
+    font-size: 0.875rem !important;
+}
+
+.validation-tooltip.bs-tooltip-top .tooltip-arrow::before {
+    border-top-color: #dee2e6 !important;
+}
+
+.validation-tooltip.bs-tooltip-bottom .tooltip-arrow::before {
+    border-bottom-color: #dee2e6 !important;
+}
+
+.tooltip-line {
+    margin-bottom: 0.25rem;
+    font-size: 0.875rem;
+}
+
+.tooltip-line:last-child {
+    margin-bottom: 0;
+}
+
+/* ========== CRITICAL: Prevent body scrolling for GitHub-style layout ========== */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden !important;
+}
+
+body {
+    background-color: #f8f9fa;
+}
+
+/* ========== PLOTLY MODEBAR STYLING ========== */
+#main-graph .modebar {
+    background: transparent !important;
+    border: none !important;
+    padding: 4px !important;
+}
+
+
+/* Remove all Plotly default grouping and spacing */
+#main-graph .modebar .modebar-group {
+    display: inline-block !important;
+    margin: 0 !important;  /* Remove group spacing */
+    padding: 0 !important;  /* Remove group padding */
+}
+
+/* Force equal spacing on all buttons */
+#main-graph .modebar .modebar-btn {
+    background: #ffffff !important;
+    border: 1px solid #dee2e6 !important;
+    border-radius: 6px !important;
+    margin: 0 3px !important;  /* Equal spacing between all buttons */
+    padding: 6px !important;
+    width: 32px !important;
+    height: 32px !important;
+    transition: all 0.2s ease !important;
+    float: none !important;  /* Override any float styling */
+}
+
+/* Ensure first and last buttons also have equal spacing */
+#main-graph .modebar .modebar-group:first-child .modebar-btn:first-child {
+    margin-left: 3px !important;
+}
+
+#main-graph .modebar .modebar-group:last-child .modebar-btn:last-child {
+    margin-right: 3px !important;
+}
+
+/* Override any space between groups */
+#main-graph .modebar .modebar-group + .modebar-group {
+    margin-left: 0 !important;
+}
+
+#main-graph .modebar .modebar-btn:hover {
+    background: #f8f9fa !important;
+    border-color: #adb5bd !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
+}
+
+#main-graph .modebar .modebar-btn.active {
+    background: #007bff !important;
+    border-color: #007bff !important;
+    color: white !important;
+}
+
+/* ========== PLOTLY GRAPH FIXES (CONSOLIDATED) ========== */
+/* Force the 3D scene to center within the container */
+#main-graph .scene {
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    position: absolute !important;
+}
+
+/* Ensure the Plotly div centers its content */
+#main-graph .plotly-graph-div {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* Center the SVG within the graph div */
+#main-graph .main-svg {
+    display: block !important;
+    margin: auto !important;
+}
+
+/* Remove any default positioning that affects centering */
+#main-graph .svg-container {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 100% !important;
+    width: 100% !important;
+}
+
+/* Ensure 3D plots fill and center properly */
+#main-graph .gl3d-container {
+    width: 100% !important;
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+/* ========== SPLIT PANE ENHANCEMENTS ========== */
+.layout-splitter-layout {
+    height: 100% !important;
+    overflow: hidden !important;
+}
+
+.layout-splitter-layout > div {
+    overflow: hidden !important;
+}
+
+.layout-splitter {
+    background: #dee2e6 !important;
+    border: none !important;
+    z-index: 1000 !important;
+}
+
+.layout-splitter:hover {
+    background: #adb5bd !important;
+}
+
+.layout-splitter-vertical {
+    width: 4px !important;
+    cursor: col-resize !important;
+}
+
+.layout-splitter-horizontal {
+    height: 4px !important;
+    cursor: row-resize !important;
+}
+
+/* ========== PANEL SCROLLING ========== */
+#left-panel-wrapper {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+}
+
+#right-panel-wrapper {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+}
+
+/* Custom scrollbar for panels */
+#left-panel-wrapper::-webkit-scrollbar,
+#right-panel-wrapper::-webkit-scrollbar {
+    width: 8px;
+}
+
+#left-panel-wrapper::-webkit-scrollbar-track,
+#right-panel-wrapper::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+#left-panel-wrapper::-webkit-scrollbar-thumb,
+#right-panel-wrapper::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+#left-panel-wrapper::-webkit-scrollbar-thumb:hover,
+#right-panel-wrapper::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* ========== FORM AND INPUTS ========== */
+.form-control {
+    min-width: 0 !important;
+    flex: 1 1 0%;
+    border: 1px solid #dee2e6 !important;
+    transition: all 0.2s ease-in-out !important;
+}
+
+.form-control:focus {
+    border-color: #0d6efd !important;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25) !important;
+}
+
+.dash-dropdown, .Select-control, .Select {
+    min-width: 0 !important;
+    width: 100% !important;
+    flex: 1 1 0% !important;
+    align-items: center !important;
+}
+
+/* ========== INPUT GROUP ENHANCEMENTS ========== */
+.input-group {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04) !important;
+    border-radius: 8px !important;
+}
+
+.input-group-text {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%) !important;
+    border: 1px solid #dee2e6 !important;
+    font-weight: 500 !important;
+    font-size: 14px !important;
+}
+
+/* ========== BUTTON GROUP TABS ========== */
+.btn-group .btn {
+    border-radius: 0 !important;
+    border-right: 1px solid #dee2e6 !important;
+    margin-right: 0 !important;
+    font-weight: 500 !important;
+    font-size: 13px !important;
+    padding: 8px 12px !important;
+    transition: all 0.2s ease !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+}
+
+.btn-group .btn:first-child {
+    border-top-left-radius: 0.375rem !important;
+    border-bottom-left-radius: 0.375rem !important;
+}
+
+.btn-group .btn:last-child {
+    border-top-right-radius: 0.375rem !important;
+    border-bottom-right-radius: 0.375rem !important;
+    border-right: 1px solid #dee2e6 !important;
+}
+
+.btn-group .btn-outline-primary {
+    color: #6c757d !important;
+    background-color: #ffffff !important;
+    border-color: #dee2e6 !important;
+}
+
+.btn-group .btn-outline-primary:hover {
+    color: #495057 !important;
+    background-color: #f8f9fa !important;
+    border-color: #dee2e6 !important;
+}
+
+.btn-group .btn-outline-primary.active,
+.btn-group .btn-outline-primary:active {
+    color: #ffffff !important;
+    background-color: #0d6efd !important;
+    border-color: #0d6efd !important;
+    box-shadow: none !important;
+}
+
+/* Ensure no gaps between buttons */
+.btn-group > .btn:not(:first-child) {
+    margin-left: -1px !important;
+}
+
+/* ========== BUTTON ENHANCEMENTS ========== */
+.btn {
+    transition: all 0.2s ease-in-out !important;
+    border-radius: 8px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.01em;
+}
+
+.btn:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.12) !important;
+}
+
+.btn:focus-visible {
+    outline: 2px solid #0d6efd !important;
+    outline-offset: 2px !important;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 100%) !important;
+    border: none !important;
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%) !important;
+    border: none !important;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #198754 0%, #157347 100%) !important;
+    border: none !important;
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, #ffc107 0%, #ffb600 100%) !important;
+    border: none !important;
+    color: #000 !important;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #dc3545 0%, #bb2d3b 100%) !important;
+    border: none !important;
+}
+
+.btn-info {
+    background: linear-gradient(135deg, #0dcaf0 0%, #3dd5f3 100%) !important;
+    border: none !important;
+    color: #000 !important;
+}
+
+/* ========== CUSTOM ACCORDION ========== */
+.custom-accordion .accordion-item {
+    border: 1px solid #e5e7eb !important;
+    border-radius: 8px !important;
+    margin-bottom: 16px !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1) !important;
+    overflow: hidden !important;
+}
+
+.custom-accordion .accordion-header button {
+    background: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%) !important;
+    border: none !important;
+    font-weight: 600 !important;
+    color: #374151 !important;
+    padding: 14px 18px !important;
+    font-size: 14px !important;
+    transition: all 0.15s ease !important;
+}
+
+.custom-accordion .accordion-header button:not(.collapsed) {
+    background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%) !important;
+    color: #1d4ed8 !important;
+    box-shadow: none !important;
+}
+
+.custom-accordion .accordion-header button:hover {
+    background: linear-gradient(135deg, #f3f4f6 0%, #f9fafb 100%) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1) !important;
+}
+
+.custom-accordion .accordion-body {
+    padding: 0 !important;
+    border-top: 1px solid rgba(0,0,0,0.08) !important;
+}
+
+/* ========== CARD ENHANCEMENTS ========== */
+.card {
+    border: 1px solid rgba(0,0,0,0.08) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04) !important;
+    transition: all 0.2s ease-in-out !important;
+}
+
+.card:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.08) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* ========== ALERT ENHANCEMENTS ========== */
+.alert {
+    border: none !important;
+    border-radius: 8px !important;
+    font-weight: 500 !important;
+}
+
+.alert-success {
+    background: linear-gradient(135deg, #d1e7dd 0%, #a3d9a4 100%) !important;
+    color: #0f5132 !important;
+}
+
+.alert-warning {
+    background: linear-gradient(135deg, #fff3cd 0%, #ffecb5 100%) !important;
+    color: #664d03 !important;
+}
+
+.alert-danger {
+    background: linear-gradient(135deg, #f8d7da 0%, #f1aeb5 100%) !important;
+    color: #721c24 !important;
+}
+
+.alert-info {
+    background: linear-gradient(135deg, #d1ecf1 0%, #b6e3f1 100%) !important;
+    color: #055160 !important;
+}
+
+/* ========== CHAT INTERFACE ========== */
+.chat-history {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    min-height: 200px;
+    padding: 16px;
+    font-size: 14px;
+    margin-bottom: 16px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.04);
+}
+
+button[id="chat_send_btn"] {
+    border-radius: 0 8px 8px 0 !important;
+}
+
+/* ========== MARKDOWN TABLES ========== */
+.dash-markdown table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.dash-markdown th, .dash-markdown td {
+    border: 1px solid #ddd;
+    padding: 6px 10px;
+    text-align: left;
+}
+
+.dash-markdown th {
+    background-color: #f5f5f5;
+}
+
+/* ========== MATH RENDERING ========== */
+.MathJax {
+    font-size: 1em !important;
+}
+
+.tex2jax_process {
+    line-height: 1.6;
+}
+
+.tex2jax_process p {
+    margin-bottom: 0.5em;
+}
+
+.MathJax_Display {
+    margin: 0.5em 0 !important;
+    text-align: center !important;
+}
+
+.chat-message {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* ========== LOADING SPINNER ========== */
+.dash-spinner {
+    border-color: #0d6efd !important;
+}
+
+.dash-spinner-container {
+    width: 100% !important;
+    height: 100% !important;
+    overflow: hidden !important;
+}
+
+/* ========== MODEL STATES ========== */
+.model-active {
+    padding: 8px;
+    border-radius: 6px;
+    background-color: #e3f2fd;
+    border: 1px solid #1976d2;
+}
+
+.model-grayed {
+    padding: 8px;
+    border-radius: 6px;
+    background-color: #f5f5f5;
+    border: 1px solid #bdbdbd;
+    opacity: 0.6;
+}
+
+.model-default {
+    padding: 8px;
+}
+
+.model-active .form-check-input:checked,
+.model-grayed .form-check-input:checked {
+    background-color: inherit;
+    border-color: inherit;
+}
+
+.model-grayed .form-check-label {
+    opacity: 0.6;
+}
+
+/* ========== GRAPH INTERACTIONS ========== */
+.graph-button {
+    transition: all 0.15s ease;
+}
+
+.graph-button:hover {
+    background-color: #f3f4f6;
+    border-color: #9ca3af;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+}
+
+.graph-button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px -1px rgba(0,0,0,0.06);
+}
+
+.graph-container:hover {
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+}
+
+/* ========== TYPOGRAPHY ========== */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+}
+
+body, .dash-bootstrap {
+    line-height: 1.6;
+    color: #374151;
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+.graph-header {
+    padding: 20px 24px;
+}
+
+.graph-title {
+    font-size: 20px;
+}
+
+@media (max-width: 1024px) {
+    .graph-header {
+        padding: 16px 20px;
+    }
+    .graph-title {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 768px) {
+    .custom-tabs .tab {
+        min-width: 60px !important;
+        font-size: 12px !important;
+        padding-left: 4px !important;
+        padding-right: 4px !important;
+    }
+
+    .input-group-text {
+        font-size: 12px !important;
+        padding: 6px 8px !important;
+    }
+
+    .btn {
+        font-size: 12px !important;
+        padding: 6px 12px !important;
+    }
+
+    .graph-header {
+        padding: 12px 16px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .graph-title {
+        font-size: 16px;
+    }
+
+    .graph-buttons {
+        align-self: flex-end;
+    }
+}
+
+/* ========== SIMULATION BUTTON ANIMATIONS ========== */
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 2px 8px rgba(245,158,11,0.4);
+    }
+    50% {
+        box-shadow: 0 2px 12px rgba(245,158,11,0.6);
+    }
+}
+
+/* ========== WELCOME SCREEN ANIMATIONS ========== */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes shine {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* ========== WELCOME SCREEN HOVER EFFECTS ========== */
+.logo-hover:hover {
+    transform: scale(1.05) rotate(1deg) !important;
+    filter: drop-shadow(0 12px 35px rgba(59, 130, 246, 0.25)) !important;
+}
+
+/* Feature cards hover effects */
+.feature-card:hover {
+    transform: translateY(-2px) scale(1.02) !important;
+    background: rgba(255, 255, 255, 0.5) !important;
+    border: 1px solid rgba(59, 130, 246, 0.2) !important;
+}
+
+/* Glass card hover effect */
+.glass-card:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+    border: 1px solid rgba(255, 255, 255, 0.4) !important;
+}
+
+/* Floating elements responsive opacity */
+@media (prefers-reduced-motion: reduce) {
+    .floating-element {
+        animation: none !important;
+        opacity: 0.08 !important;
+    }
+}
+
+/* Gradient text animation for title */
+.gradient-title {
+    background-size: 200% 200% !important;
+    animation: gradientShift 6s ease infinite !important;
+}
+
+/* Step indicator hover effects */
+.step-indicator:hover {
+    transform: scale(1.1) !important;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4) !important;
+}
+
+/* Header logo clickable effects */
+.header-logo-clickable:hover {
+    transform: scale(1.05) !important;
+    filter: drop-shadow(0 4px 8px rgba(59, 130, 246, 0.2)) !important;
+}
+
+.header-logo-clickable:active {
+    transform: scale(1.02) !important;
+}
+
+
+
+/* ========== ACCESSIBILITY ========== */
+@media (prefers-contrast: high) {
+    .card {
+        border: 2px solid #000 !important;
+    }
+    .btn {
+        border: 2px solid #000 !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

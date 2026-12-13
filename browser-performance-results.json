@@ -1,0 +1,33 @@
+{
+  "scenario": "Initial restored DFN dashboard, section navigation, keyboard start and Escape cancellation; profiling enabled explicitly",
+  "metrics": {
+    "scope": "Browser profiling session; timing varies with machine load",
+    "callbacks": 181,
+    "callback_transfer_bytes": 373252,
+    "callback_body_bytes": 318952,
+    "long_tasks": 4,
+    "max_long_task_ms": 116,
+    "handler_to_next_frame_samples": [
+      7.300000071525574,
+      10.300000071525574,
+      9.199999928474426,
+      10.5,
+      10.700000047683716,
+      11.700000047683716,
+      7.100000023841858
+    ],
+    "max_handler_to_next_frame_ms": 11.700000047683716,
+    "elapsed_seconds": 97.01180000007153,
+    "js_heap_used_bytes": 44262424,
+    "viewport": {
+      "width": 1655,
+      "height": 1188
+    }
+  },
+  "idle_check": {
+    "seconds": 24.009600000023852,
+    "callbacks": 0,
+    "transferred_bytes": 0
+  },
+  "keyboard_cancel_status": "Cancelled · 5.5 s elapsed · job f7fe9001"
+}

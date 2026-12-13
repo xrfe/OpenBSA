@@ -1,0 +1,3 @@
+field,lower,upper,method
+ca_i_ref,0.1,50,differential_evolution
+ca_D_eff,1e-16,1e-13,differential_evolution
