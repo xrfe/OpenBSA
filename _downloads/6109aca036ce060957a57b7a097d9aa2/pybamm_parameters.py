@@ -92,7 +92,8 @@ class PyBaMMParametersManager:
         """Get appropriate PyBaMM parameter set for given materials"""
         material_key = (anode_material, cathode_material)
         if material_key not in self.material_parameter_sets:
-            raise ValueError(f"No verified chemistry mapping for {anode_material}/{cathode_material}. Supported bundles: Graphite/NMC, Graphite/LCO and Graphite/Silicon/NMC.")
+            supported = ", ".join(f"{anode}/{cathode}" for anode, cathode in self.material_parameter_sets)
+            raise ValueError(f"No verified chemistry mapping for {anode_material}/{cathode_material}. Supported bundles: {supported}.")
         return self.material_parameter_sets[material_key]
 
     def get_model_parameters(self, model_type: str, materials: Dict[str, str], degradation_modes=None) -> 'pybamm.ParameterValues':
@@ -124,7 +125,12 @@ class PyBaMMParametersManager:
 
         # Load base lithium-ion parameters
         try:
-            params = pybamm.ParameterValues(param_set)
+            values = param_set
+            if recipe.component_recipe:
+                from .parameters.recipes import parameter_values
+
+                values = parameter_values(recipe.component_recipe, param_set)
+            params = pybamm.ParameterValues(values)
             if "lto_research_v1" in recipe.overlays:
                 from .research_materials import configure_lto
                 configure_lto(params)

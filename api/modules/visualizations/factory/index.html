@@ -21,7 +21,7 @@
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
     <link rel="next" title="modules.visualizations.geometries" href="../geometries/index.html" />
-    <link rel="prev" title="modules.visualizations" href="../index.html" /> 
+    <link rel="prev" title="modules.visualizations.batch_studies" href="../batch_studies/index.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -365,6 +365,7 @@
 <li class="toctree-l3 current"><a class="reference internal" href="../../index.html#submodules">Submodules</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="../../ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../catalog/index.html">modules.catalog</a></li>
@@ -388,6 +389,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../validation/index.html">modules.validation</a></li>
 <li class="toctree-l4 current"><a class="reference internal" href="../index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../workstation_health/index.html">modules.workstation_health</a></li>
@@ -453,7 +455,7 @@ High-level view creation and coordination functions</p>
 <td><p>Create professional analysis dashboard with selected variables</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#modules.visualizations.factory.create_stacked_heatmap_3d" title="modules.visualizations.factory.create_stacked_heatmap_3d"><code class="xref py py-obj docutils literal notranslate"><span class="pre">create_stacked_heatmap_3d</span></code></a>(solutions, var, var_name, ...)</p></td>
-<td><p>Create pseudo-3D stacked heatmaps for multiple solutions using surface plots</p></td>
+<td><p>Compatibility adapter for consumers requesting stacked traces.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#modules.visualizations.factory.create_experimental_comparison_plot" title="modules.visualizations.factory.create_experimental_comparison_plot"><code class="xref py py-obj docutils literal notranslate"><span class="pre">create_experimental_comparison_plot</span></code></a>(sim_data)</p></td>
 <td><p>Create experimental vs simulation comparison plot</p></td>
@@ -502,21 +504,7 @@ High-level view creation and coordination functions</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="modules.visualizations.factory.create_stacked_heatmap_3d">
 <span class="sig-prename descclassname"><span class="pre">modules.visualizations.factory.</span></span><span class="sig-name descname"><span class="pre">create_stacked_heatmap_3d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">solutions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">var</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">var_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">row</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/modules/visualizations/factory.html#create_stacked_heatmap_3d"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.visualizations.factory.create_stacked_heatmap_3d" title="Link to this definition"></a></dt>
-<dd><p>Create pseudo-3D stacked heatmaps for multiple solutions using surface plots</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>solutions</strong> – List of solution data dictionaries</p></li>
-<li><p><strong>var</strong> – Variable name to plot</p></li>
-<li><p><strong>var_name</strong> – Display name for the variable</p></li>
-<li><p><strong>row</strong> – Subplot position</p></li>
-<li><p><strong>col</strong> – Subplot position</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>List of plotly traces for the stacked heatmaps</p>
-</dd>
-</dl>
+<dd><p>Compatibility adapter for consumers requesting stacked traces.</p>
 </dd></dl>
 
 <dl class="py function">
@@ -532,7 +520,7 @@ High-level view creation and coordination functions</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../index.html" class="btn btn-neutral float-left" title="modules.visualizations" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../batch_studies/index.html" class="btn btn-neutral float-left" title="modules.visualizations.batch_studies" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="../geometries/index.html" class="btn btn-neutral float-right" title="modules.visualizations.geometries" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

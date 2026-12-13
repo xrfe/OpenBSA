@@ -21,7 +21,9 @@ def main():
             for asset in ("callbacks.js", "production.css"):
                 assert (package_dir / "openbsa" / "assets" / asset).is_file(), asset
             data = package_dir / "modules" / "simulations" / "parameters" / "cathode"
-            assert (data / "LMO_OCP.txt").is_file()
+            from modules.simulations.parameters.cathode.LMO import LMO_ocp
+            assert abs(LMO_ocp(.5) - 4.10395166) < 1e-7
+            assert not list(data.glob("*_OCP.txt"))
             assert (package_dir / "modules" / "ai_chat" / "workflows" / "model_selection.md").is_file()
 
             manager = get_job_manager()
@@ -44,6 +46,7 @@ def main():
                 result = job["result"]
                 assert result["charge_capacity"][-1] > 0
                 assert result["_history_saved"], result.get("_warnings")
+                assert result["_provenance"]["recipe"]["component_recipe"] == "graphite-nmc-v1"
                 assert result["_provenance"]["protocol_trace"]["saved"] == [1, 2]
                 print("Installed wheel served the UI and completed a DFN worker job with saved history.")
             finally:

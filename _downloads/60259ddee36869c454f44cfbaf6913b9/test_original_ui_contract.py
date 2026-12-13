@@ -34,6 +34,7 @@ def test_original_four_column_dashboard_handles_missing_metrics_and_percent_soc(
     for title in ("Performance KPIs","Energy & Power Analysis","Operating Analysis","Engineering Analysis"):
         assert title in text
     assert "Unavailable" in text and "SOC: 75.0%" in text
+    assert "Unavailable%" not in text
     assert "7500.0%" not in text
     assert "94.5%" not in text and "3.35 Ah" not in text
     assert "Not assessed" in text

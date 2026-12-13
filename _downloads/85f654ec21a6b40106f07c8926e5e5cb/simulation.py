@@ -34,8 +34,10 @@ class SimulationService:
             return self._jobs.submit(config, session)
         return self._jobs.submit(config, session, inputs_path)
 
-    def run(self, config: SimulationRequest, inputs_path=None):
+    def run(self, config: SimulationRequest, inputs_path=None, *, save_history=True):
         if self._runner is None:
             raise RuntimeError("No simulation runner was composed for this service")
         # Runner retains final scientific validation and result/history handling.
-        return self._runner.run_simulation(config, inputs_path)
+        if save_history:
+            return self._runner.run_simulation(config, inputs_path)
+        return self._runner.run_simulation(config, inputs_path, save_history=False)

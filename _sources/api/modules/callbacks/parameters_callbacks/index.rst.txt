@@ -15,11 +15,17 @@ Functions
 
 .. autoapisummary::
 
+   modules.callbacks.parameters_callbacks.parameter_input
    modules.callbacks.parameters_callbacks.register_callbacks
 
 
 Module Contents
 ---------------
+
+.. py:function:: parameter_input(key, value, imported, material=None)
+
+   Keep explicit recipe fallbacks through a redraw of the imported material.
+
 
 .. py:function:: register_callbacks(app)
 

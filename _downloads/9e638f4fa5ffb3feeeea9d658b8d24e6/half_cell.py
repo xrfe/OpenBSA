@@ -1,7 +1,8 @@
 """Explicit UI-to-working-electrode mapping for lithium-metal counter electrodes."""
 import numpy as np
 from scipy.optimize import brentq
-from .materials import topology, canonical
+from .materials import topology, voltage_window
+from .parameters.anode.lithium_metal import counter_electrode_parameters
 
 
 def convert(params, anode, cathode, user, audit):
@@ -10,11 +11,11 @@ def convert(params, anode, cathode, user, audit):
 The metal reservoir has a fixed 0 V equilibrium potential. Main Butler–Volmer
 plating/stripping supplies the counter reaction; no porous particles are created.
 """
-    import pybamm
     side = topology(anode, cathode)
     if side == "full cell":
         return params
     result = params.copy()
+    work_min, work_max = voltage_window(anode, cathode)
     if side == "negative half-cell":
         # Collect before updating so existing cathode keys cannot overwrite work.
         moved = {key.replace("negative", "positive").replace("Negative", "Positive"): value
@@ -33,20 +34,12 @@ plating/stripping supplies the counter reaction; no porous particles are created
             for key in list(result.keys()):
                 if key.startswith(("Primary: ", "Secondary: ")) and ("negative" in key or "Negative" in key):
                     del result[key]
-        from .materials import voltage_window
-        work_min, work_max = voltage_window(anode, cathode)
         result.update({"Lower voltage cut-off [V]": work_min, "Upper voltage cut-off [V]": work_max,
                        "Open-circuit voltage at 0% SOC [V]": work_min,
                        "Open-circuit voltage at 100% SOC [V]": work_max})
     else:
-        result.update({"Lower voltage cut-off [V]": 3.5, "Upper voltage cut-off [V]": 4.2})
-    metal = pybamm.ParameterValues("Xu2019")
-    metal_names = ("Negative electrode OCP [V]", "Negative electrode conductivity [S.m-1]",
-                   "Negative electrode OCP entropic change [V.K-1]",
-                   "Lithium metal partial molar volume [m3.mol-1]",
-                   "Exchange-current density for lithium metal electrode [A.m-2]",
-                   "Negative electrode charge transfer coefficient", "Negative electrode double-layer capacity [F.m-2]")
-    result.update({key: metal[key] for key in metal_names}, check_already_exists=False)
+        result.update({"Lower voltage cut-off [V]": work_min, "Upper voltage cut-off [V]": work_max})
+    result.update(counter_electrode_parameters(), check_already_exists=False)
     prefix = "an" if side == "positive half-cell" else "ca"
     thickness = float(user.get(prefix+"_thk", 100))*1e-6
     result.update({"Negative electrode thickness [m]": thickness})

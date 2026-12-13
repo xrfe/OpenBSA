@@ -1,0 +1,60 @@
+modules.ui_icons
+================
+
+.. py:module:: modules.ui_icons
+
+.. autoapi-nested-parse::
+
+   Local, font-independent line artwork for navigation and schematic cards.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.ui_icons._BLUE
+   modules.ui_icons._PURPLE
+   modules.ui_icons._GREEN
+   modules.ui_icons._RED
+   modules.ui_icons._PATHS
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.ui_icons.icon
+   modules.ui_icons.icon_title
+
+
+Module Contents
+---------------
+
+.. py:data:: _BLUE
+   :value: '#2563eb'
+
+
+.. py:data:: _PURPLE
+   :value: '#7c3aed'
+
+
+.. py:data:: _GREEN
+   :value: '#059669'
+
+
+.. py:data:: _RED
+   :value: '#dc2626'
+
+
+.. py:data:: _PATHS
+
+.. py:function:: icon(key)
+
+   Decorative only. The adjacent text supplies the accessible name.
+
+
+.. py:function:: icon_title(key, label)
+

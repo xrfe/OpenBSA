@@ -36,7 +36,7 @@ class SimulationManager:
         self._simulation_threads: Dict[str, threading.Thread] = {}
         self._cancellation_flags: Dict[str, threading.Event] = {}
 
-    def run_simulation(self, config: SimulationConfig, cache_filepath: str = None) -> SimulationResult:
+    def run_simulation(self, config: SimulationConfig, cache_filepath: str = None, *, save_history=True) -> SimulationResult:
         """Run a simulation with the given configuration"""
         from copy import deepcopy
         config = SimulationConfig(**deepcopy(asdict(config)))
@@ -91,7 +91,7 @@ class SimulationManager:
             )
 
             # Save PyBaMM solution to history if successful and available
-            if simulation_success and result_data.get("_scope") == "pack":
+            if save_history and simulation_success and result_data.get("_scope") == "pack":
                 try:
                     solution_id = solution_history.add_solution(result_data, asdict(config),
                         cache_filepath or f"cache/temp_solution_{sim_id[:8]}.json",
@@ -101,7 +101,9 @@ class SimulationManager:
                 except Exception as exc:
                     result_data["_history_saved"] = False
                     result_data.setdefault("_warnings", []).append(f"Pack history save failed: {exc}")
-            if simulation_success and "_pybamm_solution" in result_data:
+            if not save_history:
+                result_data.pop("_pybamm_solution", None)
+            elif simulation_success and "_pybamm_solution" in result_data:
                 try:
                     pybamm_solution = result_data["_pybamm_solution"]
                     # Create config dictionary for history storage

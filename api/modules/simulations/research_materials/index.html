@@ -20,7 +20,7 @@
     <script src="../../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="modules.validation" href="../../validation/index.html" />
+    <link rel="next" title="modules.simulations.study_plan" href="../study_plan/index.html" />
     <link rel="prev" title="modules.simulations.pybamm_simulation" href="../pybamm_simulation/index.html" /> 
 </head>
 
@@ -365,6 +365,7 @@
 <li class="toctree-l3 current"><a class="reference internal" href="../../index.html#submodules">Submodules</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="../../ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../catalog/index.html">modules.catalog</a></li>
@@ -388,6 +389,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4 current"><a class="reference internal" href="../index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../validation/index.html">modules.validation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../visualizations/index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../workstation_health/index.html">modules.workstation_health</a></li>
@@ -433,16 +435,7 @@
 <h2>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h2>
 <table class="autosummary longtable docutils align-default">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modules.simulations.research_materials.PlateauOCP" title="modules.simulations.research_materials.PlateauOCP"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PlateauOCP</span></code></a></p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modules.simulations.research_materials.LinearVolumeChange" title="modules.simulations.research_materials.LinearVolumeChange"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LinearVolumeChange</span></code></a></p></td>
-<td><p></p></td>
-</tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#modules.simulations.research_materials.PhasePlatingExchange" title="modules.simulations.research_materials.PhasePlatingExchange"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PhasePlatingExchange</span></code></a></p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modules.simulations.research_materials.ConstantCrackingRate" title="modules.simulations.research_materials.ConstantCrackingRate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ConstantCrackingRate</span></code></a></p></td>
 <td><p></p></td>
 </tr>
 </tbody>
@@ -453,7 +446,7 @@
 <table class="autosummary longtable docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#modules.simulations.research_materials.configure_lto" title="modules.simulations.research_materials.configure_lto"><code class="xref py py-obj docutils literal notranslate"><span class="pre">configure_lto</span></code></a>(params)</p></td>
-<td><p>Ideal lattice plateau + low expansion; transport/ageing remain assumptions.</p></td>
+<td><p>Apply the LTO research overlay before any half-cell conversion.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#modules.simulations.research_materials.composite_degradation_parameters" title="modules.simulations.research_materials.composite_degradation_parameters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">composite_degradation_parameters</span></code></a>(params)</p></td>
 <td><p>Phase-specific EXAMPLE ageing extension, preserving native phase OCPs.</p></td>
@@ -463,47 +456,10 @@
 </section>
 <section id="module-contents">
 <h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
-<dl class="py class">
-<dt class="sig sig-object py" id="modules.simulations.research_materials.PlateauOCP">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">modules.simulations.research_materials.</span></span><span class="sig-name descname"><span class="pre">PlateauOCP</span></span><a class="reference internal" href="../../../../_modules/modules/simulations/research_materials.html#PlateauOCP"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.simulations.research_materials.PlateauOCP" title="Link to this definition"></a></dt>
-<dd><dl class="py attribute">
-<dt class="sig sig-object py" id="modules.simulations.research_materials.PlateauOCP.voltage">
-<span class="sig-name descname"><span class="pre">voltage</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1.55</span></span><a class="reference internal" href="../../../../_modules/modules/simulations/research_materials.html#PlateauOCP.voltage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.simulations.research_materials.PlateauOCP.voltage" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="modules.simulations.research_materials.PlateauOCP.slope">
-<span class="sig-name descname"><span class="pre">slope</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.02</span></span><a class="reference internal" href="../../../../_modules/modules/simulations/research_materials.html#PlateauOCP.slope"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.simulations.research_materials.PlateauOCP.slope" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="modules.simulations.research_materials.PlateauOCP.__call__">
-<span class="sig-name descname"><span class="pre">__call__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sto</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/modules/simulations/research_materials.html#PlateauOCP.__call__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.simulations.research_materials.PlateauOCP.__call__" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="modules.simulations.research_materials.LinearVolumeChange">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">modules.simulations.research_materials.</span></span><span class="sig-name descname"><span class="pre">LinearVolumeChange</span></span><a class="reference internal" href="../../../../_modules/modules/simulations/research_materials.html#LinearVolumeChange"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.simulations.research_materials.LinearVolumeChange" title="Link to this definition"></a></dt>
-<dd><dl class="py attribute">
-<dt class="sig sig-object py" id="modules.simulations.research_materials.LinearVolumeChange.expansion">
-<span class="sig-name descname"><span class="pre">expansion</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="reference internal" href="../../../../_modules/modules/simulations/research_materials.html#LinearVolumeChange.expansion"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.simulations.research_materials.LinearVolumeChange.expansion" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="modules.simulations.research_materials.LinearVolumeChange.__call__">
-<span class="sig-name descname"><span class="pre">__call__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sto</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/modules/simulations/research_materials.html#LinearVolumeChange.__call__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.simulations.research_materials.LinearVolumeChange.__call__" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-</dd></dl>
-
 <dl class="py function">
 <dt class="sig sig-object py" id="modules.simulations.research_materials.configure_lto">
 <span class="sig-prename descclassname"><span class="pre">modules.simulations.research_materials.</span></span><span class="sig-name descname"><span class="pre">configure_lto</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">params</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/modules/simulations/research_materials.html#configure_lto"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.simulations.research_materials.configure_lto" title="Link to this definition"></a></dt>
-<dd><p>Ideal lattice plateau + low expansion; transport/ageing remain assumptions.</p>
-<p>175 Ah/kg, 3510 kg/m³ define insertable sites (not inert structural lithium).
-All other electrode/cell data are carried explicitly from OKane2022 as examples.</p>
+<dd><p>Apply the LTO research overlay before any half-cell conversion.</p>
 </dd></dl>
 
 <dl class="py function">
@@ -534,21 +490,6 @@ fracture model; large-strain plasticity and damage/contact percolation are absen
 
 </dd></dl>
 
-<dl class="py class">
-<dt class="sig sig-object py" id="modules.simulations.research_materials.ConstantCrackingRate">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">modules.simulations.research_materials.</span></span><span class="sig-name descname"><span class="pre">ConstantCrackingRate</span></span><a class="reference internal" href="../../../../_modules/modules/simulations/research_materials.html#ConstantCrackingRate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.simulations.research_materials.ConstantCrackingRate" title="Link to this definition"></a></dt>
-<dd><dl class="py attribute">
-<dt class="sig sig-object py" id="modules.simulations.research_materials.ConstantCrackingRate.coefficient">
-<span class="sig-name descname"><span class="pre">coefficient</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="reference internal" href="../../../../_modules/modules/simulations/research_materials.html#ConstantCrackingRate.coefficient"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.simulations.research_materials.ConstantCrackingRate.coefficient" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="modules.simulations.research_materials.ConstantCrackingRate.__call__">
-<span class="sig-name descname"><span class="pre">__call__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">temperature</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/modules/simulations/research_materials.html#ConstantCrackingRate.__call__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.simulations.research_materials.ConstantCrackingRate.__call__" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-</dd></dl>
-
 </section>
 </section>
 
@@ -557,7 +498,7 @@ fracture model; large-strain plasticity and damage/contact percolation are absen
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="../pybamm_simulation/index.html" class="btn btn-neutral float-left" title="modules.simulations.pybamm_simulation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../../validation/index.html" class="btn btn-neutral float-right" title="modules.validation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../study_plan/index.html" class="btn btn-neutral float-right" title="modules.simulations.study_plan" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

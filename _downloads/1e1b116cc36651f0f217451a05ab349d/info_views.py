@@ -4,6 +4,7 @@ Model info view components for OpenBSA App
 Contains HTML-based info views for model sections
 """
 
+from modules.ui_icons import icon
 from dash import html
 from ..utils import create_feature_card
 #from ...models.modals import create_model_tools_modals
@@ -33,7 +34,7 @@ def create_model_info_html(experience_level="newcomer", model_type="DFN", parame
         html.Div([
             # Header section
             html.Div([
-                html.Div("⚛️", style={  # DNA helix for molecular/physics models
+                html.Div(icon("model"), style={
                     "fontSize": "clamp(32px, 4vw, 74px)",  # Responsive icon size
                     "textAlign": "center",
                     "marginBottom": "1vh",  # Responsive margin
@@ -76,10 +77,10 @@ def create_model_info_html(experience_level="newcomer", model_type="DFN", parame
             
             # Feature cards - single row layout
             html.Div([
-                create_feature_card("🫧", "DFN Model", "Full-order physics", "#7c3aed"),# "dfn-model.png"),
-                create_feature_card("⚗️", "SPMe Model", "With electrolyte dynamics", "#7c3aed"),# "spme-model.png"),
-                create_feature_card("🪩", "SPM Model", "Single particle", "#7c3aed"),# "spm-model.png"),
-                create_feature_card("🔌", "ECM Model", "Equivalent circuit", "#7c3aed"),# "ecm-model.png"),
+                create_feature_card(icon("dfn"), "DFN Model", "Full-order physics", "#7c3aed"),# "dfn-model.png"),
+                create_feature_card(icon("spme"), "SPMe Model", "With electrolyte dynamics", "#7c3aed"),# "spme-model.png"),
+                create_feature_card(icon("spm"), "SPM Model", "Single particle", "#7c3aed"),# "spm-model.png"),
+                create_feature_card(icon("model"), "ECM Model", "Equivalent circuit", "#7c3aed"),# "ecm-model.png"),
             ], style={
                 "display": "flex",
                 "flexDirection": "row",

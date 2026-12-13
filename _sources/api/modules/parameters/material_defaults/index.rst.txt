@@ -17,6 +17,10 @@ Attributes
    modules.parameters.material_defaults.MATERIAL_PROPERTIES
    modules.parameters.material_defaults.VOLTAGE_CONTROLS
    modules.parameters.material_defaults.MATERIAL_DEFAULT_STORES
+   modules.parameters.material_defaults.LFP_CATHODE_DEFAULTS
+   modules.parameters.material_defaults.LMO_CATHODE_DEFAULTS
+   modules.parameters.material_defaults.NCA_CATHODE_DEFAULTS
+   modules.parameters.material_defaults.CATHODE_RECIPE_DEFAULTS
    modules.parameters.material_defaults.ELECTRODE_DEFAULT_FIELDS
 
 
@@ -28,6 +32,7 @@ Functions
    modules.parameters.material_defaults.get_material_defaults
    modules.parameters.material_defaults.electrode_control_defaults
    modules.parameters.material_defaults.rebase_defaults
+   modules.parameters.material_defaults.rebase_electrode_defaults
    modules.parameters.material_defaults.protocol_voltage_defaults
    modules.parameters.material_defaults._electrode_state
    modules.parameters.material_defaults.rebase_ui_snapshot
@@ -55,6 +60,8 @@ Module Contents
    Refresh empty or previous default values while keeping overrides.
 
 
+.. py:function:: rebase_electrode_defaults(values, previous, current, electrode, *, explicit=())
+
 .. py:function:: protocol_voltage_defaults(anode, cathode)
 
 .. py:data:: VOLTAGE_CONTROLS
@@ -62,6 +69,14 @@ Module Contents
 .. py:data:: MATERIAL_DEFAULT_STORES
    :value: ('anode_default_material', 'cathode_default_material', 'voltage_default_materials')
 
+
+.. py:data:: LFP_CATHODE_DEFAULTS
+
+.. py:data:: LMO_CATHODE_DEFAULTS
+
+.. py:data:: NCA_CATHODE_DEFAULTS
+
+.. py:data:: CATHODE_RECIPE_DEFAULTS
 
 .. py:data:: ELECTRODE_DEFAULT_FIELDS
 

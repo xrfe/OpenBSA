@@ -17,6 +17,7 @@ Submodules
 
    /api/modules/ai_chat/index
    /api/modules/application/index
+   /api/modules/batch_store/index
    /api/modules/cache_manager/index
    /api/modules/callbacks/index
    /api/modules/catalog/index
@@ -40,6 +41,7 @@ Submodules
    /api/modules/sim_manager/index
    /api/modules/simulation_button/index
    /api/modules/simulations/index
+   /api/modules/ui_icons/index
    /api/modules/validation/index
    /api/modules/visualizations/index
    /api/modules/workstation_health/index

@@ -22,6 +22,7 @@ Functions
 
 .. autoapisummary::
 
+   modules.simulations.profile_results.profile_observations
    modules.simulations.profile_results.observed_entries
    modules.simulations.profile_results.release_observation_cache
    modules.simulations.profile_results.release_compiled_observers
@@ -32,6 +33,15 @@ Module Contents
 
 .. py:data:: ADAPTIVE_REPORTING
    :value: 'adaptive IDAKLU steps'
+
+
+.. py:function:: profile_observations(solution, names)
+
+   Evaluate full-state DFN outputs together on the original adaptive grid.
+
+   PyBaMM 26.10 normally serializes a CasADi function and passes the same
+   state trajectory to IDAKLU for each variable. Stack compatible expressions
+   once per step instead. Never cache state or functions across simulations.
 
 
 .. py:function:: observed_entries(solution, name)

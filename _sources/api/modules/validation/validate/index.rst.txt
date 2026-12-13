@@ -86,7 +86,7 @@ Module Contents
 
 
 
-   .. py:method:: _validate_parameter_ranges(params: Dict[str, Any]) -> ValidationResult
+   .. py:method:: _validate_parameter_ranges(params: Dict[str, Any], material_minima=None) -> ValidationResult
 
       Validate parameters against industry standard ranges
 

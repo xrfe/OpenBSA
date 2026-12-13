@@ -1,0 +1,24 @@
+modules.callbacks.fit_callbacks
+===============================
+
+.. py:module:: modules.callbacks.fit_callbacks
+
+.. autoapi-nested-parse::
+
+   Submit and observe fitting jobs without touching the main Run button.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.callbacks.fit_callbacks.register_callbacks
+
+
+Module Contents
+---------------
+
+.. py:function:: register_callbacks(app)
+

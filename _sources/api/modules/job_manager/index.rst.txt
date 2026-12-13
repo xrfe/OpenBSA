@@ -35,6 +35,7 @@ Functions
 
 .. autoapisummary::
 
+   modules.job_manager._worker_launch
    modules.job_manager.get_job_manager
 
 
@@ -42,6 +43,11 @@ Module Contents
 ---------------
 
 .. py:data:: TERMINAL_STATES
+
+.. py:function:: _worker_launch(command, env)
+
+   Start the interpreter directly, preserving the Windows venv like multiprocessing.
+
 
 .. py:class:: JobManager(database='cache/jobs.sqlite3', max_concurrent=2, timeout=300, max_queued=10, command_factory=None, retention_days=0)
 
@@ -83,6 +89,16 @@ Module Contents
    .. py:attribute:: _processes
 
 
+   .. py:attribute:: _standby
+      :value: None
+
+
+
+   .. py:attribute:: _expires
+      :value: 0
+
+
+
    .. py:attribute:: _lock
 
 
@@ -112,13 +128,34 @@ Module Contents
    .. py:method:: submit(config, session, inputs_path=None)
 
 
+   .. py:method:: submit_fit(request, session)
+
+
+   .. py:method:: _enqueue(config, session, kind, inputs_path=None)
+
+
    .. py:method:: _dispatch()
+
+
+   .. py:method:: _launch(job_id, session=None)
+
+
+   .. py:method:: preload_profile()
+
+      One idle, unassigned interpreter. No job or session data before admission.
+
+
+
+   .. py:method:: _release_standby(job_id=None)
 
 
    .. py:method:: _dispatch_next()
 
 
-   .. py:method:: get(job_id, session)
+   .. py:method:: get(job_id, session, *, include_payload=False)
+
+
+   .. py:method:: get_fit(job_id, session, *, report=False)
 
 
    .. py:method:: recent(session, limit=5, active_only=False)
@@ -127,13 +164,25 @@ Module Contents
 
 
 
-   .. py:method:: cancel(job_id, session)
+   .. py:method:: cancel(job_id, session, *, kind='simulation')
 
 
    .. py:method:: prune_expired()
 
       Opt-in expiry of terminal job records only; history is independent.
 
+
+
+   .. py:method:: create_study(session, snapshot, cases)
+
+
+   .. py:method:: list_studies(session)
+
+
+   .. py:method:: get_study(session, study_id, *, manifest=False)
+
+
+   .. py:method:: set_study_state(session, study_id, *, resume)
 
 
    .. py:method:: _finish(job_id, status, error, code, stage='execution')

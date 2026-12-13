@@ -365,6 +365,7 @@
 <li class="toctree-l3 current"><a class="reference internal" href="../../index.html#submodules">Submodules</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="../../ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../catalog/index.html">modules.catalog</a></li>
@@ -388,6 +389,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../validation/index.html">modules.validation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../visualizations/index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../workstation_health/index.html">modules.workstation_health</a></li>
@@ -437,6 +439,12 @@
 <td><p></p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#modules.parameters.material_policy._FULL_CELL_SOURCES" title="modules.parameters.material_policy._FULL_CELL_SOURCES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_FULL_CELL_SOURCES</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modules.parameters.material_policy.LITHIUM_METAL_INTERFACE" title="modules.parameters.material_policy.LITHIUM_METAL_INTERFACE"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LITHIUM_METAL_INTERFACE</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#modules.parameters.material_policy._COMPONENT_RECIPES" title="modules.parameters.material_policy._COMPONENT_RECIPES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_COMPONENT_RECIPES</span></code></a></p></td>
 <td><p></p></td>
 </tr>
 </tbody>
@@ -513,6 +521,16 @@
 <span class="sig-prename descclassname"><span class="pre">modules.parameters.material_policy.</span></span><span class="sig-name descname"><span class="pre">_FULL_CELL_SOURCES</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/material_policy.html#_FULL_CELL_SOURCES"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.material_policy._FULL_CELL_SOURCES" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
+<dl class="py data">
+<dt class="sig sig-object py" id="modules.parameters.material_policy.LITHIUM_METAL_INTERFACE">
+<span class="sig-prename descclassname"><span class="pre">modules.parameters.material_policy.</span></span><span class="sig-name descname"><span class="pre">LITHIUM_METAL_INTERFACE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Xu2019'</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/material_policy.html#LITHIUM_METAL_INTERFACE"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.material_policy.LITHIUM_METAL_INTERFACE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="modules.parameters.material_policy._COMPONENT_RECIPES">
+<span class="sig-prename descclassname"><span class="pre">modules.parameters.material_policy.</span></span><span class="sig-name descname"><span class="pre">_COMPONENT_RECIPES</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/material_policy.html#_COMPONENT_RECIPES"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.material_policy._COMPONENT_RECIPES" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
 <dl class="py class">
 <dt class="sig sig-object py" id="modules.parameters.material_policy.MaterialRecipe">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">modules.parameters.material_policy.</span></span><span class="sig-name descname"><span class="pre">MaterialRecipe</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/material_policy.html#MaterialRecipe"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.material_policy.MaterialRecipe" title="Link to this definition"></a></dt>
@@ -564,6 +582,11 @@
 <dl class="py attribute">
 <dt class="sig sig-object py" id="modules.parameters.material_policy.MaterialRecipe.degradation_modes">
 <span class="sig-name descname"><span class="pre">degradation_modes</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="reference internal" href="../../../../_modules/modules/parameters/material_policy.html#MaterialRecipe.degradation_modes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.material_policy.MaterialRecipe.degradation_modes" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="modules.parameters.material_policy.MaterialRecipe.component_recipe">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">component_recipe</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/material_policy.html#MaterialRecipe.component_recipe"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.material_policy.MaterialRecipe.component_recipe" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">

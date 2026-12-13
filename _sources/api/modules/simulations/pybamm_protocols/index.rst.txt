@@ -34,9 +34,14 @@ Module Contents
    Give custom current steps the selected cell's directional voltage limits.
 
 
-.. py:class:: PyBaMMProtocolConverter
+.. py:class:: PyBaMMProtocolConverter(*, adaptive_reporting=False)
 
    Converts protocol objects to PyBaMM experiments
+
+
+   .. py:attribute:: adaptive_reporting
+      :value: False
+
 
 
    .. py:method:: protocol_to_pybamm_experiment(protocol: modules.protocols.protocols_ui.CyclingProtocol, *, guard_cccv=False) -> pybamm.Experiment

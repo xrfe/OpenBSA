@@ -362,6 +362,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../api/modules/index.html#submodules">Submodules</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/catalog/index.html">modules.catalog</a></li>
@@ -385,6 +386,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/validation/index.html">modules.validation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/visualizations/index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/workstation_health/index.html">modules.workstation_health</a></li>
@@ -429,6 +431,8 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">dash</span><span class="w"> </span><span class="kn">import</span> <span class="n">html</span><span class="p">,</span> <span class="n">dcc</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">dash_bootstrap_components</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dbc</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">modules.visualizations.batch_studies</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_batch_modal</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">modules.visualizations.parameter_fitting</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_fit_modal</span>
 
 
 
@@ -438,6 +442,10 @@
 <span class="w">    </span><span class="sd">"""Create modals for Model Tools"""</span>
 
     <span class="k">return</span> <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">([</span>
+        <span class="n">create_batch_modal</span><span class="p">(),</span>
+        <span class="n">create_fit_modal</span><span class="p">(),</span>
+        <span class="n">dcc</span><span class="o">.</span><span class="n">Store</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">"sensitivity-report"</span><span class="p">),</span>
+        <span class="n">dcc</span><span class="o">.</span><span class="n">Store</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">"validation-report"</span><span class="p">),</span>
         <span class="c1"># Model Comparison Modal</span>
         <span class="n">dbc</span><span class="o">.</span><span class="n">Modal</span><span class="p">([</span>
             <span class="n">dbc</span><span class="o">.</span><span class="n">ModalHeader</span><span class="p">(</span><span class="n">dbc</span><span class="o">.</span><span class="n">ModalTitle</span><span class="p">(</span><span class="s2">"🔍 Model Comparison Analysis"</span><span class="p">)),</span>
@@ -461,12 +469,12 @@
                                 <span class="n">dcc</span><span class="o">.</span><span class="n">Dropdown</span><span class="p">(</span>
                                     <span class="nb">id</span><span class="o">=</span><span class="s2">"sensitivity_parameters"</span><span class="p">,</span>
                                     <span class="n">options</span><span class="o">=</span><span class="p">[</span>
-                                        <span class="p">{</span><span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Electrode Thickness"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="s2">"thickness"</span><span class="p">},</span>
-                                        <span class="p">{</span><span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Porosity"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="s2">"porosity"</span><span class="p">},</span>
-                                        <span class="p">{</span><span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Particle Size"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="s2">"particle_size"</span><span class="p">},</span>
-                                        <span class="p">{</span><span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Conductivity"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="s2">"conductivity"</span><span class="p">},</span>
-                                        <span class="p">{</span><span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Diffusivity"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="s2">"diffusivity"</span><span class="p">},</span>
-                                        <span class="p">{</span><span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Exchange Current Density"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="s2">"exchange_current"</span><span class="p">},</span>
+                                        <span class="p">{</span><span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Cathode Thickness"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="s2">"thickness"</span><span class="p">},</span>
+                                        <span class="p">{</span><span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Cathode Porosity"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="s2">"porosity"</span><span class="p">},</span>
+                                        <span class="p">{</span><span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Cathode Particle Radius"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="s2">"particle_size"</span><span class="p">},</span>
+                                        <span class="p">{</span><span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Cathode Conductivity"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="s2">"conductivity"</span><span class="p">},</span>
+                                        <span class="p">{</span><span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Cathode Diffusivity"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="s2">"diffusivity"</span><span class="p">},</span>
+                                        <span class="p">{</span><span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Cathode Exchange Current Density"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="s2">"exchange_current"</span><span class="p">},</span>
                                     <span class="p">],</span>
                                     <span class="n">multi</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
                                     <span class="n">value</span><span class="o">=</span><span class="p">[</span><span class="s2">"thickness"</span><span class="p">,</span> <span class="s2">"porosity"</span><span class="p">],</span>
@@ -488,14 +496,14 @@
                         <span class="p">]),</span>
                         <span class="n">dbc</span><span class="o">.</span><span class="n">Row</span><span class="p">([</span>
                             <span class="n">dbc</span><span class="o">.</span><span class="n">Col</span><span class="p">([</span>
-                                <span class="n">dbc</span><span class="o">.</span><span class="n">Label</span><span class="p">(</span><span class="s2">"Number of Samples:"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"fontWeight"</span><span class="p">:</span> <span class="s2">"500"</span><span class="p">,</span> <span class="s2">"marginBottom"</span><span class="p">:</span> <span class="s2">"8px"</span><span class="p">}),</span>
+                                <span class="n">dbc</span><span class="o">.</span><span class="n">Label</span><span class="p">(</span><span class="s2">"Samples per Parameter:"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"fontWeight"</span><span class="p">:</span> <span class="s2">"500"</span><span class="p">,</span> <span class="s2">"marginBottom"</span><span class="p">:</span> <span class="s2">"8px"</span><span class="p">}),</span>
                                 <span class="n">dbc</span><span class="o">.</span><span class="n">Input</span><span class="p">(</span>
                                     <span class="nb">id</span><span class="o">=</span><span class="s2">"sensitivity_samples"</span><span class="p">,</span>
                                     <span class="nb">type</span><span class="o">=</span><span class="s2">"number"</span><span class="p">,</span>
-                                    <span class="n">value</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
-                                    <span class="nb">min</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
-                                    <span class="nb">max</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
-                                    <span class="n">step</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
+                                    <span class="n">value</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+                                    <span class="nb">min</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+                                    <span class="nb">max</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+                                    <span class="n">step</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
                                     <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"marginBottom"</span><span class="p">:</span> <span class="s2">"15px"</span><span class="p">}</span>
                                 <span class="p">)</span>
                             <span class="p">],</span> <span class="n">width</span><span class="o">=</span><span class="mi">6</span><span class="p">),</span>
@@ -504,11 +512,10 @@
                                 <span class="n">dcc</span><span class="o">.</span><span class="n">Dropdown</span><span class="p">(</span>
                                     <span class="nb">id</span><span class="o">=</span><span class="s2">"sensitivity_method"</span><span class="p">,</span>
                                     <span class="n">options</span><span class="o">=</span><span class="p">[</span>
-                                        <span class="p">{</span><span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Sobol Indices"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="s2">"sobol"</span><span class="p">},</span>
-                                        <span class="p">{</span><span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Morris Method"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="s2">"morris"</span><span class="p">},</span>
-                                        <span class="p">{</span><span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Correlation Analysis"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="s2">"correlation"</span><span class="p">}</span>
+                                        <span class="p">{</span><span class="s2">"label"</span><span class="p">:</span> <span class="s2">"One Factor at a Time"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="s2">"local"</span><span class="p">},</span>
                                     <span class="p">],</span>
-                                    <span class="n">value</span><span class="o">=</span><span class="s2">"sobol"</span><span class="p">,</span>
+                                    <span class="n">value</span><span class="o">=</span><span class="s2">"local"</span><span class="p">,</span>
+                                    <span class="n">clearable</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
                                     <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"marginBottom"</span><span class="p">:</span> <span class="s2">"15px"</span><span class="p">}</span>
                                 <span class="p">)</span>
                             <span class="p">],</span> <span class="n">width</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
@@ -520,6 +527,7 @@
             <span class="n">dbc</span><span class="o">.</span><span class="n">ModalFooter</span><span class="p">([</span>
                 <span class="n">dbc</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span><span class="s2">"Run Analysis"</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"sensitivity_run"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"primary"</span><span class="p">,</span> <span class="n">className</span><span class="o">=</span><span class="s2">"me-2"</span><span class="p">),</span>
                 <span class="n">dbc</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span><span class="s2">"Download Results"</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"sensitivity_download"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"success"</span><span class="p">,</span> <span class="n">className</span><span class="o">=</span><span class="s2">"me-2"</span><span class="p">,</span> <span class="n">disabled</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+                <span class="n">dbc</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span><span class="s2">"Batch Studies"</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"batch-open"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"secondary"</span><span class="p">,</span> <span class="n">className</span><span class="o">=</span><span class="s2">"me-2"</span><span class="p">),</span>
                 <span class="n">dbc</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span><span class="s2">"Close"</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"sensitivity_close"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"secondary"</span><span class="p">)</span>
             <span class="p">])</span>
         <span class="p">],</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"sensitivity_modal"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"xl"</span><span class="p">,</span> <span class="n">is_open</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
@@ -552,7 +560,7 @@
                                 <span class="n">dcc</span><span class="o">.</span><span class="n">Upload</span><span class="p">(</span>
                                     <span class="nb">id</span><span class="o">=</span><span class="s2">"validation_data_upload"</span><span class="p">,</span>
                                     <span class="n">children</span><span class="o">=</span><span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">([</span>
-                                        <span class="s2">"Drag and Drop or Click to Select CSV/Excel File"</span>
+                                        <span class="s2">"Drag and Drop or Click to Select CSV File"</span>
                                     <span class="p">],</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"textAlign"</span><span class="p">:</span> <span class="s2">"center"</span><span class="p">,</span> <span class="s2">"padding"</span><span class="p">:</span> <span class="s2">"10px"</span><span class="p">,</span> <span class="s2">"border"</span><span class="p">:</span> <span class="s2">"2px dashed #cccccc"</span><span class="p">,</span> <span class="s2">"borderRadius"</span><span class="p">:</span> <span class="s2">"5px"</span><span class="p">}),</span>
                                     <span class="n">multiple</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
                                     <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"marginBottom"</span><span class="p">:</span> <span class="s2">"15px"</span><span class="p">}</span>
@@ -597,6 +605,7 @@
             <span class="n">dbc</span><span class="o">.</span><span class="n">ModalFooter</span><span class="p">([</span>
                 <span class="n">dbc</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span><span class="s2">"Run Validation"</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"validation_run"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"primary"</span><span class="p">,</span> <span class="n">className</span><span class="o">=</span><span class="s2">"me-2"</span><span class="p">),</span>
                 <span class="n">dbc</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span><span class="s2">"Download Report"</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"validation_download"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"success"</span><span class="p">,</span> <span class="n">className</span><span class="o">=</span><span class="s2">"me-2"</span><span class="p">,</span> <span class="n">disabled</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+                <span class="n">dbc</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span><span class="s2">"Parameter Fitting"</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"fit-open"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"secondary"</span><span class="p">,</span> <span class="n">className</span><span class="o">=</span><span class="s2">"me-2"</span><span class="p">),</span>
                 <span class="n">dbc</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span><span class="s2">"Close"</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"validation_close"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"secondary"</span><span class="p">)</span>
             <span class="p">])</span>
         <span class="p">],</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"validation_modal"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"xl"</span><span class="p">,</span> <span class="n">is_open</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>

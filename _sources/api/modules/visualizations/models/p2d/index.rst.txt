@@ -36,7 +36,7 @@ Module Contents
    Create optimized 2D traces for all particles in an electrode
 
 
-.. py:function:: create_pores_2d_traces(electrode_bounds, electrode_particles, n_pores=6, electrode_type='anode')
+.. py:function:: create_pores_2d_traces(electrode_bounds, electrode_particles, n_pores=6, electrode_type='anode', rng=None)
 
    Create 2D pore traces for electrodes
 
@@ -46,7 +46,7 @@ Module Contents
    Check if a new particle overlaps with existing particles
 
 
-.. py:function:: generate_p2d_particle_row(electrode_bounds, n_particles, r_range)
+.. py:function:: generate_p2d_particle_row(electrode_bounds, n_particles, r_range, rng=None)
 
    Generate P2D particles arranged in a horizontal row (1D chain along x-direction)
 

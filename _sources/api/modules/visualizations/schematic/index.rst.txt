@@ -1,0 +1,33 @@
+modules.visualizations.schematic
+================================
+
+.. py:module:: modules.visualizations.schematic
+
+.. autoapi-nested-parse::
+
+   Shared decorative layers for the electrode schematics.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.visualizations.schematic.grid
+   modules.visualizations.schematic.electrolyte_background
+
+
+Module Contents
+---------------
+
+.. py:function:: grid(fig, x0, x1, nx=10, ny=10, color='#bbbbbb', width=1.3, dash='dot', layer='above')
+
+   Draw the grid as a single Plotly path.
+
+
+.. py:function:: electrolyte_background(fig, layers, n_gradient=60)
+
+   Illustrative color ramp. Batch shapes to avoid repeated Plotly validation.
+
+

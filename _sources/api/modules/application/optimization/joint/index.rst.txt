@@ -1,0 +1,30 @@
+modules.application.optimization.joint
+======================================
+
+.. py:module:: modules.application.optimization.joint
+
+.. autoapi-nested-parse::
+
+   Opt-in LG M50 engineering targets. No validation data enter the search.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.application.optimization.joint.limits
+   modules.application.optimization.joint.check
+   modules.application.optimization.joint.residual
+
+
+Module Contents
+---------------
+
+.. py:function:: limits(events, *, validation=False)
+
+.. py:function:: check(events, score, *, validation=False)
+
+.. py:function:: residual(events, score)
+

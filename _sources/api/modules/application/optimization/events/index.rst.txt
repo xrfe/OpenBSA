@@ -1,0 +1,49 @@
+modules.application.optimization.events
+=======================================
+
+.. py:module:: modules.application.optimization.events
+
+.. autoapi-nested-parse::
+
+   Fixed-length residuals for voltage-limited discharges and CCCV charges.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.application.optimization.events.SCALES
+   modules.application.optimization.events.TAPER_SCALES
+   modules.application.optimization.events.REGRESSION_SCALES
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.application.optimization.events.weighted
+   modules.application.optimization.events.taper_residual
+   modules.application.optimization.events.event_score
+
+
+Module Contents
+---------------
+
+.. py:data:: SCALES
+
+.. py:data:: TAPER_SCALES
+
+.. py:data:: REGRESSION_SCALES
+
+.. py:function:: weighted(error, t)
+
+.. py:function:: taper_residual(score, baseline)
+
+   Keep discharge scoring unchanged. Compare the late taper on a relative scale.
+
+
+.. py:function:: event_score(dataset, steps)
+

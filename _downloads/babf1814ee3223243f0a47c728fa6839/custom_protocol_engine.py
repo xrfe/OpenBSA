@@ -132,11 +132,20 @@ class CustomProtocol:
 
         steps = []
         for _, row in df.iterrows():
+            limits = {}
+            for column in ("voltage_limit", "current_limit"):
+                value = row.get(column)
+                if pd.notna(value):
+                    value = float(value)
+                    if not np.isfinite(value) or value <= 0:
+                        raise ValueError(f"{column} must be finite and positive")
+                    limits[column] = value
             step = ProtocolStep(
                 step_type=row['step_type'],
                 duration=row.get('duration'),
                 current=row.get('current'),
-                voltage=row.get('voltage')
+                voltage=row.get('voltage'),
+                termination_condition=limits,
             )
             steps.append(step)
 
@@ -147,6 +156,41 @@ class CustomProtocol:
             description="Custom protocol from uploaded file"
         )
     
+    @staticmethod
+    def build_csv(experiment_strings):
+        """Convert absolute-current, voltage-hold and rest steps into importable CSV."""
+        import csv
+        import math
+        import pybamm
+        from pybamm.experiment.step.step_termination import CurrentTermination, VoltageTermination
+        from modules.scientific_scope import MAX_EXPERIMENT_STEPS
+
+        if not isinstance(experiment_strings, str) or len(experiment_strings) > 40_000:
+            raise ValueError("Enter a valid experiment within the input size limit.")
+        lines = [line.strip().strip('"') for line in experiment_strings.splitlines() if line.strip()]
+        if not lines or len(lines) > MAX_EXPERIMENT_STEPS:
+            raise ValueError("Enter at least one step and stay within the experiment step budget.")
+        stream = io.StringIO()
+        writer = csv.writer(stream)
+        writer.writerow(("step_type", "duration", "current", "voltage", "voltage_limit", "current_limit"))
+        for line in lines:
+            step = pybamm.step.string(line)
+            if not math.isfinite(step.duration) or step.duration <= 0:
+                raise ValueError("All steps need a positive duration.")
+            cc = isinstance(step, pybamm.step.Current)
+            cv = isinstance(step, pybamm.step.Voltage)
+            if not cc and not cv:
+                raise ValueError("Use current in amperes and voltage in volts. Convert C-rates to amperes first.")
+            termination = step.termination
+            if len(termination) > 1 or any(not isinstance(term, VoltageTermination if cc else CurrentTermination)
+                                          or term.operator is not None for term in termination):
+                raise ValueError("Use a voltage cutoff for current steps or a current cutoff for voltage holds.")
+            cutoff = (termination[0].value if cc else abs(termination[0].value)) if termination else None
+            writer.writerow(("Rest" if cc and step.value == 0 else "CC" if cc else "CV", step.duration / 3600,
+                             -step.value if cc else None, step.value if cv else None,
+                             cutoff if cc else None, cutoff if cv else None))
+        return stream.getvalue()
+
     @staticmethod
     def validate_parameters(**params) -> List[str]:
         """Validate custom protocol parameters"""

@@ -362,6 +362,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../api/modules/index.html#submodules">Submodules</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/catalog/index.html">modules.catalog</a></li>
@@ -385,6 +386,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/validation/index.html">modules.validation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/visualizations/index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/workstation_health/index.html">modules.workstation_health</a></li>
@@ -432,7 +434,28 @@
     <span class="p">(</span><span class="s2">"Graphite"</span><span class="p">,</span> <span class="s2">"NMC"</span><span class="p">):</span> <span class="s2">"Chen2020"</span><span class="p">,</span>
     <span class="p">(</span><span class="s2">"Graphite/Silicon"</span><span class="p">,</span> <span class="s2">"NMC"</span><span class="p">):</span> <span class="s2">"Chen2020_composite"</span><span class="p">,</span>
     <span class="p">(</span><span class="s2">"Graphite"</span><span class="p">,</span> <span class="s2">"LCO"</span><span class="p">):</span> <span class="s2">"Marquis2019"</span><span class="p">,</span>
+    <span class="p">(</span><span class="s2">"Graphite"</span><span class="p">,</span> <span class="s2">"LFP"</span><span class="p">):</span> <span class="s2">"Prada2013"</span><span class="p">,</span>
+    <span class="p">(</span><span class="s2">"Graphite"</span><span class="p">,</span> <span class="s2">"LMO"</span><span class="p">):</span> <span class="s2">"OpenBSA_LMO_v1"</span><span class="p">,</span>
+    <span class="p">(</span><span class="s2">"Graphite"</span><span class="p">,</span> <span class="s2">"NCA"</span><span class="p">):</span> <span class="s2">"NCA_Kim2011"</span><span class="p">,</span>
 <span class="p">})</span></div>
+
+
+<span class="c1"># Reference voltage window and the starting electrode area for an OpenBSA case.</span>
+<div class="viewcode-block" id="GRAPHITE_LFP_VOLTAGE_WINDOW">
+<a class="viewcode-back" href="../../../api/modules/parameters/features/index.html#modules.parameters.features.GRAPHITE_LFP_VOLTAGE_WINDOW">[docs]</a>
+<span class="n">GRAPHITE_LFP_VOLTAGE_WINDOW</span> <span class="o">=</span> <span class="p">(</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="GRAPHITE_LFP_CASE_AREA_CM2">
+<a class="viewcode-back" href="../../../api/modules/parameters/features/index.html#modules.parameters.features.GRAPHITE_LFP_CASE_AREA_CM2">[docs]</a>
+<span class="n">GRAPHITE_LFP_CASE_AREA_CM2</span> <span class="o">=</span> <span class="mf">1200.0</span></div>
+
+<div class="viewcode-block" id="GRAPHITE_LMO_VOLTAGE_WINDOW">
+<a class="viewcode-back" href="../../../api/modules/parameters/features/index.html#modules.parameters.features.GRAPHITE_LMO_VOLTAGE_WINDOW">[docs]</a>
+<span class="n">GRAPHITE_LMO_VOLTAGE_WINDOW</span> <span class="o">=</span> <span class="p">(</span><span class="mf">3.5</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="GRAPHITE_NCA_VOLTAGE_WINDOW">
+<a class="viewcode-back" href="../../../api/modules/parameters/features/index.html#modules.parameters.features.GRAPHITE_NCA_VOLTAGE_WINDOW">[docs]</a>
+<span class="n">GRAPHITE_NCA_VOLTAGE_WINDOW</span> <span class="o">=</span> <span class="p">(</span><span class="mf">2.7</span><span class="p">,</span> <span class="mf">4.2</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="MATERIAL_FIELDS">

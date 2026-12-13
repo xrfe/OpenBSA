@@ -15,7 +15,84 @@ from tests.test_fresh_workspace import layout_stores
 from tests.test_jobs import wait_terminal
 
 
-def test_rapid_material_change_ui_ai_and_worker_use_same_recipe(tmp_path, monkeypatch):
+@pytest.mark.parametrize("preset,modes", [
+    ("lithium_nmc", []),
+    ("lithium_nmc", ["sei"]),
+    ("lithium_lco", []),
+    ("graphite_lithium", []),
+    ("graphite_lithium", ["sei", "plating", "lam", "cracking"]),
+    ("composite_lithium", []),
+    ("composite_lithium", ["sei", "plating", "lam", "cracking"]),
+    ("lto_lithium", []),
+    ("lto_lithium", ["sei", "lam", "cracking"]),
+])
+def test_half_cell_ui_and_ai_submit_the_same_recipe(tmp_path, monkeypatch, preset, modes):
+    from app import create_app
+    from modules.parameters.material_defaults import MATERIAL_DEFAULT_STORES
+    from modules.parameters.material_policy import canonical
+
+    monkeypatch.chdir(tmp_path)
+    jobs = JobManager(tmp_path / "jobs.sqlite3", timeout=60)
+    monkeypatch.setattr("modules.callbacks.run_callbacks.get_job_manager", lambda: jobs)
+    try:
+        app = create_app()
+        client = app.server.test_client()
+        client.get("/")
+        with client.session_transaction() as session:
+            owner = session["openbsa_session"]
+        values = {key: props.get("value", props.get("data"))
+                  for key, props in layout_stores(client).items()}
+        values.update(ui_inputs(preset, ageing=bool(modes)))
+        # The UI uses a nonbreaking hyphen in the Li-metal anode selector.
+        if values["anode_material"] == "Li-Metal":
+            values["anode_material"] = "Li‑Metal"
+        pair = [values["anode_material"], values["cathode_material"]]
+        rendered = [*pair, pair]
+        values.update(zip(MATERIAL_DEFAULT_STORES, rendered))
+        values.update(run_btn=1, model_type_store="DFN", geometry_type_store="coin",
+                      protocol_btn_cccv=True)
+        snapshot = capture([values.get(key) for key in SNAPSHOT_FIELDS],
+                           "DFN", "coin", "cccv", rendered_defaults=rendered)
+        assert snapshot["degradation_modes"] == modes
+        tools = SimulationTools(owner, configured(session=owner, tool_mode="run"), snapshot, jobs=jobs)
+        validated = tools.execute("validate_simulation", {"changes": {}})
+        assert validated["configuration"] == snapshot
+        prepared = validated["prepared"]
+        recipe = prepared["recipe"]
+        assert (recipe["anode"], recipe["cathode"]) == tuple(map(canonical, pair))
+        assert recipe["component_recipe"] == "lithium-metal-half-cell-v1"
+        assert recipe["lithium_interface"] == "Xu2019"
+        assert recipe["topology"].endswith("half-cell")
+
+        response = callback(app, client, "run_simulation_callback", values, "run_btn.n_clicks")
+        assert response.status_code == 200
+        ui_id = response.get_json()["response"]["simulation_job_store"]["data"]
+        ui = wait_terminal(jobs, ui_id, owner, deadline=60)
+        assert ui["status"] == "completed", ui["error"]
+        ai_id = tools.execute("submit_simulation", {"changes": {}})["job_id"]
+        ai = wait_terminal(jobs, ai_id, owner, deadline=60)
+        assert ai["status"] == "completed", ai["error"]
+        assert ai["config"] == ui["config"] == snapshot
+        assert ai["result"]["_provenance"] == ui["result"]["_provenance"]
+        for key, value in prepared.items():
+            assert ui["result"]["_provenance"][key] == value
+        for key in ("voltage", "current", "charge_capacity", "discharge_capacity"):
+            assert ui["result"][key] == pytest.approx(ai["result"][key], abs=1e-9)
+    finally:
+        jobs.close()
+
+
+@pytest.mark.parametrize("anode,cathode,particle_radius,max_voltage,base_bundle,ageing", [
+    ("LTO", "NMC", 1., 2.8, "OKane2022", False),
+    ("LTO", "NMC", 1., 2.8, "OKane2022", True),
+    ("Graphite", "NMC", None, 4.2, "Chen2020", False),
+    ("Graphite", "NMC", None, 4.2, "OKane2022", True),
+    ("Graphite/Silicon", "NMC", None, 4.2, "Chen2020_composite", False),
+    ("Graphite/Silicon", "NMC", None, 4.2, "Chen2020_composite", True),
+    ("Graphite", "LCO", None, 4.1, "Marquis2019", False),
+])
+def test_ui_ai_and_worker_use_same_recipe(
+        tmp_path, monkeypatch, anode, cathode, particle_radius, max_voltage, base_bundle, ageing):
     from app import create_app
     from modules.parameters.material_defaults import MATERIAL_DEFAULT_STORES
 
@@ -31,23 +108,48 @@ def test_rapid_material_change_ui_ai_and_worker_use_same_recipe(tmp_path, monkey
             owner = session["openbsa_session"]
         layout = layout_stores(client)
         values = {k: props.get("value", props.get("data")) for k, props in layout.items()}
-        values.update(ui_inputs("graphite_nmc"))
+        preset = "composite_nmc" if anode == "Graphite/Silicon" else "graphite_nmc"
+        if anode == "LTO" and ageing:
+            preset = "lto_nmc"
+        if cathode == "LCO":
+            preset = "graphite_lco"
+        values.update(ui_inputs(preset, ageing=ageing))
         values.update(run_btn=1, model_type_store="DFN", geometry_type_store="cyl",
-                      protocol_btn_cccv=True, anode_material="LTO", an_thk=95,
-                      cccv_max_voltage=4.2, cccv_min_voltage=2.5)
+                      protocol_btn_cccv=True, anode_material=anode, an_thk=95)
+        if cathode == "NMC":
+            values.update(cccv_max_voltage=4.2, cccv_min_voltage=2.5)
         rendered = [values[key] for key in MATERIAL_DEFAULT_STORES]
         snapshot = capture([values.get(key) for key in SNAPSHOT_FIELDS], "DFN", "cyl", "cccv",
                            rendered_defaults=rendered)
         assert snapshot["norminal_capacity"] is None
-        assert snapshot["parameters"]["anode_material"] == "LTO"
-        assert snapshot["parameters"]["an_part"] == 1.
+        assert snapshot["parameters"]["anode_material"] == anode
+        assert snapshot["parameters"]["cathode_material"] == cathode
+        assert snapshot["degradation_modes"] == values["degradation_modes"]
+        if particle_radius is not None:
+            assert snapshot["parameters"]["an_part"] == particle_radius
         assert snapshot["parameters"]["an_thk"] == 95
-        assert snapshot["protocol_params"]["v_max"] == 2.8
+        assert snapshot["protocol_params"]["v_max"] == max_voltage
 
         tools = SimulationTools(owner, configured(session=owner, tool_mode="run"), snapshot, jobs=jobs)
         validated = tools.execute("validate_simulation", {"changes": {}})
         assert validated["configuration"] == snapshot
-        assert validated["prepared"]["recipe"]["base_bundle"] == "OKane2022"
+        recipe = validated["prepared"]["recipe"]
+        assert recipe["base_bundle"] == base_bundle
+        if cathode == "LCO":
+            assert recipe["component_recipe"] == "graphite-lco-v1"
+            assert recipe["topology"] == "full cell"
+            assert recipe["lithium_interface"] is None
+            # A charge-only run uses the material policy's inactive lower bound.
+            assert snapshot["protocol_params"]["v_min"] == 2.5
+        elif anode == "Graphite":
+            assert recipe["component_recipe"] == "graphite-nmc-v1"
+        if anode == "Graphite/Silicon":
+            assert recipe["component_recipe"] == "graphite-silicon-nmc-v1"
+            assert recipe["overlays"] == (["composite_ageing_v1"] if ageing else [])
+        if anode == "LTO":
+            assert snapshot["degradation_modes"] == (["sei", "lam", "cracking"] if ageing else [])
+            assert recipe["component_recipe"] == "lto-nmc-research-v1"
+            assert recipe["overlays"] == ["lto_research_v1"]
         response = callback(app, client, "run_simulation_callback", values, "run_btn.n_clicks")
         assert response.status_code == 200
         manual_id = response.get_json()["response"]["simulation_job_store"]["data"]
@@ -83,6 +185,7 @@ def test_ecm_preflight_refreshes_capacity_after_chemistry_change(tmp_path, monke
     assert request["parameters"]["an_thk"] == 95
     effective = answer["prepared"]
     assert effective["recipe"]["base_bundle"] == "Marquis2019"
+    assert effective["recipe"]["component_recipe"] == "graphite-lco-v1"
     assert effective["effective_nominal_capacity_ah"] != 5.
     assert effective["model_options"]["number of rc elements"] == 2
     from modules.simulations.pybamm_simulation import PyBaMMSimulationEngine

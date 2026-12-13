@@ -1,0 +1,58 @@
+modules.geometry.cad_export
+===========================
+
+.. py:module:: modules.geometry.cad_export
+
+.. autoapi-nested-parse::
+
+   Portable export of cell envelopes and the nominal pack layout.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.geometry.cad_export.FORMATS
+   modules.geometry.cad_export.SCALE
+   modules.geometry.cad_export._LABELS
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.geometry.cad_export.nominal_dimensions
+   modules.geometry.cad_export._solid
+   modules.geometry.cad_export._stl
+   modules.geometry.cad_export._step
+   modules.geometry.cad_export._dxf
+   modules.geometry.cad_export._pdf
+   modules.geometry.cad_export.export_geometry
+
+
+Module Contents
+---------------
+
+.. py:data:: FORMATS
+
+.. py:data:: SCALE
+
+.. py:data:: _LABELS
+
+.. py:function:: nominal_dimensions(geometry, inputs)
+
+.. py:function:: _solid(dimensions, offset)
+
+.. py:function:: _stl(solids)
+
+.. py:function:: _step(solids, units)
+
+.. py:function:: _dxf(dimensions, offsets, units, notes)
+
+.. py:function:: _pdf(solids, notes)
+
+.. py:function:: export_geometry(geometry, inputs, fmt, units, filename, options, layout, series, parallel, materials)
+

@@ -53,6 +53,6 @@ Module Contents
 
 
 
-   .. py:method:: run(config: modules.core.ports.SimulationRequest, inputs_path=None)
+   .. py:method:: run(config: modules.core.ports.SimulationRequest, inputs_path=None, *, save_history=True)
 
 

@@ -362,6 +362,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../../api/modules/index.html#submodules">Submodules</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/catalog/index.html">modules.catalog</a></li>
@@ -385,6 +386,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/validation/index.html">modules.validation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/visualizations/index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/workstation_health/index.html">modules.workstation_health</a></li>
@@ -689,7 +691,7 @@
     <span class="n">tab_th</span> <span class="o">=</span> <span class="n">H</span> <span class="o">*</span> <span class="mf">0.05</span>
     
     <span class="n">x_tab</span><span class="p">,</span> <span class="n">y_tab</span><span class="p">,</span> <span class="n">z_tab</span><span class="p">,</span> <span class="n">i_tab</span><span class="p">,</span> <span class="n">j_tab</span><span class="p">,</span> <span class="n">k_tab</span> <span class="o">=</span> <span class="n">create_coin_tab_mesh</span><span class="p">(</span>
-        <span class="n">tab_w</span><span class="p">,</span> <span class="n">tab_l</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">H</span> <span class="o">+</span> <span class="n">tab_th</span><span class="p">,</span> <span class="n">x_offset</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y_offset</span><span class="o">=</span><span class="n">R</span><span class="o">*</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">subdivisions</span><span class="o">=</span><span class="mi">6</span>
+        <span class="n">tab_w</span><span class="p">,</span> <span class="n">tab_l</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">H</span> <span class="o">+</span> <span class="n">tab_th</span><span class="p">,</span> <span class="n">x_offset</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y_offset</span><span class="o">=</span><span class="n">R</span><span class="o">*</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">subdivisions</span><span class="o">=</span><span class="mi">1</span>
     <span class="p">)</span>
     
     <span class="n">tab</span> <span class="o">=</span> <span class="n">go</span><span class="o">.</span><span class="n">Mesh3d</span><span class="p">(</span>

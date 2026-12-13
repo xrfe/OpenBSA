@@ -16,12 +16,15 @@ Submodules
 .. toctree::
    :maxdepth: 1
 
+   /api/modules/visualizations/batch_studies/index
    /api/modules/visualizations/factory/index
    /api/modules/visualizations/geometries/index
    /api/modules/visualizations/models/index
+   /api/modules/visualizations/parameter_fitting/index
    /api/modules/visualizations/parameters/index
    /api/modules/visualizations/protocols/index
    /api/modules/visualizations/results/index
+   /api/modules/visualizations/schematic/index
    /api/modules/visualizations/utils/index
    /api/modules/visualizations/visualizations_ui/index
 

@@ -365,6 +365,7 @@
 <li class="toctree-l3 current"><a class="reference internal" href="../../index.html#submodules">Submodules</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="../../ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../catalog/index.html">modules.catalog</a></li>
@@ -388,6 +389,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4 current"><a class="reference internal" href="../index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../validation/index.html">modules.validation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../visualizations/index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../workstation_health/index.html">modules.workstation_health</a></li>
@@ -460,8 +462,13 @@ Handles conversion of protocol objects to PyBaMM experiments</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="modules.simulations.pybamm_protocols.PyBaMMProtocolConverter">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">modules.simulations.pybamm_protocols.</span></span><span class="sig-name descname"><span class="pre">PyBaMMProtocolConverter</span></span><a class="reference internal" href="../../../../_modules/modules/simulations/pybamm_protocols.html#PyBaMMProtocolConverter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.simulations.pybamm_protocols.PyBaMMProtocolConverter" title="Link to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">modules.simulations.pybamm_protocols.</span></span><span class="sig-name descname"><span class="pre">PyBaMMProtocolConverter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">adaptive_reporting</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/modules/simulations/pybamm_protocols.html#PyBaMMProtocolConverter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.simulations.pybamm_protocols.PyBaMMProtocolConverter" title="Link to this definition"></a></dt>
 <dd><p>Converts protocol objects to PyBaMM experiments</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.simulations.pybamm_protocols.PyBaMMProtocolConverter.adaptive_reporting">
+<span class="sig-name descname"><span class="pre">adaptive_reporting</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="reference internal" href="../../../../_modules/modules/simulations/pybamm_protocols.html#PyBaMMProtocolConverter.adaptive_reporting"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.simulations.pybamm_protocols.PyBaMMProtocolConverter.adaptive_reporting" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="modules.simulations.pybamm_protocols.PyBaMMProtocolConverter.protocol_to_pybamm_experiment">
 <span class="sig-name descname"><span class="pre">protocol_to_pybamm_experiment</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">protocol</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">modules.protocols.protocols_ui.CyclingProtocol</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">guard_cccv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">pybamm.Experiment</span></span></span><a class="reference internal" href="../../../../_modules/modules/simulations/pybamm_protocols.html#PyBaMMProtocolConverter.protocol_to_pybamm_experiment"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.simulations.pybamm_protocols.PyBaMMProtocolConverter.protocol_to_pybamm_experiment" title="Link to this definition"></a></dt>

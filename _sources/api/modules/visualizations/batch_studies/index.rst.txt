@@ -1,0 +1,43 @@
+modules.visualizations.batch_studies
+====================================
+
+.. py:module:: modules.visualizations.batch_studies
+
+.. autoapi-nested-parse::
+
+   Batch-study controls and comparison without changing the main results workspace.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.visualizations.batch_studies.METRICS
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.visualizations.batch_studies.create_batch_modal
+   modules.visualizations.batch_studies.case_table
+   modules.visualizations.batch_studies.comparison_figure
+   modules.visualizations.batch_studies.summary_csv
+
+
+Module Contents
+---------------
+
+.. py:data:: METRICS
+
+.. py:function:: create_batch_modal()
+
+.. py:function:: case_table(study)
+
+.. py:function:: comparison_figure(runs)
+
+.. py:function:: summary_csv(study)
+

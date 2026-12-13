@@ -1,0 +1,43 @@
+modules.simulations.fitting_esoh
+================================
+
+.. py:module:: modules.simulations.fitting_esoh
+
+.. autoapi-nested-parse::
+
+   Pre-fit equilibrium and inventory checks for independent reference discharges.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.simulations.fitting_esoh.REFERENCE
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.simulations.fitting_esoh.validate_reference
+   modules.simulations.fitting_esoh.inventory
+   modules.simulations.fitting_esoh.resolve
+
+
+Module Contents
+---------------
+
+.. py:data:: REFERENCE
+
+.. py:function:: validate_reference(events)
+
+.. py:function:: inventory(params)
+
+.. py:function:: resolve(dataset, prepare)
+
+   Resolve only metadata. Never use the scored trace to estimate capacity.
+
+

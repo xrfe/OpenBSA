@@ -21,7 +21,7 @@ def test_pack_solver_and_unsupported_degradation_are_rejected():
         assert any(message in error for error in manager._validate_config(config))
 
 
-@pytest.mark.parametrize("pair", [("LTO", "NMC"), ("Graphite", "LFP"), ("Li-Metal", "LNMO")])
+@pytest.mark.parametrize("pair", [("LTO", "NMC"), ("Graphite", "LNMO"), ("Li-Metal", "LNMO")])
 def test_unverified_chemistry_is_not_silently_substituted(pair):
     from modules.simulations.pybamm_parameters import PyBaMMParametersManager
     with pytest.raises(ValueError, match="chemistry"):
@@ -32,10 +32,13 @@ def test_selected_parameter_set_load_failure_has_no_fallback(monkeypatch):
     import pybamm
     from modules.simulations.pybamm_parameters import PyBaMMParametersManager
     calls = []
-    def fail(name):
-        calls.append(name)
-        raise KeyError(name)
-    monkeypatch.setattr(pybamm, "ParameterValues", fail)
+
+    class UnavailableParameterSets:
+        def __getitem__(self, name):
+            calls.append(name)
+            raise KeyError(name)
+
+    monkeypatch.setattr(pybamm, "parameter_sets", UnavailableParameterSets())
     with pytest.raises(ValueError, match="no substitute chemistry"):
         PyBaMMParametersManager().get_model_parameters("SPM", {"anode": "Graphite", "cathode": "NMC"})
     assert calls == ["Chen2020"]

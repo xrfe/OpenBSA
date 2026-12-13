@@ -362,6 +362,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../api/modules/index.html#submodules">Submodules</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/catalog/index.html">modules.catalog</a></li>
@@ -385,6 +386,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/validation/index.html">modules.validation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/visualizations/index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/workstation_health/index.html">modules.workstation_health</a></li>
@@ -427,6 +429,7 @@
 <span class="sd">Layout, styling, and graph container components</span>
 <span class="sd">"""</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">modules.ui_icons</span><span class="w"> </span><span class="kn">import</span> <span class="n">icon</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">plotly.graph_objects</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">go</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dash</span><span class="w"> </span><span class="kn">import</span> <span class="n">html</span><span class="p">,</span> <span class="n">dcc</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">dash_bootstrap_components</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dbc</span>
@@ -738,7 +741,7 @@
                     <span class="n">showline</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
                     <span class="n">linecolor</span><span class="o">=</span><span class="s2">"rgba(0, 0, 0, 0.8)"</span><span class="p">,</span>
                     <span class="n">linewidth</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
-                    <span class="n">title</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s2">"X"</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">13</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#2d3748"</span><span class="p">)),</span>
+                    <span class="n">title</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s2">"X [mm]"</span> <span class="k">if</span> <span class="n">is_geometry</span> <span class="k">else</span> <span class="s2">"X"</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">13</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#2d3748"</span><span class="p">)),</span>
                     <span class="n">tickfont</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#4a5568"</span><span class="p">),</span>
                 <span class="p">),</span>
                 <span class="n">yaxis</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span>
@@ -753,7 +756,7 @@
                     <span class="n">showline</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
                     <span class="n">linecolor</span><span class="o">=</span><span class="s2">"rgba(0, 0, 0, 0.8)"</span><span class="p">,</span>
                     <span class="n">linewidth</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
-                    <span class="n">title</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s2">"Y"</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">13</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#2d3748"</span><span class="p">)),</span>
+                    <span class="n">title</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s2">"Y [mm]"</span> <span class="k">if</span> <span class="n">is_geometry</span> <span class="k">else</span> <span class="s2">"Y"</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">13</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#2d3748"</span><span class="p">)),</span>
                     <span class="n">tickfont</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#4a5568"</span><span class="p">),</span>
                 <span class="p">),</span>
                 <span class="n">zaxis</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span>
@@ -768,7 +771,7 @@
                     <span class="n">showline</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
                     <span class="n">linecolor</span><span class="o">=</span><span class="s2">"rgba(0, 0, 0, 0.8)"</span><span class="p">,</span>
                     <span class="n">linewidth</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
-                    <span class="n">title</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s2">"Z"</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">13</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#2d3748"</span><span class="p">)),</span>
+                    <span class="n">title</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s2">"Z [mm]"</span> <span class="k">if</span> <span class="n">is_geometry</span> <span class="k">else</span> <span class="s2">"Z"</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">13</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#2d3748"</span><span class="p">)),</span>
                     <span class="n">tickfont</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#4a5568"</span><span class="p">),</span>
                 <span class="p">),</span>
                 <span class="n">bgcolor</span><span class="o">=</span><span class="s1">'rgba(248, 250, 252, 1.0)'</span>  <span class="c1"># top 3d scene background color, cover entire graph container</span>
@@ -993,7 +996,7 @@
                     <span class="p">}</span>
                 <span class="p">),</span>
                 <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">([</span>
-                    <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">(</span><span class="s2">"🔲"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"fontSize"</span><span class="p">:</span> <span class="s2">"clamp(18px, 1.8vw, 36px)"</span><span class="p">})</span>  <span class="c1"># Responsive icon</span>
+                    <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">(</span><span class="n">icon</span><span class="p">(</span><span class="s2">"geometry"</span><span class="p">),</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"fontSize"</span><span class="p">:</span> <span class="s2">"clamp(18px, 1.8vw, 36px)"</span><span class="p">})</span>  <span class="c1"># Responsive icon</span>
                 <span class="p">],</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"cell-geometry-card"</span><span class="p">,</span> <span class="n">className</span><span class="o">=</span><span class="s2">"feature-card"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span>
                     <span class="s2">"textAlign"</span><span class="p">:</span> <span class="s2">"center"</span><span class="p">,</span>
                     <span class="s2">"flex"</span><span class="p">:</span> <span class="s2">"1"</span><span class="p">,</span>
@@ -1024,7 +1027,7 @@
                     <span class="p">}</span>
                 <span class="p">),</span>
                 <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">([</span>
-                    <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">(</span><span class="s2">"⚛️"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"fontSize"</span><span class="p">:</span> <span class="s2">"clamp(18px, 1.8vw, 36px)"</span><span class="p">})</span>
+                    <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">(</span><span class="n">icon</span><span class="p">(</span><span class="s2">"model"</span><span class="p">),</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"fontSize"</span><span class="p">:</span> <span class="s2">"clamp(18px, 1.8vw, 36px)"</span><span class="p">})</span>
                 <span class="p">],</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"battery-models-card"</span><span class="p">,</span> <span class="n">className</span><span class="o">=</span><span class="s2">"feature-card"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span>
                     <span class="s2">"textAlign"</span><span class="p">:</span> <span class="s2">"center"</span><span class="p">,</span>
                     <span class="s2">"flex"</span><span class="p">:</span> <span class="s2">"1"</span><span class="p">,</span>
@@ -1055,7 +1058,7 @@
                     <span class="p">}</span>
                 <span class="p">),</span>
                 <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">([</span>
-                    <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">(</span><span class="s2">"🍥"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"fontSize"</span><span class="p">:</span> <span class="s2">"clamp(18px, 1.8vw, 36px)"</span><span class="p">})</span>
+                    <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">(</span><span class="n">icon</span><span class="p">(</span><span class="s2">"degradation"</span><span class="p">),</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"fontSize"</span><span class="p">:</span> <span class="s2">"clamp(18px, 1.8vw, 36px)"</span><span class="p">})</span>
                 <span class="p">],</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"degradation-modes-card"</span><span class="p">,</span> <span class="n">className</span><span class="o">=</span><span class="s2">"feature-card"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span>
                     <span class="s2">"textAlign"</span><span class="p">:</span> <span class="s2">"center"</span><span class="p">,</span>
                     <span class="s2">"flex"</span><span class="p">:</span> <span class="s2">"1"</span><span class="p">,</span>
@@ -1086,7 +1089,7 @@
                     <span class="p">}</span>
                 <span class="p">),</span>
                 <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">([</span>
-                    <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">(</span><span class="s2">"🔁"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"fontSize"</span><span class="p">:</span> <span class="s2">"clamp(18px, 1.8vw, 36px)"</span><span class="p">})</span>
+                    <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">(</span><span class="n">icon</span><span class="p">(</span><span class="s2">"protocol"</span><span class="p">),</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"fontSize"</span><span class="p">:</span> <span class="s2">"clamp(18px, 1.8vw, 36px)"</span><span class="p">})</span>
                 <span class="p">],</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"protocols-card"</span><span class="p">,</span> <span class="n">className</span><span class="o">=</span><span class="s2">"feature-card"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span>
                     <span class="s2">"textAlign"</span><span class="p">:</span> <span class="s2">"center"</span><span class="p">,</span>
                     <span class="s2">"flex"</span><span class="p">:</span> <span class="s2">"1"</span><span class="p">,</span>

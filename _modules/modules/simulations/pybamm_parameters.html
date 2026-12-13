@@ -362,6 +362,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../api/modules/index.html#submodules">Submodules</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/catalog/index.html">modules.catalog</a></li>
@@ -385,6 +386,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/validation/index.html">modules.validation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/visualizations/index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/workstation_health/index.html">modules.workstation_health</a></li>
@@ -531,7 +533,8 @@
 <span class="w">        </span><span class="sd">"""Get appropriate PyBaMM parameter set for given materials"""</span>
         <span class="n">material_key</span> <span class="o">=</span> <span class="p">(</span><span class="n">anode_material</span><span class="p">,</span> <span class="n">cathode_material</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">material_key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">material_parameter_sets</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"No verified chemistry mapping for </span><span class="si">{</span><span class="n">anode_material</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">cathode_material</span><span class="si">}</span><span class="s2">. Supported bundles: Graphite/NMC, Graphite/LCO and Graphite/Silicon/NMC."</span><span class="p">)</span>
+            <span class="n">supported</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">anode</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">cathode</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">anode</span><span class="p">,</span> <span class="n">cathode</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">material_parameter_sets</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"No verified chemistry mapping for </span><span class="si">{</span><span class="n">anode_material</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">cathode_material</span><span class="si">}</span><span class="s2">. Supported bundles: </span><span class="si">{</span><span class="n">supported</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">material_parameter_sets</span><span class="p">[</span><span class="n">material_key</span><span class="p">]</span></div>
 
 
@@ -569,7 +572,12 @@
 
         <span class="c1"># Load base lithium-ion parameters</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="n">params</span> <span class="o">=</span> <span class="n">pybamm</span><span class="o">.</span><span class="n">ParameterValues</span><span class="p">(</span><span class="n">param_set</span><span class="p">)</span>
+            <span class="n">values</span> <span class="o">=</span> <span class="n">param_set</span>
+            <span class="k">if</span> <span class="n">recipe</span><span class="o">.</span><span class="n">component_recipe</span><span class="p">:</span>
+                <span class="kn">from</span><span class="w"> </span><span class="nn">.parameters.recipes</span><span class="w"> </span><span class="kn">import</span> <span class="n">parameter_values</span>
+
+                <span class="n">values</span> <span class="o">=</span> <span class="n">parameter_values</span><span class="p">(</span><span class="n">recipe</span><span class="o">.</span><span class="n">component_recipe</span><span class="p">,</span> <span class="n">param_set</span><span class="p">)</span>
+            <span class="n">params</span> <span class="o">=</span> <span class="n">pybamm</span><span class="o">.</span><span class="n">ParameterValues</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
             <span class="k">if</span> <span class="s2">"lto_research_v1"</span> <span class="ow">in</span> <span class="n">recipe</span><span class="o">.</span><span class="n">overlays</span><span class="p">:</span>
                 <span class="kn">from</span><span class="w"> </span><span class="nn">.research_materials</span><span class="w"> </span><span class="kn">import</span> <span class="n">configure_lto</span>
                 <span class="n">configure_lto</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>

@@ -17,6 +17,14 @@ Attributes
    modules.result_transport.STORES
 
 
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.result_transport.WorkerPayload
+
+
 Functions
 ---------
 
@@ -25,7 +33,9 @@ Functions
    modules.result_transport._directory
    modules.result_transport._encode
    modules.result_transport.store_result
+   modules.result_transport._store_encoded
    modules.result_transport.resolve_result
+   modules.result_transport.grid_indices
    modules.result_transport.display_figure
    modules.result_transport.install
 
@@ -39,9 +49,24 @@ Module Contents
 
 .. py:function:: _encode(value)
 
+.. py:class:: WorkerPayload(payload)
+
+   Already serialized by the worker, obtained from a session-scoped job query.
+
+
+   .. py:attribute:: payload
+
+
 .. py:function:: store_result(data)
 
+.. py:function:: _store_encoded(encoded)
+
 .. py:function:: resolve_result(data)
+
+.. py:function:: grid_indices(shape)
+
+   Shared uniform sampling for field coordinates, values and surface colors.
+
 
 .. py:function:: display_figure(figure, max_points=1600)
 

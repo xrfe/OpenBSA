@@ -1,14 +1,15 @@
 [build-system]
-requires = ["setuptools>=61.0", "wheel"]
+requires = ["setuptools>=77.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "openbsa"
 version = "0.2.0"
 description = "Open Battery Simulation Agent - Advanced battery modeling and simulation platform"
-readme = "README.md"
+readme = "docs/PYPI.md"
 requires-python = ">=3.10,<3.13"
-license = {text = "BSD-3-Clause"}
+license = "BSD-3-Clause"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
 authors = [
     {name = "OpenBSA Development Team", email = "contact@openbsa.org"},
 ]
@@ -20,11 +21,11 @@ classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Science/Research",
     "Intended Audience :: Education",
-    "License :: OSI Approved :: BSD License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
     "Topic :: Scientific/Engineering",
     "Topic :: Scientific/Engineering :: Chemistry",
     "Topic :: Scientific/Engineering :: Physics",
@@ -47,7 +48,7 @@ dependencies = [
 [project.optional-dependencies]
 pack = ["liionpack==0.4.0", "casadi==3.8.1"]
 dev = [
-    "setuptools>=61",
+    "setuptools>=77",
     "wheel",
     "pytest>=7.0.0",
     "pytest-cov>=4.0.0",
@@ -74,18 +75,17 @@ all = [
 ]
 
 [project.urls]
-"Homepage" = "https://github.com/openbsa/openbsa"
-"Documentation" = "https://openbsa.readthedocs.io"
-"Repository" = "https://github.com/openbsa/openbsa.git"
-"Bug Tracker" = "https://github.com/openbsa/openbsa/issues"
-"Changelog" = "https://github.com/openbsa/openbsa/blob/main/CHANGELOG.md"
+"Homepage" = "https://github.com/xrfe/OpenBSA"
+"Documentation" = "https://github.com/xrfe/OpenBSA/tree/main/docs"
+"Repository" = "https://github.com/xrfe/OpenBSA"
+"Bug Tracker" = "https://github.com/xrfe/OpenBSA/issues"
+"Changelog" = "https://github.com/xrfe/OpenBSA/blob/main/CHANGELOG.md"
 
 [project.scripts]
 openbsa = "cli:main"
 openbsa-server = "server:main"
 
 [tool.setuptools]
-license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
 py-modules = ["app", "cli", "server", "config", "constants", "styles"]
 include-package-data = true
 
@@ -95,7 +95,7 @@ include = ["openbsa*", "modules*"]
 
 [tool.setuptools.package-data]
 openbsa = ["assets/*"]
-modules = ["simulations/parameters/cathode/*.txt", "ai_chat/workflows/*.md"]
+modules = ["ai_chat/workflows/*.md"]
 
 [tool.black]
 line-length = 88

@@ -365,6 +365,7 @@
 <li class="toctree-l3 current"><a class="reference internal" href="../../index.html#submodules">Submodules</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="../../ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4 current"><a class="reference internal" href="../index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../catalog/index.html">modules.catalog</a></li>
@@ -388,6 +389,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../validation/index.html">modules.validation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../visualizations/index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../workstation_health/index.html">modules.workstation_health</a></li>
@@ -444,16 +446,19 @@ Handles all plotting, visualization, and results analysis functionality</p>
 <h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
 <table class="autosummary longtable docutils align-default">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modules.callbacks.plots_callbacks.create_empty_info_view" title="modules.callbacks.plots_callbacks.create_empty_info_view"><code class="xref py py-obj docutils literal notranslate"><span class="pre">create_empty_info_view</span></code></a>(title)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modules.callbacks.plots_callbacks._preview_title" title="modules.callbacks.plots_callbacks._preview_title"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_preview_title</span></code></a>(title)</p></td>
+<td><p>Keep factory strings portable and add the navigation artwork in Dash.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#modules.callbacks.plots_callbacks.create_empty_info_view" title="modules.callbacks.plots_callbacks.create_empty_info_view"><code class="xref py py-obj docutils literal notranslate"><span class="pre">create_empty_info_view</span></code></a>(title)</p></td>
 <td><p>Create professional loading view for info views with branding</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modules.callbacks.plots_callbacks._generate_info_view" title="modules.callbacks.plots_callbacks._generate_info_view"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_generate_info_view</span></code></a>(view_name, accordion_key, ...)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modules.callbacks.plots_callbacks._generate_info_view" title="modules.callbacks.plots_callbacks._generate_info_view"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_generate_info_view</span></code></a>(view_name, accordion_key, ...)</p></td>
 <td><p>Generates an adaptive info view based on user experience.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modules.callbacks.plots_callbacks.create_parameter_objects_if_needed" title="modules.callbacks.plots_callbacks.create_parameter_objects_if_needed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">create_parameter_objects_if_needed</span></code></a>(view_type, an_thk, ...)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modules.callbacks.plots_callbacks.create_parameter_objects_if_needed" title="modules.callbacks.plots_callbacks.create_parameter_objects_if_needed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">create_parameter_objects_if_needed</span></code></a>(view_type, an_thk, ...)</p></td>
 <td><p>Create parameter objects only when needed for specific views</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modules.callbacks.plots_callbacks.register_callbacks" title="modules.callbacks.plots_callbacks.register_callbacks"><code class="xref py py-obj docutils literal notranslate"><span class="pre">register_callbacks</span></code></a>(app)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modules.callbacks.plots_callbacks.register_callbacks" title="modules.callbacks.plots_callbacks.register_callbacks"><code class="xref py py-obj docutils literal notranslate"><span class="pre">register_callbacks</span></code></a>(app)</p></td>
 <td><p>Register all plotting and visualization callbacks</p></td>
 </tr>
 </tbody>
@@ -465,6 +470,12 @@ Handles all plotting, visualization, and results analysis functionality</p>
 <dt class="sig sig-object py" id="modules.callbacks.plots_callbacks.COIN_VIEW_FIELDS">
 <span class="sig-prename descclassname"><span class="pre">modules.callbacks.plots_callbacks.</span></span><span class="sig-name descname"><span class="pre">COIN_VIEW_FIELDS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('coin_electrode_d',</span> <span class="pre">'coin_li_d',</span> <span class="pre">'coin_sep_d',</span> <span class="pre">'coin_stack_h',</span> <span class="pre">'an_thk',</span> <span class="pre">'ca_thk',</span> <span class="pre">'sep_thk',...</span></span><a class="reference internal" href="../../../../_modules/modules/callbacks/plots_callbacks.html#COIN_VIEW_FIELDS"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.callbacks.plots_callbacks.COIN_VIEW_FIELDS" title="Link to this definition"></a></dt>
 <dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="modules.callbacks.plots_callbacks._preview_title">
+<span class="sig-prename descclassname"><span class="pre">modules.callbacks.plots_callbacks.</span></span><span class="sig-name descname"><span class="pre">_preview_title</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">title</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/modules/callbacks/plots_callbacks.html#_preview_title"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.callbacks.plots_callbacks._preview_title" title="Link to this definition"></a></dt>
+<dd><p>Keep factory strings portable and add the navigation artwork in Dash.</p>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="modules.callbacks.plots_callbacks.create_empty_info_view">

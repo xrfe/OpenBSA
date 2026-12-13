@@ -1,0 +1,99 @@
+modules.simulations.fitting_temperature
+=======================================
+
+.. py:module:: modules.simulations.fitting_temperature
+
+.. autoapi-nested-parse::
+
+   Opt-in effective transport and cooling corrections for characterized DFN events.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.simulations.fitting_temperature.FACTORS
+   modules.simulations.fitting_temperature.TRANSPORT_V2
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.simulations.fitting_temperature.Transport
+   modules.simulations.fitting_temperature.EdgeKinetics
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.simulations.fitting_temperature.apply
+   modules.simulations.fitting_temperature.configure
+
+
+Module Contents
+---------------
+
+.. py:class:: Transport
+
+   .. py:attribute:: original
+      :type:  object
+
+
+   .. py:attribute:: bulk
+      :type:  object
+
+
+   .. py:attribute:: edge
+      :type:  object
+
+
+   .. py:attribute:: side
+      :type:  str
+
+
+   .. py:attribute:: transition
+      :type:  float
+      :value: 0.36
+
+
+
+   .. py:attribute:: local_scale
+      :type:  float
+      :value: 1.0
+
+
+
+   .. py:method:: __call__(sto, T)
+
+
+.. py:class:: EdgeKinetics
+
+   .. py:attribute:: original
+      :type:  object
+
+
+   .. py:attribute:: side
+      :type:  str
+
+
+   .. py:attribute:: scale
+      :type:  float
+
+
+   .. py:method:: __call__(c_e, c_s_surf, c_s_max, T)
+
+
+.. py:function:: apply(params, initial_c, factors)
+
+.. py:data:: FACTORS
+
+.. py:data:: TRANSPORT_V2
+
+.. py:function:: configure(events, ambient, curve)
+

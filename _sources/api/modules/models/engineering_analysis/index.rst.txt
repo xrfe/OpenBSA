@@ -1,0 +1,68 @@
+modules.models.engineering_analysis
+===================================
+
+.. py:module:: modules.models.engineering_analysis
+
+.. autoapi-nested-parse::
+
+   Measured validation and bounded local sensitivity for completed simulations.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.models.engineering_analysis.SENSITIVITY_FIELDS
+   modules.models.engineering_analysis.SENSITIVITY_METRICS
+   modules.models.engineering_analysis._analysis_slot
+   modules.models.engineering_analysis.SENSITIVITY_SECONDS
+   modules.models.engineering_analysis.VALIDATION_COLUMNS
+   modules.models.engineering_analysis.VALIDATION_METRICS
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.models.engineering_analysis.selected_results
+   modules.models.engineering_analysis.run_sensitivity
+   modules.models.engineering_analysis.read_measurements
+   modules.models.engineering_analysis._metrics
+   modules.models.engineering_analysis._align
+   modules.models.engineering_analysis.validate_measurements
+
+
+Module Contents
+---------------
+
+.. py:data:: SENSITIVITY_FIELDS
+
+.. py:data:: SENSITIVITY_METRICS
+   :value: ('voltage_final', 'charge_capacity', 'capacity_utilized', 'max_temperature')
+
+
+.. py:data:: _analysis_slot
+
+.. py:data:: SENSITIVITY_SECONDS
+   :value: 90
+
+
+.. py:function:: selected_results(result)
+
+.. py:function:: run_sensitivity(result, fields, variation, samples)
+
+.. py:data:: VALIDATION_COLUMNS
+
+.. py:data:: VALIDATION_METRICS
+
+.. py:function:: read_measurements(contents, filename, columns)
+
+.. py:function:: _metrics(measured, predicted, choices)
+
+.. py:function:: _align(model, x, y, measured_x, measured_y, channel, choices, *, log_scale=False, exact=False)
+
+.. py:function:: validate_measurements(contents, filename, mode, models, metrics, result, eis)
+

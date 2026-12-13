@@ -365,6 +365,7 @@
 <li class="toctree-l3 current"><a class="reference internal" href="../../index.html#submodules">Submodules</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="../../ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../catalog/index.html">modules.catalog</a></li>
@@ -388,6 +389,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../validation/index.html">modules.validation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../visualizations/index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../workstation_health/index.html">modules.workstation_health</a></li>
@@ -470,6 +472,12 @@
 <dt class="sig sig-object py" id="modules.protocols.custom_protocol_engine.CustomProtocol._parse_traditional_format">
 <span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">_parse_traditional_format</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pandas.DataFrame</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/modules/protocols/custom_protocol_engine.html#CustomProtocol._parse_traditional_format"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.protocols.custom_protocol_engine.CustomProtocol._parse_traditional_format" title="Link to this definition"></a></dt>
 <dd><p>Parse traditional step-based format: [step_type, duration, current, voltage]</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="modules.protocols.custom_protocol_engine.CustomProtocol.build_csv">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">build_csv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">experiment_strings</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/modules/protocols/custom_protocol_engine.html#CustomProtocol.build_csv"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.protocols.custom_protocol_engine.CustomProtocol.build_csv" title="Link to this definition"></a></dt>
+<dd><p>Convert absolute-current, voltage-hold and rest steps into importable CSV.</p>
 </dd></dl>
 
 <dl class="py method">

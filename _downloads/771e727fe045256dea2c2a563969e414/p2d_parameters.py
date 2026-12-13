@@ -29,11 +29,15 @@ def configure_physical_parameters(base, user, degradation_modes=None):
         base = physical_aliases(base)
     params = base.copy()
     audit = {}
+    prada = (user.get("anode_material"), user.get("cathode_material")) == ("Graphite", "LFP")
     for key, (name, factor) in DIRECT.items():
         if user.get(key) is not None:
             value = positive(user[key], key) * factor
             if key in {"an_por", "ca_por", "sep_por", "an_amvf", "ca_amvf"} and value >= 1:
                 raise ValueError(f"{key} must be less than 100 percent")
+            if prada and key in ("cu_thk", "al_thk", "sep_rho", "kappa_eff_cc"):
+                audit[key] = {"status": "inactive", "reason": "Prada2013 isothermal model does not use this input"}
+                continue
             params.update({name: value})  # Strict: the name must belong to the bundle.
             audit[key] = {"status": "applied", "parameter": name, "value_si": value}
     if user.get("ambient_temperature") is not None:
@@ -99,20 +103,62 @@ def configure_physical_parameters(base, user, degradation_modes=None):
             target = positive(user[f"{prefix}_i_ref"], f"{prefix}_i_ref")
             original = base[exchange_name]
             cmax = params[max_name]
-            reference = number(original(params["Initial concentration in electrolyte [mol.m-3]"],
-                                        .5 * cmax, cmax, params["Reference temperature [K]"]))
+            symbol = original(params["Initial concentration in electrolyte [mol.m-3]"],
+                              .5 * cmax, cmax, params["Reference temperature [K]"])
+            try:
+                reference = number(symbol)
+            except NotImplementedError:
+                reference = number(params.evaluate(symbol))
             params.update({exchange_name: ScaledExchangeCurrent(original, target / reference)})
             audit[f"{prefix}_i_ref"] = {"status": "applied", "parameter": exchange_name,
                                         "reference_value_si": target, "reference_sto": .5}
 
+    if user.get("ca_high_soc_factor") is not None:
+        from .parameter_functions import HighSocDiffusivity
+        factor = positive(user["ca_high_soc_factor"], "High-SOC diffusivity multiplier")
+        if not .1 <= factor <= 10 or (user.get("anode_material"), user.get("cathode_material")) != ("Graphite", "NMC"):
+            raise ValueError("High-SOC diffusivity scaling requires Graphite/NMC and a factor from 0.1 to 10.")
+        name = "Positive particle diffusivity [m2.s-1]"
+        params.update({name: HighSocDiffusivity(params[name], factor)})
+        audit["ca_high_soc_factor"] = {"status": "applied", "parameter": name, "multiplier": factor}
+
     from .coin_geometry import configure as configure_coin
     configure_coin(params, user, audit)
-    if user.get("electrode_area_cm2") is not None:
-        area = positive(user["electrode_area_cm2"], "electrode area") * 1e-4
+    area_cm2 = user.get("electrode_area_cm2")
+    area_source = "submitted configuration"
+    if area_cm2 is None and prada and user.get("geometry_type"):
+        from modules.parameters.features import GRAPHITE_LFP_CASE_AREA_CM2
+        area_cm2 = GRAPHITE_LFP_CASE_AREA_CM2
+        area_source = "Graphite/LFP case default"
+    if area_cm2 is not None:
+        area = positive(area_cm2, "electrode area") * 1e-4
         height = params["Electrode height [m]"]
         parallel = params["Number of electrodes connected in parallel to make a cell"]
         params.update({"Electrode width [m]": area / (height * parallel)})
         audit["electrode_area_cm2"] = {"status": "derived", "parameter": "Electrode width [m]", "area_m2": area}
+        if user.get("electrode_area_cm2") is None:
+            audit["electrode_area_cm2"]["input_source"] = area_source
+    from .parameter_functions import MidrangeOCP
+    for key, name, low, high in (
+        ("fit_extra_resistance_ohm", "Contact resistance [Ohm]", 0., .1),
+        ("fit_area_scale", "Electrode width [m]", .8, 1.2),
+        ("fit_ocp_depression_v", "Positive electrode OCP [V]", 0., .05),
+    ):
+        if key not in user:
+            continue
+        value = user[key]
+        if (type(value) not in (int, float) or not low <= value <= high or
+                (user.get("anode_material"), user.get("cathode_material")) != ("Graphite", "NMC")):
+            raise ValueError(f"Invalid Graphite/NMC fit input {key}")
+        original = params[name]
+        if key == "fit_area_scale":
+            updated = original * value
+        elif key == "fit_ocp_depression_v":
+            updated = MidrangeOCP(original, value)
+        else:
+            updated = original + value
+        params.update({name: updated})
+        audit[key] = {"status": "applied", "parameter": name, "value": value}
     configure_envelope(params, user, audit)
     for key in ("elyt_visc", "elyt_solvent"):
         if user.get(key) is not None:
@@ -137,8 +183,10 @@ def configure_physical_parameters(base, user, degradation_modes=None):
             if user.get(key) is not None:
                 audit[key] = {"status": "inactive", "reason": "Silicon phase not selected"}
     if user.get("anode_material") == "LTO":
+        from .parameters.anode.lto import EXPANSION_FRACTION
+
         params.update({"Negative electrode partial molar volume [m3.mol-1]":
-                       .002/params["Maximum concentration in negative electrode [mol.m-3]"]})
+                       EXPANSION_FRACTION / params["Maximum concentration in negative electrode [mol.m-3]"]})
     from .degradation import configure
     audit.update(configure(params, user, degradation_modes or [], composite))
     unknown = {key for key, value in user.items() if value is not None} - set(audit)
@@ -174,14 +222,20 @@ def configure_envelope(params, user, audit):
                       "volume_m3": volume, "cooling_area_m2": surface, "minimum_stack_volume_m3": minimum_stack}
 
 
-def physical_capacity(params):
-    """Usable capacity from electrode inventories, OCP curves and cutoff voltages."""
+def electrode_balance(params):
+    """Return the eSOH inputs and solution without changing the parameter set."""
     import pybamm
     symbolic = pybamm.LithiumIonParameters()
     inputs = {"V_min": params["Lower voltage cut-off [V]"], "V_max": params["Upper voltage cut-off [V]"],
               "Q_n": params.evaluate(symbolic.n.Q_init), "Q_p": params.evaluate(symbolic.p.Q_init),
               "Q_Li": params.evaluate(symbolic.Q_Li_particles_init)}
     solution = pybamm.lithium_ion.ElectrodeSOHSolver(params, symbolic).solve(inputs)
+    return inputs, solution
+
+
+def physical_capacity(params):
+    """Usable capacity from electrode inventories, OCP curves and cutoff voltages."""
+    _, solution = electrode_balance(params)
     capacity = positive(number(solution["Q"]), "derived usable cell capacity")
     params.update({"Nominal cell capacity [A.h]": capacity})
     return capacity

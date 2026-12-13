@@ -362,6 +362,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../api/modules/index.html#submodules">Submodules</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/catalog/index.html">modules.catalog</a></li>
@@ -385,6 +386,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/validation/index.html">modules.validation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/visualizations/index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/workstation_health/index.html">modules.workstation_health</a></li>
@@ -431,6 +433,7 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">dash_bootstrap_components</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dbc</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Any</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timezone</span>
 
 
 <div class="viewcode-block" id="ModelComparator">
@@ -449,17 +452,17 @@
                 <span class="s2">"subtitle"</span><span class="p">:</span> <span class="s2">"Full-Order Pseudo-2D Model"</span><span class="p">,</span>
                 <span class="s2">"category"</span><span class="p">:</span> <span class="s2">"Physics-Based"</span><span class="p">,</span>
                 <span class="s2">"complexity"</span><span class="p">:</span> <span class="s2">"High"</span><span class="p">,</span>
-                <span class="s2">"accuracy"</span><span class="p">:</span> <span class="s2">"Highest"</span><span class="p">,</span>
+                <span class="s2">"accuracy"</span><span class="p">:</span> <span class="s2">"Requires measured comparison"</span><span class="p">,</span>
                 <span class="s2">"speed"</span><span class="p">:</span> <span class="s2">"Slowest"</span><span class="p">,</span>
                 <span class="s2">"physics_level"</span><span class="p">:</span> <span class="s2">"Complete"</span><span class="p">,</span>
                 <span class="s2">"computational_cost"</span><span class="p">:</span> <span class="s2">"High"</span><span class="p">,</span>
-                <span class="s2">"typical_time"</span><span class="p">:</span> <span class="s2">"30-120s"</span><span class="p">,</span>
+                <span class="s2">"typical_time"</span><span class="p">:</span> <span class="s2">"Depends on run setup"</span><span class="p">,</span>
                 <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"Electrochemical model with spatial resolution across all domains including electrodes, electrolyte, and separator."</span><span class="p">,</span>
                 <span class="s2">"key_features"</span><span class="p">:</span> <span class="p">[</span>
                     <span class="p">{</span><span class="s2">"icon"</span><span class="p">:</span> <span class="s2">"🔬"</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">:</span> <span class="s2">"Spatial gradients in all domains"</span><span class="p">,</span> <span class="s2">"emphasis"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
                     <span class="p">{</span><span class="s2">"icon"</span><span class="p">:</span> <span class="s2">"⚗️"</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">:</span> <span class="s2">"Detailed electrochemical kinetics"</span><span class="p">,</span> <span class="s2">"emphasis"</span><span class="p">:</span> <span class="kc">False</span><span class="p">},</span>
                     <span class="p">{</span><span class="s2">"icon"</span><span class="p">:</span> <span class="s2">"🌊"</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">:</span> <span class="s2">"Electrolyte transport phenomena"</span><span class="p">,</span> <span class="s2">"emphasis"</span><span class="p">:</span> <span class="kc">False</span><span class="p">},</span>
-                    <span class="p">{</span><span class="s2">"icon"</span><span class="p">:</span> <span class="s2">"🎯"</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">:</span> <span class="s2">"Most accurate predictions"</span><span class="p">,</span> <span class="s2">"emphasis"</span><span class="p">:</span> <span class="kc">True</span><span class="p">}</span>
+                    <span class="p">{</span><span class="s2">"icon"</span><span class="p">:</span> <span class="s2">"🎯"</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">:</span> <span class="s2">"Through-thickness electrode detail"</span><span class="p">,</span> <span class="s2">"emphasis"</span><span class="p">:</span> <span class="kc">True</span><span class="p">}</span>
                 <span class="p">],</span>
                 <span class="s2">"equations"</span><span class="p">:</span> <span class="p">[</span>
                     <span class="s2">"Butler-Volmer kinetics"</span><span class="p">,</span>
@@ -469,7 +472,7 @@
                     <span class="s2">"Energy conservation"</span>
                 <span class="p">],</span>
                 <span class="s2">"use_cases"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Research &amp; Development"</span><span class="p">,</span> <span class="s2">"Detailed Analysis"</span><span class="p">,</span> <span class="s2">"Model Validation"</span><span class="p">],</span>
-                <span class="s2">"computational_note"</span><span class="p">:</span> <span class="s2">"Most accurate but computationally intensive"</span><span class="p">,</span>
+                <span class="s2">"computational_note"</span><span class="p">:</span> <span class="s2">"Resolves electrode gradients with a larger system of equations."</span><span class="p">,</span>
                 <span class="s2">"parameters"</span><span class="p">:</span> <span class="p">{</span>
                     <span class="s2">"electrochemical"</span><span class="p">:</span> <span class="mi">15</span><span class="p">,</span>
                     <span class="s2">"transport"</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span> 
@@ -483,30 +486,25 @@
                     <span class="s2">"thermal_effects"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
                     <span class="s2">"degradation"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
                     <span class="s2">"fast_simulation"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-                    <span class="s2">"pack_simulation"</span><span class="p">:</span> <span class="kc">True</span>
+                    <span class="s2">"pack_simulation"</span><span class="p">:</span> <span class="kc">False</span>
                 <span class="p">},</span>
-                <span class="s2">"performance_scores"</span><span class="p">:</span> <span class="p">{</span>
-                    <span class="s2">"complexity"</span><span class="p">:</span> <span class="mi">95</span><span class="p">,</span>
-                    <span class="s2">"accuracy"</span><span class="p">:</span> <span class="mi">95</span><span class="p">,</span>
-                    <span class="s2">"speed"</span><span class="p">:</span> <span class="mi">25</span>
-                <span class="p">}</span>
             <span class="p">},</span>
             <span class="s2">"SPMe"</span><span class="p">:</span> <span class="p">{</span>
                 <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Single Particle + Electrolyte Model"</span><span class="p">,</span>
                 <span class="s2">"subtitle"</span><span class="p">:</span> <span class="s2">"Reduced-Order Model with Electrolyte"</span><span class="p">,</span>
                 <span class="s2">"category"</span><span class="p">:</span> <span class="s2">"Physics-Based"</span><span class="p">,</span>
                 <span class="s2">"complexity"</span><span class="p">:</span> <span class="s2">"Medium"</span><span class="p">,</span>
-                <span class="s2">"accuracy"</span><span class="p">:</span> <span class="s2">"High"</span><span class="p">,</span>
+                <span class="s2">"accuracy"</span><span class="p">:</span> <span class="s2">"Requires measured comparison"</span><span class="p">,</span>
                 <span class="s2">"speed"</span><span class="p">:</span> <span class="s2">"Fast"</span><span class="p">,</span>
                 <span class="s2">"physics_level"</span><span class="p">:</span> <span class="s2">"High"</span><span class="p">,</span>
                 <span class="s2">"computational_cost"</span><span class="p">:</span> <span class="s2">"Medium"</span><span class="p">,</span>
-                <span class="s2">"typical_time"</span><span class="p">:</span> <span class="s2">"5-15s"</span><span class="p">,</span>
+                <span class="s2">"typical_time"</span><span class="p">:</span> <span class="s2">"Depends on run setup"</span><span class="p">,</span>
                 <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"Simplified electrochemical model using single representative particles while maintaining electrolyte concentration gradients."</span><span class="p">,</span>
                 <span class="s2">"key_features"</span><span class="p">:</span> <span class="p">[</span>
                     <span class="p">{</span><span class="s2">"icon"</span><span class="p">:</span> <span class="s2">"🔘"</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">:</span> <span class="s2">"Single representative particle per electrode"</span><span class="p">,</span> <span class="s2">"emphasis"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
                     <span class="p">{</span><span class="s2">"icon"</span><span class="p">:</span> <span class="s2">"🌊"</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">:</span> <span class="s2">"Electrolyte concentration gradients"</span><span class="p">,</span> <span class="s2">"emphasis"</span><span class="p">:</span> <span class="kc">False</span><span class="p">},</span>
                     <span class="p">{</span><span class="s2">"icon"</span><span class="p">:</span> <span class="s2">"⚖️"</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">:</span> <span class="s2">"Optimal balance of accuracy and speed"</span><span class="p">,</span> <span class="s2">"emphasis"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
-                    <span class="p">{</span><span class="s2">"icon"</span><span class="p">:</span> <span class="s2">"🎯"</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">:</span> <span class="s2">"Suitable for most applications"</span><span class="p">,</span> <span class="s2">"emphasis"</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+                    <span class="p">{</span><span class="s2">"icon"</span><span class="p">:</span> <span class="s2">"🎯"</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">:</span> <span class="s2">"Electrolyte gradients with fewer solid states"</span><span class="p">,</span> <span class="s2">"emphasis"</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
                 <span class="p">],</span>
                 <span class="s2">"equations"</span><span class="p">:</span> <span class="p">[</span>
                     <span class="s2">"Single particle diffusion"</span><span class="p">,</span>
@@ -531,22 +529,17 @@
                     <span class="s2">"fast_simulation"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
                     <span class="s2">"pack_simulation"</span><span class="p">:</span> <span class="kc">True</span>
                 <span class="p">},</span>
-                <span class="s2">"performance_scores"</span><span class="p">:</span> <span class="p">{</span>
-                    <span class="s2">"complexity"</span><span class="p">:</span> <span class="mi">75</span><span class="p">,</span>
-                    <span class="s2">"accuracy"</span><span class="p">:</span> <span class="mi">85</span><span class="p">,</span>
-                    <span class="s2">"speed"</span><span class="p">:</span> <span class="mi">65</span>
-                <span class="p">}</span>
             <span class="p">},</span>
             <span class="s2">"SPM"</span><span class="p">:</span> <span class="p">{</span>
                 <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Single Particle Model"</span><span class="p">,</span>
                 <span class="s2">"subtitle"</span><span class="p">:</span> <span class="s2">"Simplified Particle-Level Model"</span><span class="p">,</span>
                 <span class="s2">"category"</span><span class="p">:</span> <span class="s2">"Physics-Based"</span><span class="p">,</span>
                 <span class="s2">"complexity"</span><span class="p">:</span> <span class="s2">"Low"</span><span class="p">,</span>
-                <span class="s2">"accuracy"</span><span class="p">:</span> <span class="s2">"Medium"</span><span class="p">,</span>
+                <span class="s2">"accuracy"</span><span class="p">:</span> <span class="s2">"Requires measured comparison"</span><span class="p">,</span>
                 <span class="s2">"speed"</span><span class="p">:</span> <span class="s2">"Fastest"</span><span class="p">,</span>
                 <span class="s2">"physics_level"</span><span class="p">:</span> <span class="s2">"Medium"</span><span class="p">,</span>
                 <span class="s2">"computational_cost"</span><span class="p">:</span> <span class="s2">"Low"</span><span class="p">,</span>
-                <span class="s2">"typical_time"</span><span class="p">:</span> <span class="s2">"1-5s"</span><span class="p">,</span>
+                <span class="s2">"typical_time"</span><span class="p">:</span> <span class="s2">"Depends on run setup"</span><span class="p">,</span>
                 <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"Highly simplified electrochemical model focusing on particle-level dynamics without spatial gradients in the electrolyte."</span><span class="p">,</span>
                 <span class="s2">"key_features"</span><span class="p">:</span> <span class="p">[</span>
                     <span class="p">{</span><span class="s2">"icon"</span><span class="p">:</span> <span class="s2">"🔘"</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">:</span> <span class="s2">"Single particle per electrode"</span><span class="p">,</span> <span class="s2">"emphasis"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
@@ -577,22 +570,17 @@
                     <span class="s2">"fast_simulation"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
                     <span class="s2">"pack_simulation"</span><span class="p">:</span> <span class="kc">True</span>
                 <span class="p">},</span>
-                <span class="s2">"performance_scores"</span><span class="p">:</span> <span class="p">{</span>
-                    <span class="s2">"complexity"</span><span class="p">:</span> <span class="mi">45</span><span class="p">,</span>
-                    <span class="s2">"accuracy"</span><span class="p">:</span> <span class="mi">75</span><span class="p">,</span>
-                    <span class="s2">"speed"</span><span class="p">:</span> <span class="mi">85</span>
-                <span class="p">}</span>
             <span class="p">},</span>
             <span class="s2">"ECM"</span><span class="p">:</span> <span class="p">{</span>
                 <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Equivalent Circuit Model"</span><span class="p">,</span>
                 <span class="s2">"subtitle"</span><span class="p">:</span> <span class="s2">"Empirical Circuit-Based Model"</span><span class="p">,</span> 
                 <span class="s2">"category"</span><span class="p">:</span> <span class="s2">"Data-Driven"</span><span class="p">,</span>
                 <span class="s2">"complexity"</span><span class="p">:</span> <span class="s2">"Low"</span><span class="p">,</span>
-                <span class="s2">"accuracy"</span><span class="p">:</span> <span class="s2">"Application-Specific"</span><span class="p">,</span>
+                <span class="s2">"accuracy"</span><span class="p">:</span> <span class="s2">"Requires measured comparison"</span><span class="p">,</span>
                 <span class="s2">"speed"</span><span class="p">:</span> <span class="s2">"Fastest"</span><span class="p">,</span>
                 <span class="s2">"physics_level"</span><span class="p">:</span> <span class="s2">"Low"</span><span class="p">,</span>
                 <span class="s2">"computational_cost"</span><span class="p">:</span> <span class="s2">"Very Low"</span><span class="p">,</span>
-                <span class="s2">"typical_time"</span><span class="p">:</span> <span class="s2">"&lt;1s"</span><span class="p">,</span>
+                <span class="s2">"typical_time"</span><span class="p">:</span> <span class="s2">"Depends on run setup"</span><span class="p">,</span>
                 <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"Empirical model using electrical circuit elements (resistors, capacitors) to represent battery behavior."</span><span class="p">,</span>
                 <span class="s2">"key_features"</span><span class="p">:</span> <span class="p">[</span>
                     <span class="p">{</span><span class="s2">"icon"</span><span class="p">:</span> <span class="s2">"🔌"</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">:</span> <span class="s2">"Circuit-based representation"</span><span class="p">,</span> <span class="s2">"emphasis"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
@@ -621,13 +609,8 @@
                     <span class="s2">"thermal_effects"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
                     <span class="s2">"degradation"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
                     <span class="s2">"fast_simulation"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-                    <span class="s2">"pack_simulation"</span><span class="p">:</span> <span class="kc">True</span>
+                    <span class="s2">"pack_simulation"</span><span class="p">:</span> <span class="kc">False</span>
                 <span class="p">},</span>
-                <span class="s2">"performance_scores"</span><span class="p">:</span> <span class="p">{</span>
-                    <span class="s2">"complexity"</span><span class="p">:</span> <span class="mi">25</span><span class="p">,</span>
-                    <span class="s2">"accuracy"</span><span class="p">:</span> <span class="mi">60</span><span class="p">,</span>
-                    <span class="s2">"speed"</span><span class="p">:</span> <span class="mi">95</span>
-                <span class="p">}</span>
             <span class="p">}</span>
         <span class="p">}</span></div>
 
@@ -645,7 +628,7 @@
                 <span class="n">html</span><span class="o">.</span><span class="n">H4</span><span class="p">(</span><span class="s2">"🔍 Model Comparison Analysis"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span>
                     <span class="s2">"color"</span><span class="p">:</span> <span class="s2">"#1f2937"</span><span class="p">,</span> <span class="s2">"fontWeight"</span><span class="p">:</span> <span class="s2">"600"</span><span class="p">,</span> <span class="s2">"marginBottom"</span><span class="p">:</span> <span class="s2">"10px"</span><span class="p">,</span> <span class="s2">"textAlign"</span><span class="p">:</span> <span class="s2">"center"</span>
                 <span class="p">}),</span>
-                <span class="n">html</span><span class="o">.</span><span class="n">P</span><span class="p">(</span><span class="s2">"Detailed comparison of battery model characteristics and capabilities"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span>
+                <span class="n">html</span><span class="o">.</span><span class="n">P</span><span class="p">(</span><span class="s2">"Model capabilities and supported use cases. Run Model Validation for measured comparisons."</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span>
                     <span class="s2">"color"</span><span class="p">:</span> <span class="s2">"#6b7280"</span><span class="p">,</span> <span class="s2">"marginBottom"</span><span class="p">:</span> <span class="s2">"20px"</span><span class="p">,</span> <span class="s2">"fontSize"</span><span class="p">:</span> <span class="s2">"14px"</span><span class="p">,</span> <span class="s2">"textAlign"</span><span class="p">:</span> <span class="s2">"center"</span>
                 <span class="p">})</span>
             <span class="p">]),</span>
@@ -944,7 +927,7 @@
         <span class="k">if</span> <span class="s2">"DFN"</span> <span class="ow">in</span> <span class="n">selected_models</span><span class="p">:</span>
             <span class="n">recommendations</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
                 <span class="s2">"title"</span><span class="p">:</span> <span class="s2">"🔬 Research &amp; Detailed Analysis"</span><span class="p">,</span>
-                <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"DFN model provides the highest accuracy and most complete physics representation. Ideal for fundamental research, model validation, and detailed electrode-level analysis."</span><span class="p">,</span>
+                <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"DFN resolves through-thickness electrode gradients for electrode-level analysis."</span><span class="p">,</span>
                 <span class="s2">"best_for"</span><span class="p">:</span> <span class="s2">"Academic research, detailed optimization, model development"</span><span class="p">,</span>
                 <span class="s2">"color"</span><span class="p">:</span> <span class="s2">"primary"</span>
             <span class="p">})</span>
@@ -953,7 +936,7 @@
         <span class="k">if</span> <span class="s2">"SPMe"</span> <span class="ow">in</span> <span class="n">selected_models</span><span class="p">:</span>
             <span class="n">recommendations</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
                 <span class="s2">"title"</span><span class="p">:</span> <span class="s2">"⚖️ Optimal Balance"</span><span class="p">,</span>
-                <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"SPMe model offers excellent balance between accuracy and computational efficiency. Recommended for most practical applications including battery pack design and control system development."</span><span class="p">,</span>
+                <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"SPMe retains electrolyte transport with single-particle electrodes and supports the coupled pack solver for supported Graphite/NMC configurations."</span><span class="p">,</span>
                 <span class="s2">"best_for"</span><span class="p">:</span> <span class="s2">"Battery pack design, control systems, practical optimization"</span><span class="p">,</span>
                 <span class="s2">"color"</span><span class="p">:</span> <span class="s2">"success"</span>
             <span class="p">})</span>
@@ -972,7 +955,7 @@
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">selected_models</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">2</span><span class="p">:</span>
             <span class="n">recommendations</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
                 <span class="s2">"title"</span><span class="p">:</span> <span class="s2">"🎯 Multi-Model Strategy"</span><span class="p">,</span>
-                <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"Using multiple models allows for cross-validation, progressive refinement (start with fast models, refine with detailed models), and application-specific optimization."</span><span class="p">,</span>
+                <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"Compare each model with the same protocol and measurements before choosing one for a study."</span><span class="p">,</span>
                 <span class="s2">"best_for"</span><span class="p">:</span> <span class="s2">"Comprehensive analysis, model validation, hierarchical modeling"</span><span class="p">,</span>
                 <span class="s2">"color"</span><span class="p">:</span> <span class="s2">"info"</span>
             <span class="p">})</span>
@@ -993,15 +976,10 @@
                 <span class="s2">"recommendations"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_generate_model_recommendations</span><span class="p">(</span><span class="n">selected_models</span><span class="p">),</span>
                 <span class="s2">"summary"</span><span class="p">:</span> <span class="p">{</span>
                     <span class="s2">"total_models_compared"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">selected_models</span><span class="p">),</span>
-                    <span class="s2">"highest_accuracy"</span><span class="p">:</span> <span class="nb">max</span><span class="p">(</span><span class="n">selected_models</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">m</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">model_specifications</span><span class="p">[</span><span class="n">m</span><span class="p">][</span><span class="s2">"performance_scores"</span><span class="p">][</span><span class="s2">"accuracy"</span><span class="p">]),</span>
-                    <span class="s2">"fastest_model"</span><span class="p">:</span> <span class="nb">max</span><span class="p">(</span><span class="n">selected_models</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">m</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">model_specifications</span><span class="p">[</span><span class="n">m</span><span class="p">][</span><span class="s2">"performance_scores"</span><span class="p">][</span><span class="s2">"speed"</span><span class="p">]),</span>
-                    <span class="s2">"most_balanced"</span><span class="p">:</span> <span class="nb">min</span><span class="p">(</span><span class="n">selected_models</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">m</span><span class="p">:</span> <span class="nb">abs</span><span class="p">(</span>
-                        <span class="bp">self</span><span class="o">.</span><span class="n">model_specifications</span><span class="p">[</span><span class="n">m</span><span class="p">][</span><span class="s2">"performance_scores"</span><span class="p">][</span><span class="s2">"accuracy"</span><span class="p">]</span> <span class="o">-</span> 
-                        <span class="bp">self</span><span class="o">.</span><span class="n">model_specifications</span><span class="p">[</span><span class="n">m</span><span class="p">][</span><span class="s2">"performance_scores"</span><span class="p">][</span><span class="s2">"speed"</span><span class="p">]</span>
-                    <span class="p">))</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">selected_models</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">selected_models</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+                    <span class="s2">"report_scope"</span><span class="p">:</span> <span class="s2">"Model capabilities. Accuracy and runtime depend on the case."</span>
                 <span class="p">},</span>
                 <span class="s2">"metadata"</span><span class="p">:</span> <span class="p">{</span>
-                    <span class="s2">"report_generated"</span><span class="p">:</span> <span class="s2">"2024-01-01T00:00:00"</span><span class="p">,</span>
+                    <span class="s2">"report_generated"</span><span class="p">:</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span><span class="o">.</span><span class="n">isoformat</span><span class="p">(),</span>
                     <span class="s2">"comparison_version"</span><span class="p">:</span> <span class="s2">"1.0.0"</span>
                 <span class="p">}</span>
             <span class="p">}</span>

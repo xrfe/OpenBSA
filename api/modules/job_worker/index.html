@@ -365,6 +365,7 @@
 <li class="toctree-l3 current"><a class="reference internal" href="../index.html#submodules">Submodules</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="../ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../catalog/index.html">modules.catalog</a></li>
@@ -388,6 +389,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../validation/index.html">modules.validation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../visualizations/index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../workstation_health/index.html">modules.workstation_health</a></li>
@@ -438,6 +440,12 @@
 <tr class="row-even"><td><p><a class="reference internal" href="#modules.job_worker.run_job" title="modules.job_worker.run_job"><code class="xref py py-obj docutils literal notranslate"><span class="pre">run_job</span></code></a>(database, job_id, tick)</p></td>
 <td><p></p></td>
 </tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modules.job_worker.solve_simulation" title="modules.job_worker.solve_simulation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">solve_simulation</span></code></a>(config_json, inputs_path, study_id, ...)</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#modules.job_worker.await_profile" title="modules.job_worker.await_profile"><code class="xref py py-obj docutils literal notranslate"><span class="pre">await_profile</span></code></a>(database)</p></td>
+<td><p>Import only the solver. A private parent pipe assigns at most one job.</p></td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -452,6 +460,17 @@
 <dt class="sig sig-object py" id="modules.job_worker.run_job">
 <span class="sig-prename descclassname"><span class="pre">modules.job_worker.</span></span><span class="sig-name descname"><span class="pre">run_job</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">database</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">job_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tick</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/modules/job_worker.html#run_job"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.job_worker.run_job" title="Link to this definition"></a></dt>
 <dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="modules.job_worker.solve_simulation">
+<span class="sig-prename descclassname"><span class="pre">modules.job_worker.</span></span><span class="sig-name descname"><span class="pre">solve_simulation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config_json</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inputs_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">study_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">job_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/modules/job_worker.html#solve_simulation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.job_worker.solve_simulation" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="modules.job_worker.await_profile">
+<span class="sig-prename descclassname"><span class="pre">modules.job_worker.</span></span><span class="sig-name descname"><span class="pre">await_profile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">database</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/modules/job_worker.html#await_profile"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.job_worker.await_profile" title="Link to this definition"></a></dt>
+<dd><p>Import only the solver. A private parent pipe assigns at most one job.</p>
+</dd></dl>
 
 </section>
 </section>

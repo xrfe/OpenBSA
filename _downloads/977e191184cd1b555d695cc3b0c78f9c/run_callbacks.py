@@ -380,7 +380,12 @@ def register_callbacks(app):
         if identity==observation and identity and identity["status"] not in {"running","queued"}:
             return no_update, True, no_update, no_update, no_update, no_update, no_update
         try:
-            job = jobs.get(job_id, session_id())
+            if latest and identity["status"] == "completed":
+                job = jobs.get(job_id, session_id(), include_payload=True)
+            elif latest and identity["status"] in {"running", "queued"}:
+                job = latest[0]
+            else:
+                job = jobs.get(job_id, session_id())
         except KeyError:
             return no_update, True, False, "▶️ Run Simulation", "Job unavailable in this session", None, None
         if workspace_started_at and job.get("created", workspace_started_at) < workspace_started_at:
@@ -394,14 +399,18 @@ def register_callbacks(app):
                 label = button_content("cancelling")
             return no_update, False, False, label, no_update, job_id, {"id":job_id,"status":job["status"]}
         if job["status"] == "completed":
+            from modules.result_transport import WorkerPayload
+            output = WorkerPayload(job["payload"]) if job.get("payload") else job["result"]
             warnings = job["result"].get("_warnings", [])
             if warnings:
                 log = add_log_entry("⚠️ Simulation completed with warnings.\n" + "\n".join(warnings), "simulation_warning")
-                return job["result"], True, True, button_content("warnings"), log, job_id, {"id":job_id,"status":job["status"]}
+                return output, True, True, button_content("warnings"), log, job_id, {"id":job_id,"status":job["status"]}
             profile = job["result"].get("_provenance", {}).get("cell_profile")
             message = f"Simulation completed · {profile['label']}" if profile else "Simulation completed"
-            return job["result"], True, True, button_content("completed"), message, job_id, {"id":job_id,"status":job["status"]}
+            return output, True, True, button_content("completed"), message, job_id, {"id":job_id,"status":job["status"]}
         cancelled = job["status"] == "cancelled"
+        if cancelled and job.get("config", {}).get("parameters", {}).get("cell_profile"):
+            jobs.preload_profile()
         log = no_update if cancelled else add_log_entry(f"❌ Simulation failed: {job['error'] or job['status']}", "simulation")
         return no_update, True, True, button_content("cancelled" if cancelled else "failed"), log, job_id, {"id":job_id,"status":job["status"]}
 
@@ -699,6 +708,9 @@ def register_callbacks(app):
         if (current_hash != previous_hash and
             current_button != expected_ready_state and
             not any(word in str(current_button) for word in ("Running","Queued","Cancelling"))):
+
+            if extra_controls["cell_profile"]:
+                jobs.preload_profile()
 
             # Reset to ready state with proper pack indication
             ready_content = expected_ready_state

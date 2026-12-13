@@ -65,7 +65,7 @@ Module Contents
       :type:  Dict[str, threading.Event]
 
 
-   .. py:method:: run_simulation(config: modules.simulations.contracts.SimulationConfig, cache_filepath: str = None) -> modules.simulations.contracts.SimulationResult
+   .. py:method:: run_simulation(config: modules.simulations.contracts.SimulationConfig, cache_filepath: str = None, *, save_history=True) -> modules.simulations.contracts.SimulationResult
 
       Run a simulation with the given configuration
 

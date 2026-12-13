@@ -15,11 +15,15 @@ Classes
 .. autoapisummary::
 
    modules.simulations.parameter_functions.ScaledDiffusivity
+   modules.simulations.parameter_functions.MidrangeOCP
+   modules.simulations.parameter_functions.HighSocDiffusivity
    modules.simulations.parameter_functions.ScaledExchangeCurrent
    modules.simulations.parameter_functions.ConstantDeadLithiumDecay
    modules.simulations.parameter_functions.ConstantOCV
    modules.simulations.parameter_functions.TabulatedOCV
    modules.simulations.parameter_functions.ScaledCrackingRate
+   modules.simulations.parameter_functions.LinearVolumeChange
+   modules.simulations.parameter_functions.ConstantCrackingRate
 
 
 Module Contents
@@ -33,6 +37,38 @@ Module Contents
 
    .. py:attribute:: scale
       :type:  float
+
+
+   .. py:method:: __call__(sto, T)
+
+
+.. py:class:: MidrangeOCP
+
+   Empirical full-cell voltage correction for optional event fitting.
+
+
+   .. py:attribute:: original
+      :type:  object
+
+
+   .. py:attribute:: depression
+      :type:  float
+
+
+   .. py:method:: __call__(sto)
+
+
+.. py:class:: HighSocDiffusivity
+
+   Optional NMC diffusivity multiplier at low lithium stoichiometry.
+
+
+   .. py:attribute:: original
+      :type:  object
+
+
+   .. py:attribute:: multiplier
+      :type:  object
 
 
    .. py:method:: __call__(sto, T)
@@ -89,6 +125,24 @@ Module Contents
 
 
    .. py:attribute:: scale
+      :type:  float
+
+
+   .. py:method:: __call__(temperature)
+
+
+.. py:class:: LinearVolumeChange
+
+   .. py:attribute:: expansion
+      :type:  float
+
+
+   .. py:method:: __call__(sto)
+
+
+.. py:class:: ConstantCrackingRate
+
+   .. py:attribute:: coefficient
       :type:  float
 
 

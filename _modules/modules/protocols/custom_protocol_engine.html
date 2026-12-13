@@ -362,6 +362,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../api/modules/index.html#submodules">Submodules</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/catalog/index.html">modules.catalog</a></li>
@@ -385,6 +386,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/validation/index.html">modules.validation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/visualizations/index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/workstation_health/index.html">modules.workstation_health</a></li>
@@ -568,11 +570,20 @@
 
         <span class="n">steps</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
+            <span class="n">limits</span> <span class="o">=</span> <span class="p">{}</span>
+            <span class="k">for</span> <span class="n">column</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"voltage_limit"</span><span class="p">,</span> <span class="s2">"current_limit"</span><span class="p">):</span>
+                <span class="n">value</span> <span class="o">=</span> <span class="n">row</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">column</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">pd</span><span class="o">.</span><span class="n">notna</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+                    <span class="n">value</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="ow">or</span> <span class="n">value</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">column</span><span class="si">}</span><span class="s2"> must be finite and positive"</span><span class="p">)</span>
+                    <span class="n">limits</span><span class="p">[</span><span class="n">column</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
             <span class="n">step</span> <span class="o">=</span> <span class="n">ProtocolStep</span><span class="p">(</span>
                 <span class="n">step_type</span><span class="o">=</span><span class="n">row</span><span class="p">[</span><span class="s1">'step_type'</span><span class="p">],</span>
                 <span class="n">duration</span><span class="o">=</span><span class="n">row</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'duration'</span><span class="p">),</span>
                 <span class="n">current</span><span class="o">=</span><span class="n">row</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'current'</span><span class="p">),</span>
-                <span class="n">voltage</span><span class="o">=</span><span class="n">row</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'voltage'</span><span class="p">)</span>
+                <span class="n">voltage</span><span class="o">=</span><span class="n">row</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'voltage'</span><span class="p">),</span>
+                <span class="n">termination_condition</span><span class="o">=</span><span class="n">limits</span><span class="p">,</span>
             <span class="p">)</span>
             <span class="n">steps</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">step</span><span class="p">)</span>
 
@@ -584,6 +595,44 @@
         <span class="p">)</span></div>
 
     
+    <span class="nd">@staticmethod</span>
+<div class="viewcode-block" id="CustomProtocol.build_csv">
+<a class="viewcode-back" href="../../../api/modules/protocols/custom_protocol_engine/index.html#modules.protocols.custom_protocol_engine.CustomProtocol.build_csv">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">build_csv</span><span class="p">(</span><span class="n">experiment_strings</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Convert absolute-current, voltage-hold and rest steps into importable CSV."""</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">pybamm</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">pybamm.experiment.step.step_termination</span><span class="w"> </span><span class="kn">import</span> <span class="n">CurrentTermination</span><span class="p">,</span> <span class="n">VoltageTermination</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">modules.scientific_scope</span><span class="w"> </span><span class="kn">import</span> <span class="n">MAX_EXPERIMENT_STEPS</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">experiment_strings</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">experiment_strings</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">40_000</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Enter a valid experiment within the input size limit."</span><span class="p">)</span>
+        <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span><span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s1">'"'</span><span class="p">)</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">experiment_strings</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span> <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()]</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">lines</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">MAX_EXPERIMENT_STEPS</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Enter at least one step and stay within the experiment step budget."</span><span class="p">)</span>
+        <span class="n">stream</span> <span class="o">=</span> <span class="n">io</span><span class="o">.</span><span class="n">StringIO</span><span class="p">()</span>
+        <span class="n">writer</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">writer</span><span class="p">(</span><span class="n">stream</span><span class="p">)</span>
+        <span class="n">writer</span><span class="o">.</span><span class="n">writerow</span><span class="p">((</span><span class="s2">"step_type"</span><span class="p">,</span> <span class="s2">"duration"</span><span class="p">,</span> <span class="s2">"current"</span><span class="p">,</span> <span class="s2">"voltage"</span><span class="p">,</span> <span class="s2">"voltage_limit"</span><span class="p">,</span> <span class="s2">"current_limit"</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">lines</span><span class="p">:</span>
+            <span class="n">step</span> <span class="o">=</span> <span class="n">pybamm</span><span class="o">.</span><span class="n">step</span><span class="o">.</span><span class="n">string</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">step</span><span class="o">.</span><span class="n">duration</span><span class="p">)</span> <span class="ow">or</span> <span class="n">step</span><span class="o">.</span><span class="n">duration</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"All steps need a positive duration."</span><span class="p">)</span>
+            <span class="n">cc</span> <span class="o">=</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">step</span><span class="p">,</span> <span class="n">pybamm</span><span class="o">.</span><span class="n">step</span><span class="o">.</span><span class="n">Current</span><span class="p">)</span>
+            <span class="n">cv</span> <span class="o">=</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">step</span><span class="p">,</span> <span class="n">pybamm</span><span class="o">.</span><span class="n">step</span><span class="o">.</span><span class="n">Voltage</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">cc</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">cv</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Use current in amperes and voltage in volts. Convert C-rates to amperes first."</span><span class="p">)</span>
+            <span class="n">termination</span> <span class="o">=</span> <span class="n">step</span><span class="o">.</span><span class="n">termination</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">termination</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span><span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">term</span><span class="p">,</span> <span class="n">VoltageTermination</span> <span class="k">if</span> <span class="n">cc</span> <span class="k">else</span> <span class="n">CurrentTermination</span><span class="p">)</span>
+                                          <span class="ow">or</span> <span class="n">term</span><span class="o">.</span><span class="n">operator</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">term</span> <span class="ow">in</span> <span class="n">termination</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Use a voltage cutoff for current steps or a current cutoff for voltage holds."</span><span class="p">)</span>
+            <span class="n">cutoff</span> <span class="o">=</span> <span class="p">(</span><span class="n">termination</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">value</span> <span class="k">if</span> <span class="n">cc</span> <span class="k">else</span> <span class="nb">abs</span><span class="p">(</span><span class="n">termination</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">value</span><span class="p">))</span> <span class="k">if</span> <span class="n">termination</span> <span class="k">else</span> <span class="kc">None</span>
+            <span class="n">writer</span><span class="o">.</span><span class="n">writerow</span><span class="p">((</span><span class="s2">"Rest"</span> <span class="k">if</span> <span class="n">cc</span> <span class="ow">and</span> <span class="n">step</span><span class="o">.</span><span class="n">value</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="s2">"CC"</span> <span class="k">if</span> <span class="n">cc</span> <span class="k">else</span> <span class="s2">"CV"</span><span class="p">,</span> <span class="n">step</span><span class="o">.</span><span class="n">duration</span> <span class="o">/</span> <span class="mi">3600</span><span class="p">,</span>
+                             <span class="o">-</span><span class="n">step</span><span class="o">.</span><span class="n">value</span> <span class="k">if</span> <span class="n">cc</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span> <span class="n">step</span><span class="o">.</span><span class="n">value</span> <span class="k">if</span> <span class="n">cv</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+                             <span class="n">cutoff</span> <span class="k">if</span> <span class="n">cc</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span> <span class="n">cutoff</span> <span class="k">if</span> <span class="n">cv</span> <span class="k">else</span> <span class="kc">None</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">stream</span><span class="o">.</span><span class="n">getvalue</span><span class="p">()</span></div>
+
+
     <span class="nd">@staticmethod</span>
 <div class="viewcode-block" id="CustomProtocol.validate_parameters">
 <a class="viewcode-back" href="../../../api/modules/protocols/custom_protocol_engine/index.html#modules.protocols.custom_protocol_engine.CustomProtocol.validate_parameters">[docs]</a>

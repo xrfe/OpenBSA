@@ -118,7 +118,7 @@ def result_metrics(data):
         config = asdict(config)
     from modules.persistence_schema import normalize_config
     config = normalize_config(config)
-    nominal = config.get("norminal_capacity")
+    nominal = (data.get("_provenance") or {}).get("nominal_capacity_ah") or config.get("norminal_capacity")
     mass = config.get("parameters", {}).get("cell_mass_kg")
     if data.get("_scope") == "pack":
         nominal = data.get("_pack_nominal_capacity_ah")
@@ -140,7 +140,7 @@ def result_metrics(data):
         "capacity_utilization": discharge_ah / nominal * 100 if nominal and nominal > 0 else None,
         "c_rate_achieved": max(abs(i) for i in data["current"]) / nominal if nominal and nominal > 0 else None,
         "energy_density": discharge_energy / mass if mass and mass > 0 else None,
-        "power_density": max(data["power"]) / mass if mass and mass > 0 else None,
+        "power_density": max(data["power"]) / mass if mass and mass > 0 and discharge_ah > 0 else None,
         # A partial cycle is insufficient to establish round-trip efficiency.
         "round_trip_efficiency": None,
         "scope": data.get("_scope", "cell"),

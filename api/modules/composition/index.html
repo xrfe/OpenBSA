@@ -365,6 +365,7 @@
 <li class="toctree-l3 current"><a class="reference internal" href="../index.html#submodules">Submodules</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="../ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../catalog/index.html">modules.catalog</a></li>
@@ -388,6 +389,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../validation/index.html">modules.validation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../visualizations/index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../workstation_health/index.html">modules.workstation_health</a></li>
@@ -435,6 +437,9 @@
 <tr class="row-odd"><td><p><a class="reference internal" href="#modules.composition.simulation_service" title="modules.composition.simulation_service"><code class="xref py py-obj docutils literal notranslate"><span class="pre">simulation_service</span></code></a>(*[, jobs, manager_factory])</p></td>
 <td><p></p></td>
 </tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#modules.composition.parameter_fit_service" title="modules.composition.parameter_fit_service"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parameter_fit_service</span></code></a>(request)</p></td>
+<td><p>Use the normal PyBaMM preparation and solver for all fit and holdout trials.</p></td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -444,6 +449,12 @@
 <dt class="sig sig-object py" id="modules.composition.simulation_service">
 <span class="sig-prename descclassname"><span class="pre">modules.composition.</span></span><span class="sig-name descname"><span class="pre">simulation_service</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">jobs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">manager_factory</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/modules/composition.html#simulation_service"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.composition.simulation_service" title="Link to this definition"></a></dt>
 <dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="modules.composition.parameter_fit_service">
+<span class="sig-prename descclassname"><span class="pre">modules.composition.</span></span><span class="sig-name descname"><span class="pre">parameter_fit_service</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/modules/composition.html#parameter_fit_service"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.composition.parameter_fit_service" title="Link to this definition"></a></dt>
+<dd><p>Use the normal PyBaMM preparation and solver for all fit and holdout trials.</p>
+</dd></dl>
 
 </section>
 </section>

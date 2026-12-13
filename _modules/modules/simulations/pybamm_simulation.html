@@ -362,6 +362,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../api/modules/index.html#submodules">Submodules</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/catalog/index.html">modules.catalog</a></li>
@@ -385,6 +386,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/validation/index.html">modules.validation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/visualizations/index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/workstation_health/index.html">modules.workstation_health</a></li>
@@ -429,7 +431,6 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Any</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">modules.catalog</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_registry</span>
 
@@ -491,7 +492,7 @@
             <span class="k">if</span> <span class="n">cancellation_flag</span> <span class="ow">and</span> <span class="n">cancellation_flag</span><span class="o">.</span><span class="n">is_set</span><span class="p">():</span>
                 <span class="k">return</span> <span class="p">{</span><span class="s2">"error"</span><span class="p">:</span> <span class="s2">"Simulation cancelled by user"</span><span class="p">,</span> <span class="s2">"cancelled"</span><span class="p">:</span> <span class="kc">True</span><span class="p">}</span>
 
-            <span class="kn">from</span><span class="w"> </span><span class="nn">.protocol_execution</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProtocolExecutionTrace</span><span class="p">,</span> <span class="n">describe_execution</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">.protocol_execution</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProtocolExecutionTrace</span><span class="p">,</span> <span class="n">describe_execution</span><span class="p">,</span> <span class="n">discharge_by_cycle</span>
             <span class="kn">from</span><span class="w"> </span><span class="nn">.cccv_transition</span><span class="w"> </span><span class="kn">import</span> <span class="n">CCCVTransition</span>
             <span class="n">execution_trace</span> <span class="o">=</span> <span class="n">ProtocolExecutionTrace</span><span class="p">()</span>
             <span class="n">transition</span> <span class="o">=</span> <span class="n">CCCVTransition</span><span class="p">(</span><span class="n">protocol</span><span class="p">)</span>
@@ -577,7 +578,7 @@
                         <span class="k">return</span> <span class="p">{</span><span class="s2">"error"</span><span class="p">:</span> <span class="s2">"Simulation cancelled by user"</span><span class="p">,</span> <span class="s2">"cancelled"</span><span class="p">:</span> <span class="kc">True</span><span class="p">}</span>
                     <span class="k">break</span>
                     
-                <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">check_interval</span><span class="p">)</span>
+                <span class="n">solve_thread</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">timeout</span><span class="o">=</span><span class="n">check_interval</span><span class="p">)</span>
                 <span class="n">elapsed</span> <span class="o">+=</span> <span class="n">check_interval</span>
             
             <span class="c1"># Handle different completion scenarios</span>
@@ -614,6 +615,8 @@
             <span class="k">if</span> <span class="ow">not</span> <span class="n">execution_trace</span><span class="o">.</span><span class="n">blocked_cv</span> <span class="o">&lt;=</span> <span class="nb">set</span><span class="p">(</span><span class="n">trace</span><span class="p">[</span><span class="s2">"skipped"</span><span class="p">]):</span>
                 <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Could not enforce the CCCV transition guard; no results were saved"</span><span class="p">)</span>
             <span class="n">result_data</span><span class="p">[</span><span class="s2">"_protocol_execution"</span><span class="p">],</span> <span class="n">result_data</span><span class="p">[</span><span class="s2">"_warnings"</span><span class="p">]</span> <span class="o">=</span> <span class="n">describe_execution</span><span class="p">(</span><span class="n">solution</span><span class="p">,</span> <span class="n">protocol</span><span class="p">,</span> <span class="n">trace</span><span class="o">=</span><span class="n">trace</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">protocol</span><span class="o">.</span><span class="n">num_cycles</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="n">result_data</span><span class="p">[</span><span class="s2">"_cycle_discharge"</span><span class="p">]</span> <span class="o">=</span> <span class="n">discharge_by_cycle</span><span class="p">(</span><span class="n">solution</span><span class="p">,</span> <span class="n">result_data</span><span class="p">[</span><span class="s2">"_protocol_execution"</span><span class="p">])</span>
             <span class="n">result_data</span><span class="p">[</span><span class="s2">"_termination"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">solution</span><span class="o">.</span><span class="n">termination</span><span class="p">)</span>
             <span class="n">result_data</span><span class="p">[</span><span class="s2">"_scope"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"cell"</span>
             <span class="n">result_data</span><span class="p">[</span><span class="s2">"_provenance"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
@@ -639,6 +642,10 @@
                 <span class="s2">"electrode_area_m2"</span><span class="p">:</span> <span class="n">params</span><span class="p">[</span><span class="s2">"Electrode width [m]"</span><span class="p">]</span> <span class="o">*</span> <span class="n">params</span><span class="p">[</span><span class="s2">"Electrode height [m]"</span><span class="p">]</span> <span class="o">*</span> <span class="n">params</span><span class="p">[</span><span class="s2">"Number of electrodes connected in parallel to make a cell"</span><span class="p">]</span> <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">model_type</span> <span class="o">!=</span> <span class="s2">"ECM"</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
                 <span class="s2">"ecm_ocv"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"constant override"</span> <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"ecm_ocv"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">"parameter-set curve"</span><span class="p">)</span> <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">model_type</span> <span class="o">==</span> <span class="s2">"ECM"</span> <span class="k">else</span> <span class="s2">"not applicable"</span><span class="p">,</span>
             <span class="p">}</span>
+            <span class="k">if</span> <span class="n">recipe</span><span class="o">.</span><span class="n">component_recipe</span> <span class="o">==</span> <span class="s2">"graphite-lmo-research-v1"</span><span class="p">:</span>
+                <span class="n">result_data</span><span class="p">[</span><span class="s2">"_provenance"</span><span class="p">][</span><span class="s2">"research_assumptions"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                    <span class="s2">"OpenBSA LMO OCP fit and legacy transport inputs, with an assumed stack and lithium inventory"</span>
+                <span class="p">)</span>
             <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">protocol_type</span> <span class="o">==</span> <span class="s2">"custom"</span><span class="p">:</span>
                 <span class="n">result_data</span><span class="p">[</span><span class="s2">"_provenance"</span><span class="p">][</span><span class="s2">"custom_current_limits_v"</span><span class="p">]</span> <span class="o">=</span> <span class="n">prepared</span><span class="o">.</span><span class="n">voltage_limits</span><span class="p">()</span>
             
@@ -683,7 +690,10 @@
 <span class="w">        </span><span class="sd">"""Extract data from PyBaMM solution object"""</span>
         <span class="n">result_data</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="n">cap_data</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">grouped</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="k">def</span><span class="w"> </span><span class="nf">entries</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">grouped</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">grouped</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
             <span class="k">if</span> <span class="n">release_observations</span><span class="p">:</span>
                 <span class="kn">from</span><span class="w"> </span><span class="nn">.profile_results</span><span class="w"> </span><span class="kn">import</span> <span class="n">observed_entries</span>
                 <span class="k">return</span> <span class="n">observed_entries</span><span class="p">(</span><span class="n">solution</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
@@ -716,6 +726,18 @@
         <span class="k">else</span><span class="p">:</span><span class="c1"># -----------For electrochemical models (DFN, SPMe, etc.)---------            </span>
             <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Extracting data for </span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">..."</span><span class="p">)</span>
             <span class="n">standard_vars</span> <span class="o">=</span> <span class="n">get_registry</span><span class="p">()</span><span class="o">.</span><span class="n">result_sources</span><span class="p">(</span><span class="s2">"electrochemical"</span><span class="p">)</span>
+            <span class="n">degradation_vars</span> <span class="o">=</span> <span class="n">get_registry</span><span class="p">()</span><span class="o">.</span><span class="n">result_sources</span><span class="p">(</span><span class="s2">"degradation"</span><span class="p">)</span>
+            <span class="n">working</span> <span class="o">=</span> <span class="s2">"positive"</span> <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s2">"options"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"working electrode"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"positive"</span> <span class="k">else</span> <span class="s2">"negative"</span>
+            <span class="n">degradation_vars</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">get_registry</span><span class="p">()</span><span class="o">.</span><span class="n">result_sources</span><span class="p">(</span><span class="s2">"working"</span><span class="p">,</span> <span class="n">working</span><span class="o">=</span><span class="n">working</span><span class="p">))</span>
+            <span class="n">diagnostic_vars</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">get_registry</span><span class="p">()</span><span class="o">.</span><span class="n">result_sources</span><span class="p">(</span><span class="s2">"diagnostics"</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">release_observations</span><span class="p">:</span>
+                <span class="kn">from</span><span class="w"> </span><span class="nn">.profile_results</span><span class="w"> </span><span class="kn">import</span> <span class="n">profile_observations</span>
+                <span class="n">sources</span> <span class="o">=</span> <span class="p">[</span><span class="o">*</span><span class="n">standard_vars</span><span class="o">.</span><span class="n">values</span><span class="p">(),</span> <span class="o">*</span><span class="n">degradation_vars</span><span class="o">.</span><span class="n">values</span><span class="p">(),</span> <span class="o">*</span><span class="n">diagnostic_vars</span><span class="p">,</span> <span class="s2">"Total heating [W]"</span><span class="p">]</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="n">grouped</span> <span class="o">=</span> <span class="n">profile_observations</span><span class="p">(</span><span class="n">solution</span><span class="p">,</span> <span class="p">(</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">sources</span> <span class="k">if</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">variables</span><span class="p">))</span>
+                <span class="k">except</span> <span class="p">(</span><span class="ne">AttributeError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">,</span> <span class="ne">RuntimeError</span><span class="p">,</span> <span class="ne">NotImplementedError</span><span class="p">):</span>
+                    <span class="c1"># Unsupported observer layouts retain the individual PyBaMM path.</span>
+                    <span class="n">grouped</span> <span class="o">=</span> <span class="p">{}</span>
 
             <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">pybamm_name</span> <span class="ow">in</span> <span class="n">standard_vars</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
                 <span class="k">try</span><span class="p">:</span>
@@ -731,10 +753,6 @@
             <span class="n">result_data</span><span class="p">[</span><span class="s2">"resistance"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">res_data</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
     
             <span class="c1"># Extract degradation variables directly from PyBaMM solution</span>
-            <span class="n">degradation_vars</span> <span class="o">=</span> <span class="n">get_registry</span><span class="p">()</span><span class="o">.</span><span class="n">result_sources</span><span class="p">(</span><span class="s2">"degradation"</span><span class="p">)</span>
-            <span class="n">working</span> <span class="o">=</span> <span class="s2">"positive"</span> <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s2">"options"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"working electrode"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"positive"</span> <span class="k">else</span> <span class="s2">"negative"</span>
-            <span class="n">degradation_vars</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">get_registry</span><span class="p">()</span><span class="o">.</span><span class="n">result_sources</span><span class="p">(</span><span class="s2">"working"</span><span class="p">,</span> <span class="n">working</span><span class="o">=</span><span class="n">working</span><span class="p">))</span>
-            
             <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">pybamm_name</span> <span class="ow">in</span> <span class="n">degradation_vars</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
                 <span class="k">try</span><span class="p">:</span>
                     <span class="k">if</span> <span class="n">pybamm_name</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">variables</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
@@ -743,14 +761,31 @@
                 <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
                     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Could not extract degradation variable '</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">': </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     
-            <span class="c1"># Extract all 34 diagnostic variables directly from PyBaMM solution (using exact PyBaMM variable names)</span>
-            <span class="n">diagnostic_vars</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">get_registry</span><span class="p">()</span><span class="o">.</span><span class="n">result_sources</span><span class="p">(</span><span class="s2">"diagnostics"</span><span class="p">))</span>
-            
+            <span class="c1"># Isothermal models can expose placeholder zeros when heat calculation is disabled.</span>
+            <span class="n">options</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s2">"options"</span><span class="p">,</span> <span class="p">{})</span>
+            <span class="k">if</span> <span class="s2">"Total heating [W]"</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">variables</span> <span class="ow">and</span> <span class="p">(</span>
+                <span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"thermal"</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">"isothermal"</span>
+                <span class="ow">or</span> <span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"calculate heat source for isothermal models"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"true"</span>
+            <span class="p">):</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="n">heating</span> <span class="o">=</span> <span class="n">entries</span><span class="p">(</span><span class="s2">"Total heating [W]"</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">heating</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">heating</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">result_data</span><span class="p">[</span><span class="s2">"time"</span><span class="p">]):</span>
+                        <span class="n">result_data</span><span class="p">[</span><span class="s2">"heat"</span><span class="p">]</span> <span class="o">=</span> <span class="n">heating</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+                <span class="k">except</span> <span class="p">(</span><span class="ne">KeyError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">,</span> <span class="ne">AttributeError</span><span class="p">):</span>
+                    <span class="k">pass</span>
+
+            <span class="c1"># Capture the actual discretisation before adaptive observers are released.</span>
             <span class="k">for</span> <span class="n">var_name</span> <span class="ow">in</span> <span class="n">diagnostic_vars</span><span class="p">:</span>
                 <span class="k">try</span><span class="p">:</span>
                     <span class="k">if</span> <span class="n">var_name</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">variables</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+                        <span class="n">observation</span> <span class="o">=</span> <span class="n">grouped</span><span class="p">[</span><span class="n">var_name</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">var_name</span> <span class="ow">in</span> <span class="n">grouped</span> <span class="k">else</span> <span class="n">solution</span><span class="p">[</span><span class="n">var_name</span><span class="p">]</span>
                         <span class="n">var_raw</span> <span class="o">=</span> <span class="n">entries</span><span class="p">(</span><span class="n">var_name</span><span class="p">)</span>
                         <span class="n">result_data</span><span class="p">[</span><span class="n">var_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">var_raw</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">var_raw</span><span class="p">,</span> <span class="s2">"tolist"</span><span class="p">)</span> <span class="k">else</span> <span class="nb">list</span><span class="p">(</span><span class="n">var_raw</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">var_raw</span><span class="p">,</span> <span class="s2">"ndim"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+                            <span class="n">axis</span> <span class="o">=</span> <span class="n">diagnostic_axis</span><span class="p">(</span><span class="n">observation</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">var_raw</span><span class="p">))</span>
+                            <span class="k">if</span> <span class="n">axis</span><span class="p">:</span>
+                                <span class="n">result_data</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"_spatial_axes"</span><span class="p">,</span> <span class="p">{})[</span><span class="n">var_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">axis</span>
+                        <span class="k">del</span> <span class="n">observation</span>
                 <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
                     <span class="c1"># Skip variables that don't exist in this solution - don't print error for every missing variable</span>
                     <span class="k">pass</span>
@@ -892,6 +927,29 @@
 
         <span class="k">return</span> <span class="n">result_data</span></div>
 </div>
+
+
+<div class="viewcode-block" id="diagnostic_axis">
+<a class="viewcode-back" href="../../../api/modules/simulations/pybamm_simulation/index.html#modules.simulations.pybamm_simulation.diagnostic_axis">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">diagnostic_axis</span><span class="p">(</span><span class="n">observation</span><span class="p">,</span> <span class="n">size</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Match a PyBaMM field to its actual nodes or edges, in micrometres."""</span>
+    <span class="n">dimension</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">observation</span><span class="p">,</span> <span class="s2">"first_dimension"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">dimension</span> <span class="ow">and</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">observation</span><span class="p">,</span> <span class="s2">"domain"</span><span class="p">,</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="c1"># Grouped DFN expressions retain the discretised symbol's primary domain.</span>
+        <span class="n">domains</span> <span class="o">=</span> <span class="n">observation</span><span class="o">.</span><span class="n">domain</span>
+        <span class="k">if</span> <span class="nb">all</span><span class="p">(</span><span class="n">d</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"negative particle"</span><span class="p">,</span> <span class="s2">"positive particle"</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">domains</span><span class="p">):</span>
+            <span class="n">dimension</span> <span class="o">=</span> <span class="s2">"r"</span>
+        <span class="k">elif</span> <span class="nb">all</span><span class="p">(</span><span class="n">d</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"negative electrode"</span><span class="p">,</span> <span class="s2">"separator"</span><span class="p">,</span> <span class="s2">"positive electrode"</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">domains</span><span class="p">):</span>
+            <span class="n">dimension</span> <span class="o">=</span> <span class="s2">"x"</span>
+    <span class="k">if</span> <span class="n">dimension</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"x_n"</span><span class="p">,</span> <span class="s2">"x_p"</span><span class="p">,</span> <span class="s2">"x_s"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="s2">"r_n"</span><span class="p">,</span> <span class="s2">"r_p"</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">mesh</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">observation</span><span class="p">,</span> <span class="s2">"mesh"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">kind</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"nodes"</span><span class="p">,</span> <span class="s2">"edges"</span><span class="p">):</span>
+        <span class="n">points</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">mesh</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="p">()),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">points</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="p">(</span><span class="n">size</span><span class="p">,)</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">points</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">points</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">):</span>
+            <span class="k">return</span> <span class="p">{</span><span class="s2">"title"</span><span class="p">:</span> <span class="s2">"Radius [µm]"</span> <span class="k">if</span> <span class="n">dimension</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"r"</span><span class="p">)</span> <span class="k">else</span> <span class="s2">"Position [µm]"</span><span class="p">,</span>
+                    <span class="s2">"values"</span><span class="p">:</span> <span class="p">(</span><span class="n">points</span> <span class="o">*</span> <span class="mf">1e6</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()}</span>
+    <span class="k">return</span> <span class="kc">None</span></div>
 
 </pre></div>
 

@@ -365,6 +365,7 @@
 <li class="toctree-l3 current"><a class="reference internal" href="../index.html#submodules">Submodules</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="../ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../catalog/index.html">modules.catalog</a></li>
@@ -388,6 +389,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../validation/index.html">modules.validation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../visualizations/index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../workstation_health/index.html">modules.workstation_health</a></li>
@@ -438,6 +440,16 @@
 </tbody>
 </table>
 </section>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h2>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modules.result_transport.WorkerPayload" title="modules.result_transport.WorkerPayload"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WorkerPayload</span></code></a></p></td>
+<td><p>Already serialized by the worker, obtained from a session-scoped job query.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
 <section id="functions">
 <h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
 <table class="autosummary longtable docutils align-default">
@@ -451,8 +463,14 @@
 <tr class="row-odd"><td><p><a class="reference internal" href="#modules.result_transport.store_result" title="modules.result_transport.store_result"><code class="xref py py-obj docutils literal notranslate"><span class="pre">store_result</span></code></a>(data)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modules.result_transport.resolve_result" title="modules.result_transport.resolve_result"><code class="xref py py-obj docutils literal notranslate"><span class="pre">resolve_result</span></code></a>(data)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modules.result_transport._store_encoded" title="modules.result_transport._store_encoded"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_encoded</span></code></a>(encoded)</p></td>
 <td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modules.result_transport.resolve_result" title="modules.result_transport.resolve_result"><code class="xref py py-obj docutils literal notranslate"><span class="pre">resolve_result</span></code></a>(data)</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#modules.result_transport.grid_indices" title="modules.result_transport.grid_indices"><code class="xref py py-obj docutils literal notranslate"><span class="pre">grid_indices</span></code></a>(shape)</p></td>
+<td><p>Shared uniform sampling for field coordinates, values and surface colors.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#modules.result_transport.display_figure" title="modules.result_transport.display_figure"><code class="xref py py-obj docutils literal notranslate"><span class="pre">display_figure</span></code></a>(figure[, max_points])</p></td>
 <td><p>Keep line extrema and endpoints; never alter source/analysis arrays.</p></td>
@@ -480,15 +498,37 @@
 <span class="sig-prename descclassname"><span class="pre">modules.result_transport.</span></span><span class="sig-name descname"><span class="pre">_encode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/modules/result_transport.html#_encode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.result_transport._encode" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
+<dl class="py class">
+<dt class="sig sig-object py" id="modules.result_transport.WorkerPayload">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">modules.result_transport.</span></span><span class="sig-name descname"><span class="pre">WorkerPayload</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">payload</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/modules/result_transport.html#WorkerPayload"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.result_transport.WorkerPayload" title="Link to this definition"></a></dt>
+<dd><p>Already serialized by the worker, obtained from a session-scoped job query.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.result_transport.WorkerPayload.payload">
+<span class="sig-name descname"><span class="pre">payload</span></span><a class="reference internal" href="../../../_modules/modules/result_transport.html#WorkerPayload.payload"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.result_transport.WorkerPayload.payload" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
 <dl class="py function">
 <dt class="sig sig-object py" id="modules.result_transport.store_result">
 <span class="sig-prename descclassname"><span class="pre">modules.result_transport.</span></span><span class="sig-name descname"><span class="pre">store_result</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/modules/result_transport.html#store_result"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.result_transport.store_result" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="modules.result_transport._store_encoded">
+<span class="sig-prename descclassname"><span class="pre">modules.result_transport.</span></span><span class="sig-name descname"><span class="pre">_store_encoded</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">encoded</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/modules/result_transport.html#_store_encoded"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.result_transport._store_encoded" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="modules.result_transport.resolve_result">
 <span class="sig-prename descclassname"><span class="pre">modules.result_transport.</span></span><span class="sig-name descname"><span class="pre">resolve_result</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/modules/result_transport.html#resolve_result"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.result_transport.resolve_result" title="Link to this definition"></a></dt>
 <dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="modules.result_transport.grid_indices">
+<span class="sig-prename descclassname"><span class="pre">modules.result_transport.</span></span><span class="sig-name descname"><span class="pre">grid_indices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">shape</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/modules/result_transport.html#grid_indices"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.result_transport.grid_indices" title="Link to this definition"></a></dt>
+<dd><p>Shared uniform sampling for field coordinates, values and surface colors.</p>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="modules.result_transport.display_figure">

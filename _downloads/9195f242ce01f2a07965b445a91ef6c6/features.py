@@ -7,7 +7,16 @@ MATERIAL_PARAMETER_SETS = MappingProxyType({
     ("Graphite", "NMC"): "Chen2020",
     ("Graphite/Silicon", "NMC"): "Chen2020_composite",
     ("Graphite", "LCO"): "Marquis2019",
+    ("Graphite", "LFP"): "Prada2013",
+    ("Graphite", "LMO"): "OpenBSA_LMO_v1",
+    ("Graphite", "NCA"): "NCA_Kim2011",
 })
+
+# Reference voltage window and the starting electrode area for an OpenBSA case.
+GRAPHITE_LFP_VOLTAGE_WINDOW = (2.0, 3.6)
+GRAPHITE_LFP_CASE_AREA_CM2 = 1200.0
+GRAPHITE_LMO_VOLTAGE_WINDOW = (3.5, 4.0)
+GRAPHITE_NCA_VOLTAGE_WINDOW = (2.7, 4.2)
 
 MATERIAL_FIELDS = ("an_si_cmax", "an_si_D_eff", "an_si_i_ref", "an_si_lam_coefficient",
                    "an_si_critical_stress", "an_si_cracking_coefficient")

@@ -101,3 +101,25 @@ def describe_execution(solution, protocol, *, trace=None):
                 warnings.append(f"CV step {cv['index']} ran without a confirmed CC voltage target in step "
                                 f"{cc['index']}; a standard current-limited CCCV transition is not established.")
     return records, warnings
+
+
+def discharge_by_cycle(solution, records):
+    """Integrate actual discharge steps using each step's own time grid."""
+    import numpy as np
+
+    executed = [item for item in records if item["status"] == "executed"]
+    if len(executed) != len(solution.cycles):
+        return []
+    capacities = {}
+    for item, cycle in zip(executed, solution.cycles):
+        step = next(iter(getattr(cycle, "steps", ())), None)
+        if step is None or len(step.t) < 2:
+            continue
+        discharge = np.maximum(np.asarray(step["Current [A]"].entries).reshape(-1), 0)
+        if discharge.size != len(step.t) or not np.isfinite(discharge).all():
+            continue
+        capacity = float(np.trapezoid(discharge, step.t) / 3600)
+        if capacity > 0:
+            number = item["cycle"]
+            capacities[number] = capacities.get(number, 0) + capacity
+    return [{"cycle": key, "discharge_ah": value} for key, value in capacities.items()]

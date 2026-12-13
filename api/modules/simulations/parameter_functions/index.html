@@ -365,6 +365,7 @@
 <li class="toctree-l3 current"><a class="reference internal" href="../../index.html#submodules">Submodules</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="../../ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../catalog/index.html">modules.catalog</a></li>
@@ -388,6 +389,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4 current"><a class="reference internal" href="../index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../validation/index.html">modules.validation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../visualizations/index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../workstation_health/index.html">modules.workstation_health</a></li>
@@ -436,6 +438,12 @@
 <tr class="row-odd"><td><p><a class="reference internal" href="#modules.simulations.parameter_functions.ScaledDiffusivity" title="modules.simulations.parameter_functions.ScaledDiffusivity"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ScaledDiffusivity</span></code></a></p></td>
 <td><p></p></td>
 </tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#modules.simulations.parameter_functions.MidrangeOCP" title="modules.simulations.parameter_functions.MidrangeOCP"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MidrangeOCP</span></code></a></p></td>
+<td><p>Empirical full-cell voltage correction for optional event fitting.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modules.simulations.parameter_functions.HighSocDiffusivity" title="modules.simulations.parameter_functions.HighSocDiffusivity"><code class="xref py py-obj docutils literal notranslate"><span class="pre">HighSocDiffusivity</span></code></a></p></td>
+<td><p>Optional NMC diffusivity multiplier at low lithium stoichiometry.</p></td>
+</tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#modules.simulations.parameter_functions.ScaledExchangeCurrent" title="modules.simulations.parameter_functions.ScaledExchangeCurrent"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ScaledExchangeCurrent</span></code></a></p></td>
 <td><p></p></td>
 </tr>
@@ -449,6 +457,12 @@
 <td><p></p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#modules.simulations.parameter_functions.ScaledCrackingRate" title="modules.simulations.parameter_functions.ScaledCrackingRate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ScaledCrackingRate</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modules.simulations.parameter_functions.LinearVolumeChange" title="modules.simulations.parameter_functions.LinearVolumeChange"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LinearVolumeChange</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#modules.simulations.parameter_functions.ConstantCrackingRate" title="modules.simulations.parameter_functions.ConstantCrackingRate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ConstantCrackingRate</span></code></a></p></td>
 <td><p></p></td>
 </tr>
 </tbody>
@@ -472,6 +486,48 @@
 <dl class="py method">
 <dt class="sig sig-object py" id="modules.simulations.parameter_functions.ScaledDiffusivity.__call__">
 <span class="sig-name descname"><span class="pre">__call__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sto</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/modules/simulations/parameter_functions.html#ScaledDiffusivity.__call__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.simulations.parameter_functions.ScaledDiffusivity.__call__" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="modules.simulations.parameter_functions.MidrangeOCP">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">modules.simulations.parameter_functions.</span></span><span class="sig-name descname"><span class="pre">MidrangeOCP</span></span><a class="reference internal" href="../../../../_modules/modules/simulations/parameter_functions.html#MidrangeOCP"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.simulations.parameter_functions.MidrangeOCP" title="Link to this definition"></a></dt>
+<dd><p>Empirical full-cell voltage correction for optional event fitting.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.simulations.parameter_functions.MidrangeOCP.original">
+<span class="sig-name descname"><span class="pre">original</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><span class="pre">object</span></a></span><a class="reference internal" href="../../../../_modules/modules/simulations/parameter_functions.html#MidrangeOCP.original"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.simulations.parameter_functions.MidrangeOCP.original" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.simulations.parameter_functions.MidrangeOCP.depression">
+<span class="sig-name descname"><span class="pre">depression</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="reference internal" href="../../../../_modules/modules/simulations/parameter_functions.html#MidrangeOCP.depression"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.simulations.parameter_functions.MidrangeOCP.depression" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="modules.simulations.parameter_functions.MidrangeOCP.__call__">
+<span class="sig-name descname"><span class="pre">__call__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sto</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/modules/simulations/parameter_functions.html#MidrangeOCP.__call__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.simulations.parameter_functions.MidrangeOCP.__call__" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="modules.simulations.parameter_functions.HighSocDiffusivity">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">modules.simulations.parameter_functions.</span></span><span class="sig-name descname"><span class="pre">HighSocDiffusivity</span></span><a class="reference internal" href="../../../../_modules/modules/simulations/parameter_functions.html#HighSocDiffusivity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.simulations.parameter_functions.HighSocDiffusivity" title="Link to this definition"></a></dt>
+<dd><p>Optional NMC diffusivity multiplier at low lithium stoichiometry.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.simulations.parameter_functions.HighSocDiffusivity.original">
+<span class="sig-name descname"><span class="pre">original</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><span class="pre">object</span></a></span><a class="reference internal" href="../../../../_modules/modules/simulations/parameter_functions.html#HighSocDiffusivity.original"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.simulations.parameter_functions.HighSocDiffusivity.original" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.simulations.parameter_functions.HighSocDiffusivity.multiplier">
+<span class="sig-name descname"><span class="pre">multiplier</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><span class="pre">object</span></a></span><a class="reference internal" href="../../../../_modules/modules/simulations/parameter_functions.html#HighSocDiffusivity.multiplier"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.simulations.parameter_functions.HighSocDiffusivity.multiplier" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="modules.simulations.parameter_functions.HighSocDiffusivity.__call__">
+<span class="sig-name descname"><span class="pre">__call__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sto</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/modules/simulations/parameter_functions.html#HighSocDiffusivity.__call__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.simulations.parameter_functions.HighSocDiffusivity.__call__" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -562,6 +618,36 @@
 <dl class="py method">
 <dt class="sig sig-object py" id="modules.simulations.parameter_functions.ScaledCrackingRate.__call__">
 <span class="sig-name descname"><span class="pre">__call__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">temperature</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/modules/simulations/parameter_functions.html#ScaledCrackingRate.__call__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.simulations.parameter_functions.ScaledCrackingRate.__call__" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="modules.simulations.parameter_functions.LinearVolumeChange">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">modules.simulations.parameter_functions.</span></span><span class="sig-name descname"><span class="pre">LinearVolumeChange</span></span><a class="reference internal" href="../../../../_modules/modules/simulations/parameter_functions.html#LinearVolumeChange"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.simulations.parameter_functions.LinearVolumeChange" title="Link to this definition"></a></dt>
+<dd><dl class="py attribute">
+<dt class="sig sig-object py" id="modules.simulations.parameter_functions.LinearVolumeChange.expansion">
+<span class="sig-name descname"><span class="pre">expansion</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="reference internal" href="../../../../_modules/modules/simulations/parameter_functions.html#LinearVolumeChange.expansion"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.simulations.parameter_functions.LinearVolumeChange.expansion" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="modules.simulations.parameter_functions.LinearVolumeChange.__call__">
+<span class="sig-name descname"><span class="pre">__call__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sto</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/modules/simulations/parameter_functions.html#LinearVolumeChange.__call__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.simulations.parameter_functions.LinearVolumeChange.__call__" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="modules.simulations.parameter_functions.ConstantCrackingRate">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">modules.simulations.parameter_functions.</span></span><span class="sig-name descname"><span class="pre">ConstantCrackingRate</span></span><a class="reference internal" href="../../../../_modules/modules/simulations/parameter_functions.html#ConstantCrackingRate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.simulations.parameter_functions.ConstantCrackingRate" title="Link to this definition"></a></dt>
+<dd><dl class="py attribute">
+<dt class="sig sig-object py" id="modules.simulations.parameter_functions.ConstantCrackingRate.coefficient">
+<span class="sig-name descname"><span class="pre">coefficient</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="reference internal" href="../../../../_modules/modules/simulations/parameter_functions.html#ConstantCrackingRate.coefficient"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.simulations.parameter_functions.ConstantCrackingRate.coefficient" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="modules.simulations.parameter_functions.ConstantCrackingRate.__call__">
+<span class="sig-name descname"><span class="pre">__call__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">temperature</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/modules/simulations/parameter_functions.html#ConstantCrackingRate.__call__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.simulations.parameter_functions.ConstantCrackingRate.__call__" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </dd></dl>

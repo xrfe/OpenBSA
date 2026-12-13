@@ -365,6 +365,7 @@
 <li class="toctree-l3"><a class="reference internal" href="api/modules/index.html#submodules">Submodules</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="api/modules/ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/modules/application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/modules/cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/modules/callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/modules/catalog/index.html">modules.catalog</a></li>
@@ -388,6 +389,7 @@
 <li class="toctree-l4"><a class="reference internal" href="api/modules/sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/modules/simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/modules/simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/modules/ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/modules/validation/index.html">modules.validation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/modules/visualizations/index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/modules/workstation_health/index.html">modules.workstation_health</a></li>
@@ -507,7 +509,25 @@ LAM lithium loss is labeled in mol, matching the extracted PyBaMM variable.</p>
 <section id="chemistry-and-initial-state">
 <h2>Chemistry and initial state<a class="headerlink" href="#chemistry-and-initial-state" title="Link to this heading"></a></h2>
 <p>The executable native chemistry mappings are Graphite/NMC → Chen2020,
-Graphite/LCO → Marquis2019 and Graphite/Silicon–NMC → Chen2020_composite.
+Graphite/LCO → Marquis2019, Graphite/LFP → Prada2013 and Graphite/Silicon–NMC → Chen2020_composite.</p>
+<p>Graphite/LFP uses the 2.0–3.6 V Prada2013 reference window. The porous-electrode
+models use isothermal operation because the source contains no complete thermal
+parameterization. Ageing and pack simulation are unavailable for this pairing.
+The built-in 2.3 Ah source describes the reference parameter set. In OpenBSA,
+the editable electrode loadings and total active area determine porous-electrode
+capacity. For named case geometries the starting active area is 1,200 cm²
+when the electrode area field is blank. A supplied area must fit the case.
+ECM uses the existing generic circuit with a chemistry-derived OCV by default.
+This pairing has numerical verification against the upstream parameter set.</p>
+<p>Graphite/LMO uses OpenBSA’s <code class="docutils literal notranslate"><span class="pre">OpenBSA_LMO_v1</span></code> research recipe. It combines an
+analytical LMO potential (Fors and Nilsson, 2018, Eq. 5.2) with the
+existing transport and thermal inputs. The
+reference stack assumes 1,000 cm² of active area and graphite/LMO lithium
+inventory anchors of 0.80/0.65 before the equilibrium SOC solve. The 3.5–4.0 V
+window can probe beyond the thesis simulation interval of 0.175–0.95.
+Predictions there are extrapolations. The recipe is numerically verified. Its thermal inputs
+and capacity have no measured cell qualification. Ageing and pack simulation
+are unavailable for this pairing.
 LTO/NMC uses an explicitly labelled ideal-plateau research example based on
 OKane2022 infrastructure; Ecker2015 is not labelled as LTO. Lithium-metal
 half-cells combine the selected working material with the Xu2019 metal interface.
@@ -578,6 +598,10 @@ are exercised in <code class="docutils literal notranslate"><span class="pre">te
 <p>This verifies circuit implementation, sign handling and extraction. SPM/SPMe/DFN
 reference datasets, mesh/solver convergence, pulse/GITT accuracy and calibrated
 degradation remain release gates. The build is not scientifically production-ready.</p>
+<p>Graphite/NCA uses the pinned PyBaMM NCA_Kim2011 source and its 2.7-4.2 V
+reference window. The component recipe preserves the source’s effective
+graphite/NCA transport, thermal, and SEI auxiliary parameters. Ageing remains
+unavailable until a compatible OpenBSA ageing overlay is qualified.</p>
 </section>
 </section>
 

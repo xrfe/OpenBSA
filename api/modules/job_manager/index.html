@@ -365,6 +365,7 @@
 <li class="toctree-l3 current"><a class="reference internal" href="../index.html#submodules">Submodules</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="../ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../catalog/index.html">modules.catalog</a></li>
@@ -388,6 +389,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../validation/index.html">modules.validation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../visualizations/index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../workstation_health/index.html">modules.workstation_health</a></li>
@@ -460,7 +462,10 @@ dedicated subprocess, allowing termination without orphaning solver threads.</p>
 <h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
 <table class="autosummary longtable docutils align-default">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modules.job_manager.get_job_manager" title="modules.job_manager.get_job_manager"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_job_manager</span></code></a>()</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modules.job_manager._worker_launch" title="modules.job_manager._worker_launch"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_worker_launch</span></code></a>(command, env)</p></td>
+<td><p>Start the interpreter directly, preserving the Windows venv like multiprocessing.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#modules.job_manager.get_job_manager" title="modules.job_manager.get_job_manager"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_job_manager</span></code></a>()</p></td>
 <td><p></p></td>
 </tr>
 </tbody>
@@ -472,6 +477,12 @@ dedicated subprocess, allowing termination without orphaning solver threads.</p>
 <dt class="sig sig-object py" id="modules.job_manager.TERMINAL_STATES">
 <span class="sig-prename descclassname"><span class="pre">modules.job_manager.</span></span><span class="sig-name descname"><span class="pre">TERMINAL_STATES</span></span><a class="reference internal" href="../../../_modules/modules/job_manager.html#TERMINAL_STATES"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.job_manager.TERMINAL_STATES" title="Link to this definition"></a></dt>
 <dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="modules.job_manager._worker_launch">
+<span class="sig-prename descclassname"><span class="pre">modules.job_manager.</span></span><span class="sig-name descname"><span class="pre">_worker_launch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">command</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">env</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/modules/job_manager.html#_worker_launch"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.job_manager._worker_launch" title="Link to this definition"></a></dt>
+<dd><p>Start the interpreter directly, preserving the Windows venv like multiprocessing.</p>
+</dd></dl>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="modules.job_manager.JobManager">
@@ -514,6 +525,16 @@ dedicated subprocess, allowing termination without orphaning solver threads.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="modules.job_manager.JobManager._processes">
 <span class="sig-name descname"><span class="pre">_processes</span></span><a class="reference internal" href="../../../_modules/modules/job_manager.html#JobManager._processes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.job_manager.JobManager._processes" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.job_manager.JobManager._standby">
+<span class="sig-name descname"><span class="pre">_standby</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="reference internal" href="../../../_modules/modules/job_manager.html#JobManager._standby"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.job_manager.JobManager._standby" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modules.job_manager.JobManager._expires">
+<span class="sig-name descname"><span class="pre">_expires</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="reference internal" href="../../../_modules/modules/job_manager.html#JobManager._expires"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.job_manager.JobManager._expires" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
@@ -562,8 +583,34 @@ dedicated subprocess, allowing termination without orphaning solver threads.</p>
 <dd></dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="modules.job_manager.JobManager.submit_fit">
+<span class="sig-name descname"><span class="pre">submit_fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">session</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/modules/job_manager.html#JobManager.submit_fit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.job_manager.JobManager.submit_fit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="modules.job_manager.JobManager._enqueue">
+<span class="sig-name descname"><span class="pre">_enqueue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">session</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inputs_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/modules/job_manager.html#JobManager._enqueue"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.job_manager.JobManager._enqueue" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="modules.job_manager.JobManager._dispatch">
 <span class="sig-name descname"><span class="pre">_dispatch</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/modules/job_manager.html#JobManager._dispatch"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.job_manager.JobManager._dispatch" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="modules.job_manager.JobManager._launch">
+<span class="sig-name descname"><span class="pre">_launch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">job_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">session</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/modules/job_manager.html#JobManager._launch"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.job_manager.JobManager._launch" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="modules.job_manager.JobManager.preload_profile">
+<span class="sig-name descname"><span class="pre">preload_profile</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/modules/job_manager.html#JobManager.preload_profile"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.job_manager.JobManager.preload_profile" title="Link to this definition"></a></dt>
+<dd><p>One idle, unassigned interpreter. No job or session data before admission.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="modules.job_manager.JobManager._release_standby">
+<span class="sig-name descname"><span class="pre">_release_standby</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">job_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/modules/job_manager.html#JobManager._release_standby"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.job_manager.JobManager._release_standby" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -573,7 +620,12 @@ dedicated subprocess, allowing termination without orphaning solver threads.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="modules.job_manager.JobManager.get">
-<span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">job_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">session</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/modules/job_manager.html#JobManager.get"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.job_manager.JobManager.get" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">job_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">session</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">include_payload</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/modules/job_manager.html#JobManager.get"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.job_manager.JobManager.get" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="modules.job_manager.JobManager.get_fit">
+<span class="sig-name descname"><span class="pre">get_fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">job_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">session</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">report</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/modules/job_manager.html#JobManager.get_fit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.job_manager.JobManager.get_fit" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -584,7 +636,7 @@ dedicated subprocess, allowing termination without orphaning solver threads.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="modules.job_manager.JobManager.cancel">
-<span class="sig-name descname"><span class="pre">cancel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">job_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">session</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/modules/job_manager.html#JobManager.cancel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.job_manager.JobManager.cancel" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">cancel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">job_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">session</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'simulation'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/modules/job_manager.html#JobManager.cancel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.job_manager.JobManager.cancel" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -592,6 +644,26 @@ dedicated subprocess, allowing termination without orphaning solver threads.</p>
 <span class="sig-name descname"><span class="pre">prune_expired</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/modules/job_manager.html#JobManager.prune_expired"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.job_manager.JobManager.prune_expired" title="Link to this definition"></a></dt>
 <dd><p>Opt-in expiry of terminal job records only; history is independent.</p>
 </dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="modules.job_manager.JobManager.create_study">
+<span class="sig-name descname"><span class="pre">create_study</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">session</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">snapshot</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cases</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/modules/job_manager.html#JobManager.create_study"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.job_manager.JobManager.create_study" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="modules.job_manager.JobManager.list_studies">
+<span class="sig-name descname"><span class="pre">list_studies</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">session</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/modules/job_manager.html#JobManager.list_studies"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.job_manager.JobManager.list_studies" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="modules.job_manager.JobManager.get_study">
+<span class="sig-name descname"><span class="pre">get_study</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">session</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">study_id</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">manifest</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/modules/job_manager.html#JobManager.get_study"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.job_manager.JobManager.get_study" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="modules.job_manager.JobManager.set_study_state">
+<span class="sig-name descname"><span class="pre">set_study_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">session</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">study_id</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">resume</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/modules/job_manager.html#JobManager.set_study_state"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.job_manager.JobManager.set_study_state" title="Link to this definition"></a></dt>
+<dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="modules.job_manager.JobManager._finish">

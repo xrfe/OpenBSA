@@ -15,11 +15,14 @@ Functions
 
 .. autoapisummary::
 
+   modules.callbacks.model_callbacks.analysis_table
    modules.callbacks.model_callbacks.register_callbacks
 
 
 Module Contents
 ---------------
+
+.. py:function:: analysis_table(rows, columns)
 
 .. py:function:: register_callbacks(app)
 

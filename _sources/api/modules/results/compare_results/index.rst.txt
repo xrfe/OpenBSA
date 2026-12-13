@@ -155,7 +155,7 @@ Module Contents
 
 
    .. py:attribute:: statistical_metrics
-      :type:  Dict[str, float]
+      :type:  Dict[str, Optional[float]]
 
 
    .. py:attribute:: alignment_quality

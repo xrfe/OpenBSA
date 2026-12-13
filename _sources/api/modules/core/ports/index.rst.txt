@@ -156,6 +156,6 @@ Module Contents
                ...
 
 
-   .. py:method:: run_simulation(config: SimulationRequest, cache_filepath: str | None = None) -> Any
+   .. py:method:: run_simulation(config: SimulationRequest, cache_filepath: str | None = None, *, save_history: bool = True) -> Any
 
 

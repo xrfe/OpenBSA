@@ -60,15 +60,7 @@ Module Contents
 
 .. py:function:: create_stacked_heatmap_3d(solutions, var, var_name, row, col)
 
-   Create pseudo-3D stacked heatmaps for multiple solutions using surface plots
-
-   :param solutions: List of solution data dictionaries
-   :param var: Variable name to plot
-   :param var_name: Display name for the variable
-   :param row: Subplot position
-   :param col: Subplot position
-
-   :returns: List of plotly traces for the stacked heatmaps
+   Compatibility adapter for consumers requesting stacked traces.
 
 
 .. py:function:: create_experimental_comparison_plot(sim_data)

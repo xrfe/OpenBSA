@@ -1,0 +1,27 @@
+modules.visualizations.parameter_fitting
+========================================
+
+.. py:module:: modules.visualizations.parameter_fitting
+
+.. autoapi-nested-parse::
+
+   Existing Model Validation tools host the fitting dialog and report.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.visualizations.parameter_fitting.create_fit_modal
+   modules.visualizations.parameter_fitting.render_fit
+
+
+Module Contents
+---------------
+
+.. py:function:: create_fit_modal()
+
+.. py:function:: render_fit(report)
+

@@ -26,6 +26,7 @@ Functions
 .. autoapisummary::
 
    modules.visualizations.parameters.parameter_plots._get_color
+   modules.visualizations.parameters.parameter_plots._thicknesses
    modules.visualizations.parameters.parameter_plots._calculate_layers
    modules.visualizations.parameters.parameter_plots._determine_active_sections
    modules.visualizations.parameters.parameter_plots._draw_base_layers
@@ -34,12 +35,12 @@ Functions
    modules.visualizations.parameters.parameter_plots._draw_plating_dendrites
    modules.visualizations.parameters.parameter_plots._draw_particle_cracks
    modules.visualizations.parameters.parameter_plots._draw_grid
-   modules.visualizations.parameters.parameter_plots._draw_electrolyte_gradient
    modules.visualizations.parameters.parameter_plots._add_component_labels
    modules.visualizations.parameters.parameter_plots._configure_layout
    modules.visualizations.parameters.parameter_plots.place_particles_p2d_accurate
    modules.visualizations.parameters.parameter_plots.place_silicon_composite_particles
    modules.visualizations.parameters.parameter_plots.create_enhanced_p2d_schematic
+   modules.visualizations.parameters.parameter_plots._draw_representative_particles
    modules.visualizations.parameters.parameter_plots.create_spme_parameter_schematic
    modules.visualizations.parameters.parameter_plots.create_spm_parameter_schematic
    modules.visualizations.parameters.parameter_plots.create_ecm_parameter_schematic
@@ -59,10 +60,12 @@ Module Contents
    Returns the color if active, otherwise returns gray.
 
 
+.. py:function:: _thicknesses(anode_params, cathode_params, separator_params, current_collector_params)
+
+   Layer thicknesses in µm, shared by the drawing and its labels.
+
+
 .. py:function:: _calculate_layers(anode_params, cathode_params, separator_params, current_collector_params)
-
-   Calculates the positions and scaled thicknesses of the battery layers.
-
 
 .. py:function:: _determine_active_sections(active_section)
 
@@ -99,11 +102,6 @@ Module Contents
    Draws a grid structure for porosity representation.
 
 
-.. py:function:: _draw_electrolyte_gradient(fig, layers)
-
-   Draws a more visible and realistic background electrolyte concentration gradient.
-
-
 .. py:function:: _add_component_labels(fig, layers, anode_params, cathode_params, separator_params, current_collector_params, anode_material, cathode_material, active)
 
    Adds labels for each component above the schematic.
@@ -127,6 +125,11 @@ Module Contents
 .. py:function:: create_enhanced_p2d_schematic(anode_params=None, cathode_params=None, separator_params=None, current_collector_params=None, active_section=None, anode_material='Graphite', cathode_material='NMC', degradation_modes=None, sei_enabled=False, plating_enabled=False, lam_enabled=False, cracking_enabled=False)
 
    Create enhanced P2D schematic with sophisticated particle physics and parameter-driven scaling
+
+
+.. py:function:: _draw_representative_particles(fig, layers, active, anode_params, cathode_params, anode_material, cathode_material, sei_enabled, plating_enabled, lam_enabled, cracking_enabled)
+
+   SPM and SPMe use one representative particle per active phase.
 
 
 .. py:function:: create_spme_parameter_schematic(anode_params=None, cathode_params=None, separator_params=None, current_collector_params=None, active_section=None, anode_material='Graphite', cathode_material='NMC', degradation_modes=None, sei_enabled=False, plating_enabled=False, lam_enabled=False, cracking_enabled=False)

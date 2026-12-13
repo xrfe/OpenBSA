@@ -362,6 +362,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../api/modules/index.html#submodules">Submodules</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/catalog/index.html">modules.catalog</a></li>
@@ -385,6 +386,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/validation/index.html">modules.validation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/visualizations/index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/workstation_health/index.html">modules.workstation_health</a></li>
@@ -424,70 +426,19 @@
 <span></span><span class="sd">"""Explicitly assumed research constitutive laws; NOT fitted material datasets."""</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
 
-
-<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<div class="viewcode-block" id="PlateauOCP">
-<a class="viewcode-back" href="../../../api/modules/simulations/research_materials/index.html#modules.simulations.research_materials.PlateauOCP">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">PlateauOCP</span><span class="p">:</span>
-<div class="viewcode-block" id="PlateauOCP.voltage">
-<a class="viewcode-back" href="../../../api/modules/simulations/research_materials/index.html#modules.simulations.research_materials.PlateauOCP.voltage">[docs]</a>
-    <span class="n">voltage</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.55</span></div>
-
-<div class="viewcode-block" id="PlateauOCP.slope">
-<a class="viewcode-back" href="../../../api/modules/simulations/research_materials/index.html#modules.simulations.research_materials.PlateauOCP.slope">[docs]</a>
-    <span class="n">slope</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">.02</span></div>
-
-
-<div class="viewcode-block" id="PlateauOCP.__call__">
-<a class="viewcode-back" href="../../../api/modules/simulations/research_materials/index.html#modules.simulations.research_materials.PlateauOCP.__call__">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sto</span><span class="p">):</span>
-        <span class="kn">import</span><span class="w"> </span><span class="nn">pybamm</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">voltage</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">slope</span> <span class="o">*</span> <span class="n">pybamm</span><span class="o">.</span><span class="n">log</span><span class="p">((</span><span class="mi">1</span><span class="o">-</span><span class="n">sto</span><span class="p">)</span><span class="o">/</span><span class="n">sto</span><span class="p">)</span></div>
-</div>
-
-
-
-<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<div class="viewcode-block" id="LinearVolumeChange">
-<a class="viewcode-back" href="../../../api/modules/simulations/research_materials/index.html#modules.simulations.research_materials.LinearVolumeChange">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">LinearVolumeChange</span><span class="p">:</span>
-<div class="viewcode-block" id="LinearVolumeChange.expansion">
-<a class="viewcode-back" href="../../../api/modules/simulations/research_materials/index.html#modules.simulations.research_materials.LinearVolumeChange.expansion">[docs]</a>
-    <span class="n">expansion</span><span class="p">:</span> <span class="nb">float</span></div>
-
-
-<div class="viewcode-block" id="LinearVolumeChange.__call__">
-<a class="viewcode-back" href="../../../api/modules/simulations/research_materials/index.html#modules.simulations.research_materials.LinearVolumeChange.__call__">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sto</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">expansion</span> <span class="o">*</span> <span class="n">sto</span></div>
-</div>
-
+<span class="c1"># Preserve qualified imports for existing saved solutions.</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.parameter_functions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConstantCrackingRate</span> <span class="k">as</span> <span class="n">ConstantCrackingRate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.parameter_functions</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearVolumeChange</span> <span class="k">as</span> <span class="n">LinearVolumeChange</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.parameters.anode.lto</span><span class="w"> </span><span class="kn">import</span> <span class="n">PlateauOCP</span> <span class="k">as</span> <span class="n">PlateauOCP</span>
 
 
 <div class="viewcode-block" id="configure_lto">
 <a class="viewcode-back" href="../../../api/modules/simulations/research_materials/index.html#modules.simulations.research_materials.configure_lto">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">configure_lto</span><span class="p">(</span><span class="n">params</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Ideal lattice plateau + low expansion; transport/ageing remain assumptions.</span>
+<span class="w">    </span><span class="sd">"""Apply the LTO research overlay before any half-cell conversion."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.parameters.recipes.lto_nmc</span><span class="w"> </span><span class="kn">import</span> <span class="n">research_overrides</span>
 
-<span class="sd">175 Ah/kg, 3510 kg/m³ define insertable sites (not inert structural lithium).</span>
-<span class="sd">All other electrode/cell data are carried explicitly from OKane2022 as examples.</span>
-<span class="sd">"""</span>
-    <span class="n">maximum</span> <span class="o">=</span> <span class="mi">3600</span><span class="o">*</span><span class="mi">3510</span><span class="o">*</span><span class="mi">175</span><span class="o">/</span><span class="mf">96485.33212</span>
-    <span class="n">params</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">"Negative electrode OCP [V]"</span><span class="p">:</span> <span class="n">PlateauOCP</span><span class="p">(),</span>
-        <span class="s2">"Maximum concentration in negative electrode [mol.m-3]"</span><span class="p">:</span> <span class="n">maximum</span><span class="p">,</span>
-        <span class="s2">"Initial concentration in negative electrode [mol.m-3]"</span><span class="p">:</span> <span class="mf">.5</span><span class="o">*</span><span class="n">maximum</span><span class="p">,</span>
-        <span class="s2">"Negative particle radius [m]"</span><span class="p">:</span> <span class="mf">1e-6</span><span class="p">,</span>
-        <span class="s2">"Negative particle diffusivity [m2.s-1]"</span><span class="p">:</span> <span class="mf">1e-14</span><span class="p">,</span>
-        <span class="s2">"Negative electrode OCP entropic change [V.K-1]"</span><span class="p">:</span> <span class="mf">0.</span><span class="p">,</span>
-        <span class="s2">"Negative electrode volume change"</span><span class="p">:</span> <span class="n">LinearVolumeChange</span><span class="p">(</span><span class="mf">.002</span><span class="p">),</span>
-        <span class="s2">"Negative electrode partial molar volume [m3.mol-1]"</span><span class="p">:</span> <span class="mf">.002</span><span class="o">/</span><span class="n">maximum</span><span class="p">,</span>
-        <span class="s2">"Negative electrode Young's modulus [Pa]"</span><span class="p">:</span> <span class="mf">1e11</span><span class="p">,</span>
-        <span class="s2">"Negative electrode Poisson's ratio"</span><span class="p">:</span> <span class="mf">.3</span><span class="p">,</span>
-        <span class="s2">"Negative electrode Paris' law constant m"</span><span class="p">:</span> <span class="mf">2.</span><span class="p">,</span>
-        <span class="s2">"Negative electrode cracking rate"</span><span class="p">:</span> <span class="n">ConstantCrackingRate</span><span class="p">(</span><span class="mf">1e-20</span><span class="p">),</span>
-        <span class="s2">"Lower voltage cut-off [V]"</span><span class="p">:</span> <span class="mf">1.5</span><span class="p">,</span> <span class="s2">"Upper voltage cut-off [V]"</span><span class="p">:</span> <span class="mf">2.8</span><span class="p">,</span>
-        <span class="s2">"Open-circuit voltage at 0% SOC [V]"</span><span class="p">:</span> <span class="mf">1.5</span><span class="p">,</span>
-        <span class="s2">"Open-circuit voltage at 100% SOC [V]"</span><span class="p">:</span> <span class="mf">2.8</span><span class="p">})</span></div>
+    <span class="n">params</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">research_overrides</span><span class="p">())</span></div>
 
 
 
@@ -500,17 +451,21 @@
 <span class="sd">fracture model; large-strain plasticity and damage/contact percolation are absent.</span>
 <span class="sd">"""</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">pybamm</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.parameters.ageing</span><span class="w"> </span><span class="kn">import</span> <span class="n">mechanics</span><span class="p">,</span> <span class="n">plating</span><span class="p">,</span> <span class="n">sei</span>
+
     <span class="n">source</span> <span class="o">=</span> <span class="n">pybamm</span><span class="o">.</span><span class="n">ParameterValues</span><span class="p">(</span><span class="s2">"OKane2022"</span><span class="p">)</span>
-    <span class="n">tokens</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"SEI"</span><span class="p">,</span> <span class="s2">"EC "</span><span class="p">,</span> <span class="s2">"lithium"</span><span class="p">,</span> <span class="s2">"Lithium"</span><span class="p">,</span> <span class="s2">"Dead lithium"</span><span class="p">,</span> <span class="s2">"dead lithium"</span><span class="p">,</span> <span class="s2">"plating"</span><span class="p">,</span> <span class="s2">"stripping"</span><span class="p">,</span> <span class="s2">"solvent"</span><span class="p">,</span>
-              <span class="s2">"Solvent"</span><span class="p">,</span> <span class="s2">"Ratio of"</span><span class="p">,</span> <span class="s2">"Bulk solvent"</span><span class="p">,</span> <span class="s2">"electrode reaction-driven LAM"</span><span class="p">)</span>
-    <span class="n">mechanics</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"Poisson"</span><span class="p">,</span> <span class="s2">"Young"</span><span class="p">,</span> <span class="s2">"deformation"</span><span class="p">,</span> <span class="s2">"partial molar volume"</span><span class="p">,</span> <span class="s2">"volume change"</span><span class="p">,</span>
-                 <span class="s2">"crack"</span><span class="p">,</span> <span class="s2">"Paris"</span><span class="p">,</span> <span class="s2">"LAM constant"</span><span class="p">,</span> <span class="s2">"critical stress"</span><span class="p">)</span>
+    <span class="n">particle_keys</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">mechanics</span><span class="o">.</span><span class="n">PARTICLE_KEYS</span> <span class="k">if</span> <span class="n">key</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"Negative "</span><span class="p">)}</span>
+    <span class="n">phase_defaults</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">sei</span><span class="o">.</span><span class="n">KEYS</span> <span class="o">+</span> <span class="n">sei</span><span class="o">.</span><span class="n">CRACK_SURFACE_KEYS</span> <span class="o">+</span> <span class="n">plating</span><span class="o">.</span><span class="n">KEYS</span>
+                         <span class="o">+</span> <span class="n">mechanics</span><span class="o">.</span><span class="n">NEGATIVE_REACTION_LAM_KEYS</span><span class="p">)</span>
+    <span class="n">missing</span> <span class="o">=</span> <span class="p">(</span><span class="n">particle_keys</span> <span class="o">|</span> <span class="n">phase_defaults</span><span class="p">)</span> <span class="o">-</span> <span class="n">source</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"OKane2022 is missing composite ageing parameters: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">missing</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="n">additions</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="k">for</span> <span class="n">key</span><span class="p">,</span><span class="n">value</span> <span class="ow">in</span> <span class="n">source</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-        <span class="k">if</span> <span class="n">key</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"Negative"</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">any</span><span class="p">(</span><span class="n">token</span> <span class="ow">in</span> <span class="n">key</span> <span class="k">for</span> <span class="n">token</span> <span class="ow">in</span> <span class="n">mechanics</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">particle_keys</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">phase</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"Primary: "</span><span class="p">,</span> <span class="s2">"Secondary: "</span><span class="p">):</span>
                 <span class="n">additions</span><span class="p">[</span><span class="n">phase</span><span class="o">+</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
-        <span class="k">elif</span> <span class="nb">any</span><span class="p">(</span><span class="n">token</span> <span class="ow">in</span> <span class="n">key</span> <span class="k">for</span> <span class="n">token</span> <span class="ow">in</span> <span class="n">tokens</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">key</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"Positive"</span><span class="p">):</span>
+        <span class="k">elif</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">phase_defaults</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">phase</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"Primary: "</span><span class="p">,</span> <span class="s2">"Secondary: "</span><span class="p">):</span>
                 <span class="k">if</span> <span class="n">phase</span><span class="o">+</span><span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">params</span><span class="p">:</span>
                     <span class="n">additions</span><span class="p">[</span><span class="n">phase</span><span class="o">+</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
@@ -550,21 +505,6 @@
 </div>
 
 
-
-<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<div class="viewcode-block" id="ConstantCrackingRate">
-<a class="viewcode-back" href="../../../api/modules/simulations/research_materials/index.html#modules.simulations.research_materials.ConstantCrackingRate">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">ConstantCrackingRate</span><span class="p">:</span>
-<div class="viewcode-block" id="ConstantCrackingRate.coefficient">
-<a class="viewcode-back" href="../../../api/modules/simulations/research_materials/index.html#modules.simulations.research_materials.ConstantCrackingRate.coefficient">[docs]</a>
-    <span class="n">coefficient</span><span class="p">:</span> <span class="nb">float</span></div>
-
-
-<div class="viewcode-block" id="ConstantCrackingRate.__call__">
-<a class="viewcode-back" href="../../../api/modules/simulations/research_materials/index.html#modules.simulations.research_materials.ConstantCrackingRate.__call__">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">temperature</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">coefficient</span></div>
-</div>
 
 </pre></div>
 

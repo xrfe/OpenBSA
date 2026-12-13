@@ -362,6 +362,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../api/modules/index.html#submodules">Submodules</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/catalog/index.html">modules.catalog</a></li>
@@ -385,6 +386,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/validation/index.html">modules.validation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/visualizations/index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/workstation_health/index.html">modules.workstation_health</a></li>
@@ -450,6 +452,12 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">PyBaMMProtocolConverter</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Converts protocol objects to PyBaMM experiments"""</span>
 
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">adaptive_reporting</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="PyBaMMProtocolConverter.adaptive_reporting">
+<a class="viewcode-back" href="../../../api/modules/simulations/pybamm_protocols/index.html#modules.simulations.pybamm_protocols.PyBaMMProtocolConverter.adaptive_reporting">[docs]</a>
+        <span class="bp">self</span><span class="o">.</span><span class="n">adaptive_reporting</span> <span class="o">=</span> <span class="n">adaptive_reporting</span></div>
+
+
 <div class="viewcode-block" id="PyBaMMProtocolConverter.protocol_to_pybamm_experiment">
 <a class="viewcode-back" href="../../../api/modules/simulations/pybamm_protocols/index.html#modules.simulations.pybamm_protocols.PyBaMMProtocolConverter.protocol_to_pybamm_experiment">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">protocol_to_pybamm_experiment</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">protocol</span><span class="p">:</span> <span class="s1">'CyclingProtocol'</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">guard_cccv</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s1">'pybamm.Experiment'</span><span class="p">:</span>
@@ -489,10 +497,8 @@
             <span class="c1"># experiment_steps = [cycle_steps]</span>
             <span class="c1"># and pass number_of_cycles=protocol.num_cycles to the Experiment constructor</span>
 
-        <span class="k">return</span> <span class="n">pybamm</span><span class="o">.</span><span class="n">Experiment</span><span class="p">(</span>
-            <span class="n">experiment_steps</span><span class="p">,</span>
-            <span class="n">period</span><span class="o">=</span><span class="s2">"5 seconds"</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">protocol</span><span class="p">,</span> <span class="s1">'_drive_current_data'</span><span class="p">)</span> <span class="k">else</span> <span class="s2">"10 seconds"</span>
-        <span class="p">)</span></div>
+        <span class="n">period</span> <span class="o">=</span> <span class="s2">"5 seconds"</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">protocol</span><span class="p">,</span> <span class="s2">"_drive_current_data"</span><span class="p">)</span> <span class="k">else</span> <span class="s2">"10 seconds"</span>
+        <span class="k">return</span> <span class="n">pybamm</span><span class="o">.</span><span class="n">Experiment</span><span class="p">(</span><span class="n">experiment_steps</span><span class="p">,</span> <span class="n">period</span><span class="o">=</span><span class="kc">None</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">adaptive_reporting</span> <span class="k">else</span> <span class="n">period</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="PyBaMMProtocolConverter._convert_step_to_pybamm">

@@ -23,6 +23,12 @@ Submodules
    /api/modules/simulations/degradation/index
    /api/modules/simulations/ecm_parameters/index
    /api/modules/simulations/equilibrium/index
+   /api/modules/simulations/fitting_dva/index
+   /api/modules/simulations/fitting_esoh/index
+   /api/modules/simulations/fitting_events/index
+   /api/modules/simulations/fitting_inputs/index
+   /api/modules/simulations/fitting_partial/index
+   /api/modules/simulations/fitting_temperature/index
    /api/modules/simulations/half_cell/index
    /api/modules/simulations/impedance/index
    /api/modules/simulations/lg_m50/index
@@ -46,5 +52,6 @@ Submodules
    /api/modules/simulations/pybamm_protocols/index
    /api/modules/simulations/pybamm_simulation/index
    /api/modules/simulations/research_materials/index
+   /api/modules/simulations/study_plan/index
 
 

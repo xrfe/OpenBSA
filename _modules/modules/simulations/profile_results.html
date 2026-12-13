@@ -362,6 +362,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../api/modules/index.html#submodules">Submodules</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/catalog/index.html">modules.catalog</a></li>
@@ -385,6 +386,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/validation/index.html">modules.validation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/visualizations/index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/workstation_health/index.html">modules.workstation_health</a></li>
@@ -426,6 +428,63 @@
 <div class="viewcode-block" id="ADAPTIVE_REPORTING">
 <a class="viewcode-back" href="../../../api/modules/simulations/profile_results/index.html#modules.simulations.profile_results.ADAPTIVE_REPORTING">[docs]</a>
 <span class="n">ADAPTIVE_REPORTING</span> <span class="o">=</span> <span class="s2">"adaptive IDAKLU steps"</span></div>
+
+
+
+<div class="viewcode-block" id="profile_observations">
+<a class="viewcode-back" href="../../../api/modules/simulations/profile_results/index.html#modules.simulations.profile_results.profile_observations">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">profile_observations</span><span class="p">(</span><span class="n">solution</span><span class="p">,</span> <span class="n">names</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Evaluate full-state DFN outputs together on the original adaptive grid.</span>
+
+<span class="sd">    PyBaMM 26.10 normally serializes a CasADi function and passes the same</span>
+<span class="sd">    state trajectory to IDAKLU for each variable. Stack compatible expressions</span>
+<span class="sd">    once per step instead. Never cache state or functions across simulations.</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">pybamm</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">pybammsolvers</span><span class="w"> </span><span class="kn">import</span> <span class="n">idaklu</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="n">solution</span><span class="o">.</span><span class="n">variables_returned</span> <span class="ow">or</span> <span class="ow">not</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">solution</span><span class="o">.</span><span class="n">all_models</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">2</span>
+            <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span><span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">y</span><span class="o">.</span><span class="n">flags</span><span class="o">.</span><span class="n">f_contiguous</span>
+                   <span class="ow">or</span> <span class="n">y</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">y</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="n">t</span><span class="o">.</span><span class="n">size</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">t</span><span class="o">.</span><span class="n">size</span>
+                   <span class="k">for</span> <span class="n">y</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">solution</span><span class="o">.</span><span class="n">all_ys</span><span class="p">,</span> <span class="n">solution</span><span class="o">.</span><span class="n">all_ts</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">))):</span>
+        <span class="k">return</span> <span class="p">{}</span>
+    <span class="n">grouped</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">names</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">symbols</span> <span class="o">=</span> <span class="p">[</span><span class="n">model</span><span class="o">.</span><span class="n">get_processed_variable_or_event</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">model</span> <span class="ow">in</span> <span class="n">solution</span><span class="o">.</span><span class="n">all_models</span><span class="p">]</span>
+            <span class="c1"># Constants can fold differently when concatenated. Leave them,</span>
+            <span class="c1"># time integrals and higher-dimensional fields to PyBaMM.</span>
+            <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">is_constant</span><span class="p">()</span> <span class="ow">or</span> <span class="n">v</span><span class="o">.</span><span class="n">size</span> <span class="o">!=</span> <span class="n">symbols</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">size</span>
+                   <span class="ow">or</span> <span class="n">v</span><span class="o">.</span><span class="n">has_symbol_of_classes</span><span class="p">((</span><span class="n">pybamm</span><span class="o">.</span><span class="n">ExplicitTimeIntegral</span><span class="p">,</span> <span class="n">pybamm</span><span class="o">.</span><span class="n">DiscreteTimeSum</span><span class="p">))</span>
+                   <span class="ow">or</span> <span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">size</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">and</span> <span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">mesh</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">v</span><span class="o">.</span><span class="n">size</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">npts</span><span class="p">,</span> <span class="n">v</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">npts</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)))</span>
+                   <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">symbols</span><span class="p">):</span>
+                <span class="k">continue</span>
+            <span class="n">grouped</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">symbols</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">KeyError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">,</span> <span class="ne">AttributeError</span><span class="p">,</span> <span class="ne">NotImplementedError</span><span class="p">):</span>
+            <span class="k">continue</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">grouped</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">{}</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">symbols</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">size</span><span class="p">)</span> <span class="k">for</span> <span class="n">symbols</span> <span class="ow">in</span> <span class="n">grouped</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+    <span class="n">functions</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="n">inputs</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">solution</span><span class="o">.</span><span class="n">all_ys</span><span class="p">,</span> <span class="n">solution</span><span class="o">.</span><span class="n">all_inputs</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)):</span>
+        <span class="n">expression</span> <span class="o">=</span> <span class="n">pybamm</span><span class="o">.</span><span class="n">NumpyConcatenation</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">symbols</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">symbols</span> <span class="ow">in</span> <span class="n">grouped</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span>
+        <span class="n">function</span> <span class="o">=</span> <span class="n">solution</span><span class="o">.</span><span class="n">process_casadi_var</span><span class="p">(</span><span class="n">expression</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">state</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">function</span><span class="o">.</span><span class="n">size_out</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> <span class="o">!=</span> <span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="ow">or</span> <span class="n">function</span><span class="o">.</span><span class="n">nnz_out</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> <span class="o">!=</span> <span class="n">rows</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">{}</span>
+        <span class="n">functions</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">function</span><span class="o">.</span><span class="n">serialize</span><span class="p">())</span>
+    <span class="n">vector</span> <span class="o">=</span> <span class="n">idaklu</span><span class="o">.</span><span class="n">VectorRealtypeNdArray</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="n">idaklu</span><span class="o">.</span><span class="n">observe</span><span class="p">(</span><span class="n">vector</span><span class="p">(</span><span class="n">solution</span><span class="o">.</span><span class="n">all_ts</span><span class="p">),</span> <span class="n">vector</span><span class="p">(</span><span class="n">solution</span><span class="o">.</span><span class="n">all_ys</span><span class="p">),</span>
+                            <span class="n">vector</span><span class="p">(</span><span class="n">solution</span><span class="o">.</span><span class="n">all_inputs_stacked</span><span class="p">),</span> <span class="n">functions</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="p">[</span><span class="n">rows</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">solution</span><span class="o">.</span><span class="n">t</span><span class="p">)])</span>
+    <span class="k">if</span> <span class="n">values</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">solution</span><span class="o">.</span><span class="n">t</span><span class="p">)):</span>
+        <span class="k">return</span> <span class="p">{}</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">offset</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">symbols</span> <span class="ow">in</span> <span class="n">grouped</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">size</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">symbols</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+        <span class="n">result</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">values</span><span class="p">[</span><span class="n">offset</span><span class="p">]</span> <span class="k">if</span> <span class="n">size</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">values</span><span class="p">[</span><span class="n">offset</span><span class="p">:</span><span class="n">offset</span> <span class="o">+</span> <span class="n">size</span><span class="p">],</span> <span class="n">symbols</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="n">offset</span> <span class="o">+=</span> <span class="n">size</span>
+    <span class="k">return</span> <span class="n">result</span></div>
 
 
 

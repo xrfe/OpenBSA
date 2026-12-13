@@ -1,0 +1,33 @@
+modules.simulations.fitting_dva
+===============================
+
+.. py:module:: modules.simulations.fitting_dva
+
+.. autoapi-nested-parse::
+
+   Differential voltage analysis of independent, capacity-aligned slow curves.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.simulations.fitting_dva.read_curve
+   modules.simulations.fitting_dva.fit_curve
+   modules.simulations.fitting_dva.apply_balance
+
+
+Module Contents
+---------------
+
+.. py:function:: read_curve(text)
+
+.. py:function:: fit_curve(params, base, events, target, high, low, curve)
+
+.. py:function:: apply_balance(params, fit, initial)
+
+   Adjust effective coating thickness at constant porosity and active fraction.
+
+

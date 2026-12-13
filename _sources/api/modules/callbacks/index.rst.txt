@@ -18,8 +18,10 @@ Submodules
 
    /api/modules/callbacks/ai_callbacks/index
    /api/modules/callbacks/ai_settings_callbacks/index
+   /api/modules/callbacks/batch_callbacks/index
    /api/modules/callbacks/cache_callbacks/index
    /api/modules/callbacks/dashboards_callbacks/index
+   /api/modules/callbacks/fit_callbacks/index
    /api/modules/callbacks/geometry_callbacks/index
    /api/modules/callbacks/input_state_callbacks/index
    /api/modules/callbacks/log_callbacks/index

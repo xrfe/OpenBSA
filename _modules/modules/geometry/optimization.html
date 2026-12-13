@@ -362,6 +362,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../api/modules/index.html#submodules">Submodules</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/catalog/index.html">modules.catalog</a></li>
@@ -385,6 +386,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/validation/index.html">modules.validation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/visualizations/index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/workstation_health/index.html">modules.workstation_health</a></li>
@@ -552,6 +554,12 @@
 
 
 
+<div class="viewcode-block" id="SCREENING_DENSITY_G_ML">
+<a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.SCREENING_DENSITY_G_ML">[docs]</a>
+<span class="n">SCREENING_DENSITY_G_ML</span> <span class="o">=</span> <span class="mf">2.5</span></div>
+
+
+
 <div class="viewcode-block" id="GeometryOptimizer">
 <a class="viewcode-back" href="../../../api/modules/geometry/optimization/index.html#modules.geometry.optimization.GeometryOptimizer">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">GeometryOptimizer</span><span class="p">:</span>
@@ -633,6 +641,11 @@
 <span class="sd">            OptimizationResult with optimized dimensions and analysis</span>
 <span class="sd">        """</span>
         
+        <span class="k">for</span> <span class="n">limit</span> <span class="ow">in</span> <span class="p">(</span><span class="n">constraints</span><span class="o">.</span><span class="n">max_volume</span><span class="p">,</span> <span class="n">constraints</span><span class="o">.</span><span class="n">max_weight</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">limit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span><span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">limit</span><span class="p">)</span> <span class="ow">or</span> <span class="n">limit</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Volume and mass limits must be finite and positive."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">constraints</span><span class="o">.</span><span class="n">surface_area_factor</span><span class="p">)</span> <span class="ow">or</span> <span class="n">constraints</span><span class="o">.</span><span class="n">surface_area_factor</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Surface area importance must be finite and positive."</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">geometry_type</span> <span class="o">==</span> <span class="s2">"cylindrical"</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_optimize_cylindrical</span><span class="p">(</span><span class="n">application</span><span class="p">,</span> <span class="n">priority</span><span class="p">,</span> <span class="n">constraints</span><span class="p">)</span>
         <span class="k">elif</span> <span class="n">geometry_type</span> <span class="o">==</span> <span class="s2">"prismatic"</span><span class="p">:</span>
@@ -671,7 +684,9 @@
                 <span class="n">aspect_ratio</span> <span class="o">=</span> <span class="n">height</span> <span class="o">/</span> <span class="n">diameter</span>
                 
                 <span class="c1"># Check constraints</span>
-                <span class="k">if</span> <span class="n">constraints</span><span class="o">.</span><span class="n">max_volume</span> <span class="ow">and</span> <span class="n">volume</span> <span class="o">&gt;</span> <span class="n">constraints</span><span class="o">.</span><span class="n">max_volume</span><span class="p">:</span>
+                <span class="k">if</span> <span class="p">((</span><span class="n">constraints</span><span class="o">.</span><span class="n">max_volume</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">volume</span> <span class="o">&gt;</span> <span class="n">constraints</span><span class="o">.</span><span class="n">max_volume</span><span class="p">)</span>
+                        <span class="ow">or</span> <span class="p">(</span><span class="n">constraints</span><span class="o">.</span><span class="n">max_weight</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                            <span class="ow">and</span> <span class="n">volume</span> <span class="o">*</span> <span class="n">SCREENING_DENSITY_G_ML</span> <span class="o">&gt;</span> <span class="n">constraints</span><span class="o">.</span><span class="n">max_weight</span><span class="p">)):</span>
                     <span class="k">continue</span>
                 <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">constraints</span><span class="o">.</span><span class="n">aspect_ratio_range</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">aspect_ratio</span> <span class="o">&lt;=</span> <span class="n">constraints</span><span class="o">.</span><span class="n">aspect_ratio_range</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>
                     <span class="k">continue</span>
@@ -695,19 +710,8 @@
                         <span class="s2">"metrics"</span><span class="p">:</span> <span class="n">metrics</span>
                     <span class="p">}</span>
         
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">best_result</span><span class="p">:</span>
-            <span class="c1"># Fallback to 18650 standard</span>
-            <span class="n">best_result</span> <span class="o">=</span> <span class="p">{</span>
-                <span class="s2">"diameter"</span><span class="p">:</span> <span class="mf">18.0</span><span class="p">,</span>
-                <span class="s2">"height"</span><span class="p">:</span> <span class="mf">65.0</span><span class="p">,</span>
-                <span class="s2">"volume"</span><span class="p">:</span> <span class="mf">16.5</span><span class="p">,</span>
-                <span class="s2">"surface_area"</span><span class="p">:</span> <span class="mi">3770</span><span class="p">,</span>
-                <span class="s2">"aspect_ratio"</span><span class="p">:</span> <span class="mf">3.61</span><span class="p">,</span>
-                <span class="s2">"metrics"</span><span class="p">:</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_calculate_performance_metrics</span><span class="p">(</span><span class="s2">"cylindrical"</span><span class="p">,</span> 
-                    <span class="p">{</span><span class="s2">"diameter"</span><span class="p">:</span> <span class="mf">18.0</span><span class="p">,</span> <span class="s2">"height"</span><span class="p">:</span> <span class="mf">65.0</span><span class="p">,</span> <span class="s2">"volume"</span><span class="p">:</span> <span class="mf">16.5</span><span class="p">,</span> <span class="s2">"surface_area"</span><span class="p">:</span> <span class="mi">3770</span><span class="p">},</span> 
-                    <span class="n">application</span><span class="p">,</span> <span class="n">app_req</span><span class="p">)</span>
-            <span class="p">}</span>
-            <span class="n">best_score</span> <span class="o">=</span> <span class="mf">0.7</span>
+        <span class="k">if</span> <span class="n">best_result</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"No candidate satisfies the volume, estimated mass and aspect ratio limits."</span><span class="p">)</span>
         
         <span class="c1"># Find closest standard format</span>
         <span class="n">standard_format</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_find_closest_standard</span><span class="p">(</span><span class="s2">"cylindrical"</span><span class="p">,</span> <span class="n">best_result</span><span class="p">)</span>
@@ -717,7 +721,7 @@
         
         <span class="k">return</span> <span class="n">OptimizationResult</span><span class="p">(</span>
             <span class="n">geometry_type</span><span class="o">=</span><span class="s2">"cylindrical"</span><span class="p">,</span>
-            <span class="n">dimensions</span><span class="o">=</span><span class="p">{</span><span class="s2">"cell_d"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">best_result</span><span class="p">[</span><span class="s2">"diameter"</span><span class="p">],</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"cell_h"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">best_result</span><span class="p">[</span><span class="s2">"height"</span><span class="p">],</span> <span class="mi">1</span><span class="p">)},</span>
+            <span class="n">dimensions</span><span class="o">=</span><span class="p">{</span><span class="s2">"cell_d"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">best_result</span><span class="p">[</span><span class="s2">"diameter"</span><span class="p">]),</span> <span class="s2">"cell_h"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">best_result</span><span class="p">[</span><span class="s2">"height"</span><span class="p">])},</span>
             <span class="n">performance_metrics</span><span class="o">=</span><span class="n">best_result</span><span class="p">[</span><span class="s2">"metrics"</span><span class="p">],</span>
             <span class="n">score</span><span class="o">=</span><span class="n">best_score</span><span class="p">,</span>
             <span class="n">recommendations</span><span class="o">=</span><span class="n">recommendations</span><span class="p">,</span>
@@ -752,7 +756,9 @@
                     <span class="n">aspect_ratio</span> <span class="o">=</span> <span class="n">length</span> <span class="o">/</span> <span class="n">thickness</span>
                     
                     <span class="c1"># Check constraints</span>
-                    <span class="k">if</span> <span class="n">constraints</span><span class="o">.</span><span class="n">max_volume</span> <span class="ow">and</span> <span class="n">volume</span> <span class="o">&gt;</span> <span class="n">constraints</span><span class="o">.</span><span class="n">max_volume</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="p">((</span><span class="n">constraints</span><span class="o">.</span><span class="n">max_volume</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">volume</span> <span class="o">&gt;</span> <span class="n">constraints</span><span class="o">.</span><span class="n">max_volume</span><span class="p">)</span>
+                        <span class="ow">or</span> <span class="p">(</span><span class="n">constraints</span><span class="o">.</span><span class="n">max_weight</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                            <span class="ow">and</span> <span class="n">volume</span> <span class="o">*</span> <span class="n">SCREENING_DENSITY_G_ML</span> <span class="o">&gt;</span> <span class="n">constraints</span><span class="o">.</span><span class="n">max_weight</span><span class="p">)):</span>
                         <span class="k">continue</span>
                     <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">constraints</span><span class="o">.</span><span class="n">aspect_ratio_range</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">aspect_ratio</span> <span class="o">&lt;=</span> <span class="n">constraints</span><span class="o">.</span><span class="n">aspect_ratio_range</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>
                         <span class="k">continue</span>
@@ -778,20 +784,8 @@
                             <span class="s2">"metrics"</span><span class="p">:</span> <span class="n">metrics</span>
                         <span class="p">}</span>
         
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">best_result</span><span class="p">:</span>
-            <span class="c1"># Fallback to standard automotive format</span>
-            <span class="n">best_result</span> <span class="o">=</span> <span class="p">{</span>
-                <span class="s2">"length"</span><span class="p">:</span> <span class="mf">173.0</span><span class="p">,</span>
-                <span class="s2">"width"</span><span class="p">:</span> <span class="mf">125.0</span><span class="p">,</span>
-                <span class="s2">"thickness"</span><span class="p">:</span> <span class="mf">45.0</span><span class="p">,</span>
-                <span class="s2">"volume"</span><span class="p">:</span> <span class="mf">971.0</span><span class="p">,</span>
-                <span class="s2">"surface_area"</span><span class="p">:</span> <span class="mi">65350</span><span class="p">,</span>
-                <span class="s2">"aspect_ratio"</span><span class="p">:</span> <span class="mf">3.84</span><span class="p">,</span>
-                <span class="s2">"metrics"</span><span class="p">:</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_calculate_performance_metrics</span><span class="p">(</span><span class="s2">"prismatic"</span><span class="p">,</span>
-                    <span class="p">{</span><span class="s2">"length"</span><span class="p">:</span> <span class="mf">173.0</span><span class="p">,</span> <span class="s2">"width"</span><span class="p">:</span> <span class="mf">125.0</span><span class="p">,</span> <span class="s2">"thickness"</span><span class="p">:</span> <span class="mf">45.0</span><span class="p">,</span> <span class="s2">"volume"</span><span class="p">:</span> <span class="mf">971.0</span><span class="p">,</span> <span class="s2">"surface_area"</span><span class="p">:</span> <span class="mi">65350</span><span class="p">},</span>
-                    <span class="n">application</span><span class="p">,</span> <span class="n">app_req</span><span class="p">)</span>
-            <span class="p">}</span>
-            <span class="n">best_score</span> <span class="o">=</span> <span class="mf">0.7</span>
+        <span class="k">if</span> <span class="n">best_result</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"No candidate satisfies the volume, estimated mass and aspect ratio limits."</span><span class="p">)</span>
         
         <span class="c1"># Find closest standard format</span>
         <span class="n">standard_format</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_find_closest_standard</span><span class="p">(</span><span class="s2">"prismatic"</span><span class="p">,</span> <span class="n">best_result</span><span class="p">)</span>
@@ -802,9 +796,9 @@
         <span class="k">return</span> <span class="n">OptimizationResult</span><span class="p">(</span>
             <span class="n">geometry_type</span><span class="o">=</span><span class="s2">"prismatic"</span><span class="p">,</span>
             <span class="n">dimensions</span><span class="o">=</span><span class="p">{</span>
-                <span class="s2">"pris_L"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">best_result</span><span class="p">[</span><span class="s2">"length"</span><span class="p">],</span> <span class="mi">1</span><span class="p">),</span>
-                <span class="s2">"pris_W"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">best_result</span><span class="p">[</span><span class="s2">"width"</span><span class="p">],</span> <span class="mi">1</span><span class="p">),</span> 
-                <span class="s2">"pris_T"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">best_result</span><span class="p">[</span><span class="s2">"thickness"</span><span class="p">],</span> <span class="mi">1</span><span class="p">)</span>
+                <span class="s2">"pris_L"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">best_result</span><span class="p">[</span><span class="s2">"length"</span><span class="p">]),</span>
+                <span class="s2">"pris_W"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">best_result</span><span class="p">[</span><span class="s2">"width"</span><span class="p">]),</span> 
+                <span class="s2">"pris_T"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">best_result</span><span class="p">[</span><span class="s2">"thickness"</span><span class="p">])</span>
             <span class="p">},</span>
             <span class="n">performance_metrics</span><span class="o">=</span><span class="n">best_result</span><span class="p">[</span><span class="s2">"metrics"</span><span class="p">],</span>
             <span class="n">score</span><span class="o">=</span><span class="n">best_score</span><span class="p">,</span>
@@ -840,7 +834,9 @@
                     <span class="n">aspect_ratio</span> <span class="o">=</span> <span class="n">length</span> <span class="o">/</span> <span class="n">thickness</span>
                     
                     <span class="c1"># Check constraints</span>
-                    <span class="k">if</span> <span class="n">constraints</span><span class="o">.</span><span class="n">max_volume</span> <span class="ow">and</span> <span class="n">volume</span> <span class="o">&gt;</span> <span class="n">constraints</span><span class="o">.</span><span class="n">max_volume</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="p">((</span><span class="n">constraints</span><span class="o">.</span><span class="n">max_volume</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">volume</span> <span class="o">&gt;</span> <span class="n">constraints</span><span class="o">.</span><span class="n">max_volume</span><span class="p">)</span>
+                        <span class="ow">or</span> <span class="p">(</span><span class="n">constraints</span><span class="o">.</span><span class="n">max_weight</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                            <span class="ow">and</span> <span class="n">volume</span> <span class="o">*</span> <span class="n">SCREENING_DENSITY_G_ML</span> <span class="o">&gt;</span> <span class="n">constraints</span><span class="o">.</span><span class="n">max_weight</span><span class="p">)):</span>
                         <span class="k">continue</span>
                     <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">constraints</span><span class="o">.</span><span class="n">aspect_ratio_range</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">aspect_ratio</span> <span class="o">&lt;=</span> <span class="n">constraints</span><span class="o">.</span><span class="n">aspect_ratio_range</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>
                         <span class="k">continue</span>
@@ -866,20 +862,8 @@
                             <span class="s2">"metrics"</span><span class="p">:</span> <span class="n">metrics</span>
                         <span class="p">}</span>
         
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">best_result</span><span class="p">:</span>
-            <span class="c1"># Fallback to medium pouch format</span>
-            <span class="n">best_result</span> <span class="o">=</span> <span class="p">{</span>
-                <span class="s2">"length"</span><span class="p">:</span> <span class="mf">200.0</span><span class="p">,</span>
-                <span class="s2">"width"</span><span class="p">:</span> <span class="mf">120.0</span><span class="p">,</span>
-                <span class="s2">"thickness"</span><span class="p">:</span> <span class="mf">8.0</span><span class="p">,</span>
-                <span class="s2">"volume"</span><span class="p">:</span> <span class="mf">192.0</span><span class="p">,</span>
-                <span class="s2">"surface_area"</span><span class="p">:</span> <span class="mi">51520</span><span class="p">,</span>
-                <span class="s2">"aspect_ratio"</span><span class="p">:</span> <span class="mf">25.0</span><span class="p">,</span>
-                <span class="s2">"metrics"</span><span class="p">:</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_calculate_performance_metrics</span><span class="p">(</span><span class="s2">"pouch"</span><span class="p">,</span>
-                    <span class="p">{</span><span class="s2">"length"</span><span class="p">:</span> <span class="mf">200.0</span><span class="p">,</span> <span class="s2">"width"</span><span class="p">:</span> <span class="mf">120.0</span><span class="p">,</span> <span class="s2">"thickness"</span><span class="p">:</span> <span class="mf">8.0</span><span class="p">,</span> <span class="s2">"volume"</span><span class="p">:</span> <span class="mf">192.0</span><span class="p">,</span> <span class="s2">"surface_area"</span><span class="p">:</span> <span class="mi">51520</span><span class="p">},</span>
-                    <span class="n">application</span><span class="p">,</span> <span class="n">app_req</span><span class="p">)</span>
-            <span class="p">}</span>
-            <span class="n">best_score</span> <span class="o">=</span> <span class="mf">0.7</span>
+        <span class="k">if</span> <span class="n">best_result</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"No candidate satisfies the volume, estimated mass and aspect ratio limits."</span><span class="p">)</span>
         
         <span class="c1"># Find closest standard format</span>
         <span class="n">standard_format</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_find_closest_standard</span><span class="p">(</span><span class="s2">"pouch"</span><span class="p">,</span> <span class="n">best_result</span><span class="p">)</span>
@@ -890,9 +874,9 @@
         <span class="k">return</span> <span class="n">OptimizationResult</span><span class="p">(</span>
             <span class="n">geometry_type</span><span class="o">=</span><span class="s2">"pouch"</span><span class="p">,</span>
             <span class="n">dimensions</span><span class="o">=</span><span class="p">{</span>
-                <span class="s2">"pouch_L"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">best_result</span><span class="p">[</span><span class="s2">"length"</span><span class="p">],</span> <span class="mi">1</span><span class="p">),</span>
-                <span class="s2">"pouch_W"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">best_result</span><span class="p">[</span><span class="s2">"width"</span><span class="p">],</span> <span class="mi">1</span><span class="p">),</span>
-                <span class="s2">"pouch_T"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">best_result</span><span class="p">[</span><span class="s2">"thickness"</span><span class="p">],</span> <span class="mi">1</span><span class="p">)</span>
+                <span class="s2">"pouch_L"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">best_result</span><span class="p">[</span><span class="s2">"length"</span><span class="p">]),</span>
+                <span class="s2">"pouch_W"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">best_result</span><span class="p">[</span><span class="s2">"width"</span><span class="p">]),</span>
+                <span class="s2">"pouch_T"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">best_result</span><span class="p">[</span><span class="s2">"thickness"</span><span class="p">])</span>
             <span class="p">},</span>
             <span class="n">performance_metrics</span><span class="o">=</span><span class="n">best_result</span><span class="p">[</span><span class="s2">"metrics"</span><span class="p">],</span>
             <span class="n">score</span><span class="o">=</span><span class="n">best_score</span><span class="p">,</span>
@@ -924,7 +908,9 @@
                 <span class="n">aspect_ratio</span> <span class="o">=</span> <span class="n">diameter</span> <span class="o">/</span> <span class="n">height</span>  <span class="c1"># For coins, diameter is usually larger</span>
                 
                 <span class="c1"># Check constraints</span>
-                <span class="k">if</span> <span class="n">constraints</span><span class="o">.</span><span class="n">max_volume</span> <span class="ow">and</span> <span class="n">volume</span> <span class="o">&gt;</span> <span class="n">constraints</span><span class="o">.</span><span class="n">max_volume</span><span class="p">:</span>
+                <span class="k">if</span> <span class="p">((</span><span class="n">constraints</span><span class="o">.</span><span class="n">max_volume</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">volume</span> <span class="o">&gt;</span> <span class="n">constraints</span><span class="o">.</span><span class="n">max_volume</span><span class="p">)</span>
+                        <span class="ow">or</span> <span class="p">(</span><span class="n">constraints</span><span class="o">.</span><span class="n">max_weight</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                            <span class="ow">and</span> <span class="n">volume</span> <span class="o">*</span> <span class="n">SCREENING_DENSITY_G_ML</span> <span class="o">&gt;</span> <span class="n">constraints</span><span class="o">.</span><span class="n">max_weight</span><span class="p">)):</span>
                     <span class="k">continue</span>
                 <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">constraints</span><span class="o">.</span><span class="n">aspect_ratio_range</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">aspect_ratio</span> <span class="o">&lt;=</span> <span class="n">constraints</span><span class="o">.</span><span class="n">aspect_ratio_range</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>
                     <span class="k">continue</span>
@@ -948,21 +934,12 @@
                         <span class="s2">"electrolyte_volume"</span><span class="p">:</span> <span class="n">electrolyte_volume</span>
                     <span class="p">}</span>
         
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">best_result</span><span class="p">:</span>
-            <span class="c1"># Fallback to CR2032 standard</span>
-            <span class="n">best_result</span> <span class="o">=</span> <span class="p">{</span>
-                <span class="s2">"diameter"</span><span class="p">:</span> <span class="mf">20.0</span><span class="p">,</span>
-                <span class="s2">"height"</span><span class="p">:</span> <span class="mf">3.2</span><span class="p">,</span>
-                <span class="s2">"volume"</span><span class="p">:</span> <span class="mf">1.005</span><span class="p">,</span>
-                <span class="s2">"surface_area"</span><span class="p">:</span> <span class="mi">829</span><span class="p">,</span>
-                <span class="s2">"aspect_ratio"</span><span class="p">:</span> <span class="mf">6.25</span><span class="p">,</span>
-                <span class="s2">"electrode_area"</span><span class="p">:</span> <span class="mi">314</span><span class="p">,</span>
-                <span class="s2">"electrolyte_volume"</span><span class="p">:</span> <span class="mf">0.3</span>
-            <span class="p">}</span>
-            <span class="n">best_score</span> <span class="o">=</span> <span class="mf">0.8</span>
+        <span class="k">if</span> <span class="n">best_result</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"No candidate satisfies the volume, estimated mass and aspect ratio limits."</span><span class="p">)</span>
         
         <span class="c1"># Generate coin cell specific metrics</span>
         <span class="n">metrics</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"estimated_mass_g"</span><span class="p">:</span> <span class="n">best_result</span><span class="p">[</span><span class="s2">"volume"</span><span class="p">]</span> <span class="o">*</span> <span class="n">SCREENING_DENSITY_G_ML</span><span class="p">,</span>
             <span class="s2">"electrode_area"</span><span class="p">:</span> <span class="n">best_result</span><span class="p">[</span><span class="s2">"electrode_area"</span><span class="p">],</span>
             <span class="s2">"electrolyte_volume"</span><span class="p">:</span> <span class="n">best_result</span><span class="p">[</span><span class="s2">"electrolyte_volume"</span><span class="p">],</span>
             <span class="s2">"aspect_ratio"</span><span class="p">:</span> <span class="n">best_result</span><span class="p">[</span><span class="s2">"aspect_ratio"</span><span class="p">],</span>
@@ -979,7 +956,7 @@
         
         <span class="k">return</span> <span class="n">OptimizationResult</span><span class="p">(</span>
             <span class="n">geometry_type</span><span class="o">=</span><span class="s2">"coin"</span><span class="p">,</span>
-            <span class="n">dimensions</span><span class="o">=</span><span class="p">{</span><span class="s2">"coin_d"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">best_result</span><span class="p">[</span><span class="s2">"diameter"</span><span class="p">],</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"coin_h"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">best_result</span><span class="p">[</span><span class="s2">"height"</span><span class="p">],</span> <span class="mi">1</span><span class="p">)},</span>
+            <span class="n">dimensions</span><span class="o">=</span><span class="p">{</span><span class="s2">"coin_d"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">best_result</span><span class="p">[</span><span class="s2">"diameter"</span><span class="p">]),</span> <span class="s2">"coin_h"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">best_result</span><span class="p">[</span><span class="s2">"height"</span><span class="p">])},</span>
             <span class="n">performance_metrics</span><span class="o">=</span><span class="n">metrics</span><span class="p">,</span>
             <span class="n">score</span><span class="o">=</span><span class="n">best_score</span><span class="p">,</span>
             <span class="n">recommendations</span><span class="o">=</span><span class="n">recommendations</span><span class="p">,</span>
@@ -1021,6 +998,7 @@
             <span class="s2">"thermal_performance"</span><span class="p">:</span> <span class="n">thermal_performance</span><span class="p">,</span>
             <span class="s2">"volume_efficiency"</span><span class="p">:</span> <span class="n">volume_efficiency</span><span class="p">,</span>
             <span class="s2">"manufacturing_cost"</span><span class="p">:</span> <span class="n">cost_index</span><span class="p">,</span>
+            <span class="s2">"estimated_mass_g"</span><span class="p">:</span> <span class="n">volume</span> <span class="o">*</span> <span class="n">SCREENING_DENSITY_G_ML</span><span class="p">,</span>
             <span class="s2">"surface_to_volume"</span><span class="p">:</span> <span class="n">thermal_performance</span>
         <span class="p">}</span></div>
 
@@ -1072,7 +1050,7 @@
             <span class="n">score</span> <span class="o">*=</span> <span class="mf">0.5</span>
         
         <span class="c1"># Surface area factor</span>
-        <span class="n">score</span> <span class="o">*=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="p">(</span><span class="n">constraints</span><span class="o">.</span><span class="n">surface_area_factor</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.1</span><span class="p">)</span>
+        <span class="n">score</span> <span class="o">+=</span> <span class="p">(</span><span class="n">constraints</span><span class="o">.</span><span class="n">surface_area_factor</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">metrics</span><span class="p">[</span><span class="s2">"surface_to_volume"</span><span class="p">]</span> <span class="o">/</span> <span class="mi">500</span>
         
         <span class="k">return</span> <span class="n">score</span></div>
 

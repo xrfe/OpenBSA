@@ -15,6 +15,8 @@ Attributes
 .. autoapisummary::
 
    modules.parameters.parameter_io.FIELDS
+   modules.parameters.parameter_io.WORKSPACE_FIELDS
+   modules.parameters.parameter_io.WORKSPACE_TYPES
    modules.parameters.parameter_io.DEMO_PROTOCOL_FIELDS
 
 
@@ -32,6 +34,12 @@ Module Contents
 ---------------
 
 .. py:data:: FIELDS
+
+.. py:data:: WORKSPACE_FIELDS
+
+.. py:data:: WORKSPACE_TYPES
+   :value: ('cccv', 'pulse', 'gitt', 'custom')
+
 
 .. py:data:: DEMO_PROTOCOL_FIELDS
    :value: ('cccv_phases', 'cccv_charge_current', 'cccv_max_voltage', 'cccv_min_voltage',...

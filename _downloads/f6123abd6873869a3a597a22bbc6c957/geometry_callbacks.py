@@ -31,6 +31,7 @@ def register_callbacks(app):
             Input("geom_btn_pris", "n_clicks"),
             Input("geom_btn_pouch", "n_clicks"),
             Input("geom_btn_coin", "n_clicks"),
+            Input("parameter_import_revision", "data"),
         ],
         prevent_initial_call=True#False
     )
@@ -48,40 +49,37 @@ def register_callbacks(app):
     
     @app.callback(
         Output("geometry_optimizer_modal", "is_open"),
-        [Input("geometry_optimizer_btn", "n_clicks"),
-         Input("geom_optimizer_cancel_btn", "n_clicks"),
-         Input("geom_optimizer_optimize_btn", "n_clicks")],
+        [Input("geometry_optimizer_btn", "n_clicks", allow_optional=True),
+         Input("geom_optimizer_cancel_btn", "n_clicks")],
         prevent_initial_call=True
     )
-    def toggle_geometry_optimizer_modal(open_clicks, cancel_clicks, optimize_clicks):
+    def toggle_geometry_optimizer_modal(open_clicks, cancel_clicks):
         """Toggle Geometry Optimizer modal"""
-        if ctx.triggered_id == "geometry_optimizer_btn":
+        if ctx.triggered_id == "geometry_optimizer_btn" and open_clicks:
             return True
         return False
     
     @app.callback(
         Output("pack_calculator_modal", "is_open"),
-        [Input("pack_calculator_btn", "n_clicks"),
-         Input("pack_calculator_cancel_btn", "n_clicks"),
-         Input("pack_calculator_calc_btn", "n_clicks")],
+        [Input("pack_calculator_btn", "n_clicks", allow_optional=True),
+         Input("pack_calculator_cancel_btn", "n_clicks")],
         prevent_initial_call=True
     )
-    def toggle_pack_calculator_modal(open_clicks, cancel_clicks, calc_clicks):
+    def toggle_pack_calculator_modal(open_clicks, cancel_clicks):
         """Toggle Pack Calculator modal"""
-        if ctx.triggered_id == "pack_calculator_btn":
+        if ctx.triggered_id == "pack_calculator_btn" and open_clicks:
             return True
         return False
     
     @app.callback(
         Output("export_cad_modal", "is_open"),
-        [Input("export_cad_btn", "n_clicks"),
-         Input("cad_export_cancel_btn", "n_clicks"),
-         Input("cad_export_export_btn", "n_clicks")],
+        [Input("export_cad_btn", "n_clicks", allow_optional=True),
+         Input("cad_export_cancel_btn", "n_clicks")],
         prevent_initial_call=True
     )
-    def toggle_export_cad_modal(open_clicks, cancel_clicks, export_clicks):
+    def toggle_export_cad_modal(open_clicks, cancel_clicks):
         """Toggle Export CAD modal"""
-        if ctx.triggered_id == "export_cad_btn":
+        if ctx.triggered_id == "export_cad_btn" and open_clicks:
             return True
         return False
     
@@ -115,7 +113,7 @@ def register_callbacks(app):
             constraints = GeometryConstraints(
                 max_volume=max_volume,
                 max_weight=max_weight,
-                surface_area_factor=surface_factor or 1.0
+                surface_area_factor=1.0 if surface_factor is None else surface_factor
             )
             
             # Map geometry type
@@ -134,21 +132,24 @@ def register_callbacks(app):
                 html.Div([
                     html.Strong("Geometry: "), f"{result.geometry_type.title()}", html.Br(),
                     html.Strong("Dimensions: "), 
-                    ", ".join([f"{k.replace('_', ' ').title()}: {v}" for k, v in result.dimensions.items()]), html.Br(),
+                    ", ".join([f"{k.replace('_', ' ').title()}: {v:.4g} mm" for k, v in result.dimensions.items()]), html.Br(),
                     html.Strong("Standard Format: "), result.standard_format or "Custom", html.Br(),
-                    html.Strong("Optimization Score: "), f"{result.score:.2f}/1.0"
+                    html.Strong("Optimization Score: "), f"{result.score:.3g}", html.Br(),
+                    f"Estimated cell mass: {result.performance_metrics['estimated_mass_g']:.2f} g", html.Br(),
+                    html.Small("Screening estimate using an assumed cell envelope density of 2.5 g/mL.")
                 ])
             ], color="success"))
             
             # Performance metrics
             if result.performance_metrics:
+                labels = {"energy_density": "Energy density [Wh/kg]", "power_density": "Power density [W/kg]",
+                          "surface_to_volume": "Surface area / volume [mm²/mL]", "electrode_area": "Face area [mm²]",
+                          "electrolyte_volume": "Assumed electrolyte volume [mL]"}
                 results_content.append(dbc.Alert([
-                    html.H5("📊 Performance Metrics", className="alert-heading mb-3"),
+                    html.H5("📊 Screening Estimates", className="alert-heading mb-3"),
                     html.Div([
-                        html.Div(f"Energy Density: {result.performance_metrics.get('energy_density', 0):.0f} Wh/kg"),
-                        html.Div(f"Power Density: {result.performance_metrics.get('power_density', 0):.0f} W/kg"),
-                        html.Div(f"Thermal Performance: {result.performance_metrics.get('thermal_performance', 0):.1f}"),
-                        html.Div(f"Volume Efficiency: {result.performance_metrics.get('volume_efficiency', 0):.1%}"),
+                        html.Div(f"{labels[key]}: {value:.4g}")
+                        for key, value in result.performance_metrics.items() if key in labels
                     ])
                 ], color="info"))
             
@@ -203,50 +204,40 @@ def register_callbacks(app):
             from modules.geometry.pack_calculator import PackCalculator, PackConfiguration, CellGeometry, CoolingMethod
             import math
             
+            if (type(series) is not int or type(parallel) is not int or min(series, parallel) < 1
+                    or series * parallel > 100_000):
+                raise ValueError("Enter positive series and parallel counts with at most 100,000 cells.")
+            if (any(isinstance(value, bool) or not isinstance(value, (int, float))
+                    or not math.isfinite(value) for value in (capacity, voltage, resistance))
+                    or min(capacity, voltage) <= 0 or resistance < 0):
+                raise ValueError("Capacity and voltage must be positive, and interconnect resistance must be nonnegative.")
             # Create pack configuration
             cooling_enum = CoolingMethod(cooling_method)
             pack_config = PackConfiguration(
-                series=series or 1,
-                parallel=parallel or 1,
-                cell_capacity=capacity or 3.0,
-                cell_voltage=voltage or 3.7,
-                interconnect_resistance=resistance or 1.0,
+                series=series,
+                parallel=parallel,
+                cell_capacity=capacity,
+                cell_voltage=voltage,
+                interconnect_resistance=resistance,
                 cooling_method=cooling_enum
             )
             
-            # Get cell geometry based on active tab
-            if geometry_type == "cyl":
-                diameter = cell_d or 18
-                height = cell_h or 65
-                volume = math.pi * (diameter/2)**2 * height / 1000
-                surface_area = 2 * math.pi * (diameter/2)**2 + math.pi * diameter * height
-                dimensions = {"diameter": diameter, "height": height}
-            elif geometry_type == "pris":
-                length = pris_L or 100
-                width = pris_W or 50
-                thickness = pris_T or 10
+            from modules.geometry.cad_export import nominal_dimensions
+            dimensions = nominal_dimensions(geometry_type, locals())
+            if "diameter" in dimensions:
+                radius, height = dimensions["diameter"] / 2, dimensions["height"]
+                volume = math.pi * radius**2 * height / 1000
+                surface_area = 2 * math.pi * radius * (radius + height)
+            else:
+                length, width, thickness = dimensions.values()
                 volume = length * width * thickness / 1000
-                surface_area = 2 * (length*width + length*thickness + width*thickness)
-                dimensions = {"length": length, "width": width, "thickness": thickness}
-            elif geometry_type == "pouch":
-                length = pouch_L or 200
-                width = pouch_W or 100
-                thickness = pouch_T or 5
-                volume = length * width * thickness / 1000
-                surface_area = 2 * (length*width + length*thickness + width*thickness)
-                dimensions = {"length": length, "width": width, "thickness": thickness}
-            else:  # coin
-                diameter = coin_d or 20
-                height = coin_h or 3.2
-                volume = math.pi * (diameter/2)**2 * height / 1000
-                surface_area = 2 * math.pi * (diameter/2)**2 + math.pi * diameter * height
-                dimensions = {"diameter": diameter, "height": height}
-            
+                surface_area = 2 * (length * width + length * thickness + width * thickness)
+
             # Estimate cell weight (simplified)
             weight = volume * 2.5  # g (typical Li-ion density ~2.5 g/mL)
             
             cell_geometry = CellGeometry(
-                geometry_type=geometry_type,
+                geometry_type={"cyl": "cylindrical", "pris": "prismatic"}.get(geometry_type, geometry_type),
                 dimensions=dimensions,
                 volume=volume,
                 surface_area=surface_area,
@@ -259,6 +250,10 @@ def register_callbacks(app):
             # Format results
             results_content = []
             
+            results_content.append(html.P(
+                "First-pass pack estimate using nominal cell ratings, assumed density and lumped cooling."
+            ))
+
             # Electrical properties
             electrical = results.electrical_properties
             results_content.append(dbc.Alert([
@@ -269,7 +264,7 @@ def register_callbacks(app):
                     html.Div(f"Pack Energy: {electrical['pack_energy']:.1f} Wh"),
                     html.Div(f"Total Cells: {electrical['total_cells']:.0f}"),
                     html.Div(f"Pack Resistance: {electrical['total_resistance']:.2f} mΩ"),
-                    html.Div(f"Continuous Power: {electrical['continuous_power']:.0f} W"),
+                    html.Div(f"Estimated terminal power (1C): {electrical['continuous_power']:.0f} W"),
                 ])
             ], color="primary"))
             
@@ -314,131 +309,44 @@ def register_callbacks(app):
                 html.Small(str(e), className="text-muted")
             ], color="danger")
     
+    from modules.geometry.features import DIMENSIONS
+    geometry_fields = tuple(key for fields in DIMENSIONS.values() for key in fields)
+
     @app.callback(
         Output("cad_export_status", "children"),
         Input("cad_export_export_btn", "n_clicks"),
-        [State("geometry_type_store", "data"),
-         State("cad_export_format", "value"),
-         State("cad_export_filename", "value"),
-         State("cad_export_units", "value"),
-         State("cad_export_options", "value"),
-         State("cell_d", "value"),
-         State("cell_h", "value"),
-         State("pris_L", "value"),
-         State("pris_W", "value"),
-         State("pris_T", "value"),
-         State("pouch_L", "value"),
-         State("pouch_W", "value"),
-         State("pouch_T", "value"),
-         State("coin_d", "value"),
-         State("coin_h", "value")],
-        prevent_initial_call=True
+        State("geometry_type_store", "data"),
+        State("cad_export_format", "value"), State("cad_export_filename", "value"),
+        State("cad_export_units", "value"), State("cad_export_options", "value"),
+        State("cad_export_pack", "value"), State("num_series", "value"), State("num_parallel", "value"),
+        State("anode_material", "value"), State("cathode_material", "value"),
+        *[State(field, "value") for field in geometry_fields],
+        prevent_initial_call=True,
     )
-    def handle_cad_export(n_clicks, geometry_type, export_format, filename, units, options,
-                         cell_d, cell_h, pris_L, pris_W, pris_T, pouch_L, pouch_W, pouch_T,
-                         coin_d, coin_h):
-        """Handle CAD export functionality"""
+    def handle_cad_export(n_clicks, geometry, fmt, filename, units, options, layout, series, parallel,
+                          anode, cathode, *dimensions):
+        import base64
+        from dash import html
+        import dash_bootstrap_components as dbc
+        from modules.geometry.cad_export import export_geometry
+
         if not n_clicks:
             return ""
-        
         try:
-            from dash import html
-            import dash_bootstrap_components as dbc
-            import json
-            from datetime import datetime
-            
-            # Get current geometry dimensions
-            if geometry_type == "cyl":
-                dimensions = {"diameter": cell_d or 18, "height": cell_h or 65}
-                geom_name = "Cylindrical"
-            elif geometry_type == "pris":
-                dimensions = {"length": pris_L or 100, "width": pris_W or 50, "thickness": pris_T or 10}
-                geom_name = "Prismatic"
-            elif geometry_type == "pouch":
-                dimensions = {"length": pouch_L or 200, "width": pouch_W or 100, "thickness": pouch_T or 5}
-                geom_name = "Pouch"
-            else:  # coin
-                dimensions = {"diameter": coin_d or 20, "height": coin_h or 3.2}
-                geom_name = "Coin"
-            
-            # Create export data
-            export_data = {
-                "geometry_type": geom_name,
-                "dimensions": dimensions,
-                "units": units,
-                "export_format": export_format,
-                "filename": filename or "battery_cell_geometry",
-                "options": options or [],
-                "export_timestamp": datetime.now().isoformat(),
-                "metadata": {
-                    "generated_by": "OpenBSA Geometry Designer",
-                    "version": "1.0"
-                }
-            }
-            
-            # Add technical specifications if requested
-            if "materials" in (options or []):
-                export_data["materials"] = {
-                    "cathode": "LiCoO2 / LiFePO4",
-                    "anode": "Graphite",
-                    "electrolyte": "1M LiPF6 in EC:DMC",
-                    "separator": "Polyethylene/Polypropylene"
-                }
-            
-            if "thermal" in (options or []):
-                export_data["thermal_properties"] = {
-                    "thermal_conductivity": "2.0 W/m-K",
-                    "specific_heat": "800 J/kg-K",
-                    "operating_temp_range": "-20 to 60 °C"
-                }
-            
-            if "tolerances" in (options or []):
-                export_data["manufacturing_tolerances"] = {
-                    "dimensional": "±0.1 mm",
-                    "weight": "±5%",
-                    "capacity": "±3%"
-                }
-            
-            # Convert to appropriate format
-            if export_format == "json":
-                export_content = json.dumps(export_data, indent=2)
-                file_ext = "json"
-                content_type = "application/json"
-            elif export_format == "step":
-                export_content = f"# STEP CAD Export\n# {json.dumps(export_data, indent=2)}"
-                file_ext = "stp"
-                content_type = "application/step"
-            elif export_format == "stl":
-                export_content = f"# STL 3D Print Export\n# {json.dumps(export_data, indent=2)}"
-                file_ext = "stl"
-                content_type = "application/sla"
-            elif export_format == "dxf":
-                export_content = f"# DXF 2D CAD Export\n# {json.dumps(export_data, indent=2)}"
-                file_ext = "dxf"
-                content_type = "application/dxf"
-            else:  # pdf
-                export_content = f"# PDF Technical Drawing\n# {json.dumps(export_data, indent=2)}"
-                file_ext = "pdf"
-                content_type = "application/pdf"
-            
-            final_filename = f"{filename or 'battery_cell_geometry'}.{file_ext}"
-            
-            return dbc.Alert([
-                html.I(className="fas fa-check-circle me-2"),
-                html.Strong("Export Ready!"), html.Br(),
-                html.Small([
-                    f"Generated {export_format.upper()} export file with {geom_name} geometry. ",
-                    html.A("Download File", 
-                          href=f"data:{content_type};charset=utf-8,{export_content}",
-                          download=final_filename,
-                          className="alert-link")
-                ], className="text-muted")
-            ], color="success")
-            
-        except Exception as e:
-            return dbc.Alert([
-                html.I(className="fas fa-exclamation-triangle me-2"),
-                html.Strong("Export Error"), html.Br(),
-                html.Small(str(e), className="text-muted")
-            ], color="danger")
-
+            content, name, mime = export_geometry(
+                geometry, dict(zip(geometry_fields, dimensions)), fmt, units, filename, options, layout,
+                series, parallel, {"anode": anode, "cathode": cathode},
+            )
+        except (ValueError, KeyError, ArithmeticError) as exc:
+            return dbc.Alert(str(exc), color="danger")
+        data = base64.b64encode(content).decode("ascii")
+        detail = f"{fmt.upper()} cell envelope in {units}."
+        if fmt == "stl":
+            detail += f" Import using {units}. STL files carry no units."
+        if fmt == "step":
+            detail += " Cylindrical and coin outlines are faceted."
+        if fmt in ("step", "stl") and options:
+            detail += " Use the PDF or JSON option for supplementary specifications."
+        return dbc.Alert([html.Strong("Export Ready! "), detail, " ",
+                          html.A("Download File", href=f"data:{mime};base64,{data}",
+                                 download=name, className="alert-link")], color="success")

@@ -362,6 +362,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../../api/modules/index.html#submodules">Submodules</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/catalog/index.html">modules.catalog</a></li>
@@ -385,6 +386,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/validation/index.html">modules.validation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/visualizations/index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/workstation_health/index.html">modules.workstation_health</a></li>
@@ -427,6 +429,7 @@
 <span class="sd">Contains HTML-based info views for parameter sections</span>
 <span class="sd">"""</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">modules.ui_icons</span><span class="w"> </span><span class="kn">import</span> <span class="n">icon</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dash</span><span class="w"> </span><span class="kn">import</span> <span class="n">html</span><span class="p">,</span> <span class="n">dcc</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">dash_bootstrap_components</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dbc</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_feature_card</span>
@@ -443,6 +446,14 @@
                <span class="s2">"border"</span><span class="p">:</span> <span class="s2">"none"</span><span class="p">,</span> <span class="s2">"borderRadius"</span><span class="p">:</span> <span class="s2">"0.3vw"</span><span class="p">,</span> <span class="s2">"padding"</span><span class="p">:</span> <span class="s2">"0.3vh 0.6vw"</span><span class="p">,</span>
                <span class="s2">"fontSize"</span><span class="p">:</span> <span class="s2">"clamp(9px, 0.75vw, 14px)"</span><span class="p">,</span> <span class="s2">"cursor"</span><span class="p">:</span> <span class="s2">"pointer"</span><span class="p">,</span>
                <span class="s2">"marginRight"</span><span class="p">:</span> <span class="s2">"0.3vw"</span><span class="p">,</span> <span class="s2">"marginBottom"</span><span class="p">:</span> <span class="s2">"0.3vh"</span><span class="p">})</span></div>
+
+
+
+<div class="viewcode-block" id="_material_upload">
+<a class="viewcode-back" href="../../../../api/modules/visualizations/parameters/info_views/index.html#modules.visualizations.parameters.info_views._material_upload">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">_material_upload</span><span class="p">():</span>
+    <span class="k">return</span> <span class="n">dcc</span><span class="o">.</span><span class="n">Upload</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">"dashboard_upload_json"</span><span class="p">,</span> <span class="n">children</span><span class="o">=</span><span class="n">material_import_button</span><span class="p">(),</span>
+                      <span class="n">accept</span><span class="o">=</span><span class="s2">".json,.bpx"</span><span class="p">,</span> <span class="n">multiple</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></div>
 
 
 
@@ -473,7 +484,7 @@
         <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">([</span>
             <span class="c1"># Header section</span>
             <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">([</span>
-                <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">(</span><span class="s2">"🌌"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span>  <span class="c1"># Scale/balance for physical parameters</span>
+                <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">(</span><span class="n">icon</span><span class="p">(</span><span class="s2">"parameters"</span><span class="p">),</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span>
                     <span class="s2">"fontSize"</span><span class="p">:</span> <span class="s2">"clamp(32px, 4vw, 74px)"</span><span class="p">,</span>  <span class="c1"># Responsive icon with limits</span>
                     <span class="s2">"textAlign"</span><span class="p">:</span> <span class="s2">"center"</span><span class="p">,</span>
                     <span class="s2">"marginBottom"</span><span class="p">:</span> <span class="s2">"1vh"</span><span class="p">,</span>  <span class="c1"># Responsive margin</span>
@@ -516,12 +527,12 @@
             
             <span class="c1"># Feature cards - 6 cards in single row layout</span>
             <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">([</span>
-                <span class="n">create_feature_card</span><span class="p">(</span><span class="s2">"⬛"</span><span class="p">,</span> <span class="s2">"Anode"</span><span class="p">,</span> <span class="s2">"Negative electrode"</span><span class="p">,</span> <span class="s2">"#dc2626"</span><span class="p">),</span><span class="c1"># "anode-params.png"),</span>
-                <span class="n">create_feature_card</span><span class="p">(</span><span class="s2">"🟥"</span><span class="p">,</span> <span class="s2">"Cathode"</span><span class="p">,</span> <span class="s2">"Positive electrode"</span><span class="p">,</span> <span class="s2">"#dc2626"</span><span class="p">),</span><span class="c1">#  "cathode-params.png"),</span>
-                <span class="n">create_feature_card</span><span class="p">(</span><span class="s2">"⬜"</span><span class="p">,</span> <span class="s2">"Separator"</span><span class="p">,</span> <span class="s2">"Membrane properties"</span><span class="p">,</span> <span class="s2">"#dc2626"</span><span class="p">),</span><span class="c1">#  "separator-params.png"),</span>
-                <span class="n">create_feature_card</span><span class="p">(</span><span class="s2">"🟦"</span><span class="p">,</span> <span class="s2">"Electrolyte"</span><span class="p">,</span> <span class="s2">"Ion transport"</span><span class="p">,</span> <span class="s2">"#dc2626"</span><span class="p">),</span><span class="c1">#  "electrolyte-params.png"),</span>
-                <span class="n">create_feature_card</span><span class="p">(</span><span class="s2">"🟧"</span><span class="p">,</span> <span class="s2">"Collectors"</span><span class="p">,</span> <span class="s2">"Current collectors"</span><span class="p">,</span> <span class="s2">"#dc2626"</span><span class="p">),</span><span class="c1">#  "collectors-params.png"),</span>
-                <span class="n">create_feature_card</span><span class="p">(</span><span class="s2">"🍥"</span><span class="p">,</span> <span class="s2">"Degradation"</span><span class="p">,</span> <span class="s2">"Degradation modes"</span><span class="p">,</span> <span class="s2">"#dc2626"</span><span class="p">),</span><span class="c1">#  "degradation-params.png"),</span>
+                <span class="n">create_feature_card</span><span class="p">(</span><span class="n">icon</span><span class="p">(</span><span class="s2">"anode"</span><span class="p">),</span> <span class="s2">"Anode"</span><span class="p">,</span> <span class="s2">"Negative electrode"</span><span class="p">,</span> <span class="s2">"#dc2626"</span><span class="p">),</span><span class="c1"># "anode-params.png"),</span>
+                <span class="n">create_feature_card</span><span class="p">(</span><span class="n">icon</span><span class="p">(</span><span class="s2">"cathode"</span><span class="p">),</span> <span class="s2">"Cathode"</span><span class="p">,</span> <span class="s2">"Positive electrode"</span><span class="p">,</span> <span class="s2">"#dc2626"</span><span class="p">),</span><span class="c1">#  "cathode-params.png"),</span>
+                <span class="n">create_feature_card</span><span class="p">(</span><span class="n">icon</span><span class="p">(</span><span class="s2">"separator"</span><span class="p">),</span> <span class="s2">"Separator"</span><span class="p">,</span> <span class="s2">"Membrane properties"</span><span class="p">,</span> <span class="s2">"#dc2626"</span><span class="p">),</span><span class="c1">#  "separator-params.png"),</span>
+                <span class="n">create_feature_card</span><span class="p">(</span><span class="n">icon</span><span class="p">(</span><span class="s2">"electrolyte"</span><span class="p">),</span> <span class="s2">"Electrolyte"</span><span class="p">,</span> <span class="s2">"Ion transport"</span><span class="p">,</span> <span class="s2">"#dc2626"</span><span class="p">),</span><span class="c1">#  "electrolyte-params.png"),</span>
+                <span class="n">create_feature_card</span><span class="p">(</span><span class="n">icon</span><span class="p">(</span><span class="s2">"collectors"</span><span class="p">),</span> <span class="s2">"Collectors"</span><span class="p">,</span> <span class="s2">"Current collectors"</span><span class="p">,</span> <span class="s2">"#dc2626"</span><span class="p">),</span><span class="c1">#  "collectors-params.png"),</span>
+                <span class="n">create_feature_card</span><span class="p">(</span><span class="n">icon</span><span class="p">(</span><span class="s2">"degradation"</span><span class="p">),</span> <span class="s2">"Degradation"</span><span class="p">,</span> <span class="s2">"Degradation modes"</span><span class="p">,</span> <span class="s2">"#dc2626"</span><span class="p">),</span><span class="c1">#  "degradation-params.png"),</span>
             <span class="p">],</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span>
                 <span class="s2">"display"</span><span class="p">:</span> <span class="s2">"flex"</span><span class="p">,</span>
                 <span class="s2">"flexDirection"</span><span class="p">:</span> <span class="s2">"row"</span><span class="p">,</span>
@@ -530,6 +541,7 @@
                 <span class="s2">"marginBottom"</span><span class="p">:</span> <span class="s2">"2.4vh"</span><span class="p">,</span>  <span class="c1"># Responsive margin</span>
                 <span class="s2">"flexWrap"</span><span class="p">:</span> <span class="s2">"wrap"</span>  <span class="c1"># Allow wrapping on smaller screens</span>
             <span class="p">}),</span>
+            <span class="n">_material_upload</span><span class="p">(),</span>
             
         <span class="p">],</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span>
             <span class="s2">"padding"</span><span class="p">:</span> <span class="s2">"1.5vh 1.5vw 1.2vh 1.5vw"</span><span class="p">,</span>  <span class="c1"># Responsive padding</span>
@@ -939,12 +951,7 @@
                         <span class="n">html</span><span class="o">.</span><span class="n">H4</span><span class="p">(</span><span class="s2">"Engineering Tools"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"fontSize"</span><span class="p">:</span> <span class="s2">"clamp(11px, 0.9vw, 17px)"</span><span class="p">,</span> <span class="s2">"fontWeight"</span><span class="p">:</span> <span class="s2">"600"</span><span class="p">,</span> <span class="s2">"color"</span><span class="p">:</span> <span class="s2">"#1f2937"</span><span class="p">,</span> <span class="s2">"margin"</span><span class="p">:</span> <span class="s2">"0.9vh 0 0.4vh 0"</span><span class="p">,</span> <span class="s2">"borderTop"</span><span class="p">:</span> <span class="s2">"0.1vw solid #e5e7eb"</span><span class="p">,</span> <span class="s2">"paddingTop"</span><span class="p">:</span> <span class="s2">"0.6vh"</span><span class="p">}),</span>
                         <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">([</span>
                             <span class="c1"># Import Materials serves as Open button</span>
-                            <span class="n">dcc</span><span class="o">.</span><span class="n">Upload</span><span class="p">(</span>
-                                <span class="nb">id</span><span class="o">=</span><span class="s1">'dashboard_upload_json'</span><span class="p">,</span>
-                                <span class="n">children</span><span class="o">=</span><span class="n">material_import_button</span><span class="p">(),</span>
-                                <span class="n">accept</span><span class="o">=</span><span class="s2">".json,.bpx"</span><span class="p">,</span>
-                                <span class="n">multiple</span><span class="o">=</span><span class="kc">False</span>
-                            <span class="p">),</span>
+                            <span class="n">_material_upload</span><span class="p">(),</span>
                             <span class="n">html</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span><span class="s2">"N/P Optimizer"</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"np_optimizer_btn"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"backgroundColor"</span><span class="p">:</span> <span class="s2">"#059669"</span><span class="p">,</span> <span class="s2">"color"</span><span class="p">:</span> <span class="s2">"white"</span><span class="p">,</span> <span class="s2">"border"</span><span class="p">:</span> <span class="s2">"none"</span><span class="p">,</span> <span class="s2">"borderRadius"</span><span class="p">:</span> <span class="s2">"0.3vw"</span><span class="p">,</span> <span class="s2">"padding"</span><span class="p">:</span> <span class="s2">"0.3vh 0.6vw"</span><span class="p">,</span> <span class="s2">"fontSize"</span><span class="p">:</span> <span class="s2">"clamp(9px, 0.75vw, 14px)"</span><span class="p">,</span> <span class="s2">"cursor"</span><span class="p">:</span> <span class="s2">"pointer"</span><span class="p">,</span> <span class="s2">"marginRight"</span><span class="p">:</span> <span class="s2">"0.3vw"</span><span class="p">,</span> <span class="s2">"marginBottom"</span><span class="p">:</span> <span class="s2">"0.3vh"</span><span class="p">},</span> <span class="n">n_clicks</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span>
                             <span class="c1"># Export Config serves as Save button</span>
                             <span class="n">html</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span><span class="s2">"Export Config"</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"dashboard_save_btn"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"backgroundColor"</span><span class="p">:</span> <span class="s2">"#6b7280"</span><span class="p">,</span> <span class="s2">"color"</span><span class="p">:</span> <span class="s2">"white"</span><span class="p">,</span> <span class="s2">"border"</span><span class="p">:</span> <span class="s2">"none"</span><span class="p">,</span> <span class="s2">"borderRadius"</span><span class="p">:</span> <span class="s2">"0.3vw"</span><span class="p">,</span> <span class="s2">"padding"</span><span class="p">:</span> <span class="s2">"0.3vh 0.6vw"</span><span class="p">,</span> <span class="s2">"fontSize"</span><span class="p">:</span> <span class="s2">"clamp(9px, 0.75vw, 14px)"</span><span class="p">,</span> <span class="s2">"cursor"</span><span class="p">:</span> <span class="s2">"pointer"</span><span class="p">,</span> <span class="s2">"marginBottom"</span><span class="p">:</span> <span class="s2">"0.3vh"</span><span class="p">},</span> <span class="n">n_clicks</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span>
@@ -962,9 +969,6 @@
             <span class="s2">"height"</span><span class="p">:</span> <span class="s2">"100%"</span><span class="p">,</span> <span class="s2">"display"</span><span class="p">:</span> <span class="s2">"flex"</span><span class="p">,</span> <span class="s2">"flexDirection"</span><span class="p">:</span> <span class="s2">"column"</span><span class="p">,</span>
             <span class="s2">"justifyContent"</span><span class="p">:</span> <span class="s2">"flex-start"</span><span class="p">,</span> <span class="s2">"overflow"</span><span class="p">:</span> <span class="s2">"auto"</span>
         <span class="p">}),</span>
-        
-        <span class="c1"># N/P Optimizer Results Modal</span>
-        <span class="n">create_np_optimizer_modal</span><span class="p">()</span>
         
     <span class="p">],</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"parameters-dashboard-html"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span>
         <span class="s2">"position"</span><span class="p">:</span> <span class="s2">"relative"</span><span class="p">,</span> <span class="s2">"height"</span><span class="p">:</span> <span class="s2">"100%"</span><span class="p">,</span> <span class="s2">"width"</span><span class="p">:</span> <span class="s2">"100%"</span><span class="p">,</span> 

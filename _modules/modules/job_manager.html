@@ -362,6 +362,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../api/modules/index.html#submodules">Submodules</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../api/modules/ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/modules/application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/modules/batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/modules/cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/modules/callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/modules/catalog/index.html">modules.catalog</a></li>
@@ -385,6 +386,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../api/modules/sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/modules/simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/modules/simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/modules/ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/modules/validation/index.html">modules.validation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/modules/visualizations/index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/modules/workstation_health/index.html">modules.workstation_health</a></li>
@@ -441,10 +443,27 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">asdict</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">modules.persistence_schema</span><span class="w"> </span><span class="kn">import</span> <span class="n">normalize_config</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">modules.job_events</span><span class="w"> </span><span class="kn">import</span> <span class="n">record</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">modules</span><span class="w"> </span><span class="kn">import</span> <span class="n">batch_store</span>
 
 <div class="viewcode-block" id="TERMINAL_STATES">
 <a class="viewcode-back" href="../../api/modules/job_manager/index.html#modules.job_manager.TERMINAL_STATES">[docs]</a>
 <span class="n">TERMINAL_STATES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"completed"</span><span class="p">,</span> <span class="s2">"failed"</span><span class="p">,</span> <span class="s2">"cancelled"</span><span class="p">,</span> <span class="s2">"timed_out"</span><span class="p">}</span></div>
+
+
+
+<div class="viewcode-block" id="_worker_launch">
+<a class="viewcode-back" href="../../api/modules/job_manager/index.html#modules.job_manager._worker_launch">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">_worker_launch</span><span class="p">(</span><span class="n">command</span><span class="p">,</span> <span class="n">env</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Start the interpreter directly, preserving the Windows venv like multiprocessing."""</span>
+    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">name</span> <span class="o">!=</span> <span class="s2">"nt"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">command</span><span class="p">,</span> <span class="mi">0</span>
+    <span class="n">base</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">sys</span><span class="p">,</span> <span class="s2">"_base_executable"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">base</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">sys</span><span class="p">,</span> <span class="s2">"frozen"</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span> <span class="ow">and</span> <span class="n">command</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">sys</span><span class="o">.</span><span class="n">executable</span>
+            <span class="ow">and</span> <span class="n">sys</span><span class="o">.</span><span class="n">prefix</span> <span class="o">!=</span> <span class="n">sys</span><span class="o">.</span><span class="n">base_prefix</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">base</span><span class="p">)):</span>
+        <span class="n">env</span><span class="p">[</span><span class="s2">"__PYVENV_LAUNCHER__"</span><span class="p">]</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">executable</span>
+        <span class="c1"># No console is needed. The parent supervises the solver process itself.</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">base</span><span class="p">,</span> <span class="o">*</span><span class="n">command</span><span class="p">[</span><span class="mi">1</span><span class="p">:]],</span> <span class="mh">0x00000008</span>  <span class="c1"># DETACHED_PROCESS</span>
+    <span class="k">return</span> <span class="n">command</span><span class="p">,</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">CREATE_NO_WINDOW</span></div>
 
 
 
@@ -491,6 +510,14 @@
 <a class="viewcode-back" href="../../api/modules/job_manager/index.html#modules.job_manager.JobManager._processes">[docs]</a>
         <span class="bp">self</span><span class="o">.</span><span class="n">_processes</span> <span class="o">=</span> <span class="p">{}</span></div>
 
+<div class="viewcode-block" id="JobManager._standby">
+<a class="viewcode-back" href="../../api/modules/job_manager/index.html#modules.job_manager.JobManager._standby">[docs]</a>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_standby</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+<div class="viewcode-block" id="JobManager._expires">
+<a class="viewcode-back" href="../../api/modules/job_manager/index.html#modules.job_manager.JobManager._expires">[docs]</a>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_expires</span> <span class="o">=</span> <span class="mi">0</span></div>
+
 <div class="viewcode-block" id="JobManager._lock">
 <a class="viewcode-back" href="../../api/modules/job_manager/index.html#modules.job_manager.JobManager._lock">[docs]</a>
         <span class="bp">self</span><span class="o">.</span><span class="n">_lock</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Lock</span><span class="p">()</span></div>
@@ -504,11 +531,16 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_stop</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Event</span><span class="p">()</span></div>
 
         <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_connect</span><span class="p">()</span> <span class="k">as</span> <span class="n">db</span><span class="p">:</span>
+            <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"BEGIN IMMEDIATE"</span><span class="p">)</span>
             <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"""CREATE TABLE IF NOT EXISTS jobs (</span>
 <span class="s2">                id TEXT PRIMARY KEY, session TEXT NOT NULL, status TEXT NOT NULL,</span>
 <span class="s2">                config TEXT NOT NULL, inputs_path TEXT, created REAL NOT NULL,</span>
 <span class="s2">                started REAL, heartbeat REAL, finished REAL, result TEXT,</span>
 <span class="s2">                error TEXT, cancel_requested INTEGER DEFAULT 0)"""</span><span class="p">)</span>
+            <span class="n">batch_store</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="n">db</span><span class="p">)</span>
+            <span class="k">if</span> <span class="s2">"kind"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">{</span><span class="n">row</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"PRAGMA table_info(jobs)"</span><span class="p">)}:</span>
+                <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"ALTER TABLE jobs ADD COLUMN kind TEXT NOT NULL DEFAULT 'simulation'"</span><span class="p">)</span>
+            <span class="n">batch_store</span><span class="o">.</span><span class="n">reconcile</span><span class="p">(</span><span class="n">db</span><span class="p">)</span>
 <div class="viewcode-block" id="JobManager._thread">
 <a class="viewcode-back" href="../../api/modules/job_manager/index.html#modules.job_manager.JobManager._thread">[docs]</a>
         <span class="bp">self</span><span class="o">.</span><span class="n">_thread</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_monitor</span><span class="p">,</span> <span class="n">daemon</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
@@ -556,10 +588,21 @@
 <div class="viewcode-block" id="JobManager.submit">
 <a class="viewcode-back" href="../../api/modules/job_manager/index.html#modules.job_manager.JobManager.submit">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">submit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">session</span><span class="p">,</span> <span class="n">inputs_path</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="n">config</span> <span class="o">=</span> <span class="n">asdict</span><span class="p">(</span><span class="n">config</span><span class="p">)</span> <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="k">else</span> <span class="n">config</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_enqueue</span><span class="p">(</span><span class="n">normalize_config</span><span class="p">(</span><span class="n">config</span><span class="p">),</span> <span class="n">session</span><span class="p">,</span> <span class="s2">"simulation"</span><span class="p">,</span> <span class="n">inputs_path</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="JobManager.submit_fit">
+<a class="viewcode-back" href="../../api/modules/job_manager/index.html#modules.job_manager.JobManager.submit_fit">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">submit_fit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">session</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_enqueue</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">session</span><span class="p">,</span> <span class="s2">"fit"</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="JobManager._enqueue">
+<a class="viewcode-back" href="../../api/modules/job_manager/index.html#modules.job_manager.JobManager._enqueue">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_enqueue</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">session</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">inputs_path</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">session</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"A session is required"</span><span class="p">)</span>
-        <span class="n">config</span> <span class="o">=</span> <span class="n">asdict</span><span class="p">(</span><span class="n">config</span><span class="p">)</span> <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="k">else</span> <span class="n">config</span>
-        <span class="n">config</span> <span class="o">=</span> <span class="n">normalize_config</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
         <span class="n">job_id</span> <span class="o">=</span> <span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">()</span><span class="o">.</span><span class="n">hex</span>
         <span class="n">now</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
         <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_connect</span><span class="p">()</span> <span class="k">as</span> <span class="n">db</span><span class="p">:</span>
@@ -568,11 +611,12 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">_expire_supervisors</span><span class="p">(</span><span class="n">db</span><span class="p">,</span> <span class="n">now</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT count(*) FROM jobs WHERE status IN ('running','queued')"</span><span class="p">)</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_concurrent</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_queued</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Simulation capacity and waiting queue are full. Retry later."</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT 1 FROM jobs WHERE status IN ('running','queued') AND session=?"</span><span class="p">,</span> <span class="p">(</span><span class="n">session</span><span class="p">,))</span><span class="o">.</span><span class="n">fetchone</span><span class="p">():</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"This session already has a queued or running simulation"</span><span class="p">)</span>
-            <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"INSERT INTO jobs (id,session,status,config,inputs_path,created,started,heartbeat) "</span>
-                       <span class="s2">"VALUES (?,?,'queued',?,?,?,?,?)"</span><span class="p">,</span>
-                       <span class="p">(</span><span class="n">job_id</span><span class="p">,</span> <span class="n">session</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">allow_nan</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span> <span class="n">inputs_path</span><span class="p">,</span> <span class="n">now</span><span class="p">,</span> <span class="n">now</span><span class="p">,</span> <span class="n">now</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT 1 FROM jobs WHERE status IN ('running','queued') AND session=? "</span>
+                          <span class="s2">"AND study_id IS NULL AND kind=?"</span><span class="p">,</span> <span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="n">kind</span><span class="p">))</span><span class="o">.</span><span class="n">fetchone</span><span class="p">():</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"This session already has a queued or running </span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"INSERT INTO jobs (id,session,status,config,inputs_path,created,started,heartbeat,kind) "</span>
+                       <span class="s2">"VALUES (?,?,'queued',?,?,?,?,?,?)"</span><span class="p">,</span>
+                       <span class="p">(</span><span class="n">job_id</span><span class="p">,</span> <span class="n">session</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">allow_nan</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span> <span class="n">inputs_path</span><span class="p">,</span> <span class="n">now</span><span class="p">,</span> <span class="n">now</span><span class="p">,</span> <span class="n">now</span><span class="p">,</span> <span class="n">kind</span><span class="p">))</span>
         <span class="n">record</span><span class="p">(</span><span class="n">job_id</span><span class="p">,</span> <span class="s2">"admission"</span><span class="p">,</span> <span class="s2">"queued"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_dispatch</span><span class="p">()</span>
         <span class="k">return</span> <span class="n">job_id</span></div>
@@ -586,9 +630,62 @@
                 <span class="bp">self</span><span class="o">.</span><span class="n">_dispatch_next</span><span class="p">()</span></div>
 
 
+<div class="viewcode-block" id="JobManager._launch">
+<a class="viewcode-back" href="../../api/modules/job_manager/index.html#modules.job_manager.JobManager._launch">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_launch</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">job_id</span><span class="p">,</span> <span class="n">session</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="n">command</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">command_factory</span><span class="p">(</span><span class="n">job_id</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">command_factory</span> <span class="k">else</span>
+                   <span class="p">[</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">,</span> <span class="s2">"-m"</span><span class="p">,</span> <span class="s2">"modules.job_worker"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">database</span><span class="p">,</span> <span class="n">job_id</span><span class="p">])</span>
+        <span class="n">env</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">,</span> <span class="n">PYTHONIOENCODING</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">PYTHONUNBUFFERED</span><span class="o">=</span><span class="s2">"1"</span><span class="p">)</span>
+        <span class="n">env</span><span class="p">[</span><span class="s2">"PYTHONPATH"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span> <span class="o">+</span> <span class="n">os</span><span class="o">.</span><span class="n">pathsep</span> <span class="o">+</span> <span class="n">env</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"PYTHONPATH"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">session</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">env</span><span class="p">[</span><span class="s2">"OPENBSA_SESSION_CACHE"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">database</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">"sessions"</span> <span class="o">/</span> <span class="n">session</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">env</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"OPENBSA_SESSION_CACHE"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">command</span><span class="p">,</span> <span class="n">flags</span> <span class="o">=</span> <span class="n">_worker_launch</span><span class="p">(</span><span class="n">command</span><span class="p">,</span> <span class="n">env</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">Popen</span><span class="p">(</span><span class="n">command</span><span class="p">,</span> <span class="n">cwd</span><span class="o">=</span><span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">(),</span> <span class="n">env</span><span class="o">=</span><span class="n">env</span><span class="p">,</span>
+                                <span class="n">stdin</span><span class="o">=</span><span class="n">subprocess</span><span class="o">.</span><span class="n">PIPE</span> <span class="k">if</span> <span class="n">session</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">DEVNULL</span><span class="p">,</span>
+                                <span class="n">stdout</span><span class="o">=</span><span class="n">subprocess</span><span class="o">.</span><span class="n">DEVNULL</span><span class="p">,</span> <span class="n">stderr</span><span class="o">=</span><span class="n">subprocess</span><span class="o">.</span><span class="n">DEVNULL</span><span class="p">,</span> <span class="n">creationflags</span><span class="o">=</span><span class="n">flags</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="JobManager.preload_profile">
+<a class="viewcode-back" href="../../api/modules/job_manager/index.html#modules.job_manager.JobManager.preload_profile">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">preload_profile</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""One idle, unassigned interpreter. No job or session data before admission."""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">command_factory</span> <span class="ow">or</span> <span class="n">os</span><span class="o">.</span><span class="n">name</span> <span class="o">!=</span> <span class="s2">"nt"</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_dispatch_lock</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_stop</span><span class="o">.</span><span class="n">is_set</span><span class="p">()</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_standby</span> <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">poll</span><span class="p">()</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_processes</span><span class="o">.</span><span class="n">values</span><span class="p">()):</span>
+                <span class="k">return</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_standby</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_launch</span><span class="p">(</span><span class="s2">"--preload"</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_expires</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">()</span> <span class="o">+</span> <span class="mi">90</span>
+            <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
+                <span class="k">pass</span>  <span class="c1"># Normal dispatch remains available.</span></div>
+
+
+<div class="viewcode-block" id="JobManager._release_standby">
+<a class="viewcode-back" href="../../api/modules/job_manager/index.html#modules.job_manager.JobManager._release_standby">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_release_standby</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">job_id</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="n">process</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_standby</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_standby</span><span class="p">,</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">process</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">with</span> <span class="n">process</span><span class="o">.</span><span class="n">stdin</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">job_id</span> <span class="ow">and</span> <span class="n">process</span><span class="o">.</span><span class="n">poll</span><span class="p">()</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">process</span><span class="o">.</span><span class="n">stdin</span><span class="o">.</span><span class="n">write</span><span class="p">((</span><span class="n">job_id</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"ascii"</span><span class="p">))</span>
+                    <span class="n">process</span><span class="o">.</span><span class="n">stdin</span><span class="o">.</span><span class="n">flush</span><span class="p">()</span>
+                    <span class="k">return</span> <span class="n">process</span>
+        <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_terminate</span><span class="p">(</span><span class="n">process</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">None</span></div>
+
+
 <div class="viewcode-block" id="JobManager._dispatch_next">
 <a class="viewcode-back" href="../../api/modules/job_manager/index.html#modules.job_manager.JobManager._dispatch_next">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_dispatch_next</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_standby</span> <span class="ow">and</span> <span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">()</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_expires</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_standby</span><span class="o">.</span><span class="n">poll</span><span class="p">()</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_release_standby</span><span class="p">()</span>
         <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_connect</span><span class="p">()</span> <span class="k">as</span> <span class="n">db</span><span class="p">:</span>
             <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"BEGIN IMMEDIATE"</span><span class="p">)</span>
             <span class="n">now</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
@@ -599,21 +696,25 @@
                 <span class="n">record</span><span class="p">(</span><span class="n">job</span><span class="p">[</span><span class="s2">"id"</span><span class="p">],</span> <span class="s2">"queue"</span><span class="p">,</span> <span class="s2">"user_cancelled"</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="n">now</span><span class="o">-</span><span class="n">job</span><span class="p">[</span><span class="s2">"created"</span><span class="p">],</span> <span class="n">termination</span><span class="o">=</span><span class="s2">"cancelled"</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT count(*) FROM jobs WHERE status='running'"</span><span class="p">)</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_concurrent</span><span class="p">:</span>
                 <span class="k">return</span>
-            <span class="n">row</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT id,session FROM jobs WHERE status='queued' ORDER BY created LIMIT 1"</span><span class="p">)</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span>
-            <span class="k">if</span> <span class="n">row</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">batch_store</span><span class="o">.</span><span class="n">reconcile</span><span class="p">(</span><span class="n">db</span><span class="p">)</span>
+            <span class="n">row</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT id,session FROM jobs WHERE status='queued' "</span>
+                             <span class="s2">"ORDER BY kind != 'simulation' OR study_id IS NOT NULL, created LIMIT 1"</span><span class="p">)</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span>
+            <span class="n">admitted</span> <span class="o">=</span> <span class="n">batch_store</span><span class="o">.</span><span class="n">admit_next</span><span class="p">(</span><span class="n">db</span><span class="p">,</span> <span class="n">now</span><span class="p">)</span> <span class="k">if</span> <span class="n">row</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+            <span class="k">if</span> <span class="n">row</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">admitted</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">return</span>
-            <span class="n">job_id</span><span class="p">,</span> <span class="n">session</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"id"</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">"session"</span><span class="p">]</span>
+            <span class="n">job_id</span><span class="p">,</span> <span class="n">session</span> <span class="o">=</span> <span class="n">admitted</span> <span class="k">if</span> <span class="n">row</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"id"</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">"session"</span><span class="p">])</span>
             <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"UPDATE jobs SET status='running',started=?,heartbeat=? WHERE id=?"</span><span class="p">,</span> <span class="p">(</span><span class="n">now</span><span class="p">,</span> <span class="n">now</span><span class="p">,</span> <span class="n">job_id</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">admitted</span><span class="p">:</span>
+            <span class="n">record</span><span class="p">(</span><span class="n">job_id</span><span class="p">,</span> <span class="s2">"admission"</span><span class="p">,</span> <span class="s2">"study_case_queued"</span><span class="p">)</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="n">command</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">command_factory</span><span class="p">(</span><span class="n">job_id</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">command_factory</span> <span class="k">else</span>
-                       <span class="p">[</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">,</span> <span class="s2">"-m"</span><span class="p">,</span> <span class="s2">"modules.job_worker"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">database</span><span class="p">,</span> <span class="n">job_id</span><span class="p">])</span>
-            <span class="n">env</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">,</span> <span class="n">PYTHONIOENCODING</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">PYTHONUNBUFFERED</span><span class="o">=</span><span class="s2">"1"</span><span class="p">)</span>
-            <span class="n">env</span><span class="p">[</span><span class="s2">"PYTHONPATH"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span> <span class="o">+</span> <span class="n">os</span><span class="o">.</span><span class="n">pathsep</span> <span class="o">+</span> <span class="n">env</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"PYTHONPATH"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
-            <span class="n">env</span><span class="p">[</span><span class="s2">"OPENBSA_SESSION_CACHE"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">database</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">"sessions"</span> <span class="o">/</span> <span class="n">session</span><span class="p">)</span>
-            <span class="n">process</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">Popen</span><span class="p">(</span><span class="n">command</span><span class="p">,</span> <span class="n">cwd</span><span class="o">=</span><span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">(),</span>
-                                       <span class="n">env</span><span class="o">=</span><span class="n">env</span><span class="p">,</span> <span class="n">stdin</span><span class="o">=</span><span class="n">subprocess</span><span class="o">.</span><span class="n">DEVNULL</span><span class="p">,</span>
-                                       <span class="n">stdout</span><span class="o">=</span><span class="n">subprocess</span><span class="o">.</span><span class="n">DEVNULL</span><span class="p">,</span> <span class="n">stderr</span><span class="o">=</span><span class="n">subprocess</span><span class="o">.</span><span class="n">DEVNULL</span><span class="p">,</span>
-                                       <span class="n">creationflags</span><span class="o">=</span><span class="n">subprocess</span><span class="o">.</span><span class="n">CREATE_NO_WINDOW</span> <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">"nt"</span> <span class="k">else</span> <span class="mi">0</span><span class="p">)</span>
+            <span class="n">process</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_standby</span><span class="p">:</span>
+                <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_connect</span><span class="p">()</span> <span class="k">as</span> <span class="n">db</span><span class="p">:</span>
+                    <span class="n">kind</span><span class="p">,</span> <span class="n">config</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT kind,config FROM jobs WHERE id=?"</span><span class="p">,</span> <span class="p">(</span><span class="n">job_id</span><span class="p">,))</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span>
+                <span class="n">profile</span> <span class="o">=</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"simulation"</span> <span class="ow">and</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">config</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"parameters"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"cell_profile"</span><span class="p">)</span>
+                <span class="n">process</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_release_standby</span><span class="p">(</span><span class="n">job_id</span> <span class="k">if</span> <span class="n">profile</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">process</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">process</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_launch</span><span class="p">(</span><span class="n">job_id</span><span class="p">,</span> <span class="n">session</span><span class="p">)</span>
             <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_lock</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_processes</span><span class="p">[</span><span class="n">job_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">process</span>
             <span class="n">record</span><span class="p">(</span><span class="n">job_id</span><span class="p">,</span> <span class="s2">"dispatch"</span><span class="p">,</span> <span class="s2">"worker_started"</span><span class="p">)</span>
@@ -623,15 +724,33 @@
 
 <div class="viewcode-block" id="JobManager.get">
 <a class="viewcode-back" href="../../api/modules/job_manager/index.html#modules.job_manager.JobManager.get">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">job_id</span><span class="p">,</span> <span class="n">session</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">job_id</span><span class="p">,</span> <span class="n">session</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">include_payload</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_connect</span><span class="p">()</span> <span class="k">as</span> <span class="n">db</span><span class="p">:</span>
-            <span class="n">row</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT * FROM jobs WHERE id=? AND session=?"</span><span class="p">,</span> <span class="p">(</span><span class="n">job_id</span><span class="p">,</span> <span class="n">session</span><span class="p">))</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span>
+            <span class="n">row</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT * FROM jobs WHERE id=? AND session=? AND kind='simulation'"</span><span class="p">,</span>
+                             <span class="p">(</span><span class="n">job_id</span><span class="p">,</span> <span class="n">session</span><span class="p">))</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">row</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="s2">"Job not found in this session"</span><span class="p">)</span>
         <span class="n">result</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">include_payload</span><span class="p">:</span>
+            <span class="n">result</span><span class="p">[</span><span class="s2">"payload"</span><span class="p">]</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">"result"</span><span class="p">]</span>
         <span class="n">result</span><span class="p">[</span><span class="s2">"config"</span><span class="p">]</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">"config"</span><span class="p">])</span>
         <span class="n">result</span><span class="p">[</span><span class="s2">"result"</span><span class="p">]</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">"result"</span><span class="p">])</span> <span class="k">if</span> <span class="n">result</span><span class="p">[</span><span class="s2">"result"</span><span class="p">]</span> <span class="k">else</span> <span class="kc">None</span>
         <span class="k">return</span> <span class="n">result</span></div>
+
+
+<div class="viewcode-block" id="JobManager.get_fit">
+<a class="viewcode-back" href="../../api/modules/job_manager/index.html#modules.job_manager.JobManager.get_fit">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_fit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">job_id</span><span class="p">,</span> <span class="n">session</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">report</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        <span class="n">fields</span> <span class="o">=</span> <span class="s2">"status,error,cancel_requested"</span> <span class="o">+</span> <span class="p">(</span><span class="s2">",result"</span> <span class="k">if</span> <span class="n">report</span> <span class="k">else</span> <span class="s2">""</span><span class="p">)</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_connect</span><span class="p">()</span> <span class="k">as</span> <span class="n">db</span><span class="p">:</span>
+            <span class="n">row</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="sa">f</span><span class="s2">"SELECT </span><span class="si">{</span><span class="n">fields</span><span class="si">}</span><span class="s2"> FROM jobs WHERE id=? AND session=? AND kind='fit'"</span><span class="p">,</span>
+                             <span class="p">(</span><span class="n">job_id</span><span class="p">,</span> <span class="n">session</span><span class="p">))</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">row</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="s2">"Fit unavailable in this session"</span><span class="p">)</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">report</span><span class="p">:</span>
+            <span class="n">data</span><span class="p">[</span><span class="s2">"result"</span><span class="p">]</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"result"</span><span class="p">])</span> <span class="k">if</span> <span class="n">data</span><span class="p">[</span><span class="s2">"result"</span><span class="p">]</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="n">data</span></div>
 
 
 <div class="viewcode-block" id="JobManager.recent">
@@ -640,7 +759,8 @@
 <span class="w">        </span><span class="sd">"""Authoritative session job identities, without loading large result arrays."""</span>
         <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_connect</span><span class="p">()</span> <span class="k">as</span> <span class="n">db</span><span class="p">:</span>
             <span class="n">rows</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
-                <span class="s2">"SELECT id,status,error,created,started,finished,cancel_requested FROM jobs WHERE session=? "</span>
+                <span class="s2">"SELECT id,status,error,created,started,finished,cancel_requested FROM jobs "</span>
+                <span class="s2">"WHERE session=? AND study_id IS NULL AND kind='simulation' "</span>
                 <span class="o">+</span> <span class="p">(</span><span class="s2">"AND status IN ('running','queued') "</span> <span class="k">if</span> <span class="n">active_only</span> <span class="k">else</span> <span class="s2">""</span><span class="p">)</span>
                 <span class="o">+</span> <span class="s2">"ORDER BY created DESC, rowid DESC LIMIT ?"</span><span class="p">,</span> <span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="nb">min</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">limit</span><span class="p">),</span><span class="mi">10</span><span class="p">))))</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span>
         <span class="k">return</span> <span class="p">[</span><span class="nb">dict</span><span class="p">(</span><span class="n">row</span><span class="p">)</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">]</span></div>
@@ -648,10 +768,10 @@
 
 <div class="viewcode-block" id="JobManager.cancel">
 <a class="viewcode-back" href="../../api/modules/job_manager/index.html#modules.job_manager.JobManager.cancel">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">cancel</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">job_id</span><span class="p">,</span> <span class="n">session</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">cancel</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">job_id</span><span class="p">,</span> <span class="n">session</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"simulation"</span><span class="p">):</span>
         <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_connect</span><span class="p">()</span> <span class="k">as</span> <span class="n">db</span><span class="p">:</span>
             <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"UPDATE jobs SET cancel_requested=1 WHERE id=? AND session=? "</span>
-                                   <span class="s2">"AND status IN ('queued','running')"</span><span class="p">,</span> <span class="p">(</span><span class="n">job_id</span><span class="p">,</span> <span class="n">session</span><span class="p">))</span><span class="o">.</span><span class="n">rowcount</span><span class="p">)</span></div>
+                                   <span class="s2">"AND status IN ('queued','running') AND kind=?"</span><span class="p">,</span> <span class="p">(</span><span class="n">job_id</span><span class="p">,</span> <span class="n">session</span><span class="p">,</span> <span class="n">kind</span><span class="p">))</span><span class="o">.</span><span class="n">rowcount</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="JobManager.prune_expired">
@@ -664,8 +784,40 @@
         <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_connect</span><span class="p">()</span> <span class="k">as</span> <span class="n">db</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
                 <span class="s2">"DELETE FROM jobs WHERE status IN ('completed','failed','cancelled','timed_out') "</span>
-                <span class="s2">"AND finished IS NOT NULL AND finished &lt; ?"</span><span class="p">,</span> <span class="p">(</span><span class="n">cutoff</span><span class="p">,)</span>
+                <span class="s2">"AND finished IS NOT NULL AND finished &lt; ? "</span>
+                <span class="s2">"AND NOT EXISTS (SELECT 1 FROM study_cases WHERE job_id=jobs.id)"</span><span class="p">,</span> <span class="p">(</span><span class="n">cutoff</span><span class="p">,)</span>
             <span class="p">)</span><span class="o">.</span><span class="n">rowcount</span></div>
+
+
+<div class="viewcode-block" id="JobManager.create_study">
+<a class="viewcode-back" href="../../api/modules/job_manager/index.html#modules.job_manager.JobManager.create_study">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">create_study</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">session</span><span class="p">,</span> <span class="n">snapshot</span><span class="p">,</span> <span class="n">cases</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_stop</span><span class="o">.</span><span class="n">is_set</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"The simulation worker pool is stopping."</span><span class="p">)</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_connect</span><span class="p">()</span> <span class="k">as</span> <span class="n">db</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">batch_store</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">db</span><span class="p">,</span> <span class="n">session</span><span class="p">,</span> <span class="n">snapshot</span><span class="p">,</span> <span class="n">cases</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="JobManager.list_studies">
+<a class="viewcode-back" href="../../api/modules/job_manager/index.html#modules.job_manager.JobManager.list_studies">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">list_studies</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">session</span><span class="p">):</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_connect</span><span class="p">()</span> <span class="k">as</span> <span class="n">db</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">batch_store</span><span class="o">.</span><span class="n">listings</span><span class="p">(</span><span class="n">db</span><span class="p">,</span> <span class="n">session</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="JobManager.get_study">
+<a class="viewcode-back" href="../../api/modules/job_manager/index.html#modules.job_manager.JobManager.get_study">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_study</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">session</span><span class="p">,</span> <span class="n">study_id</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">manifest</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_connect</span><span class="p">()</span> <span class="k">as</span> <span class="n">db</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">batch_store</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">db</span><span class="p">,</span> <span class="n">session</span><span class="p">,</span> <span class="n">study_id</span><span class="p">,</span> <span class="n">manifest</span><span class="o">=</span><span class="n">manifest</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="JobManager.set_study_state">
+<a class="viewcode-back" href="../../api/modules/job_manager/index.html#modules.job_manager.JobManager.set_study_state">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_study_state</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">session</span><span class="p">,</span> <span class="n">study_id</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">resume</span><span class="p">):</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_connect</span><span class="p">()</span> <span class="k">as</span> <span class="n">db</span><span class="p">:</span>
+            <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"BEGIN IMMEDIATE"</span><span class="p">)</span>
+            <span class="n">batch_store</span><span class="o">.</span><span class="n">set_state</span><span class="p">(</span><span class="n">db</span><span class="p">,</span> <span class="n">session</span><span class="p">,</span> <span class="n">study_id</span><span class="p">,</span> <span class="n">resume</span><span class="o">=</span><span class="n">resume</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="JobManager._finish">
@@ -737,6 +889,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_stop</span><span class="o">.</span><span class="n">set</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_thread</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">timeout</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
         <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_dispatch_lock</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_lock</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_release_standby</span><span class="p">()</span>
             <span class="n">processes</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_processes</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_processes</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
         <span class="k">for</span> <span class="n">job_id</span><span class="p">,</span> <span class="n">process</span> <span class="ow">in</span> <span class="n">processes</span><span class="p">:</span>

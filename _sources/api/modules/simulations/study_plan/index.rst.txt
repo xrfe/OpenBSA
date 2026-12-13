@@ -1,0 +1,48 @@
+modules.simulations.study_plan
+==============================
+
+.. py:module:: modules.simulations.study_plan
+
+.. autoapi-nested-parse::
+
+   Expand a captured simulation into a reproducible grid of operating points.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.simulations.study_plan.MAX_CASES
+   modules.simulations.study_plan.AXES
+   modules.simulations.study_plan.CURRENT_FIELDS
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.simulations.study_plan._values
+   modules.simulations.study_plan.plan_study
+
+
+Module Contents
+---------------
+
+.. py:data:: MAX_CASES
+   :value: 12
+
+
+.. py:data:: AXES
+
+.. py:data:: CURRENT_FIELDS
+
+.. py:function:: _values(text, label)
+
+.. py:function:: plan_study(snapshot, temperature, current, soc, direction, validate)
+
+   Leave controls, chemistry, voltage limits and all unswept settings untouched.
+
+

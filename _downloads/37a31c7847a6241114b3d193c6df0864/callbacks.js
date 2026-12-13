@@ -138,9 +138,13 @@ window.dash_clientside.clientside = {
     },
     //----------------------------geometry_callbacks.py------------------------------
         // 1. Replaces 'switch_geometry_tabs'
-    switchGeometryTabs: function(n_cyl, n_pris, n_pouch, n_coin) {
+    switchGeometryTabs: function(n_cyl, n_pris, n_pouch, n_coin, imported) {
         const ctx = window.dash_clientside.callback_context;
-        const trigger = ctx.triggered_id || "geom_btn_cyl";
+        let trigger = ctx.triggered_id || "geom_btn_cyl";
+        if (trigger === "parameter_import_revision") {
+            if (!imported?.workspace) return Array(9).fill(window.dash_clientside.no_update);
+            trigger = "geom_btn_" + imported.workspace.geometry;
+        }
 
         const show = { display: "block" };
         const hide = { display: "none" };
@@ -186,8 +190,12 @@ window.dash_clientside.clientside = {
     },
     //----------------------------protocols_callbacks.py-------------------------------
         // Replaces 'switch_protocol_tabs'
-    switchProtocolTabs: function(n_cccv, n_pulse, n_gitt, n_custom) {
-        const trigger = window.dash_clientside.callback_context.triggered_id || "protocol_btn_cccv";
+    switchProtocolTabs: function(n_cccv, n_pulse, n_gitt, n_custom, imported) {
+        let trigger = window.dash_clientside.callback_context.triggered_id || "protocol_btn_cccv";
+        if (trigger === "parameter_import_revision") {
+            if (!imported?.workspace) return Array(8).fill(window.dash_clientside.no_update);
+            trigger = "protocol_btn_" + imported.workspace.protocol;
+        }
         const show = { display: "block" };
         const hide = { display: "none" };
 
@@ -288,8 +296,11 @@ window.dash_clientside.clientside = {
     },
 
     // 3. Replaces 'update_protocol_type'
-    updateProtocolType: function(n_cccv, n_pulse, n_gitt, n_custom) {
+    updateProtocolType: function(n_cccv, n_pulse, n_gitt, n_custom, imported) {
         const trigger_id = dash_clientside.callback_context.triggered_id;
+        if (trigger_id === "parameter_import_revision") {
+            return imported?.workspace?.protocol ?? window.dash_clientside.no_update;
+        }
         const trigger_map = {
             "protocol_btn_cccv": "cccv",
             "protocol_btn_pulse": "pulse",

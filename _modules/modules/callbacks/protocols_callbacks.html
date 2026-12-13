@@ -362,6 +362,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../api/modules/index.html#submodules">Submodules</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/catalog/index.html">modules.catalog</a></li>
@@ -385,6 +386,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/validation/index.html">modules.validation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/visualizations/index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/workstation_health/index.html">modules.workstation_health</a></li>
@@ -427,7 +429,9 @@
 <span class="sd">Handles protocol tab switching and parameter updates</span>
 <span class="sd">"""</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">dash</span><span class="w"> </span><span class="kn">import</span>  <span class="n">Input</span><span class="p">,</span> <span class="n">Output</span><span class="p">,</span> <span class="n">State</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">clientside_callback</span><span class="p">,</span> <span class="n">ClientsideFunction</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">modules.ai_chat.context</span><span class="w"> </span><span class="kn">import</span> <span class="n">SNAPSHOT_FIELDS</span><span class="p">,</span> <span class="n">capture</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">modules.parameters.material_defaults</span><span class="w"> </span><span class="kn">import</span> <span class="n">MATERIAL_DEFAULT_STORES</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dash</span><span class="w"> </span><span class="kn">import</span> <span class="n">Input</span><span class="p">,</span> <span class="n">Output</span><span class="p">,</span> <span class="n">State</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">clientside_callback</span><span class="p">,</span> <span class="n">ClientsideFunction</span>
 
 
 <div class="viewcode-block" id="register_callbacks">
@@ -455,6 +459,7 @@
             <span class="n">Input</span><span class="p">(</span><span class="s2">"protocol_btn_pulse"</span><span class="p">,</span> <span class="s2">"n_clicks"</span><span class="p">),</span>
             <span class="n">Input</span><span class="p">(</span><span class="s2">"protocol_btn_gitt"</span><span class="p">,</span> <span class="s2">"n_clicks"</span><span class="p">),</span>
             <span class="n">Input</span><span class="p">(</span><span class="s2">"protocol_btn_custom"</span><span class="p">,</span> <span class="s2">"n_clicks"</span><span class="p">),</span>
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"parameter_import_revision"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">),</span>
         <span class="p">],</span>
         <span class="n">prevent_initial_call</span><span class="o">=</span><span class="kc">True</span>
     <span class="p">)</span>   
@@ -591,39 +596,37 @@
     <span class="c1"># Protocol Tools Callbacks</span>
     <span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span>
         <span class="n">Output</span><span class="p">(</span><span class="s2">"protocol_builder_modal"</span><span class="p">,</span> <span class="s2">"is_open"</span><span class="p">),</span>
-        <span class="p">[</span><span class="n">Input</span><span class="p">(</span><span class="s2">"protocol_builder_btn"</span><span class="p">,</span> <span class="s2">"n_clicks"</span><span class="p">),</span>
-         <span class="n">Input</span><span class="p">(</span><span class="s2">"protocol_builder_cancel_btn"</span><span class="p">,</span> <span class="s2">"n_clicks"</span><span class="p">),</span>
-         <span class="n">Input</span><span class="p">(</span><span class="s2">"protocol_builder_create_btn"</span><span class="p">,</span> <span class="s2">"n_clicks"</span><span class="p">)],</span>
+        <span class="p">[</span><span class="n">Input</span><span class="p">(</span><span class="s2">"protocol_builder_btn"</span><span class="p">,</span> <span class="s2">"n_clicks"</span><span class="p">,</span> <span class="n">allow_optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+         <span class="n">Input</span><span class="p">(</span><span class="s2">"protocol_builder_cancel_btn"</span><span class="p">,</span> <span class="s2">"n_clicks"</span><span class="p">)],</span>
         <span class="n">prevent_initial_call</span><span class="o">=</span><span class="kc">True</span>
     <span class="p">)</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">toggle_protocol_builder_modal</span><span class="p">(</span><span class="n">open_clicks</span><span class="p">,</span> <span class="n">cancel_clicks</span><span class="p">,</span> <span class="n">create_clicks</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">toggle_protocol_builder_modal</span><span class="p">(</span><span class="n">open_clicks</span><span class="p">,</span> <span class="n">cancel_clicks</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Toggle Protocol Builder modal"""</span>
-        <span class="k">if</span> <span class="n">ctx</span><span class="o">.</span><span class="n">triggered_id</span> <span class="o">==</span> <span class="s2">"protocol_builder_btn"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">ctx</span><span class="o">.</span><span class="n">triggered_id</span> <span class="o">==</span> <span class="s2">"protocol_builder_btn"</span> <span class="ow">and</span> <span class="n">open_clicks</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">True</span>
         <span class="k">return</span> <span class="kc">False</span>
     
     <span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span>
         <span class="n">Output</span><span class="p">(</span><span class="s2">"safety_checker_modal"</span><span class="p">,</span> <span class="s2">"is_open"</span><span class="p">),</span>
-        <span class="p">[</span><span class="n">Input</span><span class="p">(</span><span class="s2">"safety_checker_btn"</span><span class="p">,</span> <span class="s2">"n_clicks"</span><span class="p">),</span>
+        <span class="p">[</span><span class="n">Input</span><span class="p">(</span><span class="s2">"safety_checker_btn"</span><span class="p">,</span> <span class="s2">"n_clicks"</span><span class="p">,</span> <span class="n">allow_optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
          <span class="n">Input</span><span class="p">(</span><span class="s2">"safety_checker_close_btn"</span><span class="p">,</span> <span class="s2">"n_clicks"</span><span class="p">)],</span>
         <span class="n">prevent_initial_call</span><span class="o">=</span><span class="kc">True</span>
     <span class="p">)</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">toggle_safety_checker_modal</span><span class="p">(</span><span class="n">open_clicks</span><span class="p">,</span> <span class="n">close_clicks</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Toggle Safety Checker modal"""</span>
-        <span class="k">if</span> <span class="n">ctx</span><span class="o">.</span><span class="n">triggered_id</span> <span class="o">==</span> <span class="s2">"safety_checker_btn"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">ctx</span><span class="o">.</span><span class="n">triggered_id</span> <span class="o">==</span> <span class="s2">"safety_checker_btn"</span> <span class="ow">and</span> <span class="n">open_clicks</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">True</span>
         <span class="k">return</span> <span class="kc">False</span>
     
     <span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span>
         <span class="n">Output</span><span class="p">(</span><span class="s2">"export_settings_modal"</span><span class="p">,</span> <span class="s2">"is_open"</span><span class="p">),</span>
-        <span class="p">[</span><span class="n">Input</span><span class="p">(</span><span class="s2">"export_settings_btn"</span><span class="p">,</span> <span class="s2">"n_clicks"</span><span class="p">),</span>
-         <span class="n">Input</span><span class="p">(</span><span class="s2">"export_settings_cancel_btn"</span><span class="p">,</span> <span class="s2">"n_clicks"</span><span class="p">),</span>
-         <span class="n">Input</span><span class="p">(</span><span class="s2">"export_settings_export_btn"</span><span class="p">,</span> <span class="s2">"n_clicks"</span><span class="p">)],</span>
+        <span class="p">[</span><span class="n">Input</span><span class="p">(</span><span class="s2">"export_settings_btn"</span><span class="p">,</span> <span class="s2">"n_clicks"</span><span class="p">,</span> <span class="n">allow_optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+         <span class="n">Input</span><span class="p">(</span><span class="s2">"export_settings_cancel_btn"</span><span class="p">,</span> <span class="s2">"n_clicks"</span><span class="p">)],</span>
         <span class="n">prevent_initial_call</span><span class="o">=</span><span class="kc">True</span>
     <span class="p">)</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">toggle_export_settings_modal</span><span class="p">(</span><span class="n">open_clicks</span><span class="p">,</span> <span class="n">cancel_clicks</span><span class="p">,</span> <span class="n">export_clicks</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">toggle_export_settings_modal</span><span class="p">(</span><span class="n">open_clicks</span><span class="p">,</span> <span class="n">cancel_clicks</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Toggle Export Settings modal"""</span>
-        <span class="k">if</span> <span class="n">ctx</span><span class="o">.</span><span class="n">triggered_id</span> <span class="o">==</span> <span class="s2">"export_settings_btn"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">ctx</span><span class="o">.</span><span class="n">triggered_id</span> <span class="o">==</span> <span class="s2">"export_settings_btn"</span> <span class="ow">and</span> <span class="n">open_clicks</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">True</span>
         <span class="k">return</span> <span class="kc">False</span>
     
@@ -662,79 +665,85 @@
         <span class="n">prevent_initial_call</span><span class="o">=</span><span class="kc">True</span>
     <span class="p">)</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">handle_protocol_builder</span><span class="p">(</span><span class="n">n_clicks</span><span class="p">,</span> <span class="n">experiment_strings</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Handle Protocol Builder creation"""</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">n_clicks</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">experiment_strings</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">n_clicks</span><span class="p">:</span>
             <span class="k">return</span> <span class="s2">""</span>
-        
-        <span class="k">try</span><span class="p">:</span>
-            <span class="kn">import</span><span class="w"> </span><span class="nn">pybamm</span>
-            <span class="kn">from</span><span class="w"> </span><span class="nn">dash</span><span class="w"> </span><span class="kn">import</span> <span class="n">html</span>
-            <span class="kn">import</span><span class="w"> </span><span class="nn">dash_bootstrap_components</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dbc</span>
-            
-            <span class="c1"># Parse experiment strings (one per line)</span>
-            <span class="n">strings</span> <span class="o">=</span> <span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">experiment_strings</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span> <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">strip</span><span class="p">()]</span>
-            
-            <span class="k">if</span> <span class="ow">not</span> <span class="n">strings</span><span class="p">:</span>
-                <span class="k">return</span> <span class="n">dbc</span><span class="o">.</span><span class="n">Alert</span><span class="p">(</span><span class="s2">"Please enter at least one experiment string."</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"warning"</span><span class="p">)</span>
-            
-            <span class="c1"># Validate PyBaMM experiment strings</span>
-            <span class="k">try</span><span class="p">:</span>
-                <span class="n">experiment</span> <span class="o">=</span> <span class="n">pybamm</span><span class="o">.</span><span class="n">Experiment</span><span class="p">(</span><span class="n">strings</span><span class="p">)</span>
-                
-                <span class="k">return</span> <span class="n">dbc</span><span class="o">.</span><span class="n">Alert</span><span class="p">([</span>
-                    <span class="n">html</span><span class="o">.</span><span class="n">I</span><span class="p">(</span><span class="n">className</span><span class="o">=</span><span class="s2">"fas fa-check-circle me-2"</span><span class="p">),</span>
-                    <span class="n">html</span><span class="o">.</span><span class="n">Strong</span><span class="p">(</span><span class="s2">"Protocol Created Successfully!"</span><span class="p">),</span> <span class="n">html</span><span class="o">.</span><span class="n">Br</span><span class="p">(),</span>
-                    <span class="n">html</span><span class="o">.</span><span class="n">Small</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Created experiment with </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">strings</span><span class="p">)</span><span class="si">}</span><span class="s2"> steps"</span><span class="p">,</span> <span class="n">className</span><span class="o">=</span><span class="s2">"text-muted"</span><span class="p">)</span>
-                <span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"success"</span><span class="p">)</span>
-                
-            <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-                <span class="k">return</span> <span class="n">dbc</span><span class="o">.</span><span class="n">Alert</span><span class="p">([</span>
-                    <span class="n">html</span><span class="o">.</span><span class="n">I</span><span class="p">(</span><span class="n">className</span><span class="o">=</span><span class="s2">"fas fa-exclamation-triangle me-2"</span><span class="p">),</span>
-                    <span class="n">html</span><span class="o">.</span><span class="n">Strong</span><span class="p">(</span><span class="s2">"PyBaMM Experiment Error"</span><span class="p">),</span> <span class="n">html</span><span class="o">.</span><span class="n">Br</span><span class="p">(),</span>
-                    <span class="n">html</span><span class="o">.</span><span class="n">Small</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">),</span> <span class="n">className</span><span class="o">=</span><span class="s2">"text-muted"</span><span class="p">)</span>
-                <span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"danger"</span><span class="p">)</span>
-                
-        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">dbc</span><span class="o">.</span><span class="n">Alert</span><span class="p">([</span>
-                <span class="n">html</span><span class="o">.</span><span class="n">I</span><span class="p">(</span><span class="n">className</span><span class="o">=</span><span class="s2">"fas fa-exclamation-triangle me-2"</span><span class="p">),</span>
-                <span class="n">html</span><span class="o">.</span><span class="n">Strong</span><span class="p">(</span><span class="s2">"Error Creating Protocol"</span><span class="p">),</span> <span class="n">html</span><span class="o">.</span><span class="n">Br</span><span class="p">(),</span>
-                <span class="n">html</span><span class="o">.</span><span class="n">Small</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">),</span> <span class="n">className</span><span class="o">=</span><span class="s2">"text-muted"</span><span class="p">)</span>
-            <span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"danger"</span><span class="p">)</span>
-    
-    <span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span>
-        <span class="n">Output</span><span class="p">(</span><span class="s2">"safety_check_results"</span><span class="p">,</span> <span class="s2">"children"</span><span class="p">),</span>
-        <span class="n">Input</span><span class="p">(</span><span class="s2">"safety_checker_btn"</span><span class="p">,</span> <span class="s2">"n_clicks"</span><span class="p">),</span>
-        <span class="p">[</span><span class="n">State</span><span class="p">(</span><span class="s2">"cccv_charge_current"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
-         <span class="n">State</span><span class="p">(</span><span class="s2">"cccv_max_voltage"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
-         <span class="n">State</span><span class="p">(</span><span class="s2">"cccv_discharge_current"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
-         <span class="n">State</span><span class="p">(</span><span class="s2">"cccv_min_voltage"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
-         <span class="n">State</span><span class="p">(</span><span class="s2">"ambient_temperature"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">)],</span>
-        <span class="n">prevent_initial_call</span><span class="o">=</span><span class="kc">True</span>
-    <span class="p">)</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">perform_safety_check</span><span class="p">(</span><span class="n">n_clicks</span><span class="p">,</span> <span class="n">charge_current</span><span class="p">,</span> <span class="n">max_voltage</span><span class="p">,</span> <span class="n">discharge_current</span><span class="p">,</span> <span class="n">min_voltage</span><span class="p">,</span> <span class="n">temperature</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Perform safety check on current protocol parameters"""</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">base64</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">dash</span><span class="w"> </span><span class="kn">import</span> <span class="n">html</span>
         <span class="kn">import</span><span class="w"> </span><span class="nn">dash_bootstrap_components</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dbc</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">modules.protocols.safety_checker</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProtocolSafetyChecker</span><span class="p">,</span> <span class="n">SafetyLevel</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">n_clicks</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">dbc</span><span class="o">.</span><span class="n">Spinner</span><span class="p">(</span><span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">(</span><span class="s2">"Checking protocol safety..."</span><span class="p">,</span> <span class="n">className</span><span class="o">=</span><span class="s2">"text-center p-4"</span><span class="p">))</span>
-        
+        <span class="kn">from</span><span class="w"> </span><span class="nn">modules.protocols.custom_protocol_engine</span><span class="w"> </span><span class="kn">import</span> <span class="n">CustomProtocol</span>
+
         <span class="k">try</span><span class="p">:</span>
-            
-            <span class="c1"># Perform comprehensive safety check</span>
+            <span class="n">csv</span> <span class="o">=</span> <span class="n">CustomProtocol</span><span class="o">.</span><span class="n">build_csv</span><span class="p">(</span><span class="n">experiment_strings</span><span class="p">)</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ArithmeticError</span><span class="p">)</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">dbc</span><span class="o">.</span><span class="n">Alert</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">exc</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"danger"</span><span class="p">)</span>
+        <span class="n">encoded</span> <span class="o">=</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64encode</span><span class="p">(</span><span class="n">csv</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"ascii"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">dbc</span><span class="o">.</span><span class="n">Alert</span><span class="p">([</span>
+            <span class="s2">"Import this file in the Custom protocol tab. "</span><span class="p">,</span>
+            <span class="n">html</span><span class="o">.</span><span class="n">A</span><span class="p">(</span><span class="s2">"Download Protocol CSV"</span><span class="p">,</span> <span class="n">href</span><span class="o">=</span><span class="sa">f</span><span class="s2">"data:text/csv;base64,</span><span class="si">{</span><span class="n">encoded</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                   <span class="n">download</span><span class="o">=</span><span class="s2">"battery_protocol.csv"</span><span class="p">,</span> <span class="n">className</span><span class="o">=</span><span class="s2">"alert-link"</span><span class="p">),</span>
+        <span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"success"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">configuration_states</span><span class="p">():</span>
+        <span class="k">return</span> <span class="p">[</span>
+            <span class="n">State</span><span class="p">(</span><span class="s2">"model_type_store"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">),</span> <span class="n">State</span><span class="p">(</span><span class="s2">"geometry_type_store"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">),</span>
+            <span class="n">State</span><span class="p">(</span><span class="s2">"protocol_type_store"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">),</span> <span class="n">State</span><span class="p">(</span><span class="s2">"protocol_upload"</span><span class="p">,</span> <span class="s2">"contents"</span><span class="p">,</span> <span class="n">allow_optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+            <span class="n">State</span><span class="p">(</span><span class="s2">"protocol_upload"</span><span class="p">,</span> <span class="s2">"filename"</span><span class="p">,</span> <span class="n">allow_optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+            <span class="o">*</span><span class="p">[</span><span class="n">State</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">)</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">MATERIAL_DEFAULT_STORES</span><span class="p">],</span>
+            <span class="n">State</span><span class="p">(</span><span class="s2">"parameter_import_revision"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">),</span>
+            <span class="o">*</span><span class="p">[</span><span class="n">State</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">,</span> <span class="n">allow_optional</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">SNAPSHOT_FIELDS</span><span class="p">],</span>
+        <span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">captured_configuration</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">geometry</span><span class="p">,</span> <span class="n">protocol</span><span class="p">,</span> <span class="n">contents</span><span class="p">,</span> <span class="n">filename</span><span class="p">,</span> <span class="o">*</span><span class="n">snapshot</span><span class="p">):</span>
+        <span class="n">defaults</span> <span class="o">=</span> <span class="n">snapshot</span><span class="p">[:</span><span class="nb">len</span><span class="p">(</span><span class="n">MATERIAL_DEFAULT_STORES</span><span class="p">)]</span>
+        <span class="n">imported</span><span class="p">,</span> <span class="o">*</span><span class="n">values</span> <span class="o">=</span> <span class="n">snapshot</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">MATERIAL_DEFAULT_STORES</span><span class="p">):]</span>
+        <span class="k">return</span> <span class="n">capture</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">geometry</span><span class="p">,</span> <span class="n">protocol</span><span class="p">,</span> <span class="n">contents</span><span class="p">,</span> <span class="n">filename</span><span class="p">,</span>
+                       <span class="n">rendered_defaults</span><span class="o">=</span><span class="n">defaults</span><span class="p">,</span> <span class="n">imported</span><span class="o">=</span><span class="n">imported</span><span class="p">)</span>
+
+    <span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span>
+        <span class="n">Output</span><span class="p">(</span><span class="s2">"safety_check_results"</span><span class="p">,</span> <span class="s2">"children"</span><span class="p">),</span>
+        <span class="n">Input</span><span class="p">(</span><span class="s2">"safety_checker_btn"</span><span class="p">,</span> <span class="s2">"n_clicks"</span><span class="p">,</span> <span class="n">allow_optional</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="o">*</span><span class="n">configuration_states</span><span class="p">(),</span>
+        <span class="n">prevent_initial_call</span><span class="o">=</span><span class="kc">True</span>
+    <span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">perform_safety_check</span><span class="p">(</span><span class="n">n_clicks</span><span class="p">,</span> <span class="o">*</span><span class="n">snapshot</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">dash</span><span class="w"> </span><span class="kn">import</span> <span class="n">html</span><span class="p">,</span> <span class="n">no_update</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">dash_bootstrap_components</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dbc</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">modules.composition</span><span class="w"> </span><span class="kn">import</span> <span class="n">simulation_service</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">modules.protocols</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProtocolManager</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">modules.protocols.safety_checker</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProtocolSafetyChecker</span><span class="p">,</span> <span class="n">SafetyLevel</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">modules.simulations.contracts</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimulationConfig</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">modules.parameters.cell_profiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">profile_protocol</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">n_clicks</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">no_update</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">config</span> <span class="o">=</span> <span class="n">SimulationConfig</span><span class="p">(</span><span class="o">**</span><span class="n">captured_configuration</span><span class="p">(</span><span class="o">*</span><span class="n">snapshot</span><span class="p">))</span>
+            <span class="n">prepared</span> <span class="o">=</span> <span class="n">simulation_service</span><span class="p">()</span><span class="o">.</span><span class="n">prepare</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+            <span class="n">protocol</span> <span class="o">=</span> <span class="n">ProtocolManager</span><span class="p">()</span><span class="o">.</span><span class="n">generate_protocol</span><span class="p">(</span>
+                <span class="n">config</span><span class="o">.</span><span class="n">protocol_type</span><span class="p">,</span> <span class="n">num_cycles</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">num_cycles</span><span class="p">,</span>
+                <span class="o">**</span><span class="p">(</span><span class="n">profile_protocol</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">protocol_params</span><span class="p">)</span> <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">profile_id</span> <span class="k">else</span> <span class="n">config</span><span class="o">.</span><span class="n">protocol_params</span><span class="p">))</span>
+            <span class="n">limits</span> <span class="o">=</span> <span class="n">prepared</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"model_voltage_guards_v"</span><span class="p">,</span> <span class="p">{})</span>
+            <span class="n">capacity</span> <span class="o">=</span> <span class="n">prepared</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"effective_nominal_capacity_ah"</span><span class="p">)</span>
+            <span class="n">currents</span> <span class="o">=</span> <span class="p">[</span><span class="n">step</span><span class="o">.</span><span class="n">current</span> <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">protocol</span><span class="o">.</span><span class="n">steps</span> <span class="k">if</span> <span class="n">step</span><span class="o">.</span><span class="n">step_type</span> <span class="o">==</span> <span class="s2">"CC"</span> <span class="ow">and</span> <span class="n">step</span><span class="o">.</span><span class="n">current</span><span class="p">]</span>
+            <span class="n">positive</span> <span class="o">=</span> <span class="nb">max</span><span class="p">((</span><span class="n">value</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">currents</span> <span class="k">if</span> <span class="n">value</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">),</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+            <span class="n">negative</span> <span class="o">=</span> <span class="nb">max</span><span class="p">((</span><span class="o">-</span><span class="n">value</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">currents</span> <span class="k">if</span> <span class="n">value</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">),</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
             <span class="n">parameters</span> <span class="o">=</span> <span class="p">{</span>
-                <span class="s1">'ambient_temperature'</span><span class="p">:</span> <span class="n">temperature</span><span class="p">,</span>
-                <span class="s1">'max_voltage'</span><span class="p">:</span> <span class="n">max_voltage</span><span class="p">,</span>
-                <span class="s1">'min_voltage'</span><span class="p">:</span> <span class="n">min_voltage</span><span class="p">,</span>
-                <span class="s1">'charge_current'</span><span class="p">:</span> <span class="n">charge_current</span><span class="p">,</span>
-                <span class="s1">'discharge_current'</span><span class="p">:</span> <span class="n">discharge_current</span>
+                <span class="s2">"ambient_temperature"</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"ambient_temperature"</span><span class="p">),</span>
+                <span class="s2">"max_voltage"</span><span class="p">:</span> <span class="n">limits</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"v_max"</span><span class="p">),</span> <span class="s2">"min_voltage"</span><span class="p">:</span> <span class="n">limits</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"v_min"</span><span class="p">),</span>
+                <span class="s2">"charge_current"</span><span class="p">:</span> <span class="n">positive</span> <span class="o">/</span> <span class="n">capacity</span> <span class="k">if</span> <span class="n">positive</span> <span class="ow">and</span> <span class="n">capacity</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+                <span class="s2">"discharge_current"</span><span class="p">:</span> <span class="n">negative</span> <span class="o">/</span> <span class="n">capacity</span> <span class="k">if</span> <span class="n">negative</span> <span class="ow">and</span> <span class="n">capacity</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+                <span class="s2">"num_cycles"</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">num_cycles</span><span class="p">,</span>
             <span class="p">}</span>
-            
             <span class="n">safety_checks</span> <span class="o">=</span> <span class="n">ProtocolSafetyChecker</span><span class="o">.</span><span class="n">check_protocol_safety</span><span class="p">(</span><span class="o">**</span><span class="n">parameters</span><span class="p">)</span>
             <span class="n">summary</span> <span class="o">=</span> <span class="n">ProtocolSafetyChecker</span><span class="o">.</span><span class="n">get_safety_summary</span><span class="p">(</span><span class="n">safety_checks</span><span class="p">)</span>
             
             <span class="c1"># Build results display</span>
-            <span class="n">results</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="n">results</span> <span class="o">=</span> <span class="p">[</span><span class="n">html</span><span class="o">.</span><span class="n">P</span><span class="p">(</span>
+                <span class="s2">"Protocol screening uses generic thresholds. Compare the settings with the cell manufacturer's "</span>
+                <span class="s2">"operating limits before running a physical test."</span>
+                <span class="o">+</span> <span class="p">(</span><span class="sa">f</span><span class="s2">" Rate conversion uses </span><span class="si">{</span><span class="n">capacity</span><span class="si">:</span><span class="s2">.4g</span><span class="si">}</span><span class="s2"> Ah."</span> <span class="k">if</span> <span class="n">capacity</span> <span class="k">else</span>
+                   <span class="s2">" Effective capacity is unavailable, so C-rate screening was skipped."</span><span class="p">)</span>
+            <span class="p">)]</span>
             
             <span class="c1"># Overall summary</span>
             <span class="n">summary_color</span> <span class="o">=</span> <span class="p">{</span>
@@ -756,11 +765,11 @@
             <span class="n">results</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">dbc</span><span class="o">.</span><span class="n">Alert</span><span class="p">([</span>
                 <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">([</span>
                     <span class="n">html</span><span class="o">.</span><span class="n">I</span><span class="p">(</span><span class="n">className</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">summary_icon</span><span class="si">}</span><span class="s2"> me-2"</span><span class="p">),</span>
-                    <span class="n">html</span><span class="o">.</span><span class="n">Strong</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Overall Safety: </span><span class="si">{</span><span class="n">summary</span><span class="p">[</span><span class="s1">'overall_level'</span><span class="p">]</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                    <span class="n">html</span><span class="o">.</span><span class="n">Strong</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Screening result: </span><span class="si">{</span><span class="n">summary</span><span class="p">[</span><span class="s1">'overall_level'</span><span class="p">]</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
                 <span class="p">],</span> <span class="n">className</span><span class="o">=</span><span class="s2">"d-flex align-items-center mb-2"</span><span class="p">),</span>
                 <span class="n">html</span><span class="o">.</span><span class="n">P</span><span class="p">(</span><span class="n">summary</span><span class="p">[</span><span class="s1">'summary'</span><span class="p">],</span> <span class="n">className</span><span class="o">=</span><span class="s2">"mb-2"</span><span class="p">),</span>
                 <span class="n">html</span><span class="o">.</span><span class="n">Small</span><span class="p">([</span>
-                    <span class="sa">f</span><span class="s2">"Analysis: </span><span class="si">{</span><span class="n">summary</span><span class="p">[</span><span class="s1">'total_checks'</span><span class="p">]</span><span class="si">}</span><span class="s2"> checks performed • "</span><span class="p">,</span>
+                    <span class="sa">f</span><span class="s2">"Analysis: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">safety_checks</span><span class="p">)</span><span class="si">}</span><span class="s2"> checks performed • "</span><span class="p">,</span>
                     <span class="sa">f</span><span class="s2">"Critical: </span><span class="si">{</span><span class="n">summary</span><span class="p">[</span><span class="s1">'critical_count'</span><span class="p">]</span><span class="si">}</span><span class="s2"> • "</span><span class="p">,</span>
                     <span class="sa">f</span><span class="s2">"Warnings: </span><span class="si">{</span><span class="n">summary</span><span class="p">[</span><span class="s1">'warning_count'</span><span class="p">]</span><span class="si">}</span><span class="s2"> • "</span><span class="p">,</span>
                     <span class="sa">f</span><span class="s2">"Optimal: </span><span class="si">{</span><span class="n">summary</span><span class="p">[</span><span class="s1">'optimal_count'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
@@ -815,7 +824,7 @@
             <span class="c1"># Good/Optimal parameters</span>
             <span class="k">if</span> <span class="n">good_checks</span><span class="p">:</span>
                 <span class="n">results</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">dbc</span><span class="o">.</span><span class="n">Alert</span><span class="p">([</span>
-                    <span class="n">html</span><span class="o">.</span><span class="n">H6</span><span class="p">(</span><span class="s2">"✅ Parameters Within Safe Limits:"</span><span class="p">,</span> <span class="n">className</span><span class="o">=</span><span class="s2">"alert-heading mb-3"</span><span class="p">),</span>
+                    <span class="n">html</span><span class="o">.</span><span class="n">H6</span><span class="p">(</span><span class="s2">"✅ Parameters Within Screening Thresholds:"</span><span class="p">,</span> <span class="n">className</span><span class="o">=</span><span class="s2">"alert-heading mb-3"</span><span class="p">),</span>
                     <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">([</span>
                         <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">([</span>
                             <span class="n">html</span><span class="o">.</span><span class="n">Strong</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">check</span><span class="o">.</span><span class="n">parameter</span><span class="si">}</span><span class="s2">: "</span><span class="p">,</span> <span class="n">className</span><span class="o">=</span><span class="s2">"text-success"</span><span class="p">),</span>
@@ -829,7 +838,7 @@
             <span class="c1"># Final recommendation</span>
             <span class="n">results</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">dbc</span><span class="o">.</span><span class="n">Alert</span><span class="p">([</span>
                 <span class="n">html</span><span class="o">.</span><span class="n">H6</span><span class="p">(</span><span class="s2">"📋 Recommendation:"</span><span class="p">,</span> <span class="n">className</span><span class="o">=</span><span class="s2">"alert-heading mb-2"</span><span class="p">),</span>
-                <span class="n">html</span><span class="o">.</span><span class="n">P</span><span class="p">(</span><span class="n">summary</span><span class="p">[</span><span class="s1">'recommendation'</span><span class="p">])</span>
+                <span class="n">html</span><span class="o">.</span><span class="n">P</span><span class="p">(</span><span class="s2">"Review flagged settings against the limits for the specific cell and test fixture."</span><span class="p">)</span>
             <span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"info"</span><span class="p">))</span>
             
             <span class="k">return</span> <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">(</span><span class="n">results</span><span class="p">)</span>
@@ -844,117 +853,46 @@
     <span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span>
         <span class="n">Output</span><span class="p">(</span><span class="s2">"export_settings_status"</span><span class="p">,</span> <span class="s2">"children"</span><span class="p">),</span>
         <span class="n">Input</span><span class="p">(</span><span class="s2">"export_settings_export_btn"</span><span class="p">,</span> <span class="s2">"n_clicks"</span><span class="p">),</span>
-        <span class="p">[</span><span class="n">State</span><span class="p">(</span><span class="s2">"export_filename_input"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
-         <span class="n">State</span><span class="p">(</span><span class="s2">"protocol_btn_cccv"</span><span class="p">,</span> <span class="s2">"active"</span><span class="p">),</span>
-         <span class="n">State</span><span class="p">(</span><span class="s2">"protocol_btn_pulse"</span><span class="p">,</span> <span class="s2">"active"</span><span class="p">),</span> 
-         <span class="n">State</span><span class="p">(</span><span class="s2">"protocol_btn_gitt"</span><span class="p">,</span> <span class="s2">"active"</span><span class="p">),</span>
-         <span class="n">State</span><span class="p">(</span><span class="s2">"protocol_btn_custom"</span><span class="p">,</span> <span class="s2">"active"</span><span class="p">),</span>
-         <span class="n">State</span><span class="p">(</span><span class="s2">"cccv_charge_current"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
-         <span class="n">State</span><span class="p">(</span><span class="s2">"cccv_max_voltage"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
-         <span class="n">State</span><span class="p">(</span><span class="s2">"cccv_discharge_current"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
-         <span class="n">State</span><span class="p">(</span><span class="s2">"cccv_min_voltage"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
-         <span class="n">State</span><span class="p">(</span><span class="s2">"pulse_charge_current"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
-         <span class="n">State</span><span class="p">(</span><span class="s2">"pulse_frequency"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
-         <span class="n">State</span><span class="p">(</span><span class="s2">"gitt_charge_current"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
-         <span class="n">State</span><span class="p">(</span><span class="s2">"gitt_step_time"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
-         <span class="n">State</span><span class="p">(</span><span class="s2">"gitt_min_voltage"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
-         <span class="n">State</span><span class="p">(</span><span class="s2">"num_cycles"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
-         <span class="n">State</span><span class="p">(</span><span class="s2">"ambient_temperature"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">)],</span>
-        <span class="n">prevent_initial_call</span><span class="o">=</span><span class="kc">True</span>
+        <span class="n">State</span><span class="p">(</span><span class="s2">"export_filename_input"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+        <span class="o">*</span><span class="n">configuration_states</span><span class="p">(),</span>
+        <span class="n">prevent_initial_call</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="p">)</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">handle_export_settings</span><span class="p">(</span><span class="n">n_clicks</span><span class="p">,</span> <span class="n">filename</span><span class="p">,</span> <span class="n">cccv_active</span><span class="p">,</span> <span class="n">pulse_active</span><span class="p">,</span> <span class="n">gitt_active</span><span class="p">,</span> <span class="n">custom_active</span><span class="p">,</span> 
-                              <span class="n">cccv_charge_current</span><span class="p">,</span> <span class="n">cccv_max_voltage</span><span class="p">,</span> <span class="n">cccv_discharge_current</span><span class="p">,</span> <span class="n">cccv_min_voltage</span><span class="p">,</span>
-                              <span class="n">pulse_charge_current</span><span class="p">,</span> <span class="n">pulse_frequency</span><span class="p">,</span> <span class="n">gitt_charge_current</span><span class="p">,</span> <span class="n">gitt_step_time</span><span class="p">,</span> <span class="n">gitt_min_voltage</span><span class="p">,</span>
-                              <span class="n">num_cycles</span><span class="p">,</span> <span class="n">temperature</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Handle export of current protocol settings"""</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">handle_export_settings</span><span class="p">(</span><span class="n">n_clicks</span><span class="p">,</span> <span class="n">filename</span><span class="p">,</span> <span class="o">*</span><span class="n">snapshot</span><span class="p">):</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">base64</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">dash</span><span class="w"> </span><span class="kn">import</span> <span class="n">html</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">dash_bootstrap_components</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dbc</span>
+
         <span class="k">if</span> <span class="ow">not</span> <span class="n">n_clicks</span><span class="p">:</span>
             <span class="k">return</span> <span class="s2">""</span>
-        
         <span class="k">try</span><span class="p">:</span>
-            <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
-            <span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
-            <span class="kn">from</span><span class="w"> </span><span class="nn">dash</span><span class="w"> </span><span class="kn">import</span> <span class="n">html</span>
-            <span class="kn">import</span><span class="w"> </span><span class="nn">dash_bootstrap_components</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dbc</span>
-            
-            <span class="c1"># Determine active protocol type</span>
-            <span class="k">if</span> <span class="n">cccv_active</span><span class="p">:</span>
-                <span class="n">protocol_type</span> <span class="o">=</span> <span class="s2">"cccv"</span>
-                <span class="n">parameters</span> <span class="o">=</span> <span class="p">{</span>
-                    <span class="s2">"charge_current"</span><span class="p">:</span> <span class="n">cccv_charge_current</span><span class="p">,</span>
-                    <span class="s2">"max_voltage"</span><span class="p">:</span> <span class="n">cccv_max_voltage</span><span class="p">,</span>
-                    <span class="s2">"discharge_current"</span><span class="p">:</span> <span class="n">cccv_discharge_current</span><span class="p">,</span>
-                    <span class="s2">"min_voltage"</span><span class="p">:</span> <span class="n">cccv_min_voltage</span>
-                <span class="p">}</span>
-            <span class="k">elif</span> <span class="n">pulse_active</span><span class="p">:</span>
-                <span class="n">protocol_type</span> <span class="o">=</span> <span class="s2">"pulse"</span>
-                <span class="n">parameters</span> <span class="o">=</span> <span class="p">{</span>
-                    <span class="s2">"charge_current"</span><span class="p">:</span> <span class="n">pulse_charge_current</span><span class="p">,</span>
-                    <span class="s2">"frequency"</span><span class="p">:</span> <span class="n">pulse_frequency</span>
-                <span class="p">}</span>
-            <span class="k">elif</span> <span class="n">gitt_active</span><span class="p">:</span>
-                <span class="n">protocol_type</span> <span class="o">=</span> <span class="s2">"gitt"</span>
-                <span class="n">parameters</span> <span class="o">=</span> <span class="p">{</span>
-                    <span class="s2">"charge_current"</span><span class="p">:</span> <span class="n">gitt_charge_current</span><span class="p">,</span>
-                    <span class="s2">"step_time"</span><span class="p">:</span> <span class="n">gitt_step_time</span><span class="p">,</span>
-                    <span class="s2">"min_voltage"</span><span class="p">:</span> <span class="n">gitt_min_voltage</span>
-                <span class="p">}</span>
-            <span class="k">elif</span> <span class="n">custom_active</span><span class="p">:</span>
-                <span class="n">protocol_type</span> <span class="o">=</span> <span class="s2">"custom"</span>
-                <span class="n">parameters</span> <span class="o">=</span> <span class="p">{</span>
-                    <span class="s2">"note"</span><span class="p">:</span> <span class="s2">"Custom protocol from uploaded file"</span>
-                <span class="p">}</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="c1"># Default to cccv if none are active</span>
-                <span class="n">protocol_type</span> <span class="o">=</span> <span class="s2">"cccv"</span>
-                <span class="n">parameters</span> <span class="o">=</span> <span class="p">{</span>
-                    <span class="s2">"charge_current"</span><span class="p">:</span> <span class="n">cccv_charge_current</span><span class="p">,</span>
-                    <span class="s2">"max_voltage"</span><span class="p">:</span> <span class="n">cccv_max_voltage</span><span class="p">,</span>
-                    <span class="s2">"discharge_current"</span><span class="p">:</span> <span class="n">cccv_discharge_current</span><span class="p">,</span>
-                    <span class="s2">"min_voltage"</span><span class="p">:</span> <span class="n">cccv_min_voltage</span>
-                <span class="p">}</span>
-            
-            <span class="c1"># Add common parameters</span>
-            <span class="n">parameters</span><span class="o">.</span><span class="n">update</span><span class="p">({</span>
-                <span class="s2">"num_cycles"</span><span class="p">:</span> <span class="n">num_cycles</span><span class="p">,</span>
-                <span class="s2">"ambient_temperature"</span><span class="p">:</span> <span class="n">temperature</span>
-            <span class="p">})</span>
-            
-            <span class="c1"># Generate default filename if not provided or is generic</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="n">filename</span> <span class="ow">or</span> <span class="n">filename</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"battery_protocol.json"</span><span class="p">,</span> <span class="s2">"battery_protocol_cccv.json"</span><span class="p">]:</span>
-                <span class="n">filename</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"battery_protocol_</span><span class="si">{</span><span class="n">protocol_type</span><span class="si">}</span><span class="s2">.json"</span>
-            
-            <span class="c1"># Prepare protocol data</span>
-            <span class="n">protocol_data</span> <span class="o">=</span> <span class="p">{</span>
-                <span class="s2">"protocol_type"</span><span class="p">:</span> <span class="n">protocol_type</span><span class="p">,</span>
-                <span class="s2">"export_timestamp"</span><span class="p">:</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">isoformat</span><span class="p">(),</span>
-                <span class="s2">"parameters"</span><span class="p">:</span> <span class="n">parameters</span><span class="p">,</span>
-                <span class="s2">"metadata"</span><span class="p">:</span> <span class="p">{</span>
-                    <span class="s2">"exported_from"</span><span class="p">:</span> <span class="s2">"OpenBSA Protocol Tools"</span><span class="p">,</span>
-                    <span class="s2">"version"</span><span class="p">:</span> <span class="s2">"1.0"</span>
-                <span class="p">}</span>
+            <span class="n">config</span> <span class="o">=</span> <span class="n">captured_configuration</span><span class="p">(</span><span class="o">*</span><span class="n">snapshot</span><span class="p">)</span>
+            <span class="n">effective</span> <span class="o">=</span> <span class="n">config</span><span class="p">[</span><span class="s2">"protocol_params"</span><span class="p">]</span>
+            <span class="n">legacy_keys</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="s2">"cccv"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"charge_current"</span><span class="p">:</span> <span class="s2">"i_max"</span><span class="p">,</span> <span class="s2">"max_voltage"</span><span class="p">:</span> <span class="s2">"v_max"</span><span class="p">,</span> <span class="s2">"min_voltage"</span><span class="p">:</span> <span class="s2">"v_min"</span><span class="p">,</span>
+                         <span class="s2">"discharge_current"</span><span class="p">:</span> <span class="s2">"discharge_current"</span><span class="p">},</span>
+                <span class="s2">"pulse"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"charge_current"</span><span class="p">:</span> <span class="s2">"pulse_mean_current"</span><span class="p">,</span> <span class="s2">"frequency"</span><span class="p">:</span> <span class="s2">"pulse_freq"</span><span class="p">},</span>
+                <span class="s2">"gitt"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"charge_current"</span><span class="p">:</span> <span class="s2">"gitt_charge_current"</span><span class="p">,</span> <span class="s2">"step_time"</span><span class="p">:</span> <span class="s2">"gitt_step_time"</span><span class="p">,</span>
+                         <span class="s2">"min_voltage"</span><span class="p">:</span> <span class="s2">"v_min"</span><span class="p">},</span>
             <span class="p">}</span>
-            
-            <span class="c1"># Convert to JSON string</span>
-            <span class="n">json_content</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">protocol_data</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
-            
-            <span class="k">return</span> <span class="n">dbc</span><span class="o">.</span><span class="n">Alert</span><span class="p">([</span>
-                <span class="n">html</span><span class="o">.</span><span class="n">I</span><span class="p">(</span><span class="n">className</span><span class="o">=</span><span class="s2">"fas fa-check-circle me-2"</span><span class="p">),</span>
-                <span class="n">html</span><span class="o">.</span><span class="n">Strong</span><span class="p">(</span><span class="s2">"Export Ready!"</span><span class="p">),</span> <span class="n">html</span><span class="o">.</span><span class="n">Br</span><span class="p">(),</span>
-                <span class="n">html</span><span class="o">.</span><span class="n">Small</span><span class="p">([</span>
-                    <span class="s2">"Protocol configuration prepared for download. "</span><span class="p">,</span>
-                    <span class="n">html</span><span class="o">.</span><span class="n">A</span><span class="p">(</span><span class="s2">"Download JSON"</span><span class="p">,</span> 
-                          <span class="n">href</span><span class="o">=</span><span class="sa">f</span><span class="s2">"data:text/json;charset=utf-8,</span><span class="si">{</span><span class="n">json_content</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
-                          <span class="n">download</span><span class="o">=</span><span class="n">filename</span> <span class="ow">or</span> <span class="s2">"battery_protocol.json"</span><span class="p">,</span>
-                          <span class="n">className</span><span class="o">=</span><span class="s2">"alert-link"</span><span class="p">)</span>
-                <span class="p">],</span> <span class="n">className</span><span class="o">=</span><span class="s2">"text-muted"</span><span class="p">)</span>
-            <span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"success"</span><span class="p">)</span>
-            
-        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">dbc</span><span class="o">.</span><span class="n">Alert</span><span class="p">([</span>
-                <span class="n">html</span><span class="o">.</span><span class="n">I</span><span class="p">(</span><span class="n">className</span><span class="o">=</span><span class="s2">"fas fa-exclamation-triangle me-2"</span><span class="p">),</span>
-                <span class="n">html</span><span class="o">.</span><span class="n">Strong</span><span class="p">(</span><span class="s2">"Export Error"</span><span class="p">),</span> <span class="n">html</span><span class="o">.</span><span class="n">Br</span><span class="p">(),</span>
-                <span class="n">html</span><span class="o">.</span><span class="n">Small</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">),</span> <span class="n">className</span><span class="o">=</span><span class="s2">"text-muted"</span><span class="p">)</span>
-            <span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"danger"</span><span class="p">)</span></div>
+            <span class="n">ambient</span> <span class="o">=</span> <span class="n">config</span><span class="p">[</span><span class="s2">"parameters"</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"ambient_temperature"</span><span class="p">)</span>
+            <span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"schema_version"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"protocol_type"</span><span class="p">:</span> <span class="n">config</span><span class="p">[</span><span class="s2">"protocol_type"</span><span class="p">],</span>
+                    <span class="s2">"num_cycles"</span><span class="p">:</span> <span class="n">config</span><span class="p">[</span><span class="s2">"num_cycles"</span><span class="p">],</span> <span class="s2">"ambient_temperature_c"</span><span class="p">:</span> <span class="n">ambient</span><span class="p">,</span>
+                    <span class="s2">"protocol_params"</span><span class="p">:</span> <span class="n">effective</span><span class="p">,</span>
+                    <span class="s2">"parameters"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"num_cycles"</span><span class="p">:</span> <span class="n">config</span><span class="p">[</span><span class="s2">"num_cycles"</span><span class="p">],</span> <span class="s2">"ambient_temperature"</span><span class="p">:</span> <span class="n">ambient</span><span class="p">,</span>
+                                   <span class="o">**</span><span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">effective</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">field</span><span class="p">)</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">field</span> <span class="ow">in</span>
+                                      <span class="n">legacy_keys</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">config</span><span class="p">[</span><span class="s2">"protocol_type"</span><span class="p">],</span> <span class="p">{})</span><span class="o">.</span><span class="n">items</span><span class="p">()}}}</span>
+            <span class="n">encoded</span> <span class="o">=</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64encode</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">allow_nan</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"ascii"</span><span class="p">)</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">,</span> <span class="ne">KeyError</span><span class="p">,</span> <span class="ne">ArithmeticError</span><span class="p">)</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">dbc</span><span class="o">.</span><span class="n">Alert</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">exc</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"danger"</span><span class="p">)</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="n">filename</span> <span class="ow">or</span> <span class="sa">f</span><span class="s2">"battery_protocol_</span><span class="si">{</span><span class="n">config</span><span class="p">[</span><span class="s1">'protocol_type'</span><span class="p">]</span><span class="si">}</span><span class="s2">.json"</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">".json"</span><span class="p">):</span>
+            <span class="n">name</span> <span class="o">+=</span> <span class="s2">".json"</span>
+        <span class="k">return</span> <span class="n">dbc</span><span class="o">.</span><span class="n">Alert</span><span class="p">([</span>
+            <span class="s2">"Protocol settings are ready. "</span><span class="p">,</span>
+            <span class="n">html</span><span class="o">.</span><span class="n">A</span><span class="p">(</span><span class="s2">"Download JSON"</span><span class="p">,</span> <span class="n">href</span><span class="o">=</span><span class="sa">f</span><span class="s2">"data:application/json;base64,</span><span class="si">{</span><span class="n">encoded</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">download</span><span class="o">=</span><span class="n">name</span><span class="p">,</span>
+                   <span class="n">className</span><span class="o">=</span><span class="s2">"alert-link"</span><span class="p">),</span>
+        <span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"success"</span><span class="p">)</span></div>
 
 </pre></div>
 

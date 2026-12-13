@@ -16,6 +16,8 @@ Functions
 
    modules.job_worker.main
    modules.job_worker.run_job
+   modules.job_worker.solve_simulation
+   modules.job_worker.await_profile
 
 
 Module Contents
@@ -24,4 +26,11 @@ Module Contents
 .. py:function:: main(database, job_id)
 
 .. py:function:: run_job(database, job_id, tick)
+
+.. py:function:: solve_simulation(config_json, inputs_path, study_id, job_id)
+
+.. py:function:: await_profile(database)
+
+   Import only the solver. A private parent pipe assigns at most one job.
+
 

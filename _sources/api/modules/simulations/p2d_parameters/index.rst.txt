@@ -29,6 +29,7 @@ Functions
    modules.simulations.p2d_parameters.number
    modules.simulations.p2d_parameters.configure_physical_parameters
    modules.simulations.p2d_parameters.configure_envelope
+   modules.simulations.p2d_parameters.electrode_balance
    modules.simulations.p2d_parameters.physical_capacity
 
 
@@ -46,6 +47,11 @@ Module Contents
 .. py:function:: configure_physical_parameters(base, user, degradation_modes=None)
 
 .. py:function:: configure_envelope(params, user, audit)
+
+.. py:function:: electrode_balance(params)
+
+   Return the eSOH inputs and solution without changing the parameter set.
+
 
 .. py:function:: physical_capacity(params)
 

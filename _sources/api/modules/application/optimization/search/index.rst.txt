@@ -1,0 +1,104 @@
+modules.application.optimization.search
+=======================================
+
+.. py:module:: modules.application.optimization.search
+
+.. autoapi-nested-parse::
+
+   Solver-independent parameter space and bounded SciPy searches.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.application.optimization.search.MAX_CALIBRATION_SOLVES
+   modules.application.optimization.search.METHODS
+   modules.application.optimization.search.SEARCH_SEED
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.application.optimization.search.Parameter
+   modules.application.optimization.search.SearchResult
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.application.optimization.search.optimize
+
+
+Module Contents
+---------------
+
+.. py:data:: MAX_CALIBRATION_SOLVES
+   :value: 16
+
+
+.. py:data:: METHODS
+   :value: ('default', 'multistart', 'differential_evolution', 'hybrid')
+
+
+.. py:data:: SEARCH_SEED
+   :value: 42
+
+
+.. py:class:: Parameter
+
+   .. py:attribute:: field
+      :type:  str
+
+
+   .. py:attribute:: lower
+      :type:  float
+
+
+   .. py:attribute:: upper
+      :type:  float
+
+
+   .. py:attribute:: initial
+      :type:  float
+
+
+   .. py:method:: __post_init__()
+
+
+   .. py:method:: decode(x)
+
+
+.. py:class:: SearchResult
+
+   .. py:attribute:: values
+      :type:  dict
+
+
+   .. py:attribute:: trials
+      :type:  list
+
+
+   .. py:attribute:: warnings
+      :type:  list
+
+
+   .. py:attribute:: method
+      :type:  str
+
+
+   .. py:attribute:: stages
+      :type:  list
+
+
+.. py:function:: optimize(parameters: list[Parameter], residual: Callable[[dict], numpy.ndarray], *, strategy='default', normalized=False, refinement=None, accept=None) -> SearchResult
+
+   Minimize the norm of a fixed-size weighted residual vector in log space.
+
+

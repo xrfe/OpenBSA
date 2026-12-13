@@ -1,0 +1,69 @@
+modules.simulations.fitting_inputs
+==================================
+
+.. py:module:: modules.simulations.fitting_inputs
+
+.. autoapi-nested-parse::
+
+   Translate measured CSVs and a captured configuration into PyBaMM fit inputs.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.simulations.fitting_inputs.COLUMNS
+   modules.simulations.fitting_inputs.STEP_TIME
+   modules.simulations.fitting_inputs.MAX_ROWS
+   modules.simulations.fitting_inputs.MAX_STEPS
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.simulations.fitting_inputs.decode_csv
+   modules.simulations.fitting_inputs.read_dataset
+   modules.simulations.fitting_inputs.read_uploads
+   modules.simulations.fitting_inputs.make_request
+   modules.simulations.fitting_inputs.make_study
+   modules.simulations.fitting_inputs.validate_parameter
+   modules.simulations.fitting_inputs.experiment_config
+
+
+Module Contents
+---------------
+
+.. py:data:: COLUMNS
+   :value: ('Time [s]', 'Current [A]', 'Voltage [V]')
+
+
+.. py:data:: STEP_TIME
+   :value: 'Step Time [s]'
+
+
+.. py:data:: MAX_ROWS
+   :value: 6000
+
+
+.. py:data:: MAX_STEPS
+   :value: 80
+
+
+.. py:function:: decode_csv(contents, filename)
+
+.. py:function:: read_dataset(contents, filename, temperature, soc)
+
+.. py:function:: read_uploads(contents, names, temperature, soc, *, calibration=False)
+
+.. py:function:: make_request(snapshot, field, lower, upper, calibration, validation)
+
+.. py:function:: make_study(snapshot, specs, calibration, validation)
+
+.. py:function:: validate_parameter(config, field, lower, upper)
+
+.. py:function:: experiment_config(snapshot, dataset, overrides=None)
+

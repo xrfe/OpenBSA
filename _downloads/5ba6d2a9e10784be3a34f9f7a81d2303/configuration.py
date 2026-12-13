@@ -11,7 +11,7 @@ from .contracts import SimulationConfig
 
 def rebase_candidate_defaults(candidate, original, changes):
     """Apply the same material transitions to AI patches as to the UI."""
-    from modules.parameters.material_defaults import electrode_control_defaults, protocol_voltage_defaults, rebase_defaults
+    from modules.parameters.material_defaults import protocol_voltage_defaults, rebase_defaults, rebase_electrode_defaults
     from modules.parameters.material_policy import canonical, eligible_degradations, selected_model
 
     old_params = original.get("parameters", {})
@@ -40,15 +40,18 @@ def rebase_candidate_defaults(candidate, original, changes):
         old_materials.append(old)
         new_materials.append(new)
         if canonical(old) != canonical(new):
-            params.update(rebase_defaults(params, electrode_control_defaults(old, electrode),
-                                          electrode_control_defaults(new, electrode),
-                                          explicit=changes.get("parameters", {})))
+            params.update(rebase_electrode_defaults(params, old, new, electrode,
+                                                    explicit=changes.get("parameters", {})))
     if candidate.get("model_type") != original.get("model_type") or old_materials != new_materials:
         # Capacity captured for a different recipe cannot drive ECM SOC.
         candidate["norminal_capacity"] = None
         if "degradation_modes" not in changes:
             candidate["degradation_modes"] = eligible_degradations(
                 *new_materials, candidate.get("model_type"), candidate.get("degradation_modes"))
+        if (candidate.get("model_type") == "ECM" and new_materials == ["Graphite", "LFP"]
+                and "ecm_ocv" not in changes.get("parameters", {})
+                and params.get("ecm_ocv") == DEFAULT_PARAMS["ecm_ocv"]):
+            params.pop("ecm_ocv")
     protocol = candidate.get("protocol_type")
     if protocol in ("cccv", "pulse", "gitt"):
         switched = protocol != original.get("protocol_type")

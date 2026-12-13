@@ -147,6 +147,27 @@ class SimulationTools:
         return {"tool_mode":self.settings["tool_mode"],"submission_allowed":allowed,
                 "runs_remaining":remaining,"blocker":blocker}
 
+    def _local_changes(self, changes):
+        """Relocate only unambiguous physical fields from a local CCCV call."""
+        if (self.settings.get("provider") != "llama_cpp" or not isinstance(changes, dict)
+                or not self.configuration or not isinstance(changes.get("protocol_params"), dict)
+                or not isinstance(changes.get("parameters", {}), dict)
+                or str(changes.get("protocol_type", self.configuration.get("protocol_type"))).lower() != "cccv"):
+            return changes
+        from modules.parameters.cell_profiles import CASE_DIMENSIONS, CHARACTERIZATION_LIMITS
+        physical = {*CASE_DIMENSIONS, *CHARACTERIZATION_LIMITS, "anode_material", "cathode_material",
+                    "ambient_temperature", "initial_soc"}
+        protocol = dict(changes["protocol_params"])
+        misplaced = physical.intersection(protocol)
+        if not misplaced:
+            return changes
+        parameters = dict(changes.get("parameters", {}))
+        for field in misplaced:
+            if field in parameters and parameters[field] != protocol[field]:
+                raise ValueError(f"Conflicting values for {field} in parameters and protocol_params")
+            parameters[field] = protocol.pop(field)
+        return {**changes, "parameters": parameters, "protocol_params": protocol}
+
     def candidate(self,changes):
         from modules.simulations.contracts import SimulationConfig
         from modules.catalog import get_registry
@@ -245,13 +266,14 @@ class SimulationTools:
                             for job in self.jobs.recent(self.session)],
                     "scope":"Historical session jobs are not evidence of a new submission. Only submitted_by_this_turn=true identifies a job created by this request. Use exact IDs."}
         if name in ("validate_simulation","submit_simulation"):
-            config = self.candidate(arguments["changes"])
+            changes = self._local_changes(arguments["changes"])
+            config = self.candidate(changes)
             if name=="validate_simulation":
                 from modules.composition import simulation_service
                 prepared = simulation_service().prepare(config)
                 access = self.submission_access()
                 return {"valid":True,"configuration":asdict(config),"prepared":prepared,"submission_access":access,
-                        "next_call":{"name":"submit_simulation","arguments":{"changes":deepcopy(arguments["changes"])}}
+                        "next_call":{"name":"submit_simulation","arguments":{"changes":deepcopy(changes)}}
                             if access["submission_allowed"] else None,
                         "guidance":"If the user requested this run, use next_call now. Permission has already been checked; no further permission lookup or confirmation is needed."
                             if access["submission_allowed"] else access["blocker"],

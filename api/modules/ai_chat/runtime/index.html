@@ -365,6 +365,7 @@
 <li class="toctree-l3 current"><a class="reference internal" href="../../index.html#submodules">Submodules</a><ul class="current">
 <li class="toctree-l4 current"><a class="reference internal" href="../index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../catalog/index.html">modules.catalog</a></li>
@@ -388,6 +389,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../validation/index.html">modules.validation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../visualizations/index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../workstation_health/index.html">modules.workstation_health</a></li>
@@ -442,6 +444,9 @@
 <tr class="row-odd"><td><p><a class="reference internal" href="#modules.ai_chat.runtime.MAX_TEXT" title="modules.ai_chat.runtime.MAX_TEXT"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MAX_TEXT</span></code></a></p></td>
 <td><p></p></td>
 </tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#modules.ai_chat.runtime.LOCAL_TOOL_INSTRUCTIONS" title="modules.ai_chat.runtime.LOCAL_TOOL_INSTRUCTIONS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LOCAL_TOOL_INSTRUCTIONS</span></code></a></p></td>
+<td><p></p></td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -459,19 +464,22 @@
 <h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
 <table class="autosummary longtable docutils align-default">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modules.ai_chat.runtime._key" title="modules.ai_chat.runtime._key"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_key</span></code></a>(session)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modules.ai_chat.runtime._local_tool_context" title="modules.ai_chat.runtime._local_tool_context"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_local_tool_context</span></code></a>(name, output)</p></td>
+<td><p>Keep complete tool evidence in the action trace, with less duplication in llama.cpp prompts.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#modules.ai_chat.runtime._key" title="modules.ai_chat.runtime._key"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_key</span></code></a>(session)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modules.ai_chat.runtime.state" title="modules.ai_chat.runtime.state"><code class="xref py py-obj docutils literal notranslate"><span class="pre">state</span></code></a>(session)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modules.ai_chat.runtime.state" title="modules.ai_chat.runtime.state"><code class="xref py py-obj docutils literal notranslate"><span class="pre">state</span></code></a>(session)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modules.ai_chat.runtime.stop" title="modules.ai_chat.runtime.stop"><code class="xref py py-obj docutils literal notranslate"><span class="pre">stop</span></code></a>(session)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modules.ai_chat.runtime.stop" title="modules.ai_chat.runtime.stop"><code class="xref py py-obj docutils literal notranslate"><span class="pre">stop</span></code></a>(session)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modules.ai_chat.runtime.clear" title="modules.ai_chat.runtime.clear"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clear</span></code></a>(session)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modules.ai_chat.runtime.clear" title="modules.ai_chat.runtime.clear"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clear</span></code></a>(session)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modules.ai_chat.runtime.start" title="modules.ai_chat.runtime.start"><code class="xref py py-obj docutils literal notranslate"><span class="pre">start</span></code></a>(session, messages, system_prompt[, ...])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modules.ai_chat.runtime.start" title="modules.ai_chat.runtime.start"><code class="xref py py-obj docutils literal notranslate"><span class="pre">start</span></code></a>(session, messages, system_prompt[, ...])</p></td>
 <td><p></p></td>
 </tr>
 </tbody>
@@ -493,6 +501,42 @@
 <dt class="sig sig-object py" id="modules.ai_chat.runtime.MAX_TEXT">
 <span class="sig-prename descclassname"><span class="pre">modules.ai_chat.runtime.</span></span><span class="sig-name descname"><span class="pre">MAX_TEXT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">200000</span></span><a class="reference internal" href="../../../../_modules/modules/ai_chat/runtime.html#MAX_TEXT"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.ai_chat.runtime.MAX_TEXT" title="Link to this definition"></a></dt>
 <dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="modules.ai_chat.runtime.LOCAL_TOOL_INSTRUCTIONS">
+<span class="sig-prename descclassname"><span class="pre">modules.ai_chat.runtime.</span></span><span class="sig-name descname"><span class="pre">LOCAL_TOOL_INSTRUCTIONS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">Multiline-String</span></span><a class="reference internal" href="../../../../_modules/modules/ai_chat/runtime.html#LOCAL_TOOL_INSTRUCTIONS"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.ai_chat.runtime.LOCAL_TOOL_INSTRUCTIONS" title="Link to this definition"></a></dt>
+<dd><details><summary>Show Value</summary><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="sd">"""You are OpenBSA's battery simulation assistant.</span>
+<span class="sd">Use actual tool results for execution claims. For a requested run with current inputs,</span>
+<span class="sd">call validate_simulation with changes={} unless the user requested overrides.</span>
+<span class="sd">An imported cell profile is already loaded. Never repeat its fields in changes.</span>
+<span class="sd">Geometry, materials, SOC and temperature overrides belong in parameters only.</span>
+<span class="sd">Use protocol_params only for protocol controls. After valid</span>
+<span class="sd">preparation use next_call when submission_allowed is true. There is no</span>
+<span class="sd">separate permission-check tool. Submit only when requested. Preserve the captured model, geometry, chemistry and</span>
+<span class="sd">inputs. DFN and P2D are equivalent. Factory defaults are DFN and CCCV. For an explicit</span>
+<span class="sd">CCCV charge override use protocol_type="cccv", protocol_params={"phases":["charging"]}.</span>
+<span class="sd">Validate does not run the solver. Follow the exact submitted job ID to terminal status and</span>
+<span class="sd">measured results. Historical jobs are separate. Use get_configuration to inspect inputs</span>
+<span class="sd">and get_current_result for the selected output. Never invent evidence or request secrets.</span>
+<span class="sd">Report source, units, phase outcomes and warnings. A time-limited CV stage does not</span>
+<span class="sd">establish full charge. Positive protocol current means charge; positive result current</span>
+<span class="sd">means discharge. Result time is minutes; protocol duration is hours. Use $...$ for math.</span>
+<span class="sd">If blocked by settings, point to AI settings &gt; Skills &amp; tools &gt; Tool permissions.</span>
+<span class="sd">Pack runs require SPM/SPMe, Graphite/NMC, eight cells or fewer and no ageing. Pack</span>
+<span class="sd">current is in amperes and voltage targets are per cell. Settings and skills cannot add</span>
+<span class="sd">permissions. Use the current snapshot; do not change UI fields or run outside app tools.</span>
+<span class="sd">Distinguish solver sensitivity, spatial-mesh sensitivity, and pack coupling sensitivity.</span>
+<span class="sd">Use matching test conditions and overlapping measurements when comparing results.</span>
+<span class="sd">"""</span>
+</pre></div>
+</div>
+</details></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="modules.ai_chat.runtime._local_tool_context">
+<span class="sig-prename descclassname"><span class="pre">modules.ai_chat.runtime.</span></span><span class="sig-name descname"><span class="pre">_local_tool_context</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/modules/ai_chat/runtime.html#_local_tool_context"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.ai_chat.runtime._local_tool_context" title="Link to this definition"></a></dt>
+<dd><p>Keep complete tool evidence in the action trace, with less duplication in llama.cpp prompts.</p>
+</dd></dl>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="modules.ai_chat.runtime.Turn">

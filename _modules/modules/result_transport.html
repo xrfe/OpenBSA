@@ -362,6 +362,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../api/modules/index.html#submodules">Submodules</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../api/modules/ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/modules/application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/modules/batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/modules/cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/modules/callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/modules/catalog/index.html">modules.catalog</a></li>
@@ -385,6 +386,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../api/modules/sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/modules/simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/modules/simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/modules/ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/modules/validation/index.html">modules.validation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/modules/visualizations/index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../api/modules/workstation_health/index.html">modules.workstation_health</a></li>
@@ -461,15 +463,36 @@
 
 
 
+<div class="viewcode-block" id="WorkerPayload">
+<a class="viewcode-back" href="../../api/modules/result_transport/index.html#modules.result_transport.WorkerPayload">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">WorkerPayload</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Already serialized by the worker, obtained from a session-scoped job query."""</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">payload</span><span class="p">):</span>
+<div class="viewcode-block" id="WorkerPayload.payload">
+<a class="viewcode-back" href="../../api/modules/result_transport/index.html#modules.result_transport.WorkerPayload.payload">[docs]</a>
+        <span class="bp">self</span><span class="o">.</span><span class="n">payload</span> <span class="o">=</span> <span class="n">payload</span></div>
+</div>
+
+
+
 <div class="viewcode-block" id="store_result">
 <a class="viewcode-back" href="../../api/modules/result_transport/index.html#modules.result_transport.store_result">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">store_result</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">WorkerPayload</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">_store_encoded</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">payload</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span>
     <span class="k">if</span> <span class="n">data</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">data</span> <span class="ow">is</span> <span class="n">no_update</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="nb">dict</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">data</span>
     <span class="k">if</span> <span class="s2">"_result_ref"</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
         <span class="n">resolve_result</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>  <span class="c1"># Never accept a foreign/unavailable reference.</span>
         <span class="k">return</span> <span class="n">data</span>
     <span class="n">encoded</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">separators</span><span class="o">=</span><span class="p">(</span><span class="s2">","</span><span class="p">,</span><span class="s2">":"</span><span class="p">),</span> <span class="n">allow_nan</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">default</span><span class="o">=</span><span class="n">_encode</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">_store_encoded</span><span class="p">(</span><span class="n">encoded</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="_store_encoded">
+<a class="viewcode-back" href="../../api/modules/result_transport/index.html#modules.result_transport._store_encoded">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">_store_encoded</span><span class="p">(</span><span class="n">encoded</span><span class="p">):</span>
     <span class="n">token</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">encoded</span><span class="p">)</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
     <span class="n">directory</span> <span class="o">=</span> <span class="n">_directory</span><span class="p">()</span>
     <span class="n">directory</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -508,6 +531,15 @@
         <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">_directory</span><span class="p">()</span><span class="o">/</span><span class="p">(</span><span class="n">token</span><span class="o">+</span><span class="s2">".json"</span><span class="p">))</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
     <span class="k">except</span> <span class="p">(</span><span class="ne">OSError</span><span class="p">,</span><span class="ne">ValueError</span><span class="p">):</span>
         <span class="k">raise</span> <span class="ne">ReferenceError</span><span class="p">(</span><span class="s2">"Selected result is unavailable in this session. Reload it from History."</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span></div>
+
+
+
+<div class="viewcode-block" id="grid_indices">
+<a class="viewcode-back" href="../../api/modules/result_transport/index.html#modules.result_transport.grid_indices">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">grid_indices</span><span class="p">(</span><span class="n">shape</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Shared uniform sampling for field coordinates, values and surface colors."""</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="mi">256</span><span class="p">,</span> <span class="n">n</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">shape</span><span class="p">)</span></div>
 
 
 
@@ -558,9 +590,14 @@
             <span class="k">try</span><span class="p">:</span>
                 <span class="n">z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">z</span><span class="p">)</span>
                 <span class="k">if</span> <span class="n">z</span><span class="o">.</span><span class="n">ndim</span><span class="o">==</span><span class="mi">2</span> <span class="ow">and</span> <span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">&gt;</span><span class="mi">256</span> <span class="ow">or</span> <span class="n">z</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">&gt;</span><span class="mi">256</span><span class="p">):</span>
-                    <span class="n">rows</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="n">z</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="nb">min</span><span class="p">(</span><span class="mi">256</span><span class="p">,</span><span class="n">z</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span><span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">))</span>
-                    <span class="n">cols</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="n">z</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="nb">min</span><span class="p">(</span><span class="mi">256</span><span class="p">,</span><span class="n">z</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span><span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">))</span>
+                    <span class="n">rows</span><span class="p">,</span> <span class="n">cols</span> <span class="o">=</span> <span class="n">grid_indices</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
                     <span class="n">trace</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">trace</span><span class="p">,</span><span class="n">z</span><span class="o">=</span><span class="n">z</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ix_</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span><span class="n">cols</span><span class="p">)]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+                    <span class="k">if</span> <span class="n">trace</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"type"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"surface"</span> <span class="ow">and</span> <span class="s2">"surfacecolor"</span> <span class="ow">in</span> <span class="n">trace</span><span class="p">:</span>
+                        <span class="n">colors</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">trace</span><span class="p">[</span><span class="s2">"surfacecolor"</span><span class="p">])</span>
+                        <span class="k">if</span> <span class="n">colors</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="n">z</span><span class="o">.</span><span class="n">shape</span><span class="p">:</span>
+                            <span class="n">traces</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">original</span><span class="p">)</span>
+                            <span class="k">continue</span>
+                        <span class="n">trace</span><span class="p">[</span><span class="s2">"surfacecolor"</span><span class="p">]</span> <span class="o">=</span> <span class="n">colors</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ix_</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">cols</span><span class="p">)]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
                     <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"text"</span><span class="p">,</span><span class="s2">"hovertext"</span><span class="p">,</span><span class="s2">"customdata"</span><span class="p">):</span>
                         <span class="n">value</span> <span class="o">=</span> <span class="n">trace</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
                         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,(</span><span class="nb">list</span><span class="p">,</span><span class="nb">tuple</span><span class="p">,</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)):</span>
@@ -576,6 +613,8 @@
                             <span class="k">elif</span> <span class="n">array</span><span class="o">.</span><span class="n">shape</span><span class="o">==</span><span class="n">z</span><span class="o">.</span><span class="n">shape</span><span class="p">:</span>
                                 <span class="n">trace</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">array</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ix_</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span><span class="n">cols</span><span class="p">)]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
                     <span class="c1"># Keep the original color scale range even if sampling misses a peak.</span>
+                    <span class="k">if</span> <span class="n">trace</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"type"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"surface"</span> <span class="ow">and</span> <span class="s2">"surfacecolor"</span> <span class="ow">in</span> <span class="n">trace</span><span class="p">:</span>
+                        <span class="n">z</span> <span class="o">=</span> <span class="n">colors</span>
                     <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">issubdtype</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span><span class="n">np</span><span class="o">.</span><span class="n">number</span><span class="p">)</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">z</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
                         <span class="k">if</span> <span class="n">trace</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"type"</span><span class="p">)</span><span class="o">==</span><span class="s2">"surface"</span><span class="p">:</span>
                             <span class="n">trace</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"cmin"</span><span class="p">,</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nanmin</span><span class="p">(</span><span class="n">z</span><span class="p">)));</span> <span class="n">trace</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"cmax"</span><span class="p">,</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nanmax</span><span class="p">(</span><span class="n">z</span><span class="p">)))</span>
@@ -586,7 +625,8 @@
                 <span class="k">pass</span>
         <span class="n">traces</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">trace</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">changed</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">figure</span>
+        <span class="n">meta</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"layout"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"meta"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">data</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">meta</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="ow">and</span> <span class="n">meta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"display_sampling"</span><span class="p">)</span> <span class="k">else</span> <span class="n">figure</span>
     <span class="n">output</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="n">data</span><span class="o">=</span><span class="n">traces</span><span class="p">)</span>
     <span class="n">layout</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">output</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"layout"</span><span class="p">,{}))</span>
     <span class="n">meta</span> <span class="o">=</span> <span class="n">layout</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"meta"</span><span class="p">,{})</span>

@@ -362,6 +362,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../api/modules/index.html#submodules">Submodules</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/catalog/index.html">modules.catalog</a></li>
@@ -385,6 +386,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/validation/index.html">modules.validation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/visualizations/index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/workstation_health/index.html">modules.workstation_health</a></li>
@@ -423,7 +425,8 @@
   <h1>Source code for modules.parameters.material_policy</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""Material identity and topology shared by UI, validation and solver."""</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">asdict</span><span class="p">,</span> <span class="n">dataclass</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">.features</span><span class="w"> </span><span class="kn">import</span> <span class="n">MATERIAL_FIELDS</span><span class="p">,</span> <span class="n">MATERIAL_PARAMETER_SETS</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.features</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">GRAPHITE_LFP_VOLTAGE_WINDOW</span><span class="p">,</span> <span class="n">GRAPHITE_LMO_VOLTAGE_WINDOW</span><span class="p">,</span> <span class="n">GRAPHITE_NCA_VOLTAGE_WINDOW</span><span class="p">,</span>
+                       <span class="n">MATERIAL_FIELDS</span><span class="p">,</span> <span class="n">MATERIAL_PARAMETER_SETS</span><span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">modules.models.features</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_MODEL</span><span class="p">,</span> <span class="n">DEGRADATIONS</span><span class="p">,</span> <span class="n">MODELS</span>
 
 
@@ -440,6 +443,22 @@
 <div class="viewcode-block" id="_FULL_CELL_SOURCES">
 <a class="viewcode-back" href="../../../api/modules/parameters/material_policy/index.html#modules.parameters.material_policy._FULL_CELL_SOURCES">[docs]</a>
 <span class="n">_FULL_CELL_SOURCES</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="n">MATERIAL_PARAMETER_SETS</span><span class="p">,</span> <span class="p">(</span><span class="s2">"LTO"</span><span class="p">,</span> <span class="s2">"NMC"</span><span class="p">):</span> <span class="s2">"OKane2022"</span><span class="p">}</span></div>
+
+<div class="viewcode-block" id="LITHIUM_METAL_INTERFACE">
+<a class="viewcode-back" href="../../../api/modules/parameters/material_policy/index.html#modules.parameters.material_policy.LITHIUM_METAL_INTERFACE">[docs]</a>
+<span class="n">LITHIUM_METAL_INTERFACE</span> <span class="o">=</span> <span class="s2">"Xu2019"</span></div>
+
+<div class="viewcode-block" id="_COMPONENT_RECIPES">
+<a class="viewcode-back" href="../../../api/modules/parameters/material_policy/index.html#modules.parameters.material_policy._COMPONENT_RECIPES">[docs]</a>
+<span class="n">_COMPONENT_RECIPES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="p">(</span><span class="s2">"Graphite"</span><span class="p">,</span> <span class="s2">"NMC"</span><span class="p">):</span> <span class="s2">"graphite-nmc-v1"</span><span class="p">,</span>
+    <span class="p">(</span><span class="s2">"Graphite"</span><span class="p">,</span> <span class="s2">"LCO"</span><span class="p">):</span> <span class="s2">"graphite-lco-v1"</span><span class="p">,</span>
+    <span class="p">(</span><span class="s2">"Graphite"</span><span class="p">,</span> <span class="s2">"LFP"</span><span class="p">):</span> <span class="s2">"graphite-lfp-v1"</span><span class="p">,</span>
+    <span class="p">(</span><span class="s2">"Graphite"</span><span class="p">,</span> <span class="s2">"LMO"</span><span class="p">):</span> <span class="s2">"graphite-lmo-research-v1"</span><span class="p">,</span>
+    <span class="p">(</span><span class="s2">"Graphite"</span><span class="p">,</span> <span class="s2">"NCA"</span><span class="p">):</span> <span class="s2">"graphite-nca-v1"</span><span class="p">,</span>
+    <span class="p">(</span><span class="s2">"Graphite/Silicon"</span><span class="p">,</span> <span class="s2">"NMC"</span><span class="p">):</span> <span class="s2">"graphite-silicon-nmc-v1"</span><span class="p">,</span>
+    <span class="p">(</span><span class="s2">"LTO"</span><span class="p">,</span> <span class="s2">"NMC"</span><span class="p">):</span> <span class="s2">"lto-nmc-research-v1"</span><span class="p">,</span>
+<span class="p">}</span></div>
 
 
 
@@ -488,12 +507,24 @@
     <span class="n">degradation_modes</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span></div>
 
 
+    <span class="nd">@property</span>
+<div class="viewcode-block" id="MaterialRecipe.component_recipe">
+<a class="viewcode-back" href="../../../api/modules/parameters/material_policy/index.html#modules.parameters.material_policy.MaterialRecipe.component_recipe">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">component_recipe</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">lithium_interface</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"lithium-metal-half-cell-v1"</span>
+        <span class="k">return</span> <span class="n">_COMPONENT_RECIPES</span><span class="o">.</span><span class="n">get</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">anode</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">cathode</span><span class="p">))</span></div>
+
+
 <div class="viewcode-block" id="MaterialRecipe.describe">
 <a class="viewcode-back" href="../../../api/modules/parameters/material_policy/index.html#modules.parameters.material_policy.MaterialRecipe.describe">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="p">{</span><span class="o">**</span><span class="n">asdict</span><span class="p">(</span><span class="bp">self</span><span class="p">),</span> <span class="s2">"id"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">anode</span><span class="si">}</span><span class="s2">+</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">cathode</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="n">description</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="n">asdict</span><span class="p">(</span><span class="bp">self</span><span class="p">),</span> <span class="s2">"id"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">anode</span><span class="si">}</span><span class="s2">+</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">cathode</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
                 <span class="s2">"overlays"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">overlays</span><span class="p">),</span> <span class="s2">"default_voltage_window"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">default_voltage_window</span><span class="p">),</span>
-                <span class="s2">"degradation_modes"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">degradation_modes</span><span class="p">),</span> <span class="s2">"revision"</span><span class="p">:</span> <span class="mi">1</span><span class="p">}</span></div>
+                <span class="s2">"degradation_modes"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">degradation_modes</span><span class="p">),</span> <span class="s2">"revision"</span><span class="p">:</span> <span class="mi">1</span><span class="p">}</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">component_recipe</span><span class="p">:</span>
+            <span class="n">description</span><span class="p">[</span><span class="s2">"component_recipe"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">component_recipe</span>
+        <span class="k">return</span> <span class="n">description</span></div>
 </div>
 
 
@@ -537,7 +568,7 @@
     <span class="n">topology</span><span class="p">(</span><span class="n">anode</span><span class="p">,</span> <span class="n">cathode</span><span class="p">)</span>
     <span class="k">if</span> <span class="p">(</span><span class="n">anode</span><span class="p">,</span> <span class="n">cathode</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_FULL_CELL_SOURCES</span> <span class="ow">and</span> <span class="p">(</span><span class="n">anode</span><span class="p">,</span> <span class="n">cathode</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_HALF_CELL_SOURCES</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"No supported electrochemical parameter recipe for </span><span class="si">{</span><span class="n">anode</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">cathode</span><span class="si">}</span><span class="s2">. "</span>
-                         <span class="s2">"Use Graphite/NMC, Graphite/LCO, Graphite/Silicon/NMC, the labelled LTO/NMC research example, "</span>
+                         <span class="s2">"Use Graphite/NMC, Graphite/LCO, Graphite/LFP, Graphite/LMO, Graphite/NCA, Graphite/Silicon/NMC, the labelled LTO/NMC research example, "</span>
                          <span class="s2">"or a supported working electrode versus Li-metal. No substitute chemistry will be used."</span><span class="p">)</span></div>
 
 
@@ -559,6 +590,12 @@
         <span class="k">return</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mf">2.8</span>
     <span class="k">if</span> <span class="n">side</span> <span class="o">==</span> <span class="s2">"positive half-cell"</span><span class="p">:</span>
         <span class="k">return</span> <span class="mf">3.5</span><span class="p">,</span> <span class="mf">4.2</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">anode</span><span class="p">,</span> <span class="n">cathode</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="s2">"Graphite"</span><span class="p">,</span> <span class="s2">"LFP"</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">GRAPHITE_LFP_VOLTAGE_WINDOW</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">anode</span><span class="p">,</span> <span class="n">cathode</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="s2">"Graphite"</span><span class="p">,</span> <span class="s2">"LMO"</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">GRAPHITE_LMO_VOLTAGE_WINDOW</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">anode</span><span class="p">,</span> <span class="n">cathode</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="s2">"Graphite"</span><span class="p">,</span> <span class="s2">"NCA"</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">GRAPHITE_NCA_VOLTAGE_WINDOW</span>
     <span class="k">return</span> <span class="mf">2.5</span><span class="p">,</span> <span class="mf">4.2</span></div>
 
 
@@ -640,10 +677,11 @@
         <span class="p">(</span><span class="s2">"composite_ageing_v1"</span><span class="p">,</span> <span class="n">anode</span> <span class="o">==</span> <span class="s2">"Graphite/Silicon"</span> <span class="ow">and</span> <span class="nb">bool</span><span class="p">(</span><span class="n">modes</span><span class="p">)),</span>
         <span class="p">(</span><span class="s2">"thevenin_ecm_example"</span><span class="p">,</span> <span class="n">model</span> <span class="o">==</span> <span class="s2">"ECM"</span><span class="p">),</span>
     <span class="p">)</span> <span class="k">if</span> <span class="n">active</span><span class="p">)</span>
-    <span class="n">thermal</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"isothermal"</span> <span class="k">if</span> <span class="n">side</span> <span class="o">==</span> <span class="s2">"negative half-cell"</span> <span class="ow">and</span> <span class="n">anode</span> <span class="o">==</span> <span class="s2">"Graphite/Silicon"</span>
-               <span class="k">else</span> <span class="s2">"circuit"</span> <span class="k">if</span> <span class="n">model</span> <span class="o">==</span> <span class="s2">"ECM"</span> <span class="k">else</span> <span class="s2">"lumped"</span><span class="p">)</span>
+    <span class="n">isothermal</span> <span class="o">=</span> <span class="p">((</span><span class="n">side</span> <span class="o">==</span> <span class="s2">"negative half-cell"</span> <span class="ow">and</span> <span class="n">anode</span> <span class="o">==</span> <span class="s2">"Graphite/Silicon"</span><span class="p">)</span>
+                  <span class="ow">or</span> <span class="p">(</span><span class="n">anode</span><span class="p">,</span> <span class="n">cathode</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="s2">"Graphite"</span><span class="p">,</span> <span class="s2">"LFP"</span><span class="p">))</span>
+    <span class="n">thermal</span> <span class="o">=</span> <span class="s2">"circuit"</span> <span class="k">if</span> <span class="n">model</span> <span class="o">==</span> <span class="s2">"ECM"</span> <span class="k">else</span> <span class="s2">"isothermal"</span> <span class="k">if</span> <span class="n">isothermal</span> <span class="k">else</span> <span class="s2">"lumped"</span>
     <span class="k">return</span> <span class="n">MaterialRecipe</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">anode</span><span class="p">,</span> <span class="n">cathode</span><span class="p">,</span> <span class="n">side</span><span class="p">,</span> <span class="n">bundle</span><span class="p">,</span>
-                          <span class="s2">"Xu2019"</span> <span class="k">if</span> <span class="n">side</span> <span class="o">!=</span> <span class="s2">"full cell"</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span> <span class="n">overlays</span><span class="p">,</span> <span class="n">thermal</span><span class="p">,</span>
+                          <span class="n">LITHIUM_METAL_INTERFACE</span> <span class="k">if</span> <span class="n">side</span> <span class="o">!=</span> <span class="s2">"full cell"</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span> <span class="n">overlays</span><span class="p">,</span> <span class="n">thermal</span><span class="p">,</span>
                           <span class="n">voltage_window</span><span class="p">(</span><span class="n">anode</span><span class="p">,</span> <span class="n">cathode</span><span class="p">),</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">modes</span><span class="p">))</span></div>
 
 

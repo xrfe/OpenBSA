@@ -365,6 +365,7 @@
 <li class="toctree-l3 current"><a class="reference internal" href="../../../index.html#submodules">Submodules</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="../../../ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../catalog/index.html">modules.catalog</a></li>
@@ -388,6 +389,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../validation/index.html">modules.validation</a></li>
 <li class="toctree-l4 current"><a class="reference internal" href="../../index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../workstation_health/index.html">modules.workstation_health</a></li>
@@ -454,32 +456,32 @@ Sophisticated particle physics, material-specific rendering, and parameter-drive
 <tr class="row-odd"><td><p><a class="reference internal" href="#modules.visualizations.parameters.parameter_plots._get_color" title="modules.visualizations.parameters.parameter_plots._get_color"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_get_color</span></code></a>(color, is_active)</p></td>
 <td><p>Returns the color if active, otherwise returns gray.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modules.visualizations.parameters.parameter_plots._calculate_layers" title="modules.visualizations.parameters.parameter_plots._calculate_layers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_calculate_layers</span></code></a>(anode_params, cathode_params, ...)</p></td>
-<td><p>Calculates the positions and scaled thicknesses of the battery layers.</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modules.visualizations.parameters.parameter_plots._thicknesses" title="modules.visualizations.parameters.parameter_plots._thicknesses"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_thicknesses</span></code></a>(anode_params, cathode_params, ...)</p></td>
+<td><p>Layer thicknesses in µm, shared by the drawing and its labels.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modules.visualizations.parameters.parameter_plots._determine_active_sections" title="modules.visualizations.parameters.parameter_plots._determine_active_sections"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_determine_active_sections</span></code></a>(active_section)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modules.visualizations.parameters.parameter_plots._calculate_layers" title="modules.visualizations.parameters.parameter_plots._calculate_layers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_calculate_layers</span></code></a>(anode_params, cathode_params, ...)</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#modules.visualizations.parameters.parameter_plots._determine_active_sections" title="modules.visualizations.parameters.parameter_plots._determine_active_sections"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_determine_active_sections</span></code></a>(active_section)</p></td>
 <td><p>Determines which battery sections are active based on the input string.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modules.visualizations.parameters.parameter_plots._draw_base_layers" title="modules.visualizations.parameters.parameter_plots._draw_base_layers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_draw_base_layers</span></code></a>(fig, layers, anode_color_info, ...)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modules.visualizations.parameters.parameter_plots._draw_base_layers" title="modules.visualizations.parameters.parameter_plots._draw_base_layers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_draw_base_layers</span></code></a>(fig, layers, anode_color_info, ...)</p></td>
 <td><p>Draws the main rectangular layers of the battery schematic.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modules.visualizations.parameters.parameter_plots._draw_particle" title="modules.visualizations.parameters.parameter_plots._draw_particle"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_draw_particle</span></code></a>(fig, cx, cy, r, color_set, is_active[, ...])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modules.visualizations.parameters.parameter_plots._draw_particle" title="modules.visualizations.parameters.parameter_plots._draw_particle"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_draw_particle</span></code></a>(fig, cx, cy, r, color_set, is_active[, ...])</p></td>
 <td><p>Draws a single particle, handling its shape, color, and activity state.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modules.visualizations.parameters.parameter_plots._draw_sei_layer" title="modules.visualizations.parameters.parameter_plots._draw_sei_layer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_draw_sei_layer</span></code></a>(fig, cx, cy, r[, fill])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modules.visualizations.parameters.parameter_plots._draw_sei_layer" title="modules.visualizations.parameters.parameter_plots._draw_sei_layer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_draw_sei_layer</span></code></a>(fig, cx, cy, r[, fill])</p></td>
 <td><p>Draws a semi-transparent SEI layer around a particle.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modules.visualizations.parameters.parameter_plots._draw_plating_dendrites" title="modules.visualizations.parameters.parameter_plots._draw_plating_dendrites"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_draw_plating_dendrites</span></code></a>(fig, cx, cy, r[, n_dendrites, ...])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modules.visualizations.parameters.parameter_plots._draw_plating_dendrites" title="modules.visualizations.parameters.parameter_plots._draw_plating_dendrites"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_draw_plating_dendrites</span></code></a>(fig, cx, cy, r[, n_dendrites, ...])</p></td>
 <td><p>Draws jagged dendrite shapes originating from a particle's surface.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modules.visualizations.parameters.parameter_plots._draw_particle_cracks" title="modules.visualizations.parameters.parameter_plots._draw_particle_cracks"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_draw_particle_cracks</span></code></a>(fig, cx, cy, r[, n_cracks])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modules.visualizations.parameters.parameter_plots._draw_particle_cracks" title="modules.visualizations.parameters.parameter_plots._draw_particle_cracks"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_draw_particle_cracks</span></code></a>(fig, cx, cy, r[, n_cracks])</p></td>
 <td><p>Draws crack lines across a particle.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modules.visualizations.parameters.parameter_plots._draw_grid" title="modules.visualizations.parameters.parameter_plots._draw_grid"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_draw_grid</span></code></a>(fig, x0, x1, n_lines_factor[, ...])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modules.visualizations.parameters.parameter_plots._draw_grid" title="modules.visualizations.parameters.parameter_plots._draw_grid"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_draw_grid</span></code></a>(fig, x0, x1, n_lines_factor[, ...])</p></td>
 <td><p>Draws a grid structure for porosity representation.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modules.visualizations.parameters.parameter_plots._draw_electrolyte_gradient" title="modules.visualizations.parameters.parameter_plots._draw_electrolyte_gradient"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_draw_electrolyte_gradient</span></code></a>(fig, layers)</p></td>
-<td><p>Draws a more visible and realistic background electrolyte concentration gradient.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#modules.visualizations.parameters.parameter_plots._add_component_labels" title="modules.visualizations.parameters.parameter_plots._add_component_labels"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_add_component_labels</span></code></a>(fig, layers, anode_params, ...)</p></td>
 <td><p>Adds labels for each component above the schematic.</p></td>
@@ -496,13 +498,16 @@ Sophisticated particle physics, material-specific rendering, and parameter-drive
 <tr class="row-odd"><td><p><a class="reference internal" href="#modules.visualizations.parameters.parameter_plots.create_enhanced_p2d_schematic" title="modules.visualizations.parameters.parameter_plots.create_enhanced_p2d_schematic"><code class="xref py py-obj docutils literal notranslate"><span class="pre">create_enhanced_p2d_schematic</span></code></a>([anode_params, ...])</p></td>
 <td><p>Create enhanced P2D schematic with sophisticated particle physics and parameter-driven scaling</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modules.visualizations.parameters.parameter_plots.create_spme_parameter_schematic" title="modules.visualizations.parameters.parameter_plots.create_spme_parameter_schematic"><code class="xref py py-obj docutils literal notranslate"><span class="pre">create_spme_parameter_schematic</span></code></a>([anode_params, ...])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modules.visualizations.parameters.parameter_plots._draw_representative_particles" title="modules.visualizations.parameters.parameter_plots._draw_representative_particles"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_draw_representative_particles</span></code></a>(fig, layers, active, ...)</p></td>
+<td><p>SPM and SPMe use one representative particle per active phase.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modules.visualizations.parameters.parameter_plots.create_spme_parameter_schematic" title="modules.visualizations.parameters.parameter_plots.create_spme_parameter_schematic"><code class="xref py py-obj docutils literal notranslate"><span class="pre">create_spme_parameter_schematic</span></code></a>([anode_params, ...])</p></td>
 <td><p>Create SPMe parameter schematic with single particles per electrode</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modules.visualizations.parameters.parameter_plots.create_spm_parameter_schematic" title="modules.visualizations.parameters.parameter_plots.create_spm_parameter_schematic"><code class="xref py py-obj docutils literal notranslate"><span class="pre">create_spm_parameter_schematic</span></code></a>([anode_params, ...])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modules.visualizations.parameters.parameter_plots.create_spm_parameter_schematic" title="modules.visualizations.parameters.parameter_plots.create_spm_parameter_schematic"><code class="xref py py-obj docutils literal notranslate"><span class="pre">create_spm_parameter_schematic</span></code></a>([anode_params, ...])</p></td>
 <td><p>Create SPM parameter schematic with single particles, no electrolyte gradient</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modules.visualizations.parameters.parameter_plots.create_ecm_parameter_schematic" title="modules.visualizations.parameters.parameter_plots.create_ecm_parameter_schematic"><code class="xref py py-obj docutils literal notranslate"><span class="pre">create_ecm_parameter_schematic</span></code></a>([ecm_params, ...])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modules.visualizations.parameters.parameter_plots.create_ecm_parameter_schematic" title="modules.visualizations.parameters.parameter_plots.create_ecm_parameter_schematic"><code class="xref py py-obj docutils literal notranslate"><span class="pre">create_ecm_parameter_schematic</span></code></a>([ecm_params, ...])</p></td>
 <td><p>Create a clean, accurate ECM model visualization</p></td>
 </tr>
 </tbody>
@@ -532,10 +537,15 @@ Sophisticated particle physics, material-specific rendering, and parameter-drive
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="modules.visualizations.parameters.parameter_plots._thicknesses">
+<span class="sig-prename descclassname"><span class="pre">modules.visualizations.parameters.parameter_plots.</span></span><span class="sig-name descname"><span class="pre">_thicknesses</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">anode_params</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cathode_params</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">separator_params</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">current_collector_params</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../../_modules/modules/visualizations/parameters/parameter_plots.html#_thicknesses"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.visualizations.parameters.parameter_plots._thicknesses" title="Link to this definition"></a></dt>
+<dd><p>Layer thicknesses in µm, shared by the drawing and its labels.</p>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="modules.visualizations.parameters.parameter_plots._calculate_layers">
 <span class="sig-prename descclassname"><span class="pre">modules.visualizations.parameters.parameter_plots.</span></span><span class="sig-name descname"><span class="pre">_calculate_layers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">anode_params</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cathode_params</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">separator_params</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">current_collector_params</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../../_modules/modules/visualizations/parameters/parameter_plots.html#_calculate_layers"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.visualizations.parameters.parameter_plots._calculate_layers" title="Link to this definition"></a></dt>
-<dd><p>Calculates the positions and scaled thicknesses of the battery layers.</p>
-</dd></dl>
+<dd></dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="modules.visualizations.parameters.parameter_plots._determine_active_sections">
@@ -580,12 +590,6 @@ Sophisticated particle physics, material-specific rendering, and parameter-drive
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="modules.visualizations.parameters.parameter_plots._draw_electrolyte_gradient">
-<span class="sig-prename descclassname"><span class="pre">modules.visualizations.parameters.parameter_plots.</span></span><span class="sig-name descname"><span class="pre">_draw_electrolyte_gradient</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fig</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layers</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../../_modules/modules/visualizations/parameters/parameter_plots.html#_draw_electrolyte_gradient"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.visualizations.parameters.parameter_plots._draw_electrolyte_gradient" title="Link to this definition"></a></dt>
-<dd><p>Draws a more visible and realistic background electrolyte concentration gradient.</p>
-</dd></dl>
-
-<dl class="py function">
 <dt class="sig sig-object py" id="modules.visualizations.parameters.parameter_plots._add_component_labels">
 <span class="sig-prename descclassname"><span class="pre">modules.visualizations.parameters.parameter_plots.</span></span><span class="sig-name descname"><span class="pre">_add_component_labels</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fig</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layers</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anode_params</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cathode_params</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">separator_params</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">current_collector_params</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anode_material</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cathode_material</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">active</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../../_modules/modules/visualizations/parameters/parameter_plots.html#_add_component_labels"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.visualizations.parameters.parameter_plots._add_component_labels" title="Link to this definition"></a></dt>
 <dd><p>Adds labels for each component above the schematic.</p>
@@ -613,6 +617,12 @@ Sophisticated particle physics, material-specific rendering, and parameter-drive
 <dt class="sig sig-object py" id="modules.visualizations.parameters.parameter_plots.create_enhanced_p2d_schematic">
 <span class="sig-prename descclassname"><span class="pre">modules.visualizations.parameters.parameter_plots.</span></span><span class="sig-name descname"><span class="pre">create_enhanced_p2d_schematic</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">anode_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cathode_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">separator_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">current_collector_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">active_section</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anode_material</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Graphite'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cathode_material</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'NMC'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">degradation_modes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sei_enabled</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plating_enabled</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lam_enabled</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cracking_enabled</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../../_modules/modules/visualizations/parameters/parameter_plots.html#create_enhanced_p2d_schematic"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.visualizations.parameters.parameter_plots.create_enhanced_p2d_schematic" title="Link to this definition"></a></dt>
 <dd><p>Create enhanced P2D schematic with sophisticated particle physics and parameter-driven scaling</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="modules.visualizations.parameters.parameter_plots._draw_representative_particles">
+<span class="sig-prename descclassname"><span class="pre">modules.visualizations.parameters.parameter_plots.</span></span><span class="sig-name descname"><span class="pre">_draw_representative_particles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fig</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layers</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">active</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anode_params</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cathode_params</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anode_material</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cathode_material</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sei_enabled</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plating_enabled</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lam_enabled</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cracking_enabled</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../../_modules/modules/visualizations/parameters/parameter_plots.html#_draw_representative_particles"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.visualizations.parameters.parameter_plots._draw_representative_particles" title="Link to this definition"></a></dt>
+<dd><p>SPM and SPMe use one representative particle per active phase.</p>
 </dd></dl>
 
 <dl class="py function">

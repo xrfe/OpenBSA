@@ -51,7 +51,27 @@ LAM lithium loss is labeled in mol, matching the extracted PyBaMM variable.
 ## Chemistry and initial state
 
 The executable native chemistry mappings are Graphite/NMC → Chen2020,
-Graphite/LCO → Marquis2019 and Graphite/Silicon–NMC → Chen2020_composite.
+Graphite/LCO → Marquis2019, Graphite/LFP → Prada2013 and Graphite/Silicon–NMC → Chen2020_composite.
+
+Graphite/LFP uses the 2.0–3.6 V Prada2013 reference window. The porous-electrode
+models use isothermal operation because the source contains no complete thermal
+parameterization. Ageing and pack simulation are unavailable for this pairing.
+The built-in 2.3 Ah source describes the reference parameter set. In OpenBSA,
+the editable electrode loadings and total active area determine porous-electrode
+capacity. For named case geometries the starting active area is 1,200 cm²
+when the electrode area field is blank. A supplied area must fit the case.
+ECM uses the existing generic circuit with a chemistry-derived OCV by default.
+This pairing has numerical verification against the upstream parameter set.
+
+Graphite/LMO uses OpenBSA's `OpenBSA_LMO_v1` research recipe. It combines an
+analytical LMO potential (Fors and Nilsson, 2018, Eq. 5.2) with the
+existing transport and thermal inputs. The
+reference stack assumes 1,000 cm² of active area and graphite/LMO lithium
+inventory anchors of 0.80/0.65 before the equilibrium SOC solve. The 3.5–4.0 V
+window can probe beyond the thesis simulation interval of 0.175–0.95.
+Predictions there are extrapolations. The recipe is numerically verified. Its thermal inputs
+and capacity have no measured cell qualification. Ageing and pack simulation
+are unavailable for this pairing.
 LTO/NMC uses an explicitly labelled ideal-plateau research example based on
 OKane2022 infrastructure; Ecker2015 is not labelled as LTO. Lithium-metal
 half-cells combine the selected working material with the Xu2019 metal interface.
@@ -134,3 +154,8 @@ are exercised in `tests/test_scientific_scope.py`.
 This verifies circuit implementation, sign handling and extraction. SPM/SPMe/DFN
 reference datasets, mesh/solver convergence, pulse/GITT accuracy and calibrated
 degradation remain release gates. The build is not scientifically production-ready.
+
+Graphite/NCA uses the pinned PyBaMM NCA_Kim2011 source and its 2.7-4.2 V
+reference window. The component recipe preserves the source's effective
+graphite/NCA transport, thermal, and SEI auxiliary parameters. Ageing remains
+unavailable until a compatible OpenBSA ageing overlay is qualified.

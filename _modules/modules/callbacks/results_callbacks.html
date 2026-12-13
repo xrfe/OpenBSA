@@ -362,6 +362,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../api/modules/index.html#submodules">Submodules</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/catalog/index.html">modules.catalog</a></li>
@@ -385,6 +386,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/validation/index.html">modules.validation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/visualizations/index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/workstation_health/index.html">modules.workstation_health</a></li>
@@ -520,7 +522,7 @@
     <span class="n">result</span><span class="p">[</span><span class="s2">"_config"</span><span class="p">]</span> <span class="o">=</span> <span class="n">config</span>
     <span class="n">result</span><span class="p">[</span><span class="s2">"_provenance"</span><span class="p">]</span> <span class="o">=</span> <span class="n">provenance</span> <span class="ow">or</span> <span class="p">{}</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">modules.protocols</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProtocolManager</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">modules.simulations.protocol_execution</span><span class="w"> </span><span class="kn">import</span> <span class="n">describe_execution</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">modules.simulations.protocol_execution</span><span class="w"> </span><span class="kn">import</span> <span class="n">describe_execution</span><span class="p">,</span> <span class="n">discharge_by_cycle</span>
     <span class="n">parameters</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"protocol_params"</span><span class="p">,</span> <span class="p">{})</span>
     <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"parameters"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"cell_profile"</span><span class="p">):</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">modules.parameters.cell_profiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">profile_protocol</span>
@@ -533,6 +535,8 @@
         <span class="n">apply_custom_current_limits</span><span class="p">(</span><span class="n">protocol</span><span class="p">,</span> <span class="n">limits</span><span class="p">[</span><span class="s2">"v_min"</span><span class="p">],</span> <span class="n">limits</span><span class="p">[</span><span class="s2">"v_max"</span><span class="p">])</span>
     <span class="n">result</span><span class="p">[</span><span class="s2">"_protocol_execution"</span><span class="p">],</span> <span class="n">result</span><span class="p">[</span><span class="s2">"_warnings"</span><span class="p">]</span> <span class="o">=</span> <span class="n">describe_execution</span><span class="p">(</span>
         <span class="n">solution</span><span class="p">,</span> <span class="n">protocol</span><span class="p">,</span> <span class="n">trace</span><span class="o">=</span><span class="n">result</span><span class="p">[</span><span class="s2">"_provenance"</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"protocol_trace"</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">protocol</span><span class="o">.</span><span class="n">num_cycles</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">result</span><span class="p">[</span><span class="s2">"_cycle_discharge"</span><span class="p">]</span> <span class="o">=</span> <span class="n">discharge_by_cycle</span><span class="p">(</span><span class="n">solution</span><span class="p">,</span> <span class="n">result</span><span class="p">[</span><span class="s2">"_protocol_execution"</span><span class="p">])</span>
     <span class="n">result</span><span class="p">[</span><span class="s2">"_termination"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">solution</span><span class="o">.</span><span class="n">termination</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">result</span></div>
 
@@ -645,14 +649,19 @@
                                      <span class="n">color</span><span class="o">=</span><span class="s2">"warning"</span><span class="p">,</span> <span class="n">className</span><span class="o">=</span><span class="s2">"mt-2"</span><span class="p">)</span>
                 <span class="k">return</span> <span class="p">[</span><span class="kc">False</span><span class="p">,</span> <span class="s2">"Plot"</span><span class="p">,</span> <span class="s2">"primary"</span><span class="p">,</span> <span class="n">status_msg</span><span class="p">,</span> <span class="n">current_selection</span><span class="p">,</span> <span class="n">no_update</span><span class="p">]</span>
             
-            <span class="n">success_msg</span> <span class="o">=</span> <span class="n">dbc</span><span class="o">.</span><span class="n">Alert</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"✅ Successfully plotted </span><span class="si">{</span><span class="n">validation</span><span class="p">[</span><span class="s1">'count'</span><span class="p">]</span><span class="si">}</span><span class="s2"> variables"</span><span class="p">,</span> 
-                <span class="n">color</span><span class="o">=</span><span class="s2">"success"</span><span class="p">,</span> <span class="n">className</span><span class="o">=</span><span class="s2">"mt-2"</span>
-            <span class="p">)</span>
-            
-            <span class="c1"># Return the cleaned data to the store</span>
-            <span class="k">return</span> <span class="p">[</span><span class="kc">True</span><span class="p">,</span> <span class="s2">"Plotted"</span><span class="p">,</span> <span class="s2">"success"</span><span class="p">,</span> <span class="n">success_msg</span><span class="p">,</span> <span class="n">current_selection</span><span class="p">,</span> <span class="n">updated_sim_data</span><span class="p">]</span>
-        
+            <span class="n">runs</span> <span class="o">=</span> <span class="n">sim_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"solutions"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[</span><span class="n">sim_data</span><span class="p">]</span>
+            <span class="n">keys</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">selected_vars</span><span class="p">))</span>
+            <span class="n">notices</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">keys</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">9</span><span class="p">:</span>
+                <span class="n">notices</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Showing the first 9 selected variables."</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">run</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">[:</span><span class="mi">9</span><span class="p">]</span> <span class="k">for</span> <span class="n">run</span> <span class="ow">in</span> <span class="n">runs</span><span class="p">):</span>
+                <span class="n">notices</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Some selected data are unavailable for this run or comparison."</span><span class="p">)</span>
+            <span class="n">count</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">keys</span><span class="p">))</span>
+            <span class="n">message</span> <span class="o">=</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">notices</span><span class="p">)</span> <span class="ow">or</span> <span class="sa">f</span><span class="s2">"✅ Selected </span><span class="si">{</span><span class="n">count</span><span class="si">}</span><span class="s2"> variable"</span> <span class="o">+</span> <span class="p">(</span><span class="s2">"s"</span> <span class="k">if</span> <span class="n">count</span> <span class="o">!=</span> <span class="mi">1</span> <span class="k">else</span> <span class="s2">""</span><span class="p">)</span>
+            <span class="n">color</span> <span class="o">=</span> <span class="s2">"warning"</span> <span class="k">if</span> <span class="n">notices</span> <span class="k">else</span> <span class="s2">"success"</span>
+            <span class="k">return</span> <span class="p">[</span><span class="kc">True</span><span class="p">,</span> <span class="s2">"Plotted"</span><span class="p">,</span> <span class="n">color</span><span class="p">,</span> <span class="n">dbc</span><span class="o">.</span><span class="n">Alert</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">className</span><span class="o">=</span><span class="s2">"mt-2"</span><span class="p">),</span>
+                    <span class="n">current_selection</span><span class="p">,</span> <span class="n">updated_sim_data</span><span class="p">]</span>
+
         <span class="c1"># Default case</span>
         <span class="k">return</span> <span class="p">[</span><span class="n">no_update</span><span class="p">,</span> <span class="n">no_update</span><span class="p">,</span> <span class="n">no_update</span><span class="p">,</span> <span class="n">no_update</span><span class="p">,</span> <span class="n">current_selection</span><span class="p">,</span> <span class="n">no_update</span><span class="p">]</span>    
 
@@ -846,11 +855,12 @@
         <span class="p">[</span>
             <span class="n">State</span><span class="p">(</span><span class="s2">"history-solutions-list"</span><span class="p">,</span> <span class="s2">"style"</span><span class="p">),</span>
             <span class="n">State</span><span class="p">({</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"history-solution-checkbox"</span><span class="p">,</span> <span class="s2">"index"</span><span class="p">:</span> <span class="n">ALL</span><span class="p">},</span> <span class="s2">"value"</span><span class="p">),</span>
-            <span class="n">State</span><span class="p">({</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"history-solution-checkbox"</span><span class="p">,</span> <span class="s2">"index"</span><span class="p">:</span> <span class="n">ALL</span><span class="p">},</span> <span class="s2">"id"</span><span class="p">)</span>
+            <span class="n">State</span><span class="p">({</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"history-solution-checkbox"</span><span class="p">,</span> <span class="s2">"index"</span><span class="p">:</span> <span class="n">ALL</span><span class="p">},</span> <span class="s2">"id"</span><span class="p">),</span>
+            <span class="n">State</span><span class="p">(</span><span class="s2">"sim_results_store"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">),</span>
         <span class="p">],</span>
         <span class="n">prevent_initial_call</span><span class="o">=</span><span class="kc">True</span>
     <span class="p">)</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">toggle_history_solutions</span><span class="p">(</span><span class="n">n_clicks</span><span class="p">,</span> <span class="n">current_style</span><span class="p">,</span> <span class="n">checkbox_values</span><span class="p">,</span> <span class="n">checkbox_ids</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">toggle_history_solutions</span><span class="p">(</span><span class="n">n_clicks</span><span class="p">,</span> <span class="n">current_style</span><span class="p">,</span> <span class="n">checkbox_values</span><span class="p">,</span> <span class="n">checkbox_ids</span><span class="p">,</span> <span class="n">current_result</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Toggle History Solutions list visibility and populate with current solutions"""</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">n_clicks</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">PreventUpdate</span>
@@ -864,12 +874,15 @@
                 <span class="n">recent_solutions</span> <span class="o">=</span> <span class="n">solution_history</span><span class="o">.</span><span class="n">get_recent_solutions</span><span class="p">(</span><span class="n">limit</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
                 
                 <span class="c1"># Get currently selected solution IDs (preserve selections)</span>
-                <span class="n">selected_solution_ids</span> <span class="o">=</span> <span class="p">[]</span>
-                <span class="k">if</span> <span class="n">checkbox_values</span> <span class="ow">and</span> <span class="n">checkbox_ids</span><span class="p">:</span>
+                <span class="n">selected_solution_ids</span> <span class="o">=</span> <span class="kc">None</span>
+                <span class="k">if</span> <span class="n">current_result</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">current_result</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_multi_solution"</span><span class="p">):</span>
+                    <span class="n">solution_id</span> <span class="o">=</span> <span class="n">current_result</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_solution_id"</span><span class="p">)</span>
+                    <span class="n">selected_solution_ids</span> <span class="o">=</span> <span class="p">[</span><span class="n">solution_id</span><span class="p">]</span> <span class="k">if</span> <span class="n">solution_id</span> <span class="k">else</span> <span class="p">[]</span>
+                <span class="k">elif</span> <span class="n">checkbox_ids</span><span class="p">:</span>
                     <span class="n">selected_solution_ids</span> <span class="o">=</span> <span class="p">[</span>
-                        <span class="n">checkbox_ids</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="s2">"index"</span><span class="p">]</span> 
-                        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">val</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">checkbox_values</span><span class="p">)</span> 
-                        <span class="k">if</span> <span class="n">val</span>
+                        <span class="n">checkbox_id</span><span class="p">[</span><span class="s2">"index"</span><span class="p">]</span>
+                        <span class="k">for</span> <span class="n">checkbox_id</span><span class="p">,</span> <span class="n">checked</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">checkbox_ids</span><span class="p">,</span> <span class="n">checkbox_values</span> <span class="ow">or</span> <span class="p">())</span>
+                        <span class="k">if</span> <span class="n">checked</span>
                     <span class="p">]</span>
                 
                 <span class="n">solutions_list</span> <span class="o">=</span> <span class="n">create_history_solutions_list</span><span class="p">(</span><span class="n">recent_solutions</span><span class="p">,</span> <span class="n">selected_solution_ids</span><span class="p">)</span>
@@ -925,9 +938,9 @@
             <span class="c1"># Delete only selected solutions</span>
             <span class="n">deleted_count</span> <span class="o">=</span> <span class="n">solution_history</span><span class="o">.</span><span class="n">delete_solutions</span><span class="p">(</span><span class="n">selected_ids</span><span class="p">)</span>
             
-            <span class="c1"># Get remaining solutions and update list immediately (no selections to preserve after clearing)</span>
+            <span class="c1"># Leave the remaining histories unchecked after deleting a selection.</span>
             <span class="n">remaining_solutions</span> <span class="o">=</span> <span class="n">solution_history</span><span class="o">.</span><span class="n">get_recent_solutions</span><span class="p">(</span><span class="n">limit</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
-            <span class="n">updated_list</span> <span class="o">=</span> <span class="n">create_history_solutions_list</span><span class="p">(</span><span class="n">remaining_solutions</span><span class="p">)</span>
+            <span class="n">updated_list</span> <span class="o">=</span> <span class="n">create_history_solutions_list</span><span class="p">(</span><span class="n">remaining_solutions</span><span class="p">,</span> <span class="p">[])</span>
             
             <span class="c1"># Status message</span>
             <span class="n">status</span> <span class="o">=</span> <span class="n">dbc</span><span class="o">.</span><span class="n">Alert</span><span class="p">(</span>
@@ -948,50 +961,21 @@
             <span class="k">return</span> <span class="n">no_update</span><span class="p">,</span> <span class="n">error_status</span>
     
     <span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span>
-        <span class="p">[</span>
-            <span class="n">Output</span><span class="p">(</span><span class="s2">"history-solutions-list"</span><span class="p">,</span> <span class="s2">"children"</span><span class="p">,</span> <span class="n">allow_duplicate</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
-            <span class="n">Output</span><span class="p">(</span><span class="s2">"history-solutions-list"</span><span class="p">,</span> <span class="s2">"style"</span><span class="p">,</span> <span class="n">allow_duplicate</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-        <span class="p">],</span>
+        <span class="n">Output</span><span class="p">(</span><span class="s2">"history-solutions-list"</span><span class="p">,</span> <span class="s2">"children"</span><span class="p">,</span> <span class="n">allow_duplicate</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">Input</span><span class="p">(</span><span class="s2">"simulation_job_observation"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">),</span>
         <span class="n">Input</span><span class="p">(</span><span class="s2">"sim_results_store"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">),</span>
-        <span class="p">[</span>
-            <span class="n">State</span><span class="p">(</span><span class="s2">"history-solutions-list"</span><span class="p">,</span> <span class="s2">"style"</span><span class="p">),</span>
-            <span class="n">State</span><span class="p">(</span><span class="s2">"sim_results_store"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">)</span>  <span class="c1"># Previous sim results to detect new simulations</span>
-        <span class="p">],</span>
+        <span class="n">State</span><span class="p">(</span><span class="s2">"history-solutions-list"</span><span class="p">,</span> <span class="s2">"style"</span><span class="p">),</span>
         <span class="n">prevent_initial_call</span><span class="o">=</span><span class="kc">True</span>
     <span class="p">)</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">auto_refresh_history_after_simulation</span><span class="p">(</span><span class="n">sim_results</span><span class="p">,</span> <span class="n">current_style</span><span class="p">,</span> <span class="n">previous_sim_results</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Auto-refresh history solutions and select latest after new simulation"""</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">sim_results</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">auto_refresh_history_after_simulation</span><span class="p">(</span><span class="n">observation</span><span class="p">,</span> <span class="n">sim_results</span><span class="p">,</span> <span class="n">current_style</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Sync the open list to the completed job's exact history entry."""</span>
+        <span class="k">if</span> <span class="p">(</span><span class="ow">not</span> <span class="n">observation</span> <span class="ow">or</span> <span class="n">observation</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"status"</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">"completed"</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">observation</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span>
+                <span class="ow">or</span> <span class="ow">not</span> <span class="n">sim_results</span> <span class="ow">or</span> <span class="n">observation</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span> <span class="o">!=</span> <span class="n">sim_results</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_job_id"</span><span class="p">)</span>
+                <span class="ow">or</span> <span class="p">(</span><span class="n">current_style</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"display"</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">"block"</span><span class="p">):</span>
             <span class="k">raise</span> <span class="n">PreventUpdate</span>
-        
-        <span class="c1"># Only update if history list is currently visible</span>
-        <span class="n">is_visible</span> <span class="o">=</span> <span class="n">current_style</span> <span class="ow">and</span> <span class="n">current_style</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"display"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"block"</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">is_visible</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">PreventUpdate</span>
-        
-        <span class="c1"># Check if this is actually a NEW simulation (not just a multi-solution data update)</span>
-        <span class="c1"># New simulations will have a different _config or won't have _multi_solution flag</span>
-        <span class="n">is_new_simulation</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="ow">not</span> <span class="n">sim_results</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_multi_solution"</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span> <span class="ow">and</span>  <span class="c1"># Not a multi-solution comparison result</span>
-            <span class="ow">not</span> <span class="n">sim_results</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_experimental_comparison_mode"</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span> <span class="ow">and</span> <span class="c1"># Not the experimental comparison mode</span>
-            <span class="n">sim_results</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_config"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>  <span class="c1"># Has a fresh simulation config</span>
-        <span class="p">)</span>
-        
-        <span class="c1"># If this is multi-solution data (from checkbox selection), don't auto-refresh</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">is_new_simulation</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">PreventUpdate</span>
-        
-        <span class="k">try</span><span class="p">:</span>
-            <span class="c1"># Get recent solutions and auto-select only the latest (most recent)</span>
-            <span class="n">recent_solutions</span> <span class="o">=</span> <span class="n">solution_history</span><span class="o">.</span><span class="n">get_recent_solutions</span><span class="p">(</span><span class="n">limit</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
-            
-            <span class="c1"># Reset selection to only latest solution (no preserved selections)</span>
-            <span class="n">solutions_list</span> <span class="o">=</span> <span class="n">create_history_solutions_list</span><span class="p">(</span><span class="n">recent_solutions</span><span class="p">,</span> <span class="n">selected_solution_ids</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
-            
-            <span class="k">return</span> <span class="n">solutions_list</span><span class="p">,</span> <span class="p">{</span><span class="s2">"display"</span><span class="p">:</span> <span class="s2">"block"</span><span class="p">}</span>
-        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error auto-refreshing history: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-            <span class="k">raise</span> <span class="n">PreventUpdate</span>
+        <span class="n">solution_id</span> <span class="o">=</span> <span class="n">sim_results</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_solution_id"</span><span class="p">)</span>
+        <span class="n">recent_solutions</span> <span class="o">=</span> <span class="n">solution_history</span><span class="o">.</span><span class="n">get_recent_solutions</span><span class="p">(</span><span class="n">limit</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">create_history_solutions_list</span><span class="p">(</span><span class="n">recent_solutions</span><span class="p">,</span> <span class="p">[</span><span class="n">solution_id</span><span class="p">]</span> <span class="k">if</span> <span class="n">solution_id</span> <span class="k">else</span> <span class="p">[])</span>
     
     <span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span>
         <span class="p">[</span>
@@ -1019,6 +1003,9 @@
             <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">val</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">checkbox_values</span><span class="p">)</span> 
             <span class="k">if</span> <span class="n">val</span>
         <span class="p">]</span>
+        <span class="k">if</span> <span class="n">current_result</span> <span class="ow">and</span> <span class="n">selected_ids</span> <span class="o">==</span> <span class="p">[</span><span class="n">current_result</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_solution_id"</span><span class="p">)]:</span>
+            <span class="c1"># The worker's published arrays and warnings are already current.</span>
+            <span class="k">return</span> <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">(),</span> <span class="n">no_update</span>
         
         <span class="c1"># Load actual solution data for plotting</span>
         <span class="k">try</span><span class="p">:</span>
@@ -1378,6 +1365,7 @@
                         <span class="s1">'values'</span><span class="p">:</span> <span class="n">experimental_dataset</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">experimental_dataset</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="s1">'tolist'</span><span class="p">)</span> <span class="k">else</span> <span class="nb">list</span><span class="p">(</span><span class="n">experimental_dataset</span><span class="o">.</span><span class="n">values</span><span class="p">),</span>
                         <span class="s1">'data_type'</span><span class="p">:</span> <span class="n">experimental_dataset</span><span class="o">.</span><span class="n">data_type</span><span class="o">.</span><span class="n">value</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">experimental_dataset</span><span class="o">.</span><span class="n">data_type</span><span class="p">,</span> <span class="s1">'value'</span><span class="p">)</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">experimental_dataset</span><span class="o">.</span><span class="n">data_type</span><span class="p">),</span>
                         <span class="s1">'units'</span><span class="p">:</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">experimental_dataset</span><span class="p">,</span> <span class="s1">'units'</span><span class="p">,</span> <span class="s1">'units'</span><span class="p">),</span>
+                        <span class="s1">'format_type'</span><span class="p">:</span> <span class="n">experimental_dataset</span><span class="o">.</span><span class="n">format_type</span><span class="o">.</span><span class="n">value</span><span class="p">,</span>
                         <span class="s1">'filename'</span><span class="p">:</span> <span class="n">upload_filename</span>
                     <span class="p">}</span>
                     
@@ -1426,7 +1414,7 @@
                 <span class="n">experimental_dataset</span> <span class="o">=</span> <span class="n">ExperimentalDataset</span><span class="p">(</span>
                     <span class="n">name</span><span class="o">=</span><span class="n">experimental_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'filename'</span><span class="p">,</span> <span class="s1">'experimental_data'</span><span class="p">),</span>
                     <span class="n">data_type</span><span class="o">=</span><span class="n">ComparisonType</span><span class="p">(</span><span class="n">experimental_data</span><span class="p">[</span><span class="s1">'data_type'</span><span class="p">]),</span>
-                    <span class="n">format_type</span><span class="o">=</span><span class="n">DataFormat</span><span class="o">.</span><span class="n">TIME_SERIES</span><span class="p">,</span>  <span class="c1"># CSV files are typically time series</span>
+                    <span class="n">format_type</span><span class="o">=</span><span class="n">DataFormat</span><span class="p">(</span><span class="n">experimental_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"format_type"</span><span class="p">,</span> <span class="n">DataFormat</span><span class="o">.</span><span class="n">TIME_SERIES</span><span class="o">.</span><span class="n">value</span><span class="p">)),</span>
                     <span class="n">time</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">experimental_data</span><span class="p">[</span><span class="s1">'time'</span><span class="p">]),</span>
                     <span class="n">values</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">experimental_data</span><span class="p">[</span><span class="s1">'values'</span><span class="p">]),</span> 
                     <span class="n">units</span><span class="o">=</span><span class="n">experimental_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'units'</span><span class="p">,</span> <span class="s1">'units'</span><span class="p">)</span>

@@ -365,6 +365,7 @@
 <li class="toctree-l3 current"><a class="reference internal" href="../../index.html#submodules">Submodules</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="../../ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../catalog/index.html">modules.catalog</a></li>
@@ -388,6 +389,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4 current"><a class="reference internal" href="../index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../validation/index.html">modules.validation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../visualizations/index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../workstation_health/index.html">modules.workstation_health</a></li>
@@ -443,13 +445,16 @@
 <h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
 <table class="autosummary longtable docutils align-default">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modules.simulations.profile_results.observed_entries" title="modules.simulations.profile_results.observed_entries"><code class="xref py py-obj docutils literal notranslate"><span class="pre">observed_entries</span></code></a>(solution, name)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modules.simulations.profile_results.profile_observations" title="modules.simulations.profile_results.profile_observations"><code class="xref py py-obj docutils literal notranslate"><span class="pre">profile_observations</span></code></a>(solution, names)</p></td>
+<td><p>Evaluate full-state DFN outputs together on the original adaptive grid.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#modules.simulations.profile_results.observed_entries" title="modules.simulations.profile_results.observed_entries"><code class="xref py py-obj docutils literal notranslate"><span class="pre">observed_entries</span></code></a>(solution, name)</p></td>
 <td><p>Free the derived observation while keeping the solver's full state.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modules.simulations.profile_results.release_observation_cache" title="modules.simulations.profile_results.release_observation_cache"><code class="xref py py-obj docutils literal notranslate"><span class="pre">release_observation_cache</span></code></a>(solution)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modules.simulations.profile_results.release_observation_cache" title="modules.simulations.profile_results.release_observation_cache"><code class="xref py py-obj docutils literal notranslate"><span class="pre">release_observation_cache</span></code></a>(solution)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modules.simulations.profile_results.release_compiled_observers" title="modules.simulations.profile_results.release_compiled_observers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">release_compiled_observers</span></code></a>(solution)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modules.simulations.profile_results.release_compiled_observers" title="modules.simulations.profile_results.release_compiled_observers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">release_compiled_observers</span></code></a>(solution)</p></td>
 <td><p>Keep full state and model expressions, discard rebuildable CasADi leaves.</p></td>
 </tr>
 </tbody>
@@ -461,6 +466,15 @@
 <dt class="sig sig-object py" id="modules.simulations.profile_results.ADAPTIVE_REPORTING">
 <span class="sig-prename descclassname"><span class="pre">modules.simulations.profile_results.</span></span><span class="sig-name descname"><span class="pre">ADAPTIVE_REPORTING</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'adaptive</span> <span class="pre">IDAKLU</span> <span class="pre">steps'</span></span><a class="reference internal" href="../../../../_modules/modules/simulations/profile_results.html#ADAPTIVE_REPORTING"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.simulations.profile_results.ADAPTIVE_REPORTING" title="Link to this definition"></a></dt>
 <dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="modules.simulations.profile_results.profile_observations">
+<span class="sig-prename descclassname"><span class="pre">modules.simulations.profile_results.</span></span><span class="sig-name descname"><span class="pre">profile_observations</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">solution</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">names</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/modules/simulations/profile_results.html#profile_observations"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.simulations.profile_results.profile_observations" title="Link to this definition"></a></dt>
+<dd><p>Evaluate full-state DFN outputs together on the original adaptive grid.</p>
+<p>PyBaMM 26.10 normally serializes a CasADi function and passes the same
+state trajectory to IDAKLU for each variable. Stack compatible expressions
+once per step instead. Never cache state or functions across simulations.</p>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="modules.simulations.profile_results.observed_entries">

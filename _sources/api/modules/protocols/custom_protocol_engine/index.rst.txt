@@ -61,6 +61,14 @@ Module Contents
 
 
 
+   .. py:method:: build_csv(experiment_strings)
+      :staticmethod:
+
+
+      Convert absolute-current, voltage-hold and rest steps into importable CSV.
+
+
+
    .. py:method:: validate_parameters(**params) -> List[str]
       :staticmethod:
 

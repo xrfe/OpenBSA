@@ -365,6 +365,7 @@
 <li class="toctree-l3 current"><a class="reference internal" href="../../../index.html#submodules">Submodules</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="../../../ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../catalog/index.html">modules.catalog</a></li>
@@ -388,6 +389,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../validation/index.html">modules.validation</a></li>
 <li class="toctree-l4 current"><a class="reference internal" href="../../index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../workstation_health/index.html">modules.workstation_health</a></li>
@@ -447,7 +449,7 @@ Pseudo-2D electrochemical model sandwich structure with high-resolution 2D rende
 <tr class="row-even"><td><p><a class="reference internal" href="#modules.visualizations.models.p2d.check_overlap" title="modules.visualizations.models.p2d.check_overlap"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_overlap</span></code></a>(new_particle, existing_particles[, ...])</p></td>
 <td><p>Check if a new particle overlaps with existing particles</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modules.visualizations.models.p2d.generate_p2d_particle_row" title="modules.visualizations.models.p2d.generate_p2d_particle_row"><code class="xref py py-obj docutils literal notranslate"><span class="pre">generate_p2d_particle_row</span></code></a>(electrode_bounds, ...)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modules.visualizations.models.p2d.generate_p2d_particle_row" title="modules.visualizations.models.p2d.generate_p2d_particle_row"><code class="xref py py-obj docutils literal notranslate"><span class="pre">generate_p2d_particle_row</span></code></a>(electrode_bounds, ...[, rng])</p></td>
 <td><p>Generate P2D particles arranged in a horizontal row (1D chain along x-direction)</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#modules.visualizations.models.p2d.plot_p2d_schematic" title="modules.visualizations.models.p2d.plot_p2d_schematic"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_p2d_schematic</span></code></a>([anode_params, cathode_params, ...])</p></td>
@@ -472,7 +474,7 @@ Pseudo-2D electrochemical model sandwich structure with high-resolution 2D rende
 
 <dl class="py function">
 <dt class="sig sig-object py" id="modules.visualizations.models.p2d.create_pores_2d_traces">
-<span class="sig-prename descclassname"><span class="pre">modules.visualizations.models.p2d.</span></span><span class="sig-name descname"><span class="pre">create_pores_2d_traces</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">electrode_bounds</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">electrode_particles</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_pores</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">electrode_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'anode'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../../_modules/modules/visualizations/models/p2d.html#create_pores_2d_traces"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.visualizations.models.p2d.create_pores_2d_traces" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">modules.visualizations.models.p2d.</span></span><span class="sig-name descname"><span class="pre">create_pores_2d_traces</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">electrode_bounds</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">electrode_particles</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_pores</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">electrode_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'anode'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../../_modules/modules/visualizations/models/p2d.html#create_pores_2d_traces"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.visualizations.models.p2d.create_pores_2d_traces" title="Link to this definition"></a></dt>
 <dd><p>Create 2D pore traces for electrodes</p>
 </dd></dl>
 
@@ -484,7 +486,7 @@ Pseudo-2D electrochemical model sandwich structure with high-resolution 2D rende
 
 <dl class="py function">
 <dt class="sig sig-object py" id="modules.visualizations.models.p2d.generate_p2d_particle_row">
-<span class="sig-prename descclassname"><span class="pre">modules.visualizations.models.p2d.</span></span><span class="sig-name descname"><span class="pre">generate_p2d_particle_row</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">electrode_bounds</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_particles</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r_range</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../../_modules/modules/visualizations/models/p2d.html#generate_p2d_particle_row"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.visualizations.models.p2d.generate_p2d_particle_row" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">modules.visualizations.models.p2d.</span></span><span class="sig-name descname"><span class="pre">generate_p2d_particle_row</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">electrode_bounds</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_particles</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r_range</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../../_modules/modules/visualizations/models/p2d.html#generate_p2d_particle_row"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.visualizations.models.p2d.generate_p2d_particle_row" title="Link to this definition"></a></dt>
 <dd><p>Generate P2D particles arranged in a horizontal row (1D chain along x-direction)</p>
 </dd></dl>
 

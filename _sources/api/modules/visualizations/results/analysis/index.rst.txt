@@ -1,0 +1,27 @@
+modules.visualizations.results.analysis
+=======================================
+
+.. py:module:: modules.visualizations.results.analysis
+
+.. autoapi-nested-parse::
+
+   Compose result panels from solver arrays without inventing missing data.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.visualizations.results.analysis._samples
+   modules.visualizations.results.analysis.analysis_figure
+
+
+Module Contents
+---------------
+
+.. py:function:: _samples(run, key)
+
+.. py:function:: analysis_figure(runs, keys, names, colors, rows, cols, stacked, *, force_stack=False)
+

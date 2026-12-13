@@ -21,6 +21,16 @@ from modules.parameters import (
 )
 
 
+def parameter_input(key, value, imported, material=None):
+    """Keep explicit recipe fallbacks through a redraw of the imported material."""
+    if value is not None:
+        return value
+    if isinstance(imported, dict) and key in imported.get("recipe_fields", ()):
+        if material is None or imported["materials"][0 if key.startswith("an_") else 1] == material:
+            return None
+    return DEFAULT_PARAMS[key]
+
+
 def register_callbacks(app):
     """Register all parameter-related callbacks"""
     from modules.parameters.parameter_io import register_parameter_io_callbacks
@@ -120,12 +130,12 @@ def register_callbacks(app):
                 an_si_frac=an_si_frac if an_si_frac is not None else DEFAULT_PARAMS["an_si_frac"],
                 an_amvf=an_amvf if an_amvf is not None else DEFAULT_PARAMS["an_amvf"],
                 an_por=an_por if an_por is not None else DEFAULT_PARAMS["an_por"],
-                an_bvf=an_bvf if an_bvf is not None else DEFAULT_PARAMS["an_bvf"],
+                an_bvf=parameter_input("an_bvf", an_bvf, imported, material),
                 an_sigma=an_sigma if an_sigma is not None else DEFAULT_PARAMS["an_sigma"],
                 an_D_eff=an_D_eff if an_D_eff is not None else DEFAULT_PARAMS["an_D_eff"],
                 an_i_ref=an_i_ref if an_i_ref is not None else DEFAULT_PARAMS["an_i_ref"],
                 an_tau=an_tau if an_tau is not None else DEFAULT_PARAMS["an_tau"],
-                an_qs=an_qs if an_qs is not None else DEFAULT_PARAMS["an_qs"],
+                an_qs=parameter_input("an_qs", an_qs, imported, material),
                 an_rho_active=an_rho_active if an_rho_active is not None else DEFAULT_PARAMS["an_rho_active"],
                 **dict(zip(MATERIAL_FIELDS, material_values)),
             ),
@@ -173,26 +183,17 @@ def register_callbacks(app):
         
         from modules.parameters.material_defaults import electrode_transition
         fields, material_state = electrode_transition(
-            {"ca_sigma": ca_sigma}, previous_material,
+            dict(ca_thk=ca_thk, ca_part=ca_part, ca_amvf=ca_amvf, ca_por=ca_por, ca_bvf=ca_bvf,
+                 ca_sigma=ca_sigma, ca_D_eff=ca_D_eff, ca_i_ref=ca_i_ref, ca_tau=ca_tau,
+                 ca_qs=ca_qs, ca_rho_active=ca_rho_active), previous_material,
             material or "NMC", "cathode",
             imported if "parameter_import_revision.data" in ctx.triggered_prop_ids else None)
-        ca_sigma = fields["ca_sigma"]
-
         return (
             create_cathode_inputs(
                 cathode_material=material or DEFAULT_PARAMS["cathode_material"],
                 show_advanced=show_advanced,
-                ca_thk=ca_thk if ca_thk is not None else DEFAULT_PARAMS["ca_thk"],
-                ca_part=ca_part if ca_part is not None else DEFAULT_PARAMS["ca_part"],
-                ca_amvf=ca_amvf if ca_amvf is not None else DEFAULT_PARAMS["ca_amvf"],
-                ca_por=ca_por if ca_por is not None else DEFAULT_PARAMS["ca_por"],
-                ca_bvf=ca_bvf if ca_bvf is not None else DEFAULT_PARAMS["ca_bvf"],
-                ca_sigma=ca_sigma if ca_sigma is not None else DEFAULT_PARAMS["ca_sigma"],
-                ca_D_eff=ca_D_eff if ca_D_eff is not None else DEFAULT_PARAMS["ca_D_eff"],
-                ca_i_ref=ca_i_ref if ca_i_ref is not None else DEFAULT_PARAMS["ca_i_ref"],
-                ca_tau=ca_tau if ca_tau is not None else DEFAULT_PARAMS["ca_tau"],
-                ca_qs=ca_qs if ca_qs is not None else DEFAULT_PARAMS["ca_qs"],
-                ca_rho_active=ca_rho_active if ca_rho_active is not None else DEFAULT_PARAMS["ca_rho_active"],
+                **{key: parameter_input(key, value, imported, material)
+                   for key, value in fields.items()},
             ),
             show_advanced, material_state
         )
@@ -207,10 +208,11 @@ def register_callbacks(app):
             State("sep-adv-collapse", "is_open"),
             State("sep_thk", "value"), State("sep_por", "value"),
             State("sep_rho", "value"), State("sep_tau", "value"),
+            State("parameter_import_revision", "data"),
         ],
         prevent_initial_call=False,
     )
-    def update_separator_inputs(adv_btn, adv_open, sep_thk, sep_por, sep_rho, sep_tau):
+    def update_separator_inputs(adv_btn, adv_open, sep_thk, sep_por, sep_rho, sep_tau, imported):
         """Update separator inputs with advanced toggle"""
         show_advanced = adv_open if adv_open is not None else False
         if adv_btn:
@@ -221,7 +223,7 @@ def register_callbacks(app):
                 show_advanced=show_advanced,
                 sep_thk=sep_thk or DEFAULT_PARAMS["sep_thk"],
                 sep_por=sep_por or DEFAULT_PARAMS["sep_por"],
-                sep_rho=sep_rho or DEFAULT_PARAMS["sep_rho"],
+                sep_rho=parameter_input("sep_rho", sep_rho, imported),
                 sep_tau=sep_tau or DEFAULT_PARAMS["sep_tau"]
             ),
             show_advanced
@@ -237,11 +239,12 @@ def register_callbacks(app):
             State("elyt-adv-collapse", "is_open"),
             State("elyt_conc", "value"), State("elyt_cond", "value"), State("elyt_diff", "value"),
             State("elyt_visc", "value"), State("elyt_solvent", "value"),
+            State("parameter_import_revision", "data"),
         ],
         prevent_initial_call=True,
     )
     def update_electrolyte_inputs(adv_btn, adv_open,
-                                 elyt_conc, elyt_cond, elyt_diff, elyt_visc, elyt_solvent):
+                                 elyt_conc, elyt_cond, elyt_diff, elyt_visc, elyt_solvent, imported):
         """Update electrolyte inputs with advanced toggle"""
         show_advanced = adv_open if adv_open is not None else False
         if adv_btn:
@@ -251,8 +254,8 @@ def register_callbacks(app):
             create_electrolyte_inputs(
                 show_advanced=show_advanced,
                 elyt_conc=elyt_conc or DEFAULT_PARAMS["elyt_conc"],
-                elyt_cond=elyt_cond or DEFAULT_PARAMS["elyt_cond"],
-                elyt_diff=elyt_diff or DEFAULT_PARAMS["elyt_diff"],
+                elyt_cond=parameter_input("elyt_cond", elyt_cond, imported),
+                elyt_diff=parameter_input("elyt_diff", elyt_diff, imported),
                 elyt_visc=elyt_visc or DEFAULT_PARAMS["elyt_visc"],
                 elyt_solvent=elyt_solvent or DEFAULT_PARAMS["elyt_solvent"],
             ),
@@ -447,200 +450,53 @@ def register_callbacks(app):
             Input("np_optimizer_btn", "n_clicks")
         ],
         [
-            State("an_thk", "value"), State("an_por", "value"), State("an_qs", "value"),
-            State("ca_thk", "value"), State("ca_por", "value"), State("ca_qs", "value"),
+            State("an_thk", "value"), State("ca_thk", "value"),
+            State("an_amvf", "value"), State("ca_amvf", "value"),
+            State("an_qs", "value"), State("ca_qs", "value"),
+            State("an_rho_active", "value"), State("ca_rho_active", "value"),
             State("anode_material", "value"), State("cathode_material", "value"),
             State("model_type_store", "data")
         ],
         prevent_initial_call=True,
     )
-    def run_np_optimizer(n_clicks, an_thk, an_por, an_qs, ca_thk, ca_por, ca_qs, 
-                        anode_material, cathode_material, model_type):
-        """Run N/P ratio optimization when button is clicked"""
+    def run_np_optimizer(n_clicks, an_thk, ca_thk, an_amvf, ca_amvf, an_qs, ca_qs,
+                        an_rho, ca_rho, anode, cathode, model):
         if not n_clicks:
             raise PreventUpdate
-            
-        # Only run for electrochemical models
-        if model_type == "ECM":
-            return [
-                True,  # Open modal
-                dbc.Alert("N/P optimization is only available for electrochemical models (DFN, SPM, SPMe)", color="warning")
-            ]
-        
+        from modules.simulations.parameters.np_ratio_optimizer import design_np_loading
         try:
-            # Import our N/P optimization modules
-            from modules.simulations.parameters.np_ratio_optimizer import ElectrodeProperties, NPRatioOptimizer, OptimizationMethod, quick_np_optimize
-            
-            # Get material properties 
-            material_props = {
-                "Graphite": {"capacity": 372, "density": 2.24},
-                "Silicon": {"capacity": 3579, "density": 2.33},
-                "NMC": {"capacity": 180, "density": 4.7},
-                "NMC811": {"capacity": 200, "density": 4.8},
-                "NMC622": {"capacity": 180, "density": 4.7},
-                "LFP": {"capacity": 170, "density": 3.6}
-            }
-            
-            # Use current parameter values or defaults
-            anode_props = material_props.get(anode_material or "Graphite", material_props["Graphite"])
-            cathode_props = material_props.get(cathode_material or "NMC", material_props["NMC"])
-            
-            # Create electrode objects with current parameters
-            anode = ElectrodeProperties(
-                theoretical_capacity=anode_props["capacity"],
-                density=anode_props["density"],
-                porosity=(an_por or DEFAULT_PARAMS["an_por"]) / 100 if (an_por or DEFAULT_PARAMS["an_por"]) > 1 else (an_por or DEFAULT_PARAMS["an_por"]),
-                active_material_fraction=0.95,  # Typical value
-                thickness=an_thk or DEFAULT_PARAMS["an_thk"],
-                area=100  # cm²
-            )
-            
-            cathode = ElectrodeProperties(
-                theoretical_capacity=cathode_props["capacity"],
-                density=cathode_props["density"],
-                porosity=(ca_por or DEFAULT_PARAMS["ca_por"]) / 100 if (ca_por or DEFAULT_PARAMS["ca_por"]) > 1 else (ca_por or DEFAULT_PARAMS["ca_por"]),
-                active_material_fraction=0.95,  # Typical value
-                thickness=ca_thk or DEFAULT_PARAMS["ca_thk"],
-                area=100  # cm²
-            )
-            
-            # Run optimization using grid search (most reliable)
-            result = quick_np_optimize(OptimizationMethod.GRID_SEARCH, anode, cathode)
-            
-            if result["success"]:
-                # Format results for display
-                np_ratio = result["optimal_np_ratio"]
-                energy_density = result["performance_metrics"]["energy_density_wh_kg"]
-                cycle_life = result["performance_metrics"]["estimated_cycle_life"]
-                anode_thickness = result["optimal_thicknesses"]["anode_um"]
-                cathode_thickness = result["optimal_thicknesses"]["cathode_um"]
-                plating_risk = result["performance_metrics"]["lithium_plating_risk"]
-                
-                # Create comprehensive modal content
-                modal_content = html.Div([
-                    # Header with status indicator
-                    html.Div([
-                        html.H5([
-                            "✅ " if 1.05 <= np_ratio <= 1.15 else "⚠️ " if np_ratio < 1.05 else "ℹ️ ",
-                            "N/P Ratio Optimization Complete"
-                        ], className="text-center mb-4", style={"color": "#059669" if 1.05 <= np_ratio <= 1.15 else "#f59e0b" if np_ratio < 1.05 else "#6366f1"})
+            design = design_np_loading(model, anode, cathode,
+                                       (an_thk, an_amvf, an_qs, an_rho),
+                                       (ca_thk, ca_amvf, ca_qs, ca_rho))
+        except (ValueError, KeyError, TypeError, ArithmeticError) as exc:
+            return True, dbc.Alert(str(exc), color="warning")
+        current, target, negative, positive, thickness = design
+        return True, html.Div([
+            html.H5("N/P Loading Optimization", className="text-center mb-4"),
+            dbc.Row([
+                dbc.Col(dbc.Card([
+                    dbc.CardHeader("Current electrode loading"),
+                    dbc.CardBody([
+                        html.P(f"N/P ratio: {current:.3f}"),
+                        html.Div(f"{anode}: {negative:.4g} mAh/cm²"),
+                        html.Div(f"{cathode}: {positive:.4g} mAh/cm²"),
                     ]),
-                    
-                    # Main results in professional layout
-                    dbc.Row([
-                        # Left column - Key metrics
-                        dbc.Col([
-                            dbc.Card([
-                                dbc.CardHeader(html.H6("🎯 Optimal Configuration", className="mb-0")),
-                                dbc.CardBody([
-                                    html.P([
-                                        html.Strong("N/P Ratio: "), 
-                                        html.Span(f"{np_ratio:.3f}", style={"fontSize": "1.2em", "fontWeight": "bold", "color": "#059669" if 1.05 <= np_ratio <= 1.15 else "#f59e0b"}),
-                                        html.Br(),
-                                        html.Small(f"Status: {'Optimal' if 1.05 <= np_ratio <= 1.15 else 'Suboptimal' if np_ratio < 1.05 else 'Conservative'}", 
-                                                 className="text-muted")
-                                    ], className="mb-3"),
-                                    
-                                    html.P([
-                                        html.Strong("Recommended Thicknesses:"), html.Br(),
-                                        html.Span(f"🖤 Anode ({anode_material}): "), 
-                                        html.Span(f"{anode_thickness:.1f} μm", style={"fontWeight": "600"}), html.Br(),
-                                        html.Span(f"🔴 Cathode ({cathode_material}): "), 
-                                        html.Span(f"{cathode_thickness:.1f} μm", style={"fontWeight": "600"})
-                                    ])
-                                ])
-                            ], className="mb-3")
-                        ], width=6),
-                        
-                        # Right column - Performance predictions
-                        dbc.Col([
-                            dbc.Card([
-                                dbc.CardHeader(html.H6("⚡ Performance Predictions", className="mb-0")),
-                                dbc.CardBody([
-                                    html.Div([
-                                        html.P([
-                                            html.I(className="fas fa-battery-three-quarters me-2", style={"color": "#10b981"}),
-                                            html.Strong("Energy Density: "), 
-                                            html.Span(f"{energy_density:.0f} Wh/kg")
-                                        ], className="mb-2"),
-                                        
-                                        html.P([
-                                            html.I(className="fas fa-sync-alt me-2", style={"color": "#3b82f6"}),
-                                            html.Strong("Cycle Life: "), 
-                                            html.Span(f"{cycle_life:,} cycles")
-                                        ], className="mb-2"),
-                                        
-                                        html.P([
-                                            html.I(className="fas fa-shield-alt me-2", style={"color": "#ef4444" if plating_risk > 0.3 else "#f59e0b" if plating_risk > 0.1 else "#10b981"}),
-                                            html.Strong("Li Plating Risk: "), 
-                                            html.Span([
-                                                f"{plating_risk:.3f} ",
-                                                html.Small(f"({'High' if plating_risk > 0.3 else 'Moderate' if plating_risk > 0.1 else 'Low'})", 
-                                                         className="text-muted")
-                                            ])
-                                        ], className="mb-0")
-                                    ])
-                                ])
-                            ], className="mb-3")
-                        ], width=6)
+                ]), width=6),
+                dbc.Col(dbc.Card([
+                    dbc.CardHeader("Suggested anode thickness"),
+                    dbc.CardBody([
+                        html.P(f"Target N/P ratio: {target:.2f}"),
+                        html.Div(f"Anode: {thickness:.2f} µm"),
+                        html.Div(f"Cathode held at {ca_thk:.2f} µm"),
                     ]),
-                    
-                    # Engineering recommendations
-                    dbc.Card([
-                        dbc.CardHeader(html.H6("🔧 Engineering Recommendations", className="mb-0")),
-                        dbc.CardBody([
-                            html.Ul([
-                                html.Li(rec, className="mb-1") 
-                                for rec in result["recommendations"][:4]  # Show up to 4 recommendations
-                            ]) if result["recommendations"] else html.P("No specific recommendations at this time.", className="text-muted mb-0")
-                        ])
-                    ], className="mb-3"),
-                    
-                    # Technical details (collapsible)
-                    dbc.Accordion([
-                        dbc.AccordionItem([
-                            html.P([
-                                html.Strong("Electrode Capacities:"), html.Br(),
-                                f"• Anode: {result['electrode_capacities']['anode_mah']:.1f} mAh", html.Br(),
-                                f"• Cathode: {result['electrode_capacities']['cathode_mah']:.1f} mAh", html.Br(),
-                                f"• Optimization Score: {result['performance_metrics']['objective_score']:.3f}"
-                            ]),
-                            html.P([
-                                html.Strong("Optimization Details:"), html.Br(),
-                                "• Algorithm: Grid Search (15×15 points)", html.Br(),
-                                "• Constraints: N/P ∈ [1.02, 1.30], Energy ≥ 150 Wh/kg", html.Br(),
-                                "• Objective: Multi-criteria (energy, safety, cycle life)"
-                            ])
-                        ], title="Technical Details", item_id="tech-details")
-                    ], start_collapsed=True)
-                ])
-                
-                return [True, modal_content]  # Open modal with content
-            else:
-                return [
-                    True,  # Open modal
-                    dbc.Alert([
-                        html.H5("❌ N/P Optimization Failed", className="alert-heading"),
-                        html.P(f"Error: {result.get('message', 'Unknown error occurred')}")
-                    ], color="danger", dismissable=True)
-                ]
-                
-        except ImportError as e:
-            return [
-                True,  # Open modal
-                dbc.Alert([
-                    html.H5("⚠️ N/P Optimization Unavailable", className="alert-heading"),
-                    html.P(f"N/P optimization modules not found. Error: {e}")
-                ], color="warning", dismissable=True)
-            ]
-        except Exception as e:
-            return [
-                True,  # Open modal
-                dbc.Alert([
-                    html.H5("❌ N/P Optimization Error", className="alert-heading"),
-                    html.P(f"Unexpected error: {e}")
-                ], color="danger", dismissable=True)
-            ]
+                ]), width=6),
+            ], className="mb-3"),
+            dbc.Card(dbc.CardBody(
+                "Uses the entered solid active volume fraction, active density and specific capacity. "
+                "This is a same-area loading estimate. Cell voltage limits, utilization, plating and cycle life "
+                "need individual characterization."
+            )),
+        ])
 
     @app.callback(
         Output("np_optimizer_modal", "is_open", allow_duplicate=True),

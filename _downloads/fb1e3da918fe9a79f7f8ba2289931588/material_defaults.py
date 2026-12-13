@@ -100,6 +100,8 @@ def electrode_control_defaults(material, electrode):
         defaults[f"{prefix}_sigma"] = 10776000.
     if electrode == "anode" and material == "LTO":
         defaults.update(an_qs=175., an_rho_active=3510., an_part=1., an_D_eff=1e-14)
+    if electrode == "cathode":
+        defaults.update(CATHODE_RECIPE_DEFAULTS.get(material, {}))
     return defaults
 
 
@@ -107,6 +109,14 @@ def rebase_defaults(values, previous, current, *, explicit=()):
     """Refresh empty or previous default values while keeping overrides."""
     return {key: new for key, new in current.items() if key not in explicit
             and (values.get(key) is None or values[key] == previous.get(key))}
+
+
+def rebase_electrode_defaults(values, previous, current, electrode, *, explicit=()):
+    old = electrode_control_defaults(previous, electrode)
+    new = electrode_control_defaults(current, electrode)
+    if electrode == "cathode" and all(material not in CATHODE_RECIPE_DEFAULTS for material in (previous, current)):
+        new = {"ca_sigma": new["ca_sigma"]}
+    return rebase_defaults(values, old, new, explicit=explicit)
 
 
 def protocol_voltage_defaults(anode, cathode):
@@ -118,8 +128,30 @@ def protocol_voltage_defaults(anode, cathode):
 VOLTAGE_CONTROLS = {"cccv_max_voltage": "v_max", "cccv_min_voltage": "v_min",
                     "pulse_min_voltage": "v_min", "gitt_min_voltage": "v_min"}
 MATERIAL_DEFAULT_STORES = ("anode_default_material", "cathode_default_material", "voltage_default_materials")
-ELECTRODE_DEFAULT_FIELDS = {"anode": ("an_sigma", "an_qs", "an_rho_active", "an_part", "an_D_eff"),
-                            "cathode": ("ca_sigma",)}
+# Prada2013 in UI units. Exchange current is evaluated at the source
+# reference temperature, electrolyte concentration and 50% stoichiometry.
+# Specific capacity uses source c_max and the LFP active-material density.
+LFP_CATHODE_DEFAULTS = {
+    "ca_thk": 80., "ca_part": .05, "ca_amvf": 37.4, "ca_por": 42.6, "ca_bvf": 20.,
+    "ca_sigma": .33795074, "ca_D_eff": 5.9e-18, "ca_i_ref": .235110244283646,
+    "ca_tau": .426 ** -.5, "ca_qs": 169.78738305005555, "ca_rho_active": 3600.,
+}
+LMO_CATHODE_DEFAULTS = {
+    "ca_thk": 100., "ca_part": 10., "ca_amvf": 50., "ca_por": 30., "ca_bvf": 20.,
+    "ca_sigma": 3.8, "ca_D_eff": 1e-14, "ca_i_ref": .23756808876614724,
+    "ca_tau": .30 ** -.5, "ca_qs": 147.99078718888893, "ca_rho_active": 4140.,
+}
+NCA_CATHODE_DEFAULTS = {
+    "ca_thk": 50., "ca_part": 1.633, "ca_amvf": 41., "ca_por": 40., "ca_bvf": 19.,
+    "ca_sigma": 10., "ca_D_eff": 3e-15, "ca_i_ref": 20., "ca_tau": 2.**.5,
+    "ca_qs": 352.9, "ca_rho_active": 4205.82708,
+}
+CATHODE_RECIPE_DEFAULTS = {"LFP": LFP_CATHODE_DEFAULTS, "LMO": LMO_CATHODE_DEFAULTS,
+                           "NCA": NCA_CATHODE_DEFAULTS}
+ELECTRODE_DEFAULT_FIELDS = {
+    "anode": ("an_sigma", "an_qs", "an_rho_active", "an_part", "an_D_eff"),
+    "cathode": tuple(LFP_CATHODE_DEFAULTS),
+}
 
 
 def _electrode_state(state):
@@ -144,9 +176,9 @@ def rebase_ui_snapshot(values, rendered_defaults):
             *pair, current.get("model_type"), current.get("degradation_modes"))
     for electrode, (previous, explicit), material in zip(("anode", "cathode"), electrodes, pair):
         if previous and previous != material:
-            current.update(rebase_defaults(current, electrode_control_defaults(previous, electrode),
-                                           electrode_control_defaults(material, electrode),
-                                           explicit={key for key, value in explicit.items() if current.get(key) == value}))
+            current.update(rebase_electrode_defaults(
+                current, previous, material, electrode,
+                explicit={key for key, value in explicit.items() if current.get(key) == value}))
     previous = rendered_defaults[2]
     if previous and list(previous) != pair:
         try:
@@ -179,8 +211,7 @@ def electrode_transition(values, previous_state, material, electrode, imported=N
     if imported is not None:
         explicit = imported.get("electrode_overrides", {}).get(electrode, {})
     explicit = {key: value for key, value in explicit.items() if values.get(key) == value}
-    changes = {} if previous == material or imported is not None else rebase_defaults(
-        values, electrode_control_defaults(previous, electrode),
-        electrode_control_defaults(material, electrode), explicit=explicit)
+    changes = {} if previous == material or imported is not None else rebase_electrode_defaults(
+        values, previous, material, electrode, explicit=explicit)
     return {**values, **changes}, {"material": material, "explicit": explicit}
 

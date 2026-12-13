@@ -1,0 +1,60 @@
+modules.application.parameter_fitting
+=====================================
+
+.. py:module:: modules.application.parameter_fitting
+
+.. autoapi-nested-parse::
+
+   Calibrate physical inputs and score independent experiments.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.application.parameter_fitting.FIELDS
+   modules.application.parameter_fitting.FIT_FIELDS
+   modules.application.parameter_fitting.CURRENT_RESOLUTION_A
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.application.parameter_fitting.aligned_voltage
+   modules.application.parameter_fitting.weighted_residual
+   modules.application.parameter_fitting.describe
+   modules.application.parameter_fitting.run_fit
+
+
+Module Contents
+---------------
+
+.. py:data:: FIELDS
+
+.. py:data:: FIT_FIELDS
+
+.. py:data:: CURRENT_RESOLUTION_A
+   :value: 0.005
+
+
+.. py:function:: aligned_voltage(dataset, result)
+
+   Compare at measured timestamps over the full interval with a matching current.
+
+
+.. py:function:: weighted_residual(score)
+
+   Squared norm equals trapezoidal time-mean squared error.
+
+
+.. py:function:: describe(dataset)
+
+.. py:function:: run_fit(request, predict, resolve_baseline)
+
+   Support legacy scalar jobs and use one search pipeline for all experiments.
+
+

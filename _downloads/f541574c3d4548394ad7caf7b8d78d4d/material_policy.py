@@ -1,6 +1,7 @@
 """Material identity and topology shared by UI, validation and solver."""
 from dataclasses import asdict, dataclass
-from .features import MATERIAL_FIELDS, MATERIAL_PARAMETER_SETS
+from .features import (GRAPHITE_LFP_VOLTAGE_WINDOW, GRAPHITE_LMO_VOLTAGE_WINDOW, GRAPHITE_NCA_VOLTAGE_WINDOW,
+                       MATERIAL_FIELDS, MATERIAL_PARAMETER_SETS)
 from modules.models.features import DEFAULT_MODEL, DEGRADATIONS, MODELS
 
 
@@ -12,6 +13,16 @@ _HALF_CELL_SOURCES = {
     ("LTO", "Li-Metal"): ("LTO", "NMC"),
 }
 _FULL_CELL_SOURCES = {**MATERIAL_PARAMETER_SETS, ("LTO", "NMC"): "OKane2022"}
+LITHIUM_METAL_INTERFACE = "Xu2019"
+_COMPONENT_RECIPES = {
+    ("Graphite", "NMC"): "graphite-nmc-v1",
+    ("Graphite", "LCO"): "graphite-lco-v1",
+    ("Graphite", "LFP"): "graphite-lfp-v1",
+    ("Graphite", "LMO"): "graphite-lmo-research-v1",
+    ("Graphite", "NCA"): "graphite-nca-v1",
+    ("Graphite/Silicon", "NMC"): "graphite-silicon-nmc-v1",
+    ("LTO", "NMC"): "lto-nmc-research-v1",
+}
 
 
 @dataclass(frozen=True)
@@ -27,10 +38,19 @@ class MaterialRecipe:
     default_voltage_window: tuple[float, float]
     degradation_modes: tuple[str, ...]
 
+    @property
+    def component_recipe(self):
+        if self.lithium_interface:
+            return "lithium-metal-half-cell-v1"
+        return _COMPONENT_RECIPES.get((self.anode, self.cathode))
+
     def describe(self):
-        return {**asdict(self), "id": f"{self.model}/{self.anode}+{self.cathode}",
+        description = {**asdict(self), "id": f"{self.model}/{self.anode}+{self.cathode}",
                 "overlays": list(self.overlays), "default_voltage_window": list(self.default_voltage_window),
                 "degradation_modes": list(self.degradation_modes), "revision": 1}
+        if self.component_recipe:
+            description["component_recipe"] = self.component_recipe
+        return description
 
 
 def canonical(material):
@@ -61,7 +81,7 @@ def validate_pair(anode="Graphite", cathode="NMC"):
     topology(anode, cathode)
     if (anode, cathode) not in _FULL_CELL_SOURCES and (anode, cathode) not in _HALF_CELL_SOURCES:
         raise ValueError(f"No supported electrochemical parameter recipe for {anode}/{cathode}. "
-                         "Use Graphite/NMC, Graphite/LCO, Graphite/Silicon/NMC, the labelled LTO/NMC research example, "
+                         "Use Graphite/NMC, Graphite/LCO, Graphite/LFP, Graphite/LMO, Graphite/NCA, Graphite/Silicon/NMC, the labelled LTO/NMC research example, "
                          "or a supported working electrode versus Li-metal. No substitute chemistry will be used.")
 
 
@@ -80,6 +100,12 @@ def voltage_window(anode="Graphite", cathode="NMC"):
         return 1.5, 2.8
     if side == "positive half-cell":
         return 3.5, 4.2
+    if (anode, cathode) == ("Graphite", "LFP"):
+        return GRAPHITE_LFP_VOLTAGE_WINDOW
+    if (anode, cathode) == ("Graphite", "LMO"):
+        return GRAPHITE_LMO_VOLTAGE_WINDOW
+    if (anode, cathode) == ("Graphite", "NCA"):
+        return GRAPHITE_NCA_VOLTAGE_WINDOW
     return 2.5, 4.2
 
 
@@ -149,10 +175,11 @@ def resolve_recipe(model, anode="Graphite", cathode="NMC", modes=None, *, geomet
         ("composite_ageing_v1", anode == "Graphite/Silicon" and bool(modes)),
         ("thevenin_ecm_example", model == "ECM"),
     ) if active)
-    thermal = ("isothermal" if side == "negative half-cell" and anode == "Graphite/Silicon"
-               else "circuit" if model == "ECM" else "lumped")
+    isothermal = ((side == "negative half-cell" and anode == "Graphite/Silicon")
+                  or (anode, cathode) == ("Graphite", "LFP"))
+    thermal = "circuit" if model == "ECM" else "isothermal" if isothermal else "lumped"
     return MaterialRecipe(model, anode, cathode, side, bundle,
-                          "Xu2019" if side != "full cell" else None, overlays, thermal,
+                          LITHIUM_METAL_INTERFACE if side != "full cell" else None, overlays, thermal,
                           voltage_window(anode, cathode), tuple(modes))
 
 

@@ -1,47 +1,17 @@
 """Explicitly assumed research constitutive laws; NOT fitted material datasets."""
 from dataclasses import dataclass
 
-
-@dataclass(frozen=True)
-class PlateauOCP:
-    voltage: float = 1.55
-    slope: float = .02
-
-    def __call__(self, sto):
-        import pybamm
-        return self.voltage + self.slope * pybamm.log((1-sto)/sto)
-
-
-@dataclass(frozen=True)
-class LinearVolumeChange:
-    expansion: float
-
-    def __call__(self, sto):
-        return self.expansion * sto
+# Preserve qualified imports for existing saved solutions.
+from .parameter_functions import ConstantCrackingRate as ConstantCrackingRate
+from .parameter_functions import LinearVolumeChange as LinearVolumeChange
+from .parameters.anode.lto import PlateauOCP as PlateauOCP
 
 
 def configure_lto(params):
-    """Ideal lattice plateau + low expansion; transport/ageing remain assumptions.
+    """Apply the LTO research overlay before any half-cell conversion."""
+    from .parameters.recipes.lto_nmc import research_overrides
 
-175 Ah/kg, 3510 kg/m³ define insertable sites (not inert structural lithium).
-All other electrode/cell data are carried explicitly from OKane2022 as examples.
-"""
-    maximum = 3600*3510*175/96485.33212
-    params.update({"Negative electrode OCP [V]": PlateauOCP(),
-        "Maximum concentration in negative electrode [mol.m-3]": maximum,
-        "Initial concentration in negative electrode [mol.m-3]": .5*maximum,
-        "Negative particle radius [m]": 1e-6,
-        "Negative particle diffusivity [m2.s-1]": 1e-14,
-        "Negative electrode OCP entropic change [V.K-1]": 0.,
-        "Negative electrode volume change": LinearVolumeChange(.002),
-        "Negative electrode partial molar volume [m3.mol-1]": .002/maximum,
-        "Negative electrode Young's modulus [Pa]": 1e11,
-        "Negative electrode Poisson's ratio": .3,
-        "Negative electrode Paris' law constant m": 2.,
-        "Negative electrode cracking rate": ConstantCrackingRate(1e-20),
-        "Lower voltage cut-off [V]": 1.5, "Upper voltage cut-off [V]": 2.8,
-        "Open-circuit voltage at 0% SOC [V]": 1.5,
-        "Open-circuit voltage at 100% SOC [V]": 2.8})
+    params.update(research_overrides())
 
 
 def composite_degradation_parameters(params):
@@ -51,17 +21,21 @@ The silicon elastic/Paris-law extension is a sensitivity model, not a calibrated
 fracture model; large-strain plasticity and damage/contact percolation are absent.
 """
     import pybamm
+    from .parameters.ageing import mechanics, plating, sei
+
     source = pybamm.ParameterValues("OKane2022")
-    tokens = ("SEI", "EC ", "lithium", "Lithium", "Dead lithium", "dead lithium", "plating", "stripping", "solvent",
-              "Solvent", "Ratio of", "Bulk solvent", "electrode reaction-driven LAM")
-    mechanics = ("Poisson", "Young", "deformation", "partial molar volume", "volume change",
-                 "crack", "Paris", "LAM constant", "critical stress")
+    particle_keys = {key for key in mechanics.PARTICLE_KEYS if key.startswith("Negative ")}
+    phase_defaults = set(sei.KEYS + sei.CRACK_SURFACE_KEYS + plating.KEYS
+                         + mechanics.NEGATIVE_REACTION_LAM_KEYS)
+    missing = (particle_keys | phase_defaults) - source.keys()
+    if missing:
+        raise ValueError(f"OKane2022 is missing composite ageing parameters: {sorted(missing)}")
     additions = {}
     for key,value in source.items():
-        if key.startswith("Negative") and any(token in key for token in mechanics):
+        if key in particle_keys:
             for phase in ("Primary: ", "Secondary: "):
                 additions[phase+key] = value
-        elif any(token in key for token in tokens) and not key.startswith("Positive"):
+        elif key in phase_defaults:
             for phase in ("Primary: ", "Secondary: "):
                 if phase+key not in params:
                     additions[phase+key] = value
@@ -89,9 +63,3 @@ class PhasePlatingExchange:
         return pybamm.constants.F*pybamm.Parameter(self.phase+"Lithium plating kinetic rate constant [m.s-1]")*(plated if self.stripping else electrolyte)
 
 
-@dataclass(frozen=True)
-class ConstantCrackingRate:
-    coefficient: float
-
-    def __call__(self, temperature):
-        return self.coefficient

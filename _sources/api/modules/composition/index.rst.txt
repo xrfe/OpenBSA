@@ -15,10 +15,16 @@ Functions
 .. autoapisummary::
 
    modules.composition.simulation_service
+   modules.composition.parameter_fit_service
 
 
 Module Contents
 ---------------
 
 .. py:function:: simulation_service(*, jobs=None, manager_factory=None)
+
+.. py:function:: parameter_fit_service(request)
+
+   Use the normal PyBaMM preparation and solver for all fit and holdout trials.
+
 

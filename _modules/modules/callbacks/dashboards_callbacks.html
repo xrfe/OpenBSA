@@ -362,6 +362,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../api/modules/index.html#submodules">Submodules</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/catalog/index.html">modules.catalog</a></li>
@@ -385,6 +386,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/validation/index.html">modules.validation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/visualizations/index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/workstation_health/index.html">modules.workstation_health</a></li>
@@ -671,16 +673,12 @@
             <span class="k">try</span><span class="p">:</span>
                 <span class="n">results_data</span> <span class="o">=</span> <span class="n">result_metrics</span><span class="p">(</span><span class="n">sim_results_data</span><span class="p">)</span>
                 <span class="n">selected</span> <span class="o">=</span> <span class="p">(</span><span class="n">sim_results_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"solutions"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[</span><span class="n">sim_results_data</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span>
-                <span class="n">config</span> <span class="o">=</span> <span class="n">selected</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_config"</span><span class="p">,{})</span>
-                <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">config</span><span class="p">,</span><span class="s2">"__dataclass_fields__"</span><span class="p">):</span>
-                    <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">asdict</span>
-                    <span class="n">config</span> <span class="o">=</span> <span class="n">asdict</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
-                <span class="kn">from</span><span class="w"> </span><span class="nn">modules.persistence_schema</span><span class="w"> </span><span class="kn">import</span> <span class="n">normalize_config</span>
                 <span class="n">results_data</span><span class="p">[</span><span class="s2">"_nominal_capacity"</span><span class="p">]</span> <span class="o">=</span> <span class="n">results_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"nominal_capacity"</span><span class="p">)</span>
                 <span class="n">performance_metrics</span> <span class="o">=</span> <span class="n">results_data</span>
-                <span class="n">warnings</span> <span class="o">=</span> <span class="n">selected</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_warnings"</span><span class="p">,</span> <span class="p">[])</span>
+                <span class="n">warnings</span> <span class="o">=</span> <span class="n">selected</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_warnings"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]</span>
                 <span class="n">analysis_status</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"convergence"</span><span class="p">:</span> <span class="s2">"Completed with warnings"</span> <span class="k">if</span> <span class="n">warnings</span> <span class="k">else</span> <span class="s2">"Completed"</span><span class="p">,</span>
-                                   <span class="s2">"warnings"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">warnings</span><span class="p">),</span> <span class="s2">"errors"</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span>
+                                   <span class="s2">"warnings"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">warnings</span><span class="p">),</span> <span class="s2">"errors"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+                                   <span class="s2">"messages"</span><span class="p">:</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">warning</span><span class="p">)</span> <span class="k">for</span> <span class="n">warning</span> <span class="ow">in</span> <span class="n">warnings</span><span class="p">]}</span>
             <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">KeyError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">)</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
                 <span class="kn">from</span><span class="w"> </span><span class="nn">dash</span><span class="w"> </span><span class="kn">import</span> <span class="n">html</span>
                 <span class="k">return</span> <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">exc</span><span class="p">),</span> <span class="n">role</span><span class="o">=</span><span class="s2">"status"</span><span class="p">)</span>

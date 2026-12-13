@@ -15,6 +15,7 @@ Submodules
 .. toctree::
    :maxdepth: 1
 
+   /api/modules/geometry/cad_export/index
    /api/modules/geometry/calculations/index
    /api/modules/geometry/cell_ui/index
    /api/modules/geometry/features/index

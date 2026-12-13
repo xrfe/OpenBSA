@@ -10,6 +10,14 @@ modules.geometry.optimization
 
 
 
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.geometry.optimization.SCREENING_DENSITY_G_ML
+
+
 Classes
 -------
 
@@ -161,6 +169,10 @@ Module Contents
       :type:  Optional[str]
       :value: None
 
+
+
+.. py:data:: SCREENING_DENSITY_G_ML
+   :value: 2.5
 
 
 .. py:class:: GeometryOptimizer

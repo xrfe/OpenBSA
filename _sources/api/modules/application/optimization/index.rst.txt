@@ -1,0 +1,23 @@
+modules.application.optimization
+================================
+
+.. py:module:: modules.application.optimization
+
+.. autoapi-nested-parse::
+
+   Bounded searches over positive physical parameters.
+
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /api/modules/application/optimization/events/index
+   /api/modules/application/optimization/identifiability/index
+   /api/modules/application/optimization/joint/index
+   /api/modules/application/optimization/search/index
+
+

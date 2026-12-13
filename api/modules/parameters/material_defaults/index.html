@@ -365,6 +365,7 @@
 <li class="toctree-l3 current"><a class="reference internal" href="../../index.html#submodules">Submodules</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="../../ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../catalog/index.html">modules.catalog</a></li>
@@ -388,6 +389,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../validation/index.html">modules.validation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../visualizations/index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../workstation_health/index.html">modules.workstation_health</a></li>
@@ -442,6 +444,18 @@
 <tr class="row-odd"><td><p><a class="reference internal" href="#modules.parameters.material_defaults.MATERIAL_DEFAULT_STORES" title="modules.parameters.material_defaults.MATERIAL_DEFAULT_STORES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MATERIAL_DEFAULT_STORES</span></code></a></p></td>
 <td><p></p></td>
 </tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#modules.parameters.material_defaults.LFP_CATHODE_DEFAULTS" title="modules.parameters.material_defaults.LFP_CATHODE_DEFAULTS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LFP_CATHODE_DEFAULTS</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modules.parameters.material_defaults.LMO_CATHODE_DEFAULTS" title="modules.parameters.material_defaults.LMO_CATHODE_DEFAULTS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LMO_CATHODE_DEFAULTS</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#modules.parameters.material_defaults.NCA_CATHODE_DEFAULTS" title="modules.parameters.material_defaults.NCA_CATHODE_DEFAULTS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NCA_CATHODE_DEFAULTS</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modules.parameters.material_defaults.CATHODE_RECIPE_DEFAULTS" title="modules.parameters.material_defaults.CATHODE_RECIPE_DEFAULTS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CATHODE_RECIPE_DEFAULTS</span></code></a></p></td>
+<td><p></p></td>
+</tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#modules.parameters.material_defaults.ELECTRODE_DEFAULT_FIELDS" title="modules.parameters.material_defaults.ELECTRODE_DEFAULT_FIELDS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ELECTRODE_DEFAULT_FIELDS</span></code></a></p></td>
 <td><p></p></td>
 </tr>
@@ -461,19 +475,22 @@
 <tr class="row-odd"><td><p><a class="reference internal" href="#modules.parameters.material_defaults.rebase_defaults" title="modules.parameters.material_defaults.rebase_defaults"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rebase_defaults</span></code></a>(values, previous, current, *[, explicit])</p></td>
 <td><p>Refresh empty or previous default values while keeping overrides.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modules.parameters.material_defaults.protocol_voltage_defaults" title="modules.parameters.material_defaults.protocol_voltage_defaults"><code class="xref py py-obj docutils literal notranslate"><span class="pre">protocol_voltage_defaults</span></code></a>(anode, cathode)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modules.parameters.material_defaults.rebase_electrode_defaults" title="modules.parameters.material_defaults.rebase_electrode_defaults"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rebase_electrode_defaults</span></code></a>(values, previous, current, ...)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modules.parameters.material_defaults._electrode_state" title="modules.parameters.material_defaults._electrode_state"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_electrode_state</span></code></a>(state)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modules.parameters.material_defaults.protocol_voltage_defaults" title="modules.parameters.material_defaults.protocol_voltage_defaults"><code class="xref py py-obj docutils literal notranslate"><span class="pre">protocol_voltage_defaults</span></code></a>(anode, cathode)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modules.parameters.material_defaults.rebase_ui_snapshot" title="modules.parameters.material_defaults.rebase_ui_snapshot"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rebase_ui_snapshot</span></code></a>(values, rendered_defaults)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modules.parameters.material_defaults._electrode_state" title="modules.parameters.material_defaults._electrode_state"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_electrode_state</span></code></a>(state)</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modules.parameters.material_defaults.rebase_ui_snapshot" title="modules.parameters.material_defaults.rebase_ui_snapshot"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rebase_ui_snapshot</span></code></a>(values, rendered_defaults)</p></td>
 <td><p>Capture consistent defaults even before the redraw response arrives.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modules.parameters.material_defaults.rendered_material_defaults" title="modules.parameters.material_defaults.rendered_material_defaults"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rendered_material_defaults</span></code></a>(rendered, imported, values)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modules.parameters.material_defaults.rendered_material_defaults" title="modules.parameters.material_defaults.rendered_material_defaults"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rendered_material_defaults</span></code></a>(rendered, imported, values)</p></td>
 <td><p>An import updates values and their material identity in one response.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modules.parameters.material_defaults.electrode_transition" title="modules.parameters.material_defaults.electrode_transition"><code class="xref py py-obj docutils literal notranslate"><span class="pre">electrode_transition</span></code></a>(values, previous_state, material, ...)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modules.parameters.material_defaults.electrode_transition" title="modules.parameters.material_defaults.electrode_transition"><code class="xref py py-obj docutils literal notranslate"><span class="pre">electrode_transition</span></code></a>(values, previous_state, material, ...)</p></td>
 <td><p></p></td>
 </tr>
 </tbody>
@@ -505,6 +522,11 @@
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="modules.parameters.material_defaults.rebase_electrode_defaults">
+<span class="sig-prename descclassname"><span class="pre">modules.parameters.material_defaults.</span></span><span class="sig-name descname"><span class="pre">rebase_electrode_defaults</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">values</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">previous</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">current</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">electrode</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">explicit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/modules/parameters/material_defaults.html#rebase_electrode_defaults"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.material_defaults.rebase_electrode_defaults" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="modules.parameters.material_defaults.protocol_voltage_defaults">
 <span class="sig-prename descclassname"><span class="pre">modules.parameters.material_defaults.</span></span><span class="sig-name descname"><span class="pre">protocol_voltage_defaults</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">anode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cathode</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/modules/parameters/material_defaults.html#protocol_voltage_defaults"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.material_defaults.protocol_voltage_defaults" title="Link to this definition"></a></dt>
 <dd></dd></dl>
@@ -517,6 +539,26 @@
 <dl class="py data">
 <dt class="sig sig-object py" id="modules.parameters.material_defaults.MATERIAL_DEFAULT_STORES">
 <span class="sig-prename descclassname"><span class="pre">modules.parameters.material_defaults.</span></span><span class="sig-name descname"><span class="pre">MATERIAL_DEFAULT_STORES</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('anode_default_material',</span> <span class="pre">'cathode_default_material',</span> <span class="pre">'voltage_default_materials')</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/material_defaults.html#MATERIAL_DEFAULT_STORES"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.material_defaults.MATERIAL_DEFAULT_STORES" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="modules.parameters.material_defaults.LFP_CATHODE_DEFAULTS">
+<span class="sig-prename descclassname"><span class="pre">modules.parameters.material_defaults.</span></span><span class="sig-name descname"><span class="pre">LFP_CATHODE_DEFAULTS</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/material_defaults.html#LFP_CATHODE_DEFAULTS"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.material_defaults.LFP_CATHODE_DEFAULTS" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="modules.parameters.material_defaults.LMO_CATHODE_DEFAULTS">
+<span class="sig-prename descclassname"><span class="pre">modules.parameters.material_defaults.</span></span><span class="sig-name descname"><span class="pre">LMO_CATHODE_DEFAULTS</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/material_defaults.html#LMO_CATHODE_DEFAULTS"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.material_defaults.LMO_CATHODE_DEFAULTS" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="modules.parameters.material_defaults.NCA_CATHODE_DEFAULTS">
+<span class="sig-prename descclassname"><span class="pre">modules.parameters.material_defaults.</span></span><span class="sig-name descname"><span class="pre">NCA_CATHODE_DEFAULTS</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/material_defaults.html#NCA_CATHODE_DEFAULTS"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.material_defaults.NCA_CATHODE_DEFAULTS" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="modules.parameters.material_defaults.CATHODE_RECIPE_DEFAULTS">
+<span class="sig-prename descclassname"><span class="pre">modules.parameters.material_defaults.</span></span><span class="sig-name descname"><span class="pre">CATHODE_RECIPE_DEFAULTS</span></span><a class="reference internal" href="../../../../_modules/modules/parameters/material_defaults.html#CATHODE_RECIPE_DEFAULTS"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#modules.parameters.material_defaults.CATHODE_RECIPE_DEFAULTS" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py data">

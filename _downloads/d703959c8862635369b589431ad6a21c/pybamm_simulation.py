@@ -6,7 +6,6 @@ Handles PyBaMM-specific simulation execution and data extraction
 
 import numpy as np
 import threading
-import time
 from typing import Dict, List, Any
 from modules.catalog import get_registry
 
@@ -55,7 +54,7 @@ class PyBaMMSimulationEngine:
             if cancellation_flag and cancellation_flag.is_set():
                 return {"error": "Simulation cancelled by user", "cancelled": True}
 
-            from .protocol_execution import ProtocolExecutionTrace, describe_execution
+            from .protocol_execution import ProtocolExecutionTrace, describe_execution, discharge_by_cycle
             from .cccv_transition import CCCVTransition
             execution_trace = ProtocolExecutionTrace()
             transition = CCCVTransition(protocol)
@@ -141,7 +140,7 @@ class PyBaMMSimulationEngine:
                         return {"error": "Simulation cancelled by user", "cancelled": True}
                     break
                     
-                time.sleep(check_interval)
+                solve_thread.join(timeout=check_interval)
                 elapsed += check_interval
             
             # Handle different completion scenarios
@@ -178,6 +177,8 @@ class PyBaMMSimulationEngine:
             if not execution_trace.blocked_cv <= set(trace["skipped"]):
                 raise RuntimeError("Could not enforce the CCCV transition guard; no results were saved")
             result_data["_protocol_execution"], result_data["_warnings"] = describe_execution(solution, protocol, trace=trace)
+            if protocol.num_cycles > 1:
+                result_data["_cycle_discharge"] = discharge_by_cycle(solution, result_data["_protocol_execution"])
             result_data["_termination"] = str(solution.termination)
             result_data["_scope"] = "cell"
             result_data["_provenance"] = {
@@ -203,6 +204,10 @@ class PyBaMMSimulationEngine:
                 "electrode_area_m2": params["Electrode width [m]"] * params["Electrode height [m]"] * params["Number of electrodes connected in parallel to make a cell"] if config.model_type != "ECM" else None,
                 "ecm_ocv": ("constant override" if config.parameters.get("ecm_ocv") is not None else "parameter-set curve") if config.model_type == "ECM" else "not applicable",
             }
+            if recipe.component_recipe == "graphite-lmo-research-v1":
+                result_data["_provenance"]["research_assumptions"] = (
+                    "OpenBSA LMO OCP fit and legacy transport inputs, with an assumed stack and lithium inventory"
+                )
             if config.protocol_type == "custom":
                 result_data["_provenance"]["custom_current_limits_v"] = prepared.voltage_limits()
             
@@ -244,7 +249,10 @@ class PyBaMMSimulationEngine:
         """Extract data from PyBaMM solution object"""
         result_data = {}
         cap_data = None
+        grouped = {}
         def entries(name):
+            if name in grouped:
+                return grouped[name][0]
             if release_observations:
                 from .profile_results import observed_entries
                 return observed_entries(solution, name)
@@ -277,6 +285,18 @@ class PyBaMMSimulationEngine:
         else:# -----------For electrochemical models (DFN, SPMe, etc.)---------            
             print(f"Extracting data for {model.name}...")
             standard_vars = get_registry().result_sources("electrochemical")
+            degradation_vars = get_registry().result_sources("degradation")
+            working = "positive" if getattr(model, "options", {}).get("working electrode") == "positive" else "negative"
+            degradation_vars.update(get_registry().result_sources("working", working=working))
+            diagnostic_vars = list(get_registry().result_sources("diagnostics"))
+            if release_observations:
+                from .profile_results import profile_observations
+                sources = [*standard_vars.values(), *degradation_vars.values(), *diagnostic_vars, "Total heating [W]"]
+                try:
+                    grouped = profile_observations(solution, (n for n in sources if n in model.variables))
+                except (AttributeError, TypeError, ValueError, RuntimeError, NotImplementedError):
+                    # Unsupported observer layouts retain the individual PyBaMM path.
+                    grouped = {}
 
             for key, pybamm_name in standard_vars.items():
                 try:
@@ -292,10 +312,6 @@ class PyBaMMSimulationEngine:
             result_data["resistance"] = abs(res_data).tolist()
     
             # Extract degradation variables directly from PyBaMM solution
-            degradation_vars = get_registry().result_sources("degradation")
-            working = "positive" if getattr(model, "options", {}).get("working electrode") == "positive" else "negative"
-            degradation_vars.update(get_registry().result_sources("working", working=working))
-            
             for key, pybamm_name in degradation_vars.items():
                 try:
                     if pybamm_name in model.variables.keys():
@@ -304,14 +320,31 @@ class PyBaMMSimulationEngine:
                 except Exception as e:
                     print(f"Could not extract degradation variable '{key}': {e}")
     
-            # Extract all 34 diagnostic variables directly from PyBaMM solution (using exact PyBaMM variable names)
-            diagnostic_vars = list(get_registry().result_sources("diagnostics"))
-            
+            # Isothermal models can expose placeholder zeros when heat calculation is disabled.
+            options = getattr(model, "options", {})
+            if "Total heating [W]" in model.variables and (
+                options.get("thermal") != "isothermal"
+                or options.get("calculate heat source for isothermal models") == "true"
+            ):
+                try:
+                    heating = entries("Total heating [W]")
+                    if heating.ndim == 1 and len(heating) == len(result_data["time"]):
+                        result_data["heat"] = heating.tolist()
+                except (KeyError, ValueError, TypeError, AttributeError):
+                    pass
+
+            # Capture the actual discretisation before adaptive observers are released.
             for var_name in diagnostic_vars:
                 try:
                     if var_name in model.variables.keys():
+                        observation = grouped[var_name][1] if var_name in grouped else solution[var_name]
                         var_raw = entries(var_name)
                         result_data[var_name] = var_raw.tolist() if hasattr(var_raw, "tolist") else list(var_raw)
+                        if getattr(var_raw, "ndim", 0) == 2:
+                            axis = diagnostic_axis(observation, len(var_raw))
+                            if axis:
+                                result_data.setdefault("_spatial_axes", {})[var_name] = axis
+                        del observation
                 except Exception as e:
                     # Skip variables that don't exist in this solution - don't print error for every missing variable
                     pass
@@ -449,3 +482,23 @@ class PyBaMMSimulationEngine:
         result_data["resistance"] = resistance.tolist()
 
         return result_data
+
+def diagnostic_axis(observation, size):
+    """Match a PyBaMM field to its actual nodes or edges, in micrometres."""
+    dimension = getattr(observation, "first_dimension", "")
+    if not dimension and getattr(observation, "domain", None):
+        # Grouped DFN expressions retain the discretised symbol's primary domain.
+        domains = observation.domain
+        if all(d in ("negative particle", "positive particle") for d in domains):
+            dimension = "r"
+        elif all(d in ("negative electrode", "separator", "positive electrode") for d in domains):
+            dimension = "x"
+    if dimension not in ("x", "x_n", "x_p", "x_s", "r", "r_n", "r_p"):
+        return None
+    mesh = getattr(observation, "mesh", None)
+    for kind in ("nodes", "edges"):
+        points = np.asarray(getattr(mesh, kind, ()), dtype=float)
+        if points.shape == (size,) and np.isfinite(points).all() and np.all(np.diff(points) > 0):
+            return {"title": "Radius [µm]" if dimension.startswith("r") else "Position [µm]",
+                    "values": (points * 1e6).tolist()}
+    return None

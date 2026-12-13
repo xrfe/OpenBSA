@@ -16,6 +16,8 @@ Attributes
 
    modules.parameters.material_policy._HALF_CELL_SOURCES
    modules.parameters.material_policy._FULL_CELL_SOURCES
+   modules.parameters.material_policy.LITHIUM_METAL_INTERFACE
+   modules.parameters.material_policy._COMPONENT_RECIPES
 
 
 Classes
@@ -53,6 +55,12 @@ Module Contents
 .. py:data:: _HALF_CELL_SOURCES
 
 .. py:data:: _FULL_CELL_SOURCES
+
+.. py:data:: LITHIUM_METAL_INTERFACE
+   :value: 'Xu2019'
+
+
+.. py:data:: _COMPONENT_RECIPES
 
 .. py:class:: MaterialRecipe
 
@@ -94,6 +102,9 @@ Module Contents
 
    .. py:attribute:: degradation_modes
       :type:  tuple[str, ...]
+
+
+   .. py:property:: component_recipe
 
 
    .. py:method:: describe()

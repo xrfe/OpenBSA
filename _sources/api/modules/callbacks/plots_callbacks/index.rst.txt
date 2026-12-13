@@ -23,6 +23,7 @@ Functions
 
 .. autoapisummary::
 
+   modules.callbacks.plots_callbacks._preview_title
    modules.callbacks.plots_callbacks.create_empty_info_view
    modules.callbacks.plots_callbacks._generate_info_view
    modules.callbacks.plots_callbacks.create_parameter_objects_if_needed
@@ -34,6 +35,11 @@ Module Contents
 
 .. py:data:: COIN_VIEW_FIELDS
    :value: ('coin_electrode_d', 'coin_li_d', 'coin_sep_d', 'coin_stack_h', 'an_thk', 'ca_thk', 'sep_thk',...
+
+
+.. py:function:: _preview_title(title)
+
+   Keep factory strings portable and add the navigation artwork in Dash.
 
 
 .. py:function:: create_empty_info_view(title)

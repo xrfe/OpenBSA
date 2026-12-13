@@ -362,6 +362,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../../api/modules/index.html#submodules">Submodules</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/catalog/index.html">modules.catalog</a></li>
@@ -385,6 +386,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/validation/index.html">modules.validation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/visualizations/index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/modules/workstation_health/index.html">modules.workstation_health</a></li>
@@ -475,7 +477,7 @@
     <span class="c1"># Create triangular faces</span>
     <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">k</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
     
-    <span class="c1"># Top face (chamfered octagon) with high resolution - fan triangulation from center</span>
+    <span class="c1"># Top face (chamfered octagon) - fan triangulation from center</span>
     <span class="n">center_x</span> <span class="o">=</span> <span class="n">length</span><span class="o">/</span><span class="mi">2</span> <span class="o">+</span> <span class="n">position</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
     <span class="n">center_y</span> <span class="o">=</span> <span class="n">width</span><span class="o">/</span><span class="mi">2</span> <span class="o">+</span> <span class="n">position</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
     <span class="n">center_z</span> <span class="o">=</span> <span class="n">thickness</span> <span class="o">+</span> <span class="n">position</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
@@ -486,64 +488,22 @@
     <span class="n">z</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">center_z</span><span class="p">)</span>
     <span class="n">center_top_idx</span> <span class="o">=</span> <span class="mi">16</span>  <span class="c1"># Index of top center</span>
     
-    <span class="c1"># Add intermediate vertices between each corner for higher resolution</span>
-    <span class="n">subdivisions_per_edge</span> <span class="o">=</span> <span class="mi">4</span>  <span class="c1"># 4 subdivisions per edge for smoother curves</span>
-    <span class="n">top_vertices_high_res</span> <span class="o">=</span> <span class="p">[]</span>
-    
-    <span class="c1"># Create high-resolution vertices around the octagon perimeter</span>
+    <span class="c1"># Reuse the translated perimeter so every top edge joins its side.</span>
     <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">8</span><span class="p">):</span>
-        <span class="n">next_n</span> <span class="o">=</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="mi">8</span>
-        
-        <span class="c1"># Start vertex of current edge</span>
-        <span class="n">start_vertex</span> <span class="o">=</span> <span class="p">[</span><span class="n">vertices</span><span class="p">[</span><span class="mi">8</span> <span class="o">+</span> <span class="n">n</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">vertices</span><span class="p">[</span><span class="mi">8</span> <span class="o">+</span> <span class="n">n</span><span class="p">][</span><span class="mi">1</span><span class="p">],</span> <span class="n">thickness</span><span class="p">]</span>
-        <span class="c1"># End vertex of current edge  </span>
-        <span class="n">end_vertex</span> <span class="o">=</span> <span class="p">[</span><span class="n">vertices</span><span class="p">[</span><span class="mi">8</span> <span class="o">+</span> <span class="n">next_n</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">vertices</span><span class="p">[</span><span class="mi">8</span> <span class="o">+</span> <span class="n">next_n</span><span class="p">][</span><span class="mi">1</span><span class="p">],</span> <span class="n">thickness</span><span class="p">]</span>
-        
-        <span class="c1"># Add the start vertex</span>
-        <span class="n">top_vertices_high_res</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">start_vertex</span><span class="p">)</span>
-        
-        <span class="c1"># Add intermediate vertices along the edge</span>
-        <span class="k">for</span> <span class="n">sub</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">subdivisions_per_edge</span><span class="p">):</span>
-            <span class="n">t</span> <span class="o">=</span> <span class="n">sub</span> <span class="o">/</span> <span class="n">subdivisions_per_edge</span>
-            <span class="n">interp_vertex</span> <span class="o">=</span> <span class="p">[</span>
-                <span class="n">start_vertex</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">t</span> <span class="o">*</span> <span class="p">(</span><span class="n">end_vertex</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">start_vertex</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">+</span> <span class="n">position</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
-                <span class="n">start_vertex</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">t</span> <span class="o">*</span> <span class="p">(</span><span class="n">end_vertex</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">start_vertex</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">+</span> <span class="n">position</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> 
-                <span class="n">thickness</span> <span class="o">+</span> <span class="n">position</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
-            <span class="p">]</span>
-            <span class="n">top_vertices_high_res</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">interp_vertex</span><span class="p">)</span>
-    
-    <span class="c1"># Add high-resolution vertices to main vertex list</span>
-    <span class="n">high_res_start_idx</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-    <span class="k">for</span> <span class="n">vertex</span> <span class="ow">in</span> <span class="n">top_vertices_high_res</span><span class="p">:</span>
-        <span class="n">x</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">vertex</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-        <span class="n">y</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">vertex</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
-        <span class="n">z</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">vertex</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
-    
-    <span class="c1"># Create triangles from center to high-resolution perimeter</span>
-    <span class="n">total_perimeter_vertices</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">top_vertices_high_res</span><span class="p">)</span>
-    <span class="k">for</span> <span class="n">v_idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">total_perimeter_vertices</span><span class="p">):</span>
-        <span class="n">next_v_idx</span> <span class="o">=</span> <span class="p">(</span><span class="n">v_idx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="n">total_perimeter_vertices</span>
-        
-        <span class="c1"># Triangle from center to consecutive perimeter vertices</span>
         <span class="n">i</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">center_top_idx</span><span class="p">)</span>
-        <span class="n">j</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">high_res_start_idx</span> <span class="o">+</span> <span class="n">v_idx</span><span class="p">)</span>
-        <span class="n">k</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">high_res_start_idx</span> <span class="o">+</span> <span class="n">next_v_idx</span><span class="p">)</span>
-    
+        <span class="n">j</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">8</span> <span class="o">+</span> <span class="n">n</span><span class="p">)</span>
+        <span class="n">k</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">8</span> <span class="o">+</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="mi">8</span><span class="p">)</span>
+
     <span class="c1"># Side faces connecting bottom to top (8 rectangular faces)</span>
     <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">8</span><span class="p">):</span>
         <span class="n">next_n</span> <span class="o">=</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="mi">8</span>
         
         <span class="c1"># Rectangle: bottom[n], bottom[next_n], top[next_n], top[n]</span>
-        <span class="c1"># Triangle 1: bottom[n], top[n], bottom[next_n]</span>
-        <span class="n">i</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
-        <span class="n">j</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">8</span> <span class="o">+</span> <span class="n">n</span><span class="p">)</span>
-        <span class="n">k</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">next_n</span><span class="p">)</span>
-        
-        <span class="c1"># Triangle 2: bottom[next_n], top[n], top[next_n]</span>
-        <span class="n">i</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">next_n</span><span class="p">)</span>
-        <span class="n">j</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">8</span> <span class="o">+</span> <span class="n">n</span><span class="p">)</span>
-        <span class="n">k</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">8</span> <span class="o">+</span> <span class="n">next_n</span><span class="p">)</span>
-    
+        <span class="c1"># Counterclockwise when viewed from outside.</span>
+        <span class="n">i</span><span class="o">.</span><span class="n">extend</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="n">next_n</span><span class="p">))</span>
+        <span class="n">j</span><span class="o">.</span><span class="n">extend</span><span class="p">((</span><span class="n">next_n</span><span class="p">,</span> <span class="mi">8</span> <span class="o">+</span> <span class="n">next_n</span><span class="p">))</span>
+        <span class="n">k</span><span class="o">.</span><span class="n">extend</span><span class="p">((</span><span class="mi">8</span> <span class="o">+</span> <span class="n">n</span><span class="p">,</span> <span class="mi">8</span> <span class="o">+</span> <span class="n">n</span><span class="p">))</span>
+
     <span class="k">return</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">k</span></div>
 
 
@@ -599,7 +559,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">create_terminal_tab_mesh</span><span class="p">(</span><span class="n">tab_x</span><span class="p">,</span> <span class="n">tab_y</span><span class="p">,</span> <span class="n">tab_z_bottom</span><span class="p">,</span> <span class="n">tab_z_top</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Create ultra high-resolution terminal tab mesh with clean geometry"""</span>
     <span class="c1"># Higher resolution for smooth metallic terminals</span>
-    <span class="n">subdivisions</span> <span class="o">=</span> <span class="mi">3</span>  <span class="c1"># 3x3 grid per face for smooth terminals</span>
+    <span class="n">subdivisions</span> <span class="o">=</span> <span class="mi">1</span>  <span class="c1"># Two triangles per planar terminal face</span>
     
     <span class="n">vertices</span> <span class="o">=</span> <span class="p">[]</span>
     
@@ -729,7 +689,7 @@
         <span class="n">i</span><span class="o">=</span><span class="n">i_shell</span><span class="p">,</span> <span class="n">j</span><span class="o">=</span><span class="n">j_shell</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">k_shell</span><span class="p">,</span>
         <span class="n">color</span><span class="o">=</span><span class="n">skin</span><span class="p">[</span><span class="s2">"body_color"</span><span class="p">],</span>  <span class="c1"># Realistic battery wrapper color</span>
         <span class="n">opacity</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
-        <span class="n">name</span><span class="o">=</span><span class="s2">"Battery Shell"</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"Battery Shell"</span><span class="p">,</span> <span class="n">flatshading</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="n">lighting</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">diffuse</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">specular</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">ambient</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">roughness</span><span class="o">=</span><span class="mf">0.7</span><span class="p">),</span>  <span class="c1"># Matte wrapper</span>
         <span class="n">hovertemplate</span><span class="o">=</span><span class="sa">f</span><span class="s1">'&lt;b&gt;</span><span class="si">{</span><span class="n">skin</span><span class="p">[</span><span class="s2">"cell_type"</span><span class="p">]</span><span class="si">}</span><span class="s1"> Prismatic Battery&lt;/b&gt;&lt;br&gt;'</span> <span class="o">+</span>
                      <span class="sa">f</span><span class="s1">'Size: </span><span class="si">{</span><span class="n">L</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1">×</span><span class="si">{</span><span class="n">W</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1">×</span><span class="si">{</span><span class="n">T</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1">mm&lt;extra&gt;&lt;/extra&gt;'</span>

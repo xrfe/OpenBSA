@@ -4,6 +4,7 @@ Parameters module for OpenBSA App
 Parameter UI components, dataclasses, validation, and save/load functionality
 """
 
+from modules.ui_icons import icon_title
 from dataclasses import dataclass, asdict
 from typing import Optional, Dict, Any, List
 import json
@@ -89,44 +90,44 @@ def create_parameter_accordion(model_type="DFN", geometry_type="cyl", **values):
         accordion_items = [
             dbc.AccordionItem(
                 create_ecm_section(**values),
-                title="🔌 Circuit Parameters",
+                title=icon_title("model", "Circuit Parameters"),
                 style={"backgroundColor": "#f8f9fa"},
                 item_id="ecm-accordion"
             ),
             # Add hidden electrochemical sections for callback compatibility
             dbc.AccordionItem(
                 create_anode_section(**values),
-                title="⚫ Anode (Hidden)",
+                title=icon_title("anode", "Anode (Hidden)"),
                 style={"backgroundColor": "#f8f9fa", "display": "none"},
                 item_id="anode-accordion"
             ),
             dbc.AccordionItem(
                 create_cathode_section(geometry_type=geometry_type, **values),
-                title="🔴 Cathode (Hidden)",
+                title=icon_title("cathode", "Cathode (Hidden)"),
                 style={"backgroundColor": "#f8f9fa", "display": "none"},
                 item_id="cathode-accordion"
             ),
             dbc.AccordionItem(
                 create_separator_section(**values),
-                title="⚪️ Separator (Hidden)",
+                title=icon_title("separator", "Separator (Hidden)"),
                 style={"backgroundColor": "#f8f9fa", "display": "none"},
                 item_id="separator-accordion"
             ),
             dbc.AccordionItem(
                 create_electrolyte_section(**values),
-                title="🔵 Electrolyte (Hidden)",
+                title=icon_title("electrolyte", "Electrolyte (Hidden)"),
                 style={"backgroundColor": "#f8f9fa", "display": "none"},
                 item_id="electrolyte-accordion"
             ),
             dbc.AccordionItem(
                 create_collectors_section(**values),
-                title="🟠 Current Collectors (Hidden)",
+                title=icon_title("collectors", "Current Collectors (Hidden)"),
                 style={"backgroundColor": "#f8f9fa", "display": "none"},
                 item_id="collectors-accordion"
             ),
             dbc.AccordionItem(
                 create_degradation_section(**values),
-                title="🍥 Degradation Modes (Hidden)",
+                title=icon_title("degradation", "Degradation Modes (Hidden)"),
                 style={"backgroundColor": "#f8f9fa", "display": "none"},
                 item_id="degradation-accordion"
             )
@@ -136,19 +137,19 @@ def create_parameter_accordion(model_type="DFN", geometry_type="cyl", **values):
         accordion_items = [
             dbc.AccordionItem(
                 create_anode_section(**values),
-                title="⚫ Anode",
+                title=icon_title("anode", "Anode"),
                 style={"backgroundColor": "#f8f9fa"},
                 item_id="anode-accordion"
             ),
             dbc.AccordionItem(
                 create_cathode_section(geometry_type=geometry_type, **values),
-                title="🔴 Cathode",
+                title=icon_title("cathode", "Cathode"),
                 style={"backgroundColor": "#f8f9fa"},
                 item_id="cathode-accordion"
             ),
             dbc.AccordionItem(
                 create_separator_section(**values),
-                title="⚪️ Separator",
+                title=icon_title("separator", "Separator"),
                 style={"backgroundColor": "#f8f9fa"},
                 item_id="separator-accordion"
             ),
@@ -159,7 +160,7 @@ def create_parameter_accordion(model_type="DFN", geometry_type="cyl", **values):
             accordion_items.append(
                 dbc.AccordionItem(
                     create_electrolyte_section(**values),
-                    title="🔵 Electrolyte",
+                    title=icon_title("electrolyte", "Electrolyte"),
                     style={"backgroundColor": "#f8f9fa"},
                     item_id="electrolyte-accordion"
                 )
@@ -169,7 +170,7 @@ def create_parameter_accordion(model_type="DFN", geometry_type="cyl", **values):
         accordion_items.append(
             dbc.AccordionItem(
                 create_collectors_section(**values),
-                title="🟠 Current Collectors",
+                title=icon_title("collectors", "Current Collectors"),
                 style={"backgroundColor": "#f8f9fa"},
                 item_id="collectors-accordion"
             )
@@ -179,7 +180,7 @@ def create_parameter_accordion(model_type="DFN", geometry_type="cyl", **values):
         accordion_items.append(
             dbc.AccordionItem(
                 create_degradation_section(**values),
-                title="🍥 Degradation Modes",
+                title=icon_title("degradation", "Degradation Modes"),
                 style={"backgroundColor": "#f8f9fa"},
                 item_id="degradation-accordion"
             )
@@ -189,7 +190,7 @@ def create_parameter_accordion(model_type="DFN", geometry_type="cyl", **values):
         accordion_items.append(
             dbc.AccordionItem(
                 create_ecm_section(**values),
-                title="🔌 Circuit Parameters (Hidden)",
+                title=icon_title("model", "Circuit Parameters (Hidden)"),
                 style={"backgroundColor": "#f8f9fa", "display": "none"},
                 item_id="ecm-accordion-hidden"
             )
@@ -691,11 +692,16 @@ def create_collectors_section(**values):
 
 def create_collectors_inputs(**kwargs):
     """Create current collector input fields"""
+    from .features import GRAPHITE_LFP_CASE_AREA_CM2
+
+    area_hint = "Parameter-bundle area if blank"
+    if kwargs.get("cathode_material") == "LFP":
+        area_hint = f"{GRAPHITE_LFP_CASE_AREA_CM2:g} cm² if blank"
     rows = [
         dbc.InputGroup([
             create_input_group_text("Total electrochemical electrode area [cm²]", input_id="electrode_area_cm2"),
             dbc.Input(id="electrode_area_cm2", type="number", min=.001, debounce=500,
-                      value=kwargs.get("electrode_area_cm2"), placeholder="Parameter-bundle area if blank",
+                      value=kwargs.get("electrode_area_cm2"), placeholder=area_hint,
                       style=APP_STYLES["protocol_input"])
         ], style=APP_STYLES["input_group"]),
         dbc.InputGroup([
@@ -731,13 +737,16 @@ def create_collectors_inputs(**kwargs):
 def create_ecm_section(**kwargs):
     """Create ECM (Equivalent Circuit Model) parameter section with validation tooltips"""
     from modules.validation import add_tooltip_to_existing_input
+    ocv = kwargs.get("ecm_ocv", DEFAULT_PARAMS["ecm_ocv"])
+    if kwargs.get("cathode_material") == "LFP" and ocv == DEFAULT_PARAMS["ecm_ocv"]:
+        ocv = None
 
     rows = [        
         dbc.InputGroup([
             create_input_group_text("Open circuit voltage [V]", input_id="ecm_ocv"),
             dbc.Input(
                 id="ecm_ocv", type="number", debounce=500,
-                value=kwargs.get("ecm_ocv", DEFAULT_PARAMS["ecm_ocv"]),
+                value=ocv,
                 min=2.0, max=4.5, step=0.1,
                 style=APP_STYLES["protocol_input"]
             )

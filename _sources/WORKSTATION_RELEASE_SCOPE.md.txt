@@ -16,7 +16,7 @@ existing effective configuration and result provenance.
 | Factory Graphite/NMC DFN, no degradation | Research scope. Engineering qualification requires numerical limits and held-out measurements for the selected cell and operating range. |
 | ECM | Independent analytical RC verification exists. A cell-specific ECM claim requires its own calibrated recipe, measured data and operating limits. |
 | SPM/SPMe, other material recipes, coin cells, degradation and pack | Research or demo features. Each requires separate numerical and physical qualification before joining the engineering release scope. |
-| Parameter Sensitivity and Model Validation dialogs | The dialogs indicate that solver-backed sensitivity and prediction-to-measurement validation are unavailable. An uploaded CSV may be previewed. |
+| Parameter Sensitivity and Model Validation dialogs | The qualified wheel has availability-only dialogs. The local source adds one-at-a-time cathode reruns and CSV comparisons with simulation results. Those additions are outside the wheel's qualification scope. |
 | AI tools | Optional assistance. Simulation permission and result evidence come from the application. Provider readiness is evaluated separately. |
 
 Use [Scientific scope](SCIENTIFIC_SCOPE.md) for the current execution combinations

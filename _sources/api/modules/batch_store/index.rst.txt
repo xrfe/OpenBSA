@@ -1,0 +1,57 @@
+modules.batch_store
+===================
+
+.. py:module:: modules.batch_store
+
+.. autoapi-nested-parse::
+
+   Transactional study records in the same database as their worker jobs.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.batch_store.INTERRUPTIONS
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.batch_store.initialize
+   modules.batch_store.create
+   modules.batch_store.listings
+   modules.batch_store.read
+   modules.batch_store.set_state
+   modules.batch_store.reconcile
+   modules.batch_store.admit_next
+
+
+Module Contents
+---------------
+
+.. py:data:: INTERRUPTIONS
+   :value: ('Application stopped', 'Supervisor stopped', 'Worker supervisor stopped')
+
+
+.. py:function:: initialize(db)
+
+.. py:function:: create(db, session, snapshot, cases)
+
+.. py:function:: listings(db, session)
+
+.. py:function:: read(db, session, study_id, *, manifest=False)
+
+.. py:function:: set_state(db, session, study_id, *, resume)
+
+.. py:function:: reconcile(db)
+
+.. py:function:: admit_next(db, now)
+
+   Reserve one case when a worker slot is free, giving interactive jobs priority.
+
+

@@ -362,6 +362,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../api/modules/index.html#submodules">Submodules</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/catalog/index.html">modules.catalog</a></li>
@@ -385,6 +386,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/validation/index.html">modules.validation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/visualizations/index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/workstation_health/index.html">modules.workstation_health</a></li>
@@ -427,6 +429,7 @@
 <span class="sd">Handles all plotting, visualization, and results analysis functionality</span>
 <span class="sd">"""</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">modules.ui_icons</span><span class="w"> </span><span class="kn">import</span> <span class="n">icon_title</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dash</span><span class="w"> </span><span class="kn">import</span> <span class="n">Input</span><span class="p">,</span> <span class="n">Output</span><span class="p">,</span> <span class="n">State</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">no_update</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dash.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">PreventUpdate</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">plotly.graph_objects</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">go</span>
@@ -447,6 +450,16 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">modules.visualizations.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_experience_level</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dash</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClientsideFunction</span><span class="p">,</span> <span class="n">clientside_callback</span>
+
+
+<div class="viewcode-block" id="_preview_title">
+<a class="viewcode-back" href="../../../api/modules/callbacks/plots_callbacks/index.html#modules.callbacks.plots_callbacks._preview_title">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">_preview_title</span><span class="p">(</span><span class="n">title</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Keep factory strings portable and add the navigation artwork in Dash."""</span>
+    <span class="n">prefix</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="n">title</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">" "</span><span class="p">)</span>
+    <span class="n">key</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"🔲"</span><span class="p">:</span> <span class="s2">"geometry"</span><span class="p">,</span> <span class="s2">"⚛️"</span><span class="p">:</span> <span class="s2">"model"</span><span class="p">,</span> <span class="s2">"🌌"</span><span class="p">:</span> <span class="s2">"parameters"</span><span class="p">,</span> <span class="s2">"🔁"</span><span class="p">:</span> <span class="s2">"protocol"</span><span class="p">,</span> <span class="s2">"📊"</span><span class="p">:</span> <span class="s2">"results"</span><span class="p">,</span> <span class="s2">"📈"</span><span class="p">:</span> <span class="s2">"results"</span><span class="p">}</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">prefix</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">icon_title</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span> <span class="k">if</span> <span class="n">key</span> <span class="k">else</span> <span class="n">title</span></div>
+
 
 
 <div class="viewcode-block" id="create_empty_info_view">
@@ -608,6 +621,17 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">register_callbacks</span><span class="p">(</span><span class="n">app</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Register all plotting and visualization callbacks"""</span>
     
+    <span class="c1"># Keep raw sweeps on the server. A browser-supplied plot is never a solver input.</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">lru_cache</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">modules.session_state</span><span class="w"> </span><span class="kn">import</span> <span class="n">session_id</span>
+
+    <span class="nd">@lru_cache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">cached_spectrum</span><span class="p">(</span><span class="n">owner</span><span class="p">,</span> <span class="n">serialized</span><span class="p">,</span> <span class="n">soc</span><span class="p">,</span> <span class="n">low</span><span class="p">,</span> <span class="n">high</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">modules.simulations.contracts</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimulationConfig</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">modules.simulations.impedance</span><span class="w"> </span><span class="kn">import</span> <span class="n">solve</span>
+        <span class="k">return</span> <span class="n">solve</span><span class="p">(</span><span class="n">SimulationConfig</span><span class="p">(</span><span class="o">**</span><span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">serialized</span><span class="p">)),</span> <span class="n">soc</span><span class="p">,</span> <span class="n">min_hz</span><span class="o">=</span><span class="n">low</span><span class="p">,</span> <span class="n">max_hz</span><span class="o">=</span><span class="n">high</span><span class="p">)</span>
+
     <span class="c1"># Central state management callback    </span>
     <span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span>
         <span class="n">Output</span><span class="p">(</span><span class="s2">"active_display_store"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">,</span> <span class="n">allow_duplicate</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
@@ -728,6 +752,7 @@
             <span class="n">Input</span><span class="p">(</span><span class="s2">"protocol_btn_pulse"</span><span class="p">,</span> <span class="s2">"n_clicks"</span><span class="p">),</span>
             <span class="n">Input</span><span class="p">(</span><span class="s2">"protocol_btn_gitt"</span><span class="p">,</span> <span class="s2">"n_clicks"</span><span class="p">),</span>
             <span class="n">Input</span><span class="p">(</span><span class="s2">"protocol_btn_custom"</span><span class="p">,</span> <span class="s2">"n_clicks"</span><span class="p">),</span>
+            <span class="n">Input</span><span class="p">(</span><span class="s2">"parameter_import_revision"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">),</span>
         <span class="p">],</span>
         <span class="n">prevent_initial_call</span><span class="o">=</span><span class="kc">True</span>
     <span class="p">)</span>
@@ -798,14 +823,15 @@
             <span class="k">return</span> <span class="p">(</span><span class="n">no_update</span><span class="p">,)</span> <span class="o">*</span> <span class="mi">5</span> <span class="o">+</span> <span class="p">(</span><span class="s2">"Run or select one saved DFN solution to plot its impedance."</span><span class="p">,</span> <span class="n">no_update</span><span class="p">)</span>
 
         <span class="kn">from</span><span class="w"> </span><span class="nn">modules.persistence_schema</span><span class="w"> </span><span class="kn">import</span> <span class="n">normalize_config</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">modules.simulations.contracts</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimulationConfig</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">modules.simulations.impedance</span><span class="w"> </span><span class="kn">import</span> <span class="n">soc_values</span><span class="p">,</span> <span class="n">solve</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">modules.simulations.impedance</span><span class="w"> </span><span class="kn">import</span> <span class="n">soc_values</span><span class="p">,</span> <span class="n">frequency_grid</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">modules.visualizations.results.impedance</span><span class="w"> </span><span class="kn">import</span> <span class="n">bode_figure</span><span class="p">,</span> <span class="n">nyquist_figure</span>
 
         <span class="n">recorded</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_provenance"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"requested_configuration"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">result</span><span class="p">[</span><span class="s2">"_config"</span><span class="p">]</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="n">config</span> <span class="o">=</span> <span class="n">SimulationConfig</span><span class="p">(</span><span class="o">**</span><span class="n">normalize_config</span><span class="p">(</span><span class="n">recorded</span><span class="p">))</span>
-            <span class="n">spectra</span> <span class="o">=</span> <span class="p">[</span><span class="n">solve</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">soc</span><span class="p">,</span> <span class="n">min_hz</span><span class="o">=</span><span class="n">min_hz</span><span class="p">,</span> <span class="n">max_hz</span><span class="o">=</span><span class="n">max_hz</span><span class="p">)</span> <span class="k">for</span> <span class="n">soc</span> <span class="ow">in</span> <span class="n">soc_values</span><span class="p">(</span><span class="n">soc_percent</span><span class="p">)]</span>
+            <span class="n">serialized</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">normalize_config</span><span class="p">(</span><span class="n">recorded</span><span class="p">),</span> <span class="n">sort_keys</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">allow_nan</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+            <span class="n">frequency_grid</span><span class="p">(</span><span class="n">min_hz</span><span class="p">,</span> <span class="n">max_hz</span><span class="p">)</span>
+            <span class="n">spectra</span> <span class="o">=</span> <span class="p">[</span><span class="n">cached_spectrum</span><span class="p">(</span><span class="n">session_id</span><span class="p">(),</span> <span class="n">serialized</span><span class="p">,</span> <span class="n">soc</span><span class="p">,</span> <span class="n">min_hz</span><span class="p">,</span> <span class="n">max_hz</span><span class="p">)</span>
+                       <span class="k">for</span> <span class="n">soc</span> <span class="ow">in</span> <span class="n">soc_values</span><span class="p">(</span><span class="n">soc_percent</span><span class="p">)]</span>
         <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">,</span> <span class="ne">KeyError</span><span class="p">,</span> <span class="ne">ArithmeticError</span><span class="p">,</span> <span class="ne">RuntimeError</span><span class="p">)</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
             <span class="k">return</span> <span class="p">(</span><span class="n">no_update</span><span class="p">,)</span> <span class="o">*</span> <span class="mi">5</span> <span class="o">+</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"EIS unavailable. </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">no_update</span><span class="p">)</span>
 
@@ -818,14 +844,15 @@
         <span class="n">view</span><span class="p">,</span> <span class="n">render</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"bode"</span><span class="p">,</span> <span class="n">bode_figure</span><span class="p">)</span> <span class="k">if</span> <span class="n">is_bode</span> <span class="k">else</span> <span class="p">(</span><span class="s2">"nyquist"</span><span class="p">,</span> <span class="n">nyquist_figure</span><span class="p">)</span>
         <span class="k">return</span> <span class="p">(</span><span class="n">render</span><span class="p">(</span><span class="n">spectra</span><span class="p">),</span> <span class="sa">f</span><span class="s2">"EIS </span><span class="si">{</span><span class="n">view</span><span class="o">.</span><span class="n">title</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">subtitle</span><span class="p">,</span>
                 <span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"#805ad5"</span><span class="p">,</span> <span class="s2">"fontSize"</span><span class="p">:</span> <span class="s2">"12px"</span><span class="p">,</span> <span class="s2">"marginRight"</span><span class="p">:</span> <span class="s2">"6px"</span><span class="p">},</span>
-                <span class="s2">"eis"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="p">{</span><span class="s2">"view"</span><span class="p">:</span> <span class="n">view</span><span class="p">,</span> <span class="s2">"spectra"</span><span class="p">:</span> <span class="n">spectra</span><span class="p">})</span>
+                <span class="s2">"eis"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="p">{</span><span class="s2">"view"</span><span class="p">:</span> <span class="n">view</span><span class="p">,</span> <span class="s2">"spectra"</span><span class="p">:</span> <span class="n">spectra</span><span class="p">,</span>
+                            <span class="s2">"configuration"</span><span class="p">:</span> <span class="n">recorded</span><span class="p">,</span> <span class="s2">"solution_id"</span><span class="p">:</span> <span class="n">result</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_solution_id"</span><span class="p">)})</span>
     
     <span class="c1"># Helper for creating parameter objects, to be used by multiple callbacks</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_parameter_objects</span><span class="p">(</span><span class="n">an_thk</span><span class="p">,</span> <span class="n">an_part</span><span class="p">,</span> <span class="n">an_por</span><span class="p">,</span> <span class="n">an_amvf</span><span class="p">,</span> <span class="n">an_bvf</span><span class="p">,</span>
                               <span class="n">ca_thk</span><span class="p">,</span> <span class="n">ca_part</span><span class="p">,</span> <span class="n">ca_por</span><span class="p">,</span> <span class="n">ca_amvf</span><span class="p">,</span> <span class="n">ca_bvf</span><span class="p">,</span>
                               <span class="n">sep_thk</span><span class="p">,</span> <span class="n">sep_por</span><span class="p">,</span> <span class="n">elyt_conc</span><span class="p">,</span> <span class="n">elyt_cond</span><span class="p">,</span> <span class="n">cu_thk</span><span class="p">,</span> <span class="n">al_thk</span><span class="p">,</span>
                               <span class="n">anode_material</span><span class="p">,</span> <span class="n">cathode_material</span><span class="p">,</span>
-                              <span class="n">ecm_ocv</span><span class="p">,</span> <span class="n">ecm_r0</span><span class="p">,</span> <span class="n">ecm_r1</span><span class="p">,</span> <span class="n">ecm_c1</span><span class="p">,</span> <span class="n">ecm_r2</span><span class="p">,</span> <span class="n">ecm_c2</span><span class="p">):</span>
+                              <span class="n">ecm_ocv</span><span class="p">,</span> <span class="n">ecm_r0</span><span class="p">,</span> <span class="n">ecm_r1</span><span class="p">,</span> <span class="n">ecm_c1</span><span class="p">,</span> <span class="n">ecm_r2</span><span class="p">,</span> <span class="n">ecm_c2</span><span class="p">,</span> <span class="n">an_si_part</span><span class="p">,</span> <span class="n">an_si_frac</span><span class="p">):</span>
     
         <span class="n">anode_params</span> <span class="o">=</span> <span class="n">ElectrodeParams</span><span class="p">(</span>
             <span class="n">thickness</span><span class="o">=</span><span class="n">an_thk</span> <span class="k">if</span> <span class="n">an_thk</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"an_thk"</span><span class="p">],</span>
@@ -833,6 +860,8 @@
             <span class="n">active_material_vf</span><span class="o">=</span><span class="n">an_amvf</span> <span class="k">if</span> <span class="n">an_amvf</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"an_amvf"</span><span class="p">],</span>
             <span class="n">porosity</span><span class="o">=</span><span class="n">an_por</span> <span class="k">if</span> <span class="n">an_por</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"an_por"</span><span class="p">],</span>
             <span class="n">binder_vf</span><span class="o">=</span><span class="n">an_bvf</span> <span class="k">if</span> <span class="n">an_bvf</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"an_bvf"</span><span class="p">],</span>
+            <span class="n">silicon_particle_radius</span><span class="o">=</span><span class="n">an_si_part</span> <span class="k">if</span> <span class="n">anode_material</span> <span class="o">==</span> <span class="s2">"Graphite/Silicon"</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">silicon_fraction</span><span class="o">=</span><span class="n">an_si_frac</span> <span class="k">if</span> <span class="n">anode_material</span> <span class="o">==</span> <span class="s2">"Graphite/Silicon"</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
             <span class="n">material</span><span class="o">=</span><span class="n">anode_material</span> <span class="ow">or</span> <span class="n">DEFAULT_PARAMS</span><span class="p">[</span><span class="s2">"anode_material"</span><span class="p">]</span>
         <span class="p">)</span>
         <span class="n">cathode_params</span> <span class="o">=</span> <span class="n">ElectrodeParams</span><span class="p">(</span>
@@ -899,7 +928,7 @@
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
             <span class="n">fig</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">subtitle</span><span class="p">,</span> <span class="n">status_style</span> <span class="o">=</span> <span class="n">create_professional_error_view</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">))</span>
         
-        <span class="k">return</span> <span class="n">fig</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">subtitle</span><span class="p">,</span> <span class="n">status_style</span>
+        <span class="k">return</span> <span class="n">fig</span><span class="p">,</span> <span class="n">_preview_title</span><span class="p">(</span><span class="n">title</span><span class="p">),</span> <span class="n">subtitle</span><span class="p">,</span> <span class="n">status_style</span>
     
     
     <span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span>
@@ -918,7 +947,7 @@
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
             <span class="n">fig</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">subtitle</span><span class="p">,</span> <span class="n">status_style</span> <span class="o">=</span> <span class="n">create_professional_error_view</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">))</span>
         
-        <span class="k">return</span> <span class="n">fig</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">subtitle</span><span class="p">,</span> <span class="n">status_style</span>
+        <span class="k">return</span> <span class="n">fig</span><span class="p">,</span> <span class="n">_preview_title</span><span class="p">(</span><span class="n">title</span><span class="p">),</span> <span class="n">subtitle</span><span class="p">,</span> <span class="n">status_style</span>
     
     <span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span>
         <span class="n">COMMON_OUTPUTS</span><span class="p">,</span>
@@ -939,7 +968,8 @@
         <span class="n">Input</span><span class="p">(</span><span class="s2">"ecm_r1"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"ecm_c1"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> 
         <span class="n">Input</span><span class="p">(</span><span class="s2">"ecm_r2"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"ecm_c2"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
         
-        <span class="n">State</span><span class="p">(</span><span class="s2">"degradation_modes"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+        <span class="n">Input</span><span class="p">(</span><span class="s2">"an_si_part"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span> <span class="n">Input</span><span class="p">(</span><span class="s2">"an_si_frac"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
+        <span class="n">Input</span><span class="p">(</span><span class="s2">"degradation_modes"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">),</span>
         <span class="n">prevent_initial_call</span><span class="o">=</span><span class="kc">True</span>
     <span class="p">)</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">update_parameters_view</span><span class="p">(</span><span class="n">active_section</span><span class="p">,</span> <span class="n">model_type</span><span class="p">,</span> <span class="n">materials_data</span><span class="p">,</span> <span class="n">active_param_section</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">):</span>
@@ -952,8 +982,8 @@
         
         <span class="n">anode_params</span><span class="p">,</span> <span class="n">cathode_params</span><span class="p">,</span> <span class="n">separator_params</span><span class="p">,</span> <span class="n">electrolyte_params</span><span class="p">,</span> <span class="n">current_collector_params</span><span class="p">,</span> <span class="n">ecm_params</span> <span class="o">=</span> <span class="n">get_parameter_objects</span><span class="p">(</span><span class="o">*</span><span class="n">params_values</span><span class="p">)</span>
         
-        <span class="n">anode_mat</span> <span class="o">=</span> <span class="n">materials_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"anode_material"</span><span class="p">,</span> <span class="s2">"Graphite"</span><span class="p">)</span> <span class="k">if</span> <span class="n">materials_data</span> <span class="k">else</span> <span class="s2">"Graphite"</span>
-        <span class="n">cathode_mat</span> <span class="o">=</span> <span class="n">materials_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"cathode_material"</span><span class="p">,</span> <span class="s2">"NMC"</span><span class="p">)</span> <span class="k">if</span> <span class="n">materials_data</span> <span class="k">else</span> <span class="s2">"NMC"</span>
+        <span class="n">anode_mat</span> <span class="o">=</span> <span class="n">anode_params</span><span class="o">.</span><span class="n">material</span>
+        <span class="n">cathode_mat</span> <span class="o">=</span> <span class="n">cathode_params</span><span class="o">.</span><span class="n">material</span>
     
         <span class="k">try</span><span class="p">:</span>
             <span class="n">fig</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">subtitle</span><span class="p">,</span> <span class="n">status_style</span> <span class="o">=</span> <span class="n">create_professional_parameters_view</span><span class="p">(</span>
@@ -966,7 +996,7 @@
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
             <span class="n">fig</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">subtitle</span><span class="p">,</span> <span class="n">status_style</span> <span class="o">=</span> <span class="n">create_professional_error_view</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">))</span>
             
-        <span class="k">return</span> <span class="n">fig</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">subtitle</span><span class="p">,</span> <span class="n">status_style</span>    
+        <span class="k">return</span> <span class="n">fig</span><span class="p">,</span> <span class="n">_preview_title</span><span class="p">(</span><span class="n">title</span><span class="p">),</span> <span class="n">subtitle</span><span class="p">,</span> <span class="n">status_style</span>    
     
     <span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span>
         <span class="n">COMMON_OUTPUTS</span><span class="p">,</span>
@@ -1001,10 +1031,10 @@
             <span class="kn">from</span><span class="w"> </span><span class="nn">modules.parameters.cell_profiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">profile_from_import</span>
             <span class="n">profile</span> <span class="o">=</span> <span class="n">profile_from_import</span><span class="p">(</span><span class="n">imported</span><span class="p">)</span>
             <span class="n">protocol_params</span><span class="o">.</span><span class="n">update</span><span class="p">({</span>
-                <span class="s2">"charge_current"</span><span class="p">:</span> <span class="n">cccv_charge_current</span> <span class="ow">or</span> <span class="mf">1.0</span><span class="p">,</span> <span class="s2">"discharge_current"</span><span class="p">:</span> <span class="o">-</span><span class="p">(</span><span class="n">cccv_discharge_current</span> <span class="ow">or</span> <span class="mf">1.0</span><span class="p">),</span>
-                <span class="s2">"rest_time"</span><span class="p">:</span> <span class="n">cccv_rest_time</span> <span class="ow">or</span> <span class="mf">0.1</span><span class="p">,</span> <span class="s2">"v_max"</span><span class="p">:</span> <span class="n">cccv_max_voltage</span> <span class="ow">or</span> <span class="mf">4.2</span><span class="p">,</span>
-                <span class="s2">"v_min"</span><span class="p">:</span> <span class="n">cccv_min_voltage</span> <span class="ow">or</span> <span class="mf">2.5</span><span class="p">,</span> <span class="s2">"current_cutoff"</span><span class="p">:</span> <span class="n">cccv_current_cutoff</span> <span class="ow">or</span> <span class="mf">0.05</span><span class="p">,</span>
-                <span class="s2">"selected_phases"</span><span class="p">:</span> <span class="n">cccv_phases</span> <span class="ow">or</span> <span class="p">[</span><span class="s2">"charging"</span><span class="p">],</span>
+                <span class="s2">"charge_current"</span><span class="p">:</span> <span class="mf">1.0</span> <span class="k">if</span> <span class="n">cccv_charge_current</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">cccv_charge_current</span><span class="p">,</span> <span class="s2">"discharge_current"</span><span class="p">:</span> <span class="o">-</span><span class="p">(</span><span class="n">cccv_discharge_current</span> <span class="ow">or</span> <span class="mf">1.0</span><span class="p">),</span>
+                <span class="s2">"rest_time"</span><span class="p">:</span> <span class="mf">0.1</span> <span class="k">if</span> <span class="n">cccv_rest_time</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">cccv_rest_time</span><span class="p">,</span> <span class="s2">"v_max"</span><span class="p">:</span> <span class="n">cccv_max_voltage</span> <span class="ow">or</span> <span class="mf">4.2</span><span class="p">,</span>
+                <span class="s2">"v_min"</span><span class="p">:</span> <span class="n">cccv_min_voltage</span> <span class="ow">or</span> <span class="mf">2.5</span><span class="p">,</span> <span class="s2">"current_cutoff"</span><span class="p">:</span> <span class="mf">0.05</span> <span class="k">if</span> <span class="n">cccv_current_cutoff</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">cccv_current_cutoff</span><span class="p">,</span>
+                <span class="s2">"selected_phases"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"charging"</span><span class="p">]</span> <span class="k">if</span> <span class="n">cccv_phases</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">cccv_phases</span><span class="p">,</span>
             <span class="p">})</span>
             <span class="k">if</span> <span class="n">profile</span><span class="p">:</span>
                 <span class="n">protocol_params</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">discharge_first</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">cell_profile</span><span class="o">=</span><span class="n">profile</span><span class="o">.</span><span class="n">label</span><span class="p">)</span>
@@ -1029,7 +1059,7 @@
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
             <span class="n">fig</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">subtitle</span><span class="p">,</span> <span class="n">status_style</span> <span class="o">=</span> <span class="n">create_professional_error_view</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">))</span>
             
-        <span class="k">return</span> <span class="n">fig</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">subtitle</span><span class="p">,</span> <span class="n">status_style</span>
+        <span class="k">return</span> <span class="n">fig</span><span class="p">,</span> <span class="n">_preview_title</span><span class="p">(</span><span class="n">title</span><span class="p">),</span> <span class="n">subtitle</span><span class="p">,</span> <span class="n">status_style</span>
     
     
     <span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span>
@@ -1075,7 +1105,6 @@
                         <span class="n">local_sim_data</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'experimental_data'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
 
                 <span class="c1"># Now, proceed with the original logic using our potentially cleaned data</span>
-                <span class="n">is_experimental_mode</span> <span class="o">=</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">local_sim_data</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="ow">and</span> <span class="n">local_sim_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'_experimental_comparison_mode'</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
                 
                 <span class="c1"># The current result is authoritative. A previous comparison</span>
                 <span class="c1"># cache must never replace newly loaded simulation arrays.</span>
@@ -1085,14 +1114,13 @@
                 <span class="p">)</span>
                 <span class="n">fig</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">subtitle</span><span class="p">,</span> <span class="n">status_style</span> <span class="o">=</span> <span class="n">result_tuple</span>
     
-                <span class="k">if</span> <span class="n">is_experimental_mode</span><span class="p">:</span>
-                    <span class="n">new_cache_data</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'fig'</span><span class="p">:</span> <span class="n">fig</span><span class="p">,</span> <span class="s1">'title'</span><span class="p">:</span> <span class="n">title</span><span class="p">,</span> <span class="s1">'subtitle'</span><span class="p">:</span> <span class="n">subtitle</span><span class="p">,</span> <span class="s1">'style'</span><span class="p">:</span> <span class="n">status_style</span><span class="p">}</span>
-                <span class="k">else</span><span class="p">:</span>
-                    <span class="n">new_cache_data</span> <span class="o">=</span> <span class="kc">None</span>    
+                <span class="c1"># The current result carries the comparison arrays. A second</span>
+                <span class="c1"># copy of the rendered figure is unnecessary.</span>
+                <span class="n">new_cache_data</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
             <span class="n">fig</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">subtitle</span><span class="p">,</span> <span class="n">status_style</span> <span class="o">=</span> <span class="n">create_professional_error_view</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">))</span>
     
-        <span class="k">return</span> <span class="n">fig</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">subtitle</span><span class="p">,</span> <span class="n">status_style</span><span class="p">,</span> <span class="n">new_cache_data</span>
+        <span class="k">return</span> <span class="n">fig</span><span class="p">,</span> <span class="n">_preview_title</span><span class="p">(</span><span class="n">title</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="n">title</span><span class="p">,</span> <span class="n">subtitle</span><span class="p">,</span> <span class="n">status_style</span><span class="p">,</span> <span class="n">new_cache_data</span>
 
     <span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span>
         <span class="n">COMMON_OUTPUTS</span><span class="p">,</span>
@@ -1155,29 +1183,14 @@
         <span class="c1"># Create a copy of the current figure</span>
         <span class="n">fig</span> <span class="o">=</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span><span class="p">(</span><span class="n">current_fig</span><span class="p">)</span>
         
-        <span class="c1"># Check if it's a 3D plot</span>
-        <span class="k">if</span> <span class="n">fig</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">scene</span><span class="p">:</span>
-            <span class="c1"># Reset 3D aspect ratio</span>
-            <span class="n">fig</span><span class="o">.</span><span class="n">update_layout</span><span class="p">(</span>
-                <span class="n">scene</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span>
-                    <span class="n">aspectmode</span><span class="o">=</span><span class="s1">'data'</span><span class="p">,</span>
-                    <span class="n">aspectratio</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="mf">0.8</span><span class="p">),</span>
-                    <span class="n">camera</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span>
-                        <span class="n">eye</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="mf">1.2</span><span class="p">)</span>
-                    <span class="p">)</span>
-                <span class="p">),</span>
-                <span class="c1">#height=500,</span>
-                <span class="n">height</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-                <span class="n">width</span><span class="o">=</span><span class="kc">None</span>
-            <span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="c1"># Reset 2D aspect ratio</span>
-            <span class="n">fig</span><span class="o">.</span><span class="n">update_layout</span><span class="p">(</span>
-                <span class="n">xaxis</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">scaleanchor</span><span class="o">=</span><span class="s2">"y"</span><span class="p">,</span> <span class="n">scaleratio</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
-                <span class="n">height</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-                <span class="n">width</span><span class="o">=</span><span class="kc">None</span>
-            <span class="p">)</span>
-        
+        <span class="c1"># Plotly creates a layout.scene object even for Cartesian figures.</span>
+        <span class="c1"># Preserve each plot's own scale constraints, including Nyquist's 1:1 axes.</span>
+        <span class="n">fig</span><span class="o">.</span><span class="n">update_layout</span><span class="p">(</span><span class="n">height</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+        <span class="n">fig</span><span class="o">.</span><span class="n">update_xaxes</span><span class="p">(</span><span class="n">autorange</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">fig</span><span class="o">.</span><span class="n">update_yaxes</span><span class="p">(</span><span class="n">autorange</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">scene</span> <span class="ow">in</span> <span class="n">fig</span><span class="o">.</span><span class="n">select_scenes</span><span class="p">():</span>
+            <span class="n">scene</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">camera</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">eye</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="mf">1.2</span><span class="p">)))</span>
+
         <span class="k">return</span> <span class="n">fig</span>
     <span class="c1"># ----------------------------END main graph update------------------------    </span>
     <span class="c1"># Simple material store update callback - no view switching</span>

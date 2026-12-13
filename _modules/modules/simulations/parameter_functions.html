@@ -362,6 +362,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../api/modules/index.html#submodules">Submodules</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/catalog/index.html">modules.catalog</a></li>
@@ -385,6 +386,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/validation/index.html">modules.validation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/visualizations/index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/workstation_health/index.html">modules.workstation_health</a></li>
@@ -442,6 +444,54 @@
 <a class="viewcode-back" href="../../../api/modules/simulations/parameter_functions/index.html#modules.simulations.parameter_functions.ScaledDiffusivity.__call__">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sto</span><span class="p">,</span> <span class="n">T</span><span class="p">):</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">scale</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">original</span><span class="p">(</span><span class="n">sto</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span></div>
+</div>
+
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="viewcode-block" id="MidrangeOCP">
+<a class="viewcode-back" href="../../../api/modules/simulations/parameter_functions/index.html#modules.simulations.parameter_functions.MidrangeOCP">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">MidrangeOCP</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Empirical full-cell voltage correction for optional event fitting."""</span>
+<div class="viewcode-block" id="MidrangeOCP.original">
+<a class="viewcode-back" href="../../../api/modules/simulations/parameter_functions/index.html#modules.simulations.parameter_functions.MidrangeOCP.original">[docs]</a>
+    <span class="n">original</span><span class="p">:</span> <span class="nb">object</span></div>
+
+<div class="viewcode-block" id="MidrangeOCP.depression">
+<a class="viewcode-back" href="../../../api/modules/simulations/parameter_functions/index.html#modules.simulations.parameter_functions.MidrangeOCP.depression">[docs]</a>
+    <span class="n">depression</span><span class="p">:</span> <span class="nb">float</span></div>
+
+
+<div class="viewcode-block" id="MidrangeOCP.__call__">
+<a class="viewcode-back" href="../../../api/modules/simulations/parameter_functions/index.html#modules.simulations.parameter_functions.MidrangeOCP.__call__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sto</span><span class="p">):</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">pybamm</span>
+        <span class="n">window</span> <span class="o">=</span> <span class="n">pybamm</span><span class="o">.</span><span class="n">sigmoid</span><span class="p">(</span><span class="mf">.375</span><span class="p">,</span> <span class="n">sto</span><span class="p">,</span> <span class="mi">32</span><span class="p">)</span> <span class="o">*</span> <span class="n">pybamm</span><span class="o">.</span><span class="n">sigmoid</span><span class="p">(</span><span class="n">sto</span><span class="p">,</span> <span class="mf">.76</span><span class="p">,</span> <span class="mi">32</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">original</span><span class="p">(</span><span class="n">sto</span><span class="p">)</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">depression</span> <span class="o">*</span> <span class="n">window</span></div>
+</div>
+
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="viewcode-block" id="HighSocDiffusivity">
+<a class="viewcode-back" href="../../../api/modules/simulations/parameter_functions/index.html#modules.simulations.parameter_functions.HighSocDiffusivity">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">HighSocDiffusivity</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Optional NMC diffusivity multiplier at low lithium stoichiometry."""</span>
+<div class="viewcode-block" id="HighSocDiffusivity.original">
+<a class="viewcode-back" href="../../../api/modules/simulations/parameter_functions/index.html#modules.simulations.parameter_functions.HighSocDiffusivity.original">[docs]</a>
+    <span class="n">original</span><span class="p">:</span> <span class="nb">object</span></div>
+
+<div class="viewcode-block" id="HighSocDiffusivity.multiplier">
+<a class="viewcode-back" href="../../../api/modules/simulations/parameter_functions/index.html#modules.simulations.parameter_functions.HighSocDiffusivity.multiplier">[docs]</a>
+    <span class="n">multiplier</span><span class="p">:</span> <span class="nb">object</span></div>
+
+
+<div class="viewcode-block" id="HighSocDiffusivity.__call__">
+<a class="viewcode-back" href="../../../api/modules/simulations/parameter_functions/index.html#modules.simulations.parameter_functions.HighSocDiffusivity.__call__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sto</span><span class="p">,</span> <span class="n">T</span><span class="p">):</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">pybamm</span>
+        <span class="n">base</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">original</span><span class="p">(</span><span class="n">sto</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span> <span class="k">if</span> <span class="nb">callable</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">original</span><span class="p">)</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">original</span>
+        <span class="k">return</span> <span class="n">base</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">multiplier</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">pybamm</span><span class="o">.</span><span class="n">sigmoid</span><span class="p">(</span><span class="n">sto</span><span class="p">,</span> <span class="mf">.30</span><span class="p">,</span> <span class="mi">85</span><span class="p">))</span></div>
 </div>
 
 
@@ -540,6 +590,40 @@
 <a class="viewcode-back" href="../../../api/modules/simulations/parameter_functions/index.html#modules.simulations.parameter_functions.ScaledCrackingRate.__call__">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">temperature</span><span class="p">):</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">scale</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">original</span><span class="p">(</span><span class="n">temperature</span><span class="p">)</span></div>
+</div>
+
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="viewcode-block" id="LinearVolumeChange">
+<a class="viewcode-back" href="../../../api/modules/simulations/parameter_functions/index.html#modules.simulations.parameter_functions.LinearVolumeChange">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">LinearVolumeChange</span><span class="p">:</span>
+<div class="viewcode-block" id="LinearVolumeChange.expansion">
+<a class="viewcode-back" href="../../../api/modules/simulations/parameter_functions/index.html#modules.simulations.parameter_functions.LinearVolumeChange.expansion">[docs]</a>
+    <span class="n">expansion</span><span class="p">:</span> <span class="nb">float</span></div>
+
+
+<div class="viewcode-block" id="LinearVolumeChange.__call__">
+<a class="viewcode-back" href="../../../api/modules/simulations/parameter_functions/index.html#modules.simulations.parameter_functions.LinearVolumeChange.__call__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sto</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">expansion</span> <span class="o">*</span> <span class="n">sto</span></div>
+</div>
+
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="viewcode-block" id="ConstantCrackingRate">
+<a class="viewcode-back" href="../../../api/modules/simulations/parameter_functions/index.html#modules.simulations.parameter_functions.ConstantCrackingRate">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ConstantCrackingRate</span><span class="p">:</span>
+<div class="viewcode-block" id="ConstantCrackingRate.coefficient">
+<a class="viewcode-back" href="../../../api/modules/simulations/parameter_functions/index.html#modules.simulations.parameter_functions.ConstantCrackingRate.coefficient">[docs]</a>
+    <span class="n">coefficient</span><span class="p">:</span> <span class="nb">float</span></div>
+
+
+<div class="viewcode-block" id="ConstantCrackingRate.__call__">
+<a class="viewcode-back" href="../../../api/modules/simulations/parameter_functions/index.html#modules.simulations.parameter_functions.ConstantCrackingRate.__call__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">temperature</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">coefficient</span></div>
 </div>
 
 </pre></div>

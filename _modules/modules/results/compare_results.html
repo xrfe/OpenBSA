@@ -362,6 +362,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../api/modules/index.html#submodules">Submodules</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/catalog/index.html">modules.catalog</a></li>
@@ -385,6 +386,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/validation/index.html">modules.validation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/visualizations/index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/workstation_health/index.html">modules.workstation_health</a></li>
@@ -555,7 +557,7 @@
 
 <div class="viewcode-block" id="ComparisonResult.statistical_metrics">
 <a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ComparisonResult.statistical_metrics">[docs]</a>
-    <span class="n">statistical_metrics</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span></div>
+    <span class="n">statistical_metrics</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]]</span></div>
 
 <div class="viewcode-block" id="ComparisonResult.alignment_quality">
 <a class="viewcode-back" href="../../../api/modules/results/compare_results/index.html#modules.results.compare_results.ComparisonResult.alignment_quality">[docs]</a>
@@ -713,7 +715,7 @@
 <span class="w">        </span><span class="sd">"""Parse CSV format based on data type"""</span>
         
         <span class="c1"># Clean column names</span>
-        <span class="n">df</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="n">col</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span>
+        <span class="n">df</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="n">col</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">" ["</span><span class="p">,</span> <span class="s2">"_"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"]"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span> <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span>
         
         <span class="c1"># Determine format type and extract data</span>
         <span class="k">if</span> <span class="n">data_type</span> <span class="o">==</span> <span class="n">ComparisonType</span><span class="o">.</span><span class="n">IMPEDANCE_SPECTRUM</span><span class="p">:</span>
@@ -821,18 +823,28 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">compare_with_simulation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">experimental_data</span><span class="p">:</span> <span class="n">ExperimentalDataset</span><span class="p">,</span>
                                <span class="n">simulation_data</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">ComparisonResult</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Compare experimental data with simulation results"""</span>
-        
+        <span class="k">if</span> <span class="n">experimental_data</span><span class="o">.</span><span class="n">data_type</span> <span class="o">==</span> <span class="n">ComparisonType</span><span class="o">.</span><span class="n">IMPEDANCE_SPECTRUM</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"For impedance comparison, use Model Validation with a one-SOC Nyquist or Bode sweep."</span><span class="p">)</span>
         <span class="c1"># Extract simulation data based on comparison type</span>
         <span class="n">sim_time</span><span class="p">,</span> <span class="n">sim_values</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_extract_simulation_data</span><span class="p">(</span><span class="n">simulation_data</span><span class="p">,</span> <span class="n">experimental_data</span><span class="o">.</span><span class="n">data_type</span><span class="p">)</span>
         
         <span class="k">if</span> <span class="n">sim_time</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">sim_values</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Simulation data for </span><span class="si">{</span><span class="n">experimental_data</span><span class="o">.</span><span class="n">data_type</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2"> not found"</span><span class="p">)</span>
         
-        <span class="c1"># Align data to common time grid</span>
-        <span class="n">exp_aligned</span><span class="p">,</span> <span class="n">sim_aligned</span><span class="p">,</span> <span class="n">common_time</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_align_data</span><span class="p">(</span>
-            <span class="n">experimental_data</span><span class="o">.</span><span class="n">time</span><span class="p">,</span> <span class="n">experimental_data</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
-            <span class="n">sim_time</span><span class="p">,</span> <span class="n">sim_values</span>
-        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">experimental_data</span><span class="o">.</span><span class="n">data_type</span> <span class="o">==</span> <span class="n">ComparisonType</span><span class="o">.</span><span class="n">CAPACITY_FADE</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">experimental_data</span><span class="o">.</span><span class="n">format_type</span> <span class="o">!=</span> <span class="n">DataFormat</span><span class="o">.</span><span class="n">CYCLE_SERIES</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Upload measured discharge capacity indexed by cycle."</span><span class="p">)</span>
+            <span class="n">common_time</span><span class="p">,</span> <span class="n">measured_index</span><span class="p">,</span> <span class="n">simulated_index</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">intersect1d</span><span class="p">(</span>
+                <span class="n">experimental_data</span><span class="o">.</span><span class="n">time</span><span class="p">,</span> <span class="n">sim_time</span><span class="p">,</span> <span class="n">return_indices</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">common_time</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"At least two measured cycles must match completed simulated discharge cycles."</span><span class="p">)</span>
+            <span class="n">exp_aligned</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">experimental_data</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)[</span><span class="n">measured_index</span><span class="p">]</span>
+            <span class="n">sim_aligned</span> <span class="o">=</span> <span class="n">sim_values</span><span class="p">[</span><span class="n">simulated_index</span><span class="p">]</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">exp_aligned</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Measured capacity must be finite."</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">exp_aligned</span><span class="p">,</span> <span class="n">sim_aligned</span><span class="p">,</span> <span class="n">common_time</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_align_data</span><span class="p">(</span>
+                <span class="n">experimental_data</span><span class="o">.</span><span class="n">time</span><span class="p">,</span> <span class="n">experimental_data</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">sim_time</span><span class="p">,</span> <span class="n">sim_values</span><span class="p">)</span>
         
         <span class="c1"># Calculate statistical metrics</span>
         <span class="n">metrics</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_calculate_comparison_metrics</span><span class="p">(</span><span class="n">exp_aligned</span><span class="p">,</span> <span class="n">sim_aligned</span><span class="p">)</span>
@@ -867,12 +879,17 @@
                                 <span class="n">data_type</span><span class="p">:</span> <span class="n">ComparisonType</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Optional</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span> <span class="n">Optional</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]]:</span>
 <span class="w">        </span><span class="sd">"""Extract relevant data from simulation results"""</span>
         
+        <span class="k">if</span> <span class="n">data_type</span> <span class="o">==</span> <span class="n">ComparisonType</span><span class="o">.</span><span class="n">CAPACITY_FADE</span><span class="p">:</span>
+            <span class="n">records</span> <span class="o">=</span> <span class="n">sim_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_cycle_discharge"</span><span class="p">,</span> <span class="p">())</span>
+            <span class="k">if</span> <span class="n">records</span><span class="p">:</span>
+                <span class="k">return</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">row</span><span class="p">[</span><span class="s2">"cycle"</span><span class="p">]</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">records</span><span class="p">]),</span>
+                        <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">row</span><span class="p">[</span><span class="s2">"discharge_ah"</span><span class="p">]</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">records</span><span class="p">]))</span>
+            <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
         <span class="n">data_mapping</span> <span class="o">=</span> <span class="p">{</span>
             <span class="n">ComparisonType</span><span class="o">.</span><span class="n">VOLTAGE_PROFILE</span><span class="p">:</span> <span class="s2">"voltage"</span><span class="p">,</span>
             <span class="n">ComparisonType</span><span class="o">.</span><span class="n">TEMPERATURE_PROFILE</span><span class="p">:</span> <span class="s2">"temperature"</span><span class="p">,</span>
             <span class="n">ComparisonType</span><span class="o">.</span><span class="n">CURRENT_PROFILE</span><span class="p">:</span> <span class="s2">"current"</span><span class="p">,</span>
             <span class="n">ComparisonType</span><span class="o">.</span><span class="n">SOC_PROFILE</span><span class="p">:</span> <span class="s2">"soc"</span><span class="p">,</span>
-            <span class="n">ComparisonType</span><span class="o">.</span><span class="n">CAPACITY_FADE</span><span class="p">:</span> <span class="s2">"capacity"</span><span class="p">,</span>
             <span class="n">ComparisonType</span><span class="o">.</span><span class="n">POWER_PROFILE</span><span class="p">:</span> <span class="s2">"power"</span>
         <span class="p">}</span>
         
@@ -902,12 +919,11 @@
             <span class="k">return</span> <span class="n">time</span><span class="p">,</span> <span class="n">values</span>
         <span class="n">exp_time</span><span class="p">,</span> <span class="n">exp_values</span> <span class="o">=</span> <span class="n">validated</span><span class="p">(</span><span class="n">exp_time</span><span class="p">,</span> <span class="n">exp_values</span><span class="p">)</span>
         <span class="n">sim_time</span><span class="p">,</span> <span class="n">sim_values</span> <span class="o">=</span> <span class="n">validated</span><span class="p">(</span><span class="n">sim_time</span><span class="p">,</span> <span class="n">sim_values</span><span class="p">)</span>
-        <span class="n">t_min</span><span class="p">,</span> <span class="n">t_max</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">exp_time</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">sim_time</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">min</span><span class="p">(</span><span class="n">exp_time</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">sim_time</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
-        <span class="k">if</span> <span class="n">t_max</span> <span class="o">&lt;=</span> <span class="n">t_min</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Experimental and simulation time ranges do not overlap"</span><span class="p">)</span>
-        <span class="n">common_time</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">t_min</span><span class="p">,</span> <span class="n">t_max</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">exp_time</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">sim_time</span><span class="p">),</span> <span class="mi">1000</span><span class="p">))</span>
-        <span class="k">return</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">common_time</span><span class="p">,</span> <span class="n">exp_time</span><span class="p">,</span> <span class="n">exp_values</span><span class="p">),</span>
-                <span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">common_time</span><span class="p">,</span> <span class="n">sim_time</span><span class="p">,</span> <span class="n">sim_values</span><span class="p">),</span> <span class="n">common_time</span><span class="p">)</span></div>
+        <span class="n">overlap</span> <span class="o">=</span> <span class="p">(</span><span class="n">exp_time</span> <span class="o">&gt;=</span> <span class="n">sim_time</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">exp_time</span> <span class="o">&lt;=</span> <span class="n">sim_time</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">overlap</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Comparison needs at least two measured samples that overlap the simulation time range."</span><span class="p">)</span>
+        <span class="n">common_time</span> <span class="o">=</span> <span class="n">exp_time</span><span class="p">[</span><span class="n">overlap</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">exp_values</span><span class="p">[</span><span class="n">overlap</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">common_time</span><span class="p">,</span> <span class="n">sim_time</span><span class="p">,</span> <span class="n">sim_values</span><span class="p">),</span> <span class="n">common_time</span></div>
 
 
 <div class="viewcode-block" id="ResultsComparator._align_data_nearest">
@@ -962,14 +978,14 @@
         <span class="k">if</span> <span class="n">ss_tot</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">metrics</span><span class="p">[</span><span class="s2">"r_squared"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="p">(</span><span class="n">ss_res</span> <span class="o">/</span> <span class="n">ss_tot</span><span class="p">))</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">metrics</span><span class="p">[</span><span class="s2">"r_squared"</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+            <span class="n">metrics</span><span class="p">[</span><span class="s2">"r_squared"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
         
         <span class="c1"># Correlation coefficient</span>
-        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">experimental</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">experimental</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">ptp</span><span class="p">(</span><span class="n">experimental</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">ptp</span><span class="p">(</span><span class="n">simulation</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">corr</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">pearsonr</span><span class="p">(</span><span class="n">experimental</span><span class="p">,</span> <span class="n">simulation</span><span class="p">)</span>
             <span class="n">metrics</span><span class="p">[</span><span class="s2">"correlation"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">corr</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">metrics</span><span class="p">[</span><span class="s2">"correlation"</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+            <span class="n">metrics</span><span class="p">[</span><span class="s2">"correlation"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
         
         <span class="c1"># Maximum error</span>
         <span class="n">metrics</span><span class="p">[</span><span class="s2">"max_error"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">experimental</span> <span class="o">-</span> <span class="n">simulation</span><span class="p">)))</span>
@@ -979,7 +995,7 @@
         <span class="k">if</span> <span class="n">exp_range</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">metrics</span><span class="p">[</span><span class="s2">"rmse_percent"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">metrics</span><span class="p">[</span><span class="s2">"rmse"</span><span class="p">]</span> <span class="o">/</span> <span class="n">exp_range</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">metrics</span><span class="p">[</span><span class="s2">"rmse_percent"</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+            <span class="n">metrics</span><span class="p">[</span><span class="s2">"rmse_percent"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
         
         <span class="c1"># Bias (systematic error)</span>
         <span class="n">metrics</span><span class="p">[</span><span class="s2">"bias"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">simulation</span> <span class="o">-</span> <span class="n">experimental</span><span class="p">))</span>
@@ -1010,11 +1026,11 @@
                 <span class="n">slope</span><span class="p">,</span> <span class="n">intercept</span><span class="p">,</span> <span class="n">r_value</span><span class="p">,</span> <span class="n">p_value</span><span class="p">,</span> <span class="n">std_err</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">linregress</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">errors</span><span class="p">)</span>
                 <span class="n">analysis</span><span class="p">[</span><span class="s2">"time_trend"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
                     <span class="s2">"slope"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">slope</span><span class="p">),</span>
-                    <span class="s2">"r_squared"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">r_value</span><span class="o">**</span><span class="mi">2</span><span class="p">),</span>
-                    <span class="s2">"p_value"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">p_value</span><span class="p">),</span>
+                    <span class="s2">"r_squared"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">r_value</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">r_value</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+                    <span class="s2">"p_value"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">p_value</span><span class="p">)</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">p_value</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
                     <span class="s2">"significant_trend"</span><span class="p">:</span> <span class="n">p_value</span> <span class="o">&lt;</span> <span class="mf">0.05</span>
                 <span class="p">}</span>
-            <span class="k">except</span><span class="p">:</span>
+            <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">ArithmeticError</span><span class="p">):</span>
                 <span class="n">analysis</span><span class="p">[</span><span class="s2">"time_trend"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"error"</span><span class="p">:</span> <span class="s2">"Trend analysis failed"</span><span class="p">}</span>
         
         <span class="k">return</span> <span class="n">analysis</span></div>
@@ -1026,9 +1042,11 @@
                                <span class="n">data_type</span><span class="p">:</span> <span class="n">ComparisonType</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Generate recommendation based on comparison results"""</span>
         
-        <span class="n">rmse_pct</span> <span class="o">=</span> <span class="n">metrics</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"rmse_percent"</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
-        <span class="n">r_squared</span> <span class="o">=</span> <span class="n">metrics</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"r_squared"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-        <span class="n">correlation</span> <span class="o">=</span> <span class="n">metrics</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"correlation"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="n">rmse_pct</span> <span class="o">=</span> <span class="n">metrics</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"rmse_percent"</span><span class="p">)</span>
+        <span class="n">r_squared</span> <span class="o">=</span> <span class="n">metrics</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"r_squared"</span><span class="p">)</span>
+        <span class="n">correlation</span> <span class="o">=</span> <span class="n">metrics</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"correlation"</span><span class="p">)</span> <span class="ow">or</span> <span class="mi">0</span>
+        <span class="k">if</span> <span class="n">rmse_pct</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">r_squared</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"The measured range is constant. Review absolute errors over the overlapping samples."</span>
         
         <span class="c1"># Determine quality level</span>
         <span class="k">if</span> <span class="p">(</span><span class="n">rmse_pct</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">significance_thresholds</span><span class="p">[</span><span class="s2">"excellent"</span><span class="p">][</span><span class="s2">"rmse_percent"</span><span class="p">]</span> <span class="ow">and</span>
@@ -1048,9 +1066,9 @@
         
         <span class="c1"># Generate recommendations</span>
         <span class="n">recommendations</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s2">"excellent"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"✅ Excellent agreement between simulation and experimental </span><span class="si">{</span><span class="n">data_type</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'_'</span><span class="p">,</span><span class="w"> </span><span class="s1">' '</span><span class="p">)</span><span class="si">}</span><span class="s2">. The model accurately captures the experimental behavior with high fidelity. This simulation can be confidently used for design and optimization."</span><span class="p">,</span>
+            <span class="s2">"excellent"</span><span class="p">:</span> <span class="s2">"Low residuals over the aligned samples. Compare test conditions and independent runs before drawing design conclusions."</span><span class="p">,</span>
             
-            <span class="s2">"good"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"🟢 Good agreement observed. The simulation shows strong correlation with experimental data for </span><span class="si">{</span><span class="n">data_type</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'_'</span><span class="p">,</span><span class="w"> </span><span class="s1">' '</span><span class="p">)</span><span class="si">}</span><span class="s2">. Minor discrepancies may be due to measurement uncertainty or model simplifications. Suitable for most practical applications."</span><span class="p">,</span>
+            <span class="s2">"good"</span><span class="p">:</span> <span class="s2">"The aligned samples show similar trends. Review residuals by protocol phase."</span><span class="p">,</span>
             
             <span class="s2">"acceptable"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"🟡 Acceptable correlation found. The simulation captures general trends in </span><span class="si">{</span><span class="n">data_type</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'_'</span><span class="p">,</span><span class="w"> </span><span class="s1">' '</span><span class="p">)</span><span class="si">}</span><span class="s2"> but shows some deviations from experimental data. Consider parameter refinement or model improvements for better accuracy."</span><span class="p">,</span>
             
@@ -1072,17 +1090,17 @@
         <span class="n">total_weight</span> <span class="o">=</span> <span class="mf">0.0</span>
         
         <span class="c1"># R-squared contribution (higher is better)</span>
-        <span class="k">if</span> <span class="s2">"r_squared"</span> <span class="ow">in</span> <span class="n">metrics</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">metrics</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"r_squared"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">score</span> <span class="o">+=</span> <span class="n">metrics</span><span class="p">[</span><span class="s2">"r_squared"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">weights</span><span class="p">[</span><span class="s2">"r_squared"</span><span class="p">]</span>
             <span class="n">total_weight</span> <span class="o">+=</span> <span class="n">weights</span><span class="p">[</span><span class="s2">"r_squared"</span><span class="p">]</span>
         
         <span class="c1"># Correlation contribution (higher is better) </span>
-        <span class="k">if</span> <span class="s2">"correlation"</span> <span class="ow">in</span> <span class="n">metrics</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">metrics</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"correlation"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">score</span> <span class="o">+=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">metrics</span><span class="p">[</span><span class="s2">"correlation"</span><span class="p">])</span> <span class="o">*</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">weights</span><span class="p">[</span><span class="s2">"correlation"</span><span class="p">]</span>
             <span class="n">total_weight</span> <span class="o">+=</span> <span class="n">weights</span><span class="p">[</span><span class="s2">"correlation"</span><span class="p">]</span>
         
         <span class="c1"># RMSE percentage contribution (lower is better, inverted)</span>
-        <span class="k">if</span> <span class="s2">"rmse_percent"</span> <span class="ow">in</span> <span class="n">metrics</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">metrics</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"rmse_percent"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">rmse_score</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span> <span class="o">-</span> <span class="n">metrics</span><span class="p">[</span><span class="s2">"rmse_percent"</span><span class="p">])</span>
             <span class="n">score</span> <span class="o">+=</span> <span class="n">rmse_score</span> <span class="o">*</span> <span class="n">weights</span><span class="p">[</span><span class="s2">"rmse_percent"</span><span class="p">]</span>
             <span class="n">total_weight</span> <span class="o">+=</span> <span class="n">weights</span><span class="p">[</span><span class="s2">"rmse_percent"</span><span class="p">]</span>

@@ -23,6 +23,7 @@ Functions
 .. autoapisummary::
 
    modules.simulations.protocol_execution.describe_execution
+   modules.simulations.protocol_execution.discharge_by_cycle
 
 
 Module Contents
@@ -57,4 +58,9 @@ Module Contents
 
 
 .. py:function:: describe_execution(solution, protocol, *, trace=None)
+
+.. py:function:: discharge_by_cycle(solution, records)
+
+   Integrate actual discharge steps using each step's own time grid.
+
 

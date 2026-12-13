@@ -1,0 +1,49 @@
+modules.simulations.fitting_events
+==================================
+
+.. py:module:: modules.simulations.fitting_events
+
+.. autoapi-nested-parse::
+
+   Measured CC discharge and CCCV events replayed with the existing controller.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.simulations.fitting_events.CHARACTERIZATION
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.simulations.fitting_events.characterize
+   modules.simulations.fitting_events.parse_events
+   modules.simulations.fitting_events.event_config
+   modules.simulations.fitting_events.build_replay
+
+
+Module Contents
+---------------
+
+.. py:data:: CHARACTERIZATION
+
+.. py:function:: characterize(prepared, events)
+
+   Record the actual initialized inventories and verify independent rested readings.
+
+
+.. py:function:: parse_events(phases, settings, values, delay)
+
+.. py:function:: event_config(config, dataset, overrides)
+
+.. py:function:: build_replay(prepared, fields, initial, mapping, events)
+
+   Build once per experiment. Scale the prepared material laws at their references.
+
+

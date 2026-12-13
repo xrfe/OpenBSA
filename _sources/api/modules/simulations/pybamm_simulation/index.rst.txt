@@ -18,6 +18,14 @@ Classes
    modules.simulations.pybamm_simulation.PyBaMMSimulationEngine
 
 
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.simulations.pybamm_simulation.diagnostic_axis
+
+
 Module Contents
 ---------------
 
@@ -53,5 +61,10 @@ Module Contents
 
       Generate realistic dummy simulation data
 
+
+
+.. py:function:: diagnostic_axis(observation, size)
+
+   Match a PyBaMM field to its actual nodes or edges, in micrometres.
 
 

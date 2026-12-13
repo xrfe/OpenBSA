@@ -362,6 +362,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../api/modules/index.html#submodules">Submodules</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ai_chat/index.html">modules.ai_chat</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/application/index.html">modules.application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/batch_store/index.html">modules.batch_store</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/cache_manager/index.html">modules.cache_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/callbacks/index.html">modules.callbacks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/catalog/index.html">modules.catalog</a></li>
@@ -385,6 +386,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/sim_manager/index.html">modules.sim_manager</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulation_button/index.html">modules.simulation_button</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/simulations/index.html">modules.simulations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/modules/ui_icons/index.html">modules.ui_icons</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/validation/index.html">modules.validation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/visualizations/index.html">modules.visualizations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/modules/workstation_health/index.html">modules.workstation_health</a></li>
@@ -427,6 +429,7 @@
 <span class="sd">Chat UI layout and API wrapper for Ollama streaming</span>
 <span class="sd">"""</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">modules.ui_icons</span><span class="w"> </span><span class="kn">import</span> <span class="n">icon_title</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
@@ -449,7 +452,7 @@
         <span class="c1"># Chat header - Sticky at top</span>
         <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">([</span>
             <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">([</span>
-                <span class="n">html</span><span class="o">.</span><span class="n">H5</span><span class="p">(</span><span class="s2">"🎓 AI Battery Expert"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span>
+                <span class="n">html</span><span class="o">.</span><span class="n">H5</span><span class="p">(</span><span class="n">icon_title</span><span class="p">(</span><span class="s2">"expert"</span><span class="p">,</span> <span class="s2">"AI Battery Expert"</span><span class="p">),</span> <span class="n">style</span><span class="o">=</span><span class="p">{</span>
                     <span class="s2">"marginTop"</span><span class="p">:</span> <span class="s2">"0px"</span><span class="p">,</span>
                     <span class="s2">"marginBottom"</span><span class="p">:</span> <span class="s2">"0px"</span><span class="p">,</span>
                     <span class="s2">"color"</span><span class="p">:</span> <span class="s2">"#1a202c"</span><span class="p">,</span>

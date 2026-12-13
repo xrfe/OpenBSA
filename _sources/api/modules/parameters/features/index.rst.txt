@@ -15,6 +15,10 @@ Attributes
 .. autoapisummary::
 
    modules.parameters.features.MATERIAL_PARAMETER_SETS
+   modules.parameters.features.GRAPHITE_LFP_VOLTAGE_WINDOW
+   modules.parameters.features.GRAPHITE_LFP_CASE_AREA_CM2
+   modules.parameters.features.GRAPHITE_LMO_VOLTAGE_WINDOW
+   modules.parameters.features.GRAPHITE_NCA_VOLTAGE_WINDOW
    modules.parameters.features.MATERIAL_FIELDS
    modules.parameters.features.PERSISTED_FIELDS
    modules.parameters.features.DIRECT_PARAMETERS
@@ -24,6 +28,22 @@ Module Contents
 ---------------
 
 .. py:data:: MATERIAL_PARAMETER_SETS
+
+.. py:data:: GRAPHITE_LFP_VOLTAGE_WINDOW
+   :value: (2.0, 3.6)
+
+
+.. py:data:: GRAPHITE_LFP_CASE_AREA_CM2
+   :value: 1200.0
+
+
+.. py:data:: GRAPHITE_LMO_VOLTAGE_WINDOW
+   :value: (3.5, 4.0)
+
+
+.. py:data:: GRAPHITE_NCA_VOLTAGE_WINDOW
+   :value: (2.7, 4.2)
+
 
 .. py:data:: MATERIAL_FIELDS
    :value: ('an_si_cmax', 'an_si_D_eff', 'an_si_i_ref', 'an_si_lam_coefficient', 'an_si_critical_stress',...

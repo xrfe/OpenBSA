@@ -22,6 +22,9 @@ def apply_custom_current_limits(protocol, lower, upper):
 class PyBaMMProtocolConverter:
     """Converts protocol objects to PyBaMM experiments"""
 
+    def __init__(self, *, adaptive_reporting=False):
+        self.adaptive_reporting = adaptive_reporting
+
     def protocol_to_pybamm_experiment(self, protocol: 'CyclingProtocol', *, guard_cccv=False) -> 'pybamm.Experiment':
         """Convert protocol to PyBaMM Experiment"""
         import pybamm
@@ -59,10 +62,8 @@ class PyBaMMProtocolConverter:
             # experiment_steps = [cycle_steps]
             # and pass number_of_cycles=protocol.num_cycles to the Experiment constructor
 
-        return pybamm.Experiment(
-            experiment_steps,
-            period="5 seconds" if hasattr(protocol, '_drive_current_data') else "10 seconds"
-        )
+        period = "5 seconds" if hasattr(protocol, "_drive_current_data") else "10 seconds"
+        return pybamm.Experiment(experiment_steps, period=None if self.adaptive_reporting else period)
 
     def _convert_step_to_pybamm(self, step: 'ProtocolStep') -> Optional[str]:
         """Convert a single protocol step to PyBaMM experiment string"""

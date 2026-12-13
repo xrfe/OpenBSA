@@ -1,0 +1,27 @@
+modules.application.optimization.identifiability
+================================================
+
+.. py:module:: modules.application.optimization.identifiability
+
+.. autoapi-nested-parse::
+
+   Local diagnostics on frozen, time-weighted calibration residuals.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.application.optimization.identifiability.diagnose
+
+
+Module Contents
+---------------
+
+.. py:function:: diagnose(space, values, residual)
+
+   Differentiate in log space without updating the search.
+
+

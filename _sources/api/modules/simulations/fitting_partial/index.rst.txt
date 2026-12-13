@@ -1,0 +1,55 @@
+modules.simulations.fitting_partial
+===================================
+
+.. py:module:: modules.simulations.fitting_partial
+
+.. autoapi-nested-parse::
+
+   Experimental M50 low-SOC reversal replay, isolated from full-cycle studies.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   modules.simulations.fitting_partial.REVERSAL
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   modules.simulations.fitting_partial.Branch
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   modules.simulations.fitting_partial.prepare_reversal
+
+
+Module Contents
+---------------
+
+.. py:data:: REVERSAL
+
+.. py:class:: Branch
+
+   .. py:attribute:: equilibrium
+      :type:  object
+
+
+   .. py:attribute:: shift
+      :type:  float
+
+
+   .. py:method:: __call__(sto)
+
+
+.. py:function:: prepare_reversal(model, params, events)
+
